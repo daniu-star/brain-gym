@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0d0c}
+#photo{position:absolute;inset:0;background-image:url("plate1440.jpg");background-size:cover;background-position:center;
+  filter:none}
+#lay{position:absolute;inset:-6%;will-change:transform;
+  background:repeating-linear-gradient(18deg, rgba(255,241,214,.34) 0 30px, rgba(255,241,214,0) 30px 118px);mix-blend-mode:screen}
+#mask{position:absolute;inset:0;background:linear-gradient(18deg,rgba(0,0,0,.6),rgba(0,0,0,0) 60%)}
+</style></head><body><div id="photo"></div><div id="lay"></div>
+<script>window.__f=[];(function t(){window.__f.push(performance.now());requestAnimationFrame(t);})();</script>
+<script>window.__anim=(n)=>new Promise(res=>{const el=document.getElementById('lay');window.__f.length=0;let i=0;
+ function step(){const u=i/n;el.style.transform='translate3d('+(-40*u).toFixed(2)+'px,'+(18*u).toFixed(2)+'px,0) scale(1.04)';
+ i++;if(i<n)requestAnimationFrame(step);else setTimeout(()=>res({frames:window.__f.slice()}),150);}requestAnimationFrame(step);});</script>
+</body></html>

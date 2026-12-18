@@ -1,0 +1,417 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6180" height="3228" viewBox="0 0 6180 3228">
+<defs>
+    <radialGradient id="glowWarm" cx="0.16" cy="0.08" r="0.85">
+      <stop offset="0%" stop-color="#FFB27A" stop-opacity="0.34"/>
+      <stop offset="46%" stop-color="#FF8F5A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FF8F5A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCool" cx="0.92" cy="0.88" r="0.72">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#2E7A6F" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2E7A6F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scrimV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.10"/>
+      <stop offset="46%" stop-color="#0C0B0E" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="scrimL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.90"/>
+      <stop offset="62%" stop-color="#0C0B0E" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="litTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="coolEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7FD4C6" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="cta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFC79E"/>
+      <stop offset="100%" stop-color="#FF8F5A"/>
+    </linearGradient>
+    <linearGradient id="marker" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D6F25F" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#D6F25F" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+<g id="01 落地">
+<rect x="0" y="0" width="1440" height="1024" fill="#0C0B0E"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#glowWarm)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#glowCool)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#scrimL)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#scrimV)" opacity="0.7"/>
+<text id="copy/eyebrow" x="96" y="150" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">RESNAP / 01</text>
+<text id="copy/h1" x="92" y="352" font-family="Noto Serif SC" font-size="168px" font-weight="900" letter-spacing="-6px" fill="#F2ECDE" opacity="1.0">标题位</text>
+<text id="copy/sub" x="96" y="424" font-family="Noto Sans SC" font-size="27px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.86">副标题位 · 一句话说清它给你什么</text>
+<g id="cta">
+      <rect x="96" y="486" width="268" height="62" rx="31.0" fill="url(#cta)"/>
+      <rect x="96" y="486" width="268" height="62" rx="31.0" fill="none" stroke="#FFE3CE" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+<text id="copy/cta" x="140" y="527.0" font-family="Noto Sans SC" font-size="19px" font-weight="600" letter-spacing="0.5px" fill="#20130C" opacity="1.0">主按钮</text>
+<rect x="96" y="586" width="150" height="9" rx="4.5" fill="url(#marker)" transform="rotate(-1.4 96 590)"/>
+<g id="glass">
+      <rect x="840" y="150" width="520" height="700" rx="46" fill="#1A181C" opacity="0.42"/>
+      <rect x="840" y="150" width="520" height="700" rx="46" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="841" y="151" width="518" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="1037.6" y="848" width="322.4" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="892" y="220" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">此刻</text>
+<text id="copy/state" x="888" y="364" font-family="Noto Serif SC" font-size="96px" font-weight="700" letter-spacing="-2px" fill="#F2ECDE" opacity="1.0">状态词</text>
+<text id="copy" x="892" y="450" font-family="Noto Sans SC" font-size="18px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">维度一</text>
+<text id="copy" x="1140" y="450" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">区间位</text>
+<rect x="892" y="472" width="416" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="892" y="546" font-family="Noto Sans SC" font-size="18px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">维度二</text>
+<text id="copy" x="1140" y="546" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">区间位</text>
+<rect x="892" y="568" width="416" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="892" y="642" font-family="Noto Sans SC" font-size="18px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">维度三</text>
+<text id="copy" x="1140" y="642" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">区间位</text>
+<rect x="892" y="664" width="416" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="892" y="798" font-family="Noto Sans SC" font-size="17px" font-weight="500" letter-spacing="1px" fill="#CAECE5" opacity="0.9">入口位</text>
+<g id="photo-slot"><rect x="840" y="150" width="0" height="0"/></g>
+</g>
+<g id="02 今天">
+<rect x="1580" y="0" width="1440" height="1024" fill="#0C0B0E"/>
+<rect x="1580" y="0" width="1440" height="1024" fill="url(#glowWarm)"/>
+<rect x="1580" y="0" width="1440" height="1024" fill="url(#glowCool)"/>
+<rect x="1580" y="0" width="1440" height="1024" fill="url(#scrimV)" opacity="0.55"/>
+<text id="copy/eyebrow" x="1668" y="120" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">今天 · 周四 14:10</text>
+<text id="copy/state" x="1664" y="330" font-family="Noto Serif SC" font-size="132px" font-weight="900" letter-spacing="-3px" fill="#F2ECDE" opacity="1.0">状态词位</text>
+<text id="copy/sub" x="1668" y="392" font-family="Noto Sans SC" font-size="26px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.86">一句解释位</text>
+<g id="cta">
+      <rect x="1668" y="452" width="300" height="64" rx="32.0" fill="url(#cta)"/>
+      <rect x="1668" y="452" width="300" height="64" rx="32.0" fill="none" stroke="#FFE3CE" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+<text id="copy/cta" x="1712" y="494.0" font-family="Noto Sans SC" font-size="19px" font-weight="600" letter-spacing="0.5px" fill="#20130C" opacity="1.0">开始今日训练</text>
+<text id="copy/meta" x="1668" y="556" font-family="Noto Sans SC" font-size="18px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.62">时长位 · 模块位数</text>
+<g id="glass">
+      <rect x="2386" y="140" width="320" height="208" rx="26" fill="#1A181C" opacity="0.34"/>
+      <rect x="2386" y="140" width="320" height="208" rx="26" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="2387" y="141" width="318" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="2507.6" y="346" width="198.4" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="2416" y="198" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">01</text>
+<text id="copy/module" x="2414" y="252" font-family="Noto Sans SC" font-size="26px" font-weight="600" letter-spacing="0.5px" fill="#F2ECDE" opacity="1.0">模块名</text>
+<text id="copy" x="2414" y="290" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.6">参数位</text>
+<text id="copy" x="2414" y="328" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="1px" fill="#CAECE5" opacity="0.85">时长位</text>
+<g id="glass">
+      <rect x="2738" y="140" width="320" height="208" rx="26" fill="#1A181C" opacity="0.34"/>
+      <rect x="2738" y="140" width="320" height="208" rx="26" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="2739" y="141" width="318" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="2859.6" y="346" width="198.4" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="2768" y="198" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">02</text>
+<text id="copy/module" x="2766" y="252" font-family="Noto Sans SC" font-size="26px" font-weight="600" letter-spacing="0.5px" fill="#F2ECDE" opacity="1.0">模块名</text>
+<text id="copy" x="2766" y="290" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.6">参数位</text>
+<text id="copy" x="2766" y="328" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="1px" fill="#CAECE5" opacity="0.85">时长位</text>
+<g id="glass">
+      <rect x="2386" y="372" width="320" height="208" rx="26" fill="#1A181C" opacity="0.34"/>
+      <rect x="2386" y="372" width="320" height="208" rx="26" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="2387" y="373" width="318" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="2507.6" y="578" width="198.4" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="2416" y="430" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">03</text>
+<text id="copy/module" x="2414" y="484" font-family="Noto Sans SC" font-size="26px" font-weight="600" letter-spacing="0.5px" fill="#F2ECDE" opacity="1.0">模块名</text>
+<text id="copy" x="2414" y="522" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.6">参数位</text>
+<text id="copy" x="2414" y="560" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="1px" fill="#CAECE5" opacity="0.85">时长位</text>
+<g id="glass">
+      <rect x="2738" y="372" width="320" height="208" rx="26" fill="#1A181C" opacity="0.34"/>
+      <rect x="2738" y="372" width="320" height="208" rx="26" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="2739" y="373" width="318" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="2859.6" y="578" width="198.4" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="2768" y="430" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">04</text>
+<text id="copy/module" x="2766" y="484" font-family="Noto Sans SC" font-size="26px" font-weight="600" letter-spacing="0.5px" fill="#F2ECDE" opacity="1.0">模块名</text>
+<text id="copy" x="2766" y="522" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.6">参数位</text>
+<text id="copy" x="2766" y="560" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="1px" fill="#CAECE5" opacity="0.85">时长位</text>
+<g id="glass">
+      <rect x="2386" y="640" width="704" height="216" rx="26" fill="#1A181C" opacity="0.32"/>
+      <rect x="2386" y="640" width="704" height="216" rx="26" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="2387" y="641" width="702" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="2653.52" y="854" width="436.48" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy" x="2430" y="696" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.6">维1</text>
+<rect x="2430" y="718" width="6" height="96" rx="3" fill="#FFF6EC" opacity="0.14"/>
+<rect x="2430" y="718" width="6" height="46" rx="3" fill="#F2ECDE" opacity="0.9"/>
+<text id="copy" x="2430" y="836" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">值位</text>
+<text id="copy" x="2566" y="696" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.6">维2</text>
+<rect x="2566" y="718" width="6" height="96" rx="3" fill="#FFF6EC" opacity="0.14"/>
+<rect x="2566" y="718" width="6" height="55" rx="3" fill="#F2ECDE" opacity="0.9"/>
+<text id="copy" x="2566" y="836" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">值位</text>
+<text id="copy" x="2702" y="696" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.6">维3</text>
+<rect x="2702" y="718" width="6" height="96" rx="3" fill="#FFF6EC" opacity="0.14"/>
+<rect x="2702" y="718" width="6" height="64" rx="3" fill="#F2ECDE" opacity="0.9"/>
+<text id="copy" x="2702" y="836" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">值位</text>
+<text id="copy" x="2838" y="696" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.6">维4</text>
+<rect x="2838" y="718" width="6" height="96" rx="3" fill="#FFF6EC" opacity="0.14"/>
+<rect x="2838" y="718" width="6" height="73" rx="3" fill="#F2ECDE" opacity="0.9"/>
+<text id="copy" x="2838" y="836" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">值位</text>
+<text id="copy" x="2974" y="696" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.6">维5</text>
+<rect x="2974" y="718" width="6" height="96" rx="3" fill="#FFF6EC" opacity="0.14"/>
+<rect x="2974" y="718" width="6" height="82" rx="3" fill="#F2ECDE" opacity="0.9"/>
+<text id="copy" x="2974" y="836" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">值位</text>
+<text id="copy/note" x="1668" y="952" font-family="Noto Sans SC" font-size="17px" font-weight="500" letter-spacing="0.8px" fill="#8FB086" opacity="0.95">底部一条：恢复建议位</text>
+</g>
+<g id="03 结算">
+<rect x="3160" y="0" width="1440" height="1024" fill="#0C0B0E"/>
+<rect x="3160" y="0" width="1440" height="1024" fill="url(#glowWarm)"/>
+<rect x="3160" y="0" width="1440" height="1024" fill="url(#glowCool)"/>
+<rect x="3160" y="0" width="1440" height="1024" fill="url(#scrimV)" opacity="0.6"/>
+<text id="copy/eyebrow" x="3248" y="150" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">结算 · 第 12 天</text>
+<text id="copy/result" x="3244" y="420" font-family="Noto Serif SC" font-size="132px" font-weight="900" letter-spacing="-3px" fill="#F2ECDE" opacity="1.0">结果位</text>
+<text id="copy/verdict" x="3248" y="470" font-family="Noto Sans SC" font-size="26px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.9">算数了吗</text>
+<rect x="3248" y="500" width="120" height="10" rx="5" fill="url(#marker)" transform="rotate(-1.2 3248 505)"/>
+<text id="copy" x="3248" y="604" font-family="Noto Sans SC" font-size="22px" font-weight="500" letter-spacing="0.5px" fill="#E9E2D4" opacity="1.0">模块一</text>
+<text id="copy" x="3680" y="604" font-family="IBM Plex Mono" font-size="22px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">数据位</text>
+<rect x="3248" y="626" width="600" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="3248" y="676" font-family="Noto Sans SC" font-size="22px" font-weight="500" letter-spacing="0.5px" fill="#E9E2D4" opacity="1.0">模块二</text>
+<text id="copy" x="3680" y="676" font-family="IBM Plex Mono" font-size="22px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">数据位</text>
+<rect x="3248" y="698" width="600" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="3248" y="748" font-family="Noto Sans SC" font-size="22px" font-weight="500" letter-spacing="0.5px" fill="#E9E2D4" opacity="1.0">模块三</text>
+<text id="copy" x="3680" y="748" font-family="IBM Plex Mono" font-size="22px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">数据位</text>
+<rect x="3248" y="770" width="600" height="1" fill="#FFF6EC" opacity="0.10"/>
+<g id="glass">
+      <rect x="3960" y="150" width="560" height="700" rx="46" fill="#1A181C" opacity="0.42"/>
+      <rect x="3960" y="150" width="560" height="700" rx="46" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="3961" y="151" width="558" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="4172.8" y="848" width="347.2" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="4008" y="214" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">五维 · 本次 vs 上次</text>
+<text id="copy" x="4008" y="290" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.66">维度1</text>
+<rect x="4008" y="308" width="464" height="8" rx="4" fill="#FFF6EC" opacity="0.10"/>
+<rect x="4008" y="308" width="194" height="8" rx="4" fill="#F2ECDE" opacity="0.86"/>
+<text id="copy" x="4008" y="342" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.6">区间位</text>
+<text id="copy" x="4008" y="402" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.66">维度2</text>
+<rect x="4008" y="420" width="464" height="8" rx="4" fill="#FFF6EC" opacity="0.10"/>
+<rect x="4008" y="420" width="241" height="8" rx="4" fill="#F2ECDE" opacity="0.86"/>
+<text id="copy" x="4008" y="454" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.6">区间位</text>
+<text id="copy" x="4008" y="514" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.66">维度3</text>
+<rect x="4008" y="532" width="464" height="8" rx="4" fill="#FFF6EC" opacity="0.10"/>
+<rect x="4008" y="532" width="287" height="8" rx="4" fill="#F2ECDE" opacity="0.86"/>
+<text id="copy" x="4008" y="566" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.6">区间位</text>
+<text id="copy" x="4008" y="626" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.66">维度4</text>
+<rect x="4008" y="644" width="464" height="8" rx="4" fill="#FFF6EC" opacity="0.10"/>
+<rect x="4008" y="644" width="334" height="8" rx="4" fill="#F2ECDE" opacity="0.86"/>
+<text id="copy" x="4008" y="678" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.6">区间位</text>
+<text id="copy" x="4008" y="738" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.66">维度5</text>
+<rect x="4008" y="756" width="464" height="8" rx="4" fill="#FFF6EC" opacity="0.10"/>
+<rect x="4008" y="756" width="380" height="8" rx="4" fill="#F2ECDE" opacity="0.86"/>
+<text id="copy" x="4008" y="790" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.6">区间位</text>
+<g id="cta">
+      <rect x="4008" y="746" width="220" height="56" rx="28.0" fill="url(#cta)"/>
+      <rect x="4008" y="746" width="220" height="56" rx="28.0" fill="none" stroke="#FFE3CE" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+<text id="copy/cta" x="4052" y="784.0" font-family="Noto Sans SC" font-size="19px" font-weight="600" letter-spacing="0.5px" fill="#20130C" opacity="1.0">下一步</text>
+</g>
+<g id="04 趋势">
+<rect x="4740" y="0" width="1440" height="1024" fill="#0C0B0E"/>
+<rect x="4740" y="0" width="1440" height="1024" fill="url(#glowWarm)"/>
+<rect x="4740" y="0" width="1440" height="1024" fill="url(#glowCool)"/>
+<rect x="4740" y="0" width="1440" height="1024" fill="url(#scrimV)" opacity="0.5"/>
+<text id="copy/eyebrow" x="4828" y="124" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">趋势 · 30 天</text>
+<text id="copy/number" x="4820" y="400" font-family="IBM Plex Mono" font-size="200px" font-weight="500" letter-spacing="-6px" fill="#F2ECDE" opacity="1.0">68</text>
+<text id="copy/sub" x="4828" y="448" font-family="Noto Sans SC" font-size="24px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.88">一句结论位</text>
+<g id="glass">
+      <rect x="5360" y="120" width="740" height="520" rx="32" fill="#1A181C" opacity="0.36"/>
+      <rect x="5360" y="120" width="740" height="520" rx="32" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="5361" y="121" width="738" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="5641.2" y="638" width="458.8" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="5404" y="182" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">区间与复测</text>
+<line x1="5404" y1="421.5" x2="6056" y2="421.5" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 8"/>
+<polyline points="5404.0,365.4 5476.4,364.7 5548.9,390.5 5621.3,393.1 5693.8,392.5 5766.2,418.2 5838.7,420.8 5911.1,420.2 5983.6,445.9 6056.0,448.6" fill="none" stroke="#F2ECDE" stroke-opacity="0.92" stroke-width="2.5"/>
+<circle cx="5404.0" cy="365.4" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="5476.4" cy="364.7" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="5548.9" cy="390.5" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="5621.3" cy="393.1" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="5693.8" cy="392.5" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="5766.2" cy="418.2" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="5838.7" cy="420.8" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="5911.1" cy="420.2" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="5983.6" cy="445.9" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="6056.0" cy="448.6" r="3" fill="#F2ECDE" opacity="0.9"/>
+<rect x="4828" y="700" width="272" height="168" rx="22" fill="#16151A" opacity="0.6"/>
+<rect x="4828" y="700" width="272" height="168" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="4854" y="748" font-family="Noto Sans SC" font-size="17px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">协变量一</text>
+<text id="copy" x="4854" y="806" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">数值位</text>
+<text id="copy" x="4854" y="846" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">说明位</text>
+<rect x="5128" y="700" width="272" height="168" rx="22" fill="#16151A" opacity="0.6"/>
+<rect x="5128" y="700" width="272" height="168" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="5154" y="748" font-family="Noto Sans SC" font-size="17px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">协变量二</text>
+<text id="copy" x="5154" y="806" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">数值位</text>
+<text id="copy" x="5154" y="846" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">说明位</text>
+<rect x="5428" y="700" width="272" height="168" rx="22" fill="#16151A" opacity="0.6"/>
+<rect x="5428" y="700" width="272" height="168" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="5454" y="748" font-family="Noto Sans SC" font-size="17px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">协变量三</text>
+<text id="copy" x="5454" y="806" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">数值位</text>
+<text id="copy" x="5454" y="846" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">说明位</text>
+<text id="copy/insight" x="4828" y="952" font-family="Noto Sans SC" font-size="19px" font-weight="500" letter-spacing="0.8px" fill="#8FB086" opacity="0.95">一句洞察位</text>
+</g>
+<g id="05 证据">
+<rect x="0" y="1164" width="1440" height="1024" fill="#0C0B0E"/>
+<rect x="0" y="1164" width="1440" height="1024" fill="url(#glowWarm)"/>
+<rect x="0" y="1164" width="1440" height="1024" fill="url(#glowCool)"/>
+<rect x="0" y="1164" width="1440" height="1024" fill="url(#scrimV)" opacity="0.62"/>
+<text id="copy/eyebrow" x="88" y="1314" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">证据</text>
+<text id="copy/h1" x="84" y="1474" font-family="Noto Serif SC" font-size="76px" font-weight="900" letter-spacing="-1px" fill="#F2ECDE" opacity="1.0">主张位</text>
+<text id="copy" x="88" y="1584" font-family="Noto Sans SC" font-size="30px" font-weight="600" letter-spacing="1px" fill="#F2ECDE" opacity="1.0">不该说</text>
+<rect x="280" y="1560" width="420" height="10" rx="5" fill="#FFF6EC" opacity="0.10"/>
+<rect x="280" y="1560" width="142" height="10" rx="5" fill="#C05A26" opacity="0.9"/>
+<text id="copy" x="88" y="1628" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">这句为什么只能这么说</text>
+<rect x="88" y="1650" width="1280" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="88" y="1716" font-family="Noto Sans SC" font-size="30px" font-weight="600" letter-spacing="1px" fill="#F2ECDE" opacity="1.0">待证</text>
+<rect x="280" y="1692" width="420" height="10" rx="5" fill="#FFF6EC" opacity="0.10"/>
+<rect x="280" y="1692" width="235" height="10" rx="5" fill="#FF8F5A" opacity="0.9"/>
+<text id="copy" x="88" y="1760" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">这句为什么只能这么说</text>
+<rect x="88" y="1782" width="1280" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="88" y="1848" font-family="Noto Sans SC" font-size="30px" font-weight="600" letter-spacing="1px" fill="#F2ECDE" opacity="1.0">有据</text>
+<rect x="280" y="1824" width="420" height="10" rx="5" fill="#FFF6EC" opacity="0.10"/>
+<rect x="280" y="1824" width="361" height="10" rx="5" fill="#8FB086" opacity="0.9"/>
+<text id="copy" x="88" y="1892" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">这句为什么只能这么说</text>
+<rect x="88" y="1914" width="1280" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="88" y="1980" font-family="Noto Sans SC" font-size="30px" font-weight="600" letter-spacing="1px" fill="#F2ECDE" opacity="1.0">不做</text>
+<rect x="280" y="1956" width="420" height="10" rx="5" fill="#FFF6EC" opacity="0.10"/>
+<rect x="280" y="1956" width="109" height="10" rx="5" fill="#7FD4C6" opacity="0.9"/>
+<text id="copy" x="88" y="2024" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">这句为什么只能这么说</text>
+<rect x="88" y="2046" width="1280" height="1" fill="#FFF6EC" opacity="0.10"/>
+<g id="glass">
+      <rect x="1080" y="1344" width="268" height="640" rx="32" fill="#1A181C" opacity="0.3"/>
+      <rect x="1080" y="1344" width="268" height="640" rx="32" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="1081" y="1345" width="266" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="1181.84" y="1982" width="166.16" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="1112" y="1404" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">来源</text>
+<text id="copy" x="1112" y="1484" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.8">条目位</text>
+<text id="copy" x="1112" y="1604" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.8">条目位</text>
+<text id="copy" x="1112" y="1724" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.8">条目位</text>
+</g>
+<g id="06 AI 解读">
+<rect x="1580" y="1164" width="1440" height="1024" fill="#0C0B0E"/>
+<rect x="1580" y="1164" width="1440" height="1024" fill="url(#glowWarm)"/>
+<rect x="1580" y="1164" width="1440" height="1024" fill="url(#glowCool)"/>
+<rect x="1580" y="1164" width="1440" height="1024" fill="url(#scrimV)" opacity="0.5"/>
+<text id="copy/eyebrow" x="1668" y="1294" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">今天 · 周四</text>
+<text id="copy/state" x="1664" y="1524" font-family="Noto Serif SC" font-size="132px" font-weight="900" letter-spacing="-3px" fill="#F2ECDE" opacity="1.0">状态词</text>
+<rect x="2460" y="1164" width="520" height="1024" fill="#14131A" opacity="0.92"/>
+<rect x="2460" y="1164" width="1.6" height="1024" fill="url(#litTop)"/>
+<text id="copy/eyebrow" x="2508" y="1260" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">AI 解读</text>
+<rect x="2508" y="1304" width="124" height="44" rx="22" fill="#201E26" opacity="0.9"/>
+<rect x="2508" y="1304" width="124" height="44" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="2528" y="1333" font-family="Noto Sans SC" font-size="15px" font-weight="500" letter-spacing="0.5px" fill="#E9E2D4" opacity="1.0">模型一</text>
+<rect x="2644" y="1304" width="124" height="44" rx="22" fill="#201E26" opacity="0.9"/>
+<rect x="2644" y="1304" width="124" height="44" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="2664" y="1333" font-family="Noto Sans SC" font-size="15px" font-weight="500" letter-spacing="0.5px" fill="#E9E2D4" opacity="1.0">模型二</text>
+<rect x="2780" y="1304" width="124" height="44" rx="22" fill="#201E26" opacity="0.9"/>
+<rect x="2780" y="1304" width="124" height="44" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="2800" y="1333" font-family="Noto Sans SC" font-size="15px" font-weight="500" letter-spacing="0.5px" fill="#E9E2D4" opacity="1.0">模型三</text>
+<rect x="2508" y="1372" width="424" height="56" rx="14" fill="#0F0E13" opacity="0.9"/>
+<text id="copy" x="2526" y="1407" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.7">Key 掩码位</text>
+<rect x="2508" y="1464" width="424" height="120" rx="18" fill="#1B1A22" opacity="0.85"/>
+<text id="copy" x="2530" y="1504" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">文字位</text>
+<text id="copy" x="2530" y="1562" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#CAECE5" opacity="0.8">依据 · 依据</text>
+<rect x="2508" y="1672" width="424" height="168" rx="18" fill="#1B1A22" opacity="0.85"/>
+<text id="copy" x="2530" y="1712" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">文字位</text>
+<text id="copy" x="2530" y="1818" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#CAECE5" opacity="0.8">依据 · 依据</text>
+<rect x="2508" y="1736" width="424" height="96" rx="18" fill="#1B1A22" opacity="0.85"/>
+<text id="copy" x="2530" y="1776" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">文字位</text>
+<text id="copy" x="2530" y="1810" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#CAECE5" opacity="0.8">依据 · 依据</text>
+<g id="cta">
+      <rect x="2508" y="2056" width="424" height="56" rx="28.0" fill="url(#cta)"/>
+      <rect x="2508" y="2056" width="424" height="56" rx="28.0" fill="none" stroke="#FFE3CE" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+<text id="copy/cta" x="2552" y="2094.0" font-family="Noto Sans SC" font-size="19px" font-weight="600" letter-spacing="0.5px" fill="#20130C" opacity="1.0">发送</text>
+<text id="copy" x="2508" y="2126" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">免责位</text>
+</g>
+<g id="07 移动三屏">
+<rect x="3160" y="1164" width="390" height="844" rx="46" fill="#0C0B0E"/>
+<rect x="3160" y="1164" width="390" height="844" rx="46" fill="url(#glowWarm)"/>
+<rect x="3160" y="1164" width="390" height="844" rx="46" fill="none" stroke="#FFF6EC" stroke-opacity="0.18" stroke-width="1"/>
+<text id="copy/eyebrow" x="3192" y="1260" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">01</text>
+<text id="copy/state" x="3188" y="1444" font-family="Noto Serif SC" font-size="96px" font-weight="900" letter-spacing="-2px" fill="#F2ECDE" opacity="1.0">状态词</text>
+<text id="copy" x="3192" y="1494" font-family="Noto Sans SC" font-size="20px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.8">一句解释</text>
+<g id="cta">
+      <rect x="3192" y="1564" width="320" height="64" rx="32.0" fill="url(#cta)"/>
+      <rect x="3192" y="1564" width="320" height="64" rx="32.0" fill="none" stroke="#FFE3CE" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+<text id="copy/cta" x="3236" y="1606.0" font-family="Noto Sans SC" font-size="19px" font-weight="600" letter-spacing="0.5px" fill="#20130C" opacity="1.0">主按钮</text>
+<text id="copy" x="3192" y="1684" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维1</text>
+<rect x="3300" y="1674" width="216" height="6" rx="3" fill="#FFF6EC" opacity="0.10"/>
+<rect x="3300" y="1674" width="108" height="6" rx="3" fill="#F2ECDE" opacity="0.86"/>
+<text id="copy" x="3192" y="1748" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维2</text>
+<rect x="3300" y="1738" width="216" height="6" rx="3" fill="#FFF6EC" opacity="0.10"/>
+<rect x="3300" y="1738" width="125" height="6" rx="3" fill="#F2ECDE" opacity="0.86"/>
+<text id="copy" x="3192" y="1812" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维3</text>
+<rect x="3300" y="1802" width="216" height="6" rx="3" fill="#FFF6EC" opacity="0.10"/>
+<rect x="3300" y="1802" width="142" height="6" rx="3" fill="#F2ECDE" opacity="0.86"/>
+<text id="copy" x="3192" y="1876" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维4</text>
+<rect x="3300" y="1866" width="216" height="6" rx="3" fill="#FFF6EC" opacity="0.10"/>
+<rect x="3300" y="1866" width="159" height="6" rx="3" fill="#F2ECDE" opacity="0.86"/>
+<text id="copy" x="3192" y="1940" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维5</text>
+<rect x="3300" y="1930" width="216" height="6" rx="3" fill="#FFF6EC" opacity="0.10"/>
+<rect x="3300" y="1930" width="177" height="6" rx="3" fill="#F2ECDE" opacity="0.86"/>
+<rect x="3160" y="1920" width="390" height="88" fill="#0A090C" opacity="0.6"/>
+<text id="copy" x="3230" y="1962" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.7">tab1</text>
+<text id="copy" x="3360" y="1962" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.7">tab2</text>
+<text id="copy" x="3490" y="1962" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.7">tab3</text>
+<rect x="3680" y="1164" width="390" height="844" rx="46" fill="#0C0B0E"/>
+<rect x="3680" y="1164" width="390" height="844" rx="46" fill="url(#glowWarm)"/>
+<rect x="3680" y="1164" width="390" height="844" rx="46" fill="none" stroke="#FFF6EC" stroke-opacity="0.18" stroke-width="1"/>
+<text id="copy/eyebrow" x="3712" y="1260" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">02</text>
+<rect x="3712" y="1314" width="326" height="2" fill="#FFF6EC" opacity="0.22"/>
+<rect x="3712" y="1314" width="214" height="2" fill="#F2ECDE" opacity="0.9"/>
+<rect x="3864" y="1464" width="26" height="26" rx="3" fill="#F2ECDE"/>
+<rect x="3952" y="1552" width="26" height="26" rx="3" fill="#F2ECDE"/>
+<circle cx="3875" cy="1708" r="4" fill="#F2ECDE" opacity="0.6"/>
+<text id="copy" x="3800" y="1944" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="5px" fill="#E9E2D4" opacity="0.6">提示位</text>
+<rect x="3680" y="1920" width="390" height="88" fill="#0A090C" opacity="0.6"/>
+<text id="copy" x="3750" y="1962" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.7">tab1</text>
+<text id="copy" x="3880" y="1962" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.7">tab2</text>
+<text id="copy" x="4010" y="1962" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.7">tab3</text>
+<rect x="4200" y="1164" width="390" height="844" rx="46" fill="#0C0B0E"/>
+<rect x="4200" y="1164" width="390" height="844" rx="46" fill="url(#glowWarm)"/>
+<rect x="4200" y="1164" width="390" height="844" rx="46" fill="none" stroke="#FFF6EC" stroke-opacity="0.18" stroke-width="1"/>
+<text id="copy/eyebrow" x="4232" y="1260" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">03</text>
+<text id="copy/result" x="4228" y="1444" font-family="Noto Serif SC" font-size="96px" font-weight="900" letter-spacing="-2px" fill="#F2ECDE" opacity="1.0">结果位</text>
+<text id="copy" x="4232" y="1504" font-family="Noto Sans SC" font-size="20px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.85">判断位</text>
+<text id="copy" x="4232" y="1594" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维1</text>
+<text id="copy" x="4540" y="1594" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="4232" y="1654" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维2</text>
+<text id="copy" x="4540" y="1654" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="4232" y="1714" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维3</text>
+<text id="copy" x="4540" y="1714" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="4232" y="1774" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维4</text>
+<text id="copy" x="4540" y="1774" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="4232" y="1834" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维5</text>
+<text id="copy" x="4540" y="1834" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<g id="cta">
+      <rect x="4232" y="1904" width="326" height="60" rx="30.0" fill="url(#cta)"/>
+      <rect x="4232" y="1904" width="326" height="60" rx="30.0" fill="none" stroke="#FFE3CE" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+<text id="copy/cta" x="4276" y="1944.0" font-family="Noto Sans SC" font-size="19px" font-weight="600" letter-spacing="0.5px" fill="#20130C" opacity="1.0">下一步</text>
+<rect x="4200" y="1920" width="390" height="88" fill="#0A090C" opacity="0.6"/>
+<text id="copy" x="4270" y="1962" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.7">tab1</text>
+<text id="copy" x="4400" y="1962" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.7">tab2</text>
+<text id="copy" x="4530" y="1962" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.7">tab3</text>
+</g>
+<g id="08 分享卡">
+<rect x="3160" y="2064" width="368" height="640" rx="28" fill="#0C0B0E"/>
+<rect x="3160" y="2064" width="368" height="640" rx="28" fill="url(#glowWarm)"/>
+<rect x="3160" y="2064" width="368" height="640" rx="28" fill="none" stroke="#FFF6EC" stroke-opacity="0.2" stroke-width="1"/>
+<text id="copy/eyebrow" x="3196" y="2148" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">今日</text>
+<text id="copy/state" x="3192" y="2314" font-family="Noto Serif SC" font-size="96px" font-weight="900" letter-spacing="-2px" fill="#F2ECDE" opacity="1.0">状态词</text>
+<rect x="3192" y="2350" width="96" height="9" rx="4.5" fill="url(#marker)" transform="rotate(-1.5 3192 2354)"/>
+<text id="copy" x="3196" y="2444" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维1</text>
+<text id="copy" x="3460" y="2444" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="3196" y="2496" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维2</text>
+<text id="copy" x="3460" y="2496" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="3196" y="2548" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维3</text>
+<text id="copy" x="3460" y="2548" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="3196" y="2600" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维4</text>
+<text id="copy" x="3460" y="2600" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="3196" y="2652" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维5</text>
+<text id="copy" x="3460" y="2652" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="3196" y="2664" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.8">一句话位</text>
+</g>
+</svg>

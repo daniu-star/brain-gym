@@ -1,0 +1,714 @@
+{
+ "hero": [
+  {
+   "kw": "morning mist window",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "not_bitmap": 34,
+    "pass": 4,
+    "crop_gt_035": 2
+   },
+   "top": [
+    {
+     "cr": 0.1,
+     "title": "File:Clearing mist over Bark Lake 2 (41939772521).jpg",
+     "lic": "CC BY-SA 2.0",
+     "artist": "Enoch Leung from Canada",
+     "w": 3264,
+     "h": 1836,
+     "page": "https://commons.wikimedia.org/wiki/File:Clearing_mist_over_Bark_Lake_2_(41939772521).jpg",
+     "kw": "morning mist window"
+    },
+    {
+     "cr": 0.1,
+     "title": "File:Clearing mist over Bark Lake 1 (41939723031).jpg",
+     "lic": "CC BY-SA 2.0",
+     "artist": "Enoch Leung from Canada",
+     "w": 3031,
+     "h": 1705,
+     "page": "https://commons.wikimedia.org/wiki/File:Clearing_mist_over_Bark_Lake_1_(41939723031).jpg",
+     "kw": "morning mist window"
+    },
+    {
+     "cr": 0.126,
+     "title": "File:Good morning - Flickr - Stiller Beobachter.jpg",
+     "lic": "CC BY 2.0",
+     "artist": "Stiller Beobachter from Ansbach, Germany",
+     "w": 2942,
+     "h": 2103,
+     "page": "https://commons.wikimedia.org/wiki/File:Good_morning_-_Flickr_-_Stiller_Beobachter.jpg",
+     "kw": "morning mist window"
+    },
+    {
+     "cr": 0.167,
+     "title": "File:Shiokari Station in Morning Mist.png",
+     "lic": "CC BY 4.0",
+     "artist": "Masora Minakami",
+     "w": 3264,
+     "h": 2448,
+     "page": "https://commons.wikimedia.org/wiki/File:Shiokari_Station_in_Morning_Mist.png",
+     "kw": "morning mist window"
+    }
+   ]
+  },
+  {
+   "kw": "light through blinds",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "pass": 3,
+    "not_bitmap": 27,
+    "crop_gt_035": 4,
+    "small": 2,
+    "license": 4
+   },
+   "top": [
+    {
+     "cr": 0.013,
+     "title": "File:Vertical blinds at noon.jpg",
+     "lic": "CC BY 2.0",
+     "artist": "Anderson Mancini",
+     "w": 3844,
+     "h": 2372,
+     "page": "https://commons.wikimedia.org/wiki/File:Vertical_blinds_at_noon.jpg",
+     "kw": "light through blinds"
+    },
+    {
+     "cr": 0.062,
+     "title": "File:Blinding Sun Light in Shivapuri Nagarjun National Park.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Birendra Singh Bhat",
+     "w": 6000,
+     "h": 4000,
+     "page": "https://commons.wikimedia.org/wiki/File:Blinding_Sun_Light_in_Shivapuri_Nagarjun_National_Park.jpg",
+     "kw": "light through blinds"
+    },
+    {
+     "cr": 0.117,
+     "title": "File:Pieter Brueghel the Elder - The Dutch Proverbs - Google Art Project.jpg",
+     "lic": "Public domain",
+     "artist": "Pieter Bruegel the Elder",
+     "w": 5649,
+     "h": 4000,
+     "page": "https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Elder_-_The_Dutch_Proverbs_-_Google_Art_Project.jpg",
+     "kw": "light through blinds"
+    }
+   ]
+  },
+  {
+   "kw": "fog forest morning",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "pass": 27,
+    "small": 3,
+    "license": 6,
+    "crop_gt_035": 4
+   },
+   "top": [
+    {
+     "cr": 0.06,
+     "title": "File:Autumn-foliage-morning-fog - Virginia - ForestWander.jpg",
+     "lic": "CC BY-SA 3.0 us",
+     "artist": "ForestWander",
+     "w": 5363,
+     "h": 3566,
+     "page": "https://commons.wikimedia.org/wiki/File:Autumn-foliage-morning-fog_-_Virginia_-_ForestWander.jpg",
+     "kw": "fog forest morning"
+    },
+    {
+     "cr": 0.061,
+     "title": "File:Okanogan-Wenatchee National Forest, morning fog shrouds trees (37171636495).jpg",
+     "lic": "Public domain",
+     "artist": "U.S. Forest Service- Pacific Northwest Region",
+     "w": 5360,
+     "h": 3568,
+     "page": "https://commons.wikimedia.org/wiki/File:Okanogan-Wenatchee_National_Forest,_morning_fog_shrouds_trees_(37171636495).jpg",
+     "kw": "fog forest morning"
+    },
+    {
+     "cr": 0.062,
+     "title": "File:Dülmen, Umland, Sonnenaufgang -- 2012 -- 8069.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Dietmar Rabich",
+     "w": 5184,
+     "h": 3456,
+     "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Umland,_Sonnenaufgang_--_2012_--_8069.jpg",
+     "kw": "fog forest morning"
+    },
+    {
+     "cr": 0.062,
+     "title": "File:Dülmen, Umland -- 2014 -- 7056.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Dietmar Rabich",
+     "w": 5184,
+     "h": 3456,
+     "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Umland_--_2014_--_7056.jpg",
+     "kw": "fog forest morning"
+    },
+    {
+     "cr": 0.062,
+     "title": "File:MORNING FOG IN THE FOREST (2011-10-22 11-13) - panoramio.jpg",
+     "lic": "CC BY 3.0",
+     "artist": "NJCHCI",
+     "w": 3888,
+     "h": 2592,
+     "page": "https://commons.wikimedia.org/wiki/File:MORNING_FOG_IN_THE_FOREST_(2011-10-22_11-13)_-_panoramio.jpg",
+     "kw": "fog forest morning"
+    }
+   ]
+  },
+  {
+   "kw": "sunlight through curtain",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "small": 1,
+    "pass": 2,
+    "not_bitmap": 31,
+    "crop_gt_035": 6
+   },
+   "top": [
+    {
+     "cr": 0.062,
+     "title": "File:DFC 1144 Sunlight shimmers on calm water as palm fronds frame a peaceful seaside view with boats dotting the horizon.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "PattayaPatrol",
+     "w": 5568,
+     "h": 3712,
+     "page": "https://commons.wikimedia.org/wiki/File:DFC_1144_Sunlight_shimmers_on_calm_water_as_palm_fronds_frame_a_peaceful_seaside_view_with_boats_dotting_the_horizon.jpg",
+     "kw": "sunlight through curtain"
+    },
+    {
+     "cr": 0.067,
+     "title": "File:Genova`s Fortresss, Sudak, Crimea, Ukraine (4).jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Ivan Sedlovskyi",
+     "w": 3900,
+     "h": 2613,
+     "page": "https://commons.wikimedia.org/wiki/File:Genova%60s_Fortresss,_Sudak,_Crimea,_Ukraine_(4).jpg",
+     "kw": "sunlight through curtain"
+    }
+   ]
+  },
+  {
+   "kw": "morning light room window",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "crop_gt_035": 18,
+    "small": 1,
+    "pass": 16,
+    "not_bitmap": 4,
+    "title_bad": 1
+   },
+   "top": [
+    {
+     "cr": 0.062,
+     "title": "File:Backplate – Old Room DSC 4445 RAW-Export (Sergej Majboroda via Poly Haven).png",
+     "lic": "CC0",
+     "artist": "Sergej Majboroda",
+     "w": 5568,
+     "h": 3712,
+     "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Old_Room_DSC_4445_RAW-Export_(Sergej_Majboroda_via_Poly_Haven).png",
+     "kw": "morning light room window"
+    },
+    {
+     "cr": 0.062,
+     "title": "File:Backplate – Old Room DSC 4450 RAW-Export (Sergej Majboroda via Poly Haven).png",
+     "lic": "CC0",
+     "artist": "Sergej Majboroda",
+     "w": 5568,
+     "h": 3712,
+     "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Old_Room_DSC_4450_RAW-Export_(Sergej_Majboroda_via_Poly_Haven).png",
+     "kw": "morning light room window"
+    },
+    {
+     "cr": 0.062,
+     "title": "File:Backplate – Old Room DSC 4523 RAW-Export (Sergej Majboroda via Poly Haven).png",
+     "lic": "CC0",
+     "artist": "Sergej Majboroda",
+     "w": 5568,
+     "h": 3712,
+     "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Old_Room_DSC_4523_RAW-Export_(Sergej_Majboroda_via_Poly_Haven).png",
+     "kw": "morning light room window"
+    },
+    {
+     "cr": 0.062,
+     "title": "File:Backplate – Old Room DSC 4528 RAW-Export (Sergej Majboroda via Poly Haven).png",
+     "lic": "CC0",
+     "artist": "Sergej Majboroda",
+     "w": 5568,
+     "h": 3712,
+     "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Old_Room_DSC_4528_RAW-Export_(Sergej_Majboroda_via_Poly_Haven).png",
+     "kw": "morning light room window"
+    },
+    {
+     "cr": 0.062,
+     "title": "File:Backplate – Old Room DSC 4533 RAW-Export (Sergej Majboroda via Poly Haven).png",
+     "lic": "CC0",
+     "artist": "Sergej Majboroda",
+     "w": 5568,
+     "h": 3712,
+     "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Old_Room_DSC_4533_RAW-Export_(Sergej_Majboroda_via_Poly_Haven).png",
+     "kw": "morning light room window"
+    }
+   ]
+  }
+ ],
+ "win": [
+  {
+   "kw": "glass of water backlight",
+   "n": 33,
+   "counts": {
+    "img_ext_ok": 33,
+    "crop_gt_035": 1,
+    "not_bitmap": 32
+   },
+   "top": []
+  },
+  {
+   "kw": "steam cup backlit",
+   "n": 2,
+   "counts": {
+    "img_ext_ok": 2,
+    "not_bitmap": 2
+   },
+   "top": []
+  },
+  {
+   "kw": "glass water sunlight",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "crop_gt_035": 11,
+    "license": 1,
+    "pass": 2,
+    "not_bitmap": 23,
+    "title_bad": 3
+   },
+   "top": [
+    {
+     "cr": 0.062,
+     "title": "File:Glass of water with sunlight reflection - 2021 - 001.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Adam S. Keck",
+     "w": 3024,
+     "h": 4032,
+     "page": "https://commons.wikimedia.org/wiki/File:Glass_of_water_with_sunlight_reflection_-_2021_-_001.jpg",
+     "kw": "glass water sunlight"
+    },
+    {
+     "cr": 0.155,
+     "title": "File:Sunlight dispersed by glass of water.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Aris K",
+     "w": 2927,
+     "h": 3090,
+     "page": "https://commons.wikimedia.org/wiki/File:Sunlight_dispersed_by_glass_of_water.jpg",
+     "kw": "glass water sunlight"
+    }
+   ]
+  },
+  {
+   "kw": "water glass shadow light",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "not_bitmap": 39,
+    "pass": 1
+   },
+   "top": [
+    {
+     "cr": 0.192,
+     "title": "File:Gabriel waiting for a glass of water, Balaouro Restaurant, Agios Ioannis Beach, Tinos, Greece julesvernex2.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Jules Verne Times Two",
+     "w": 3400,
+     "h": 5260,
+     "page": "https://commons.wikimedia.org/wiki/File:Gabriel_waiting_for_a_glass_of_water,_Balaouro_Restaurant,_Agios_Ioannis_Beach,_Tinos,_Greece_julesvernex2.jpg",
+     "kw": "water glass shadow light"
+    }
+   ]
+  }
+ ],
+ "card": [
+  {
+   "kw": "desk notebook top view",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "not_bitmap": 40
+   },
+   "top": []
+  },
+  {
+   "kw": "open notebook desk",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "not_bitmap": 31,
+    "crop_gt_035": 7,
+    "pass": 1,
+    "small": 1
+   },
+   "top": [
+    {
+     "cr": 0.321,
+     "title": "File:Paneer with Chapati - Sister made, Kolkata - West bengal (P-5).jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Onlyihtasham",
+     "w": 2000,
+     "h": 4000,
+     "page": "https://commons.wikimedia.org/wiki/File:Paneer_with_Chapati_-_Sister_made,_Kolkata_-_West_bengal_(P-5).jpg",
+     "kw": "open notebook desk"
+    }
+   ]
+  },
+  {
+   "kw": "paper desk overhead",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "not_bitmap": 40
+   },
+   "top": []
+  },
+  {
+   "kw": "notebook pen table",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "pass": 4,
+    "small": 1,
+    "not_bitmap": 31,
+    "crop_gt_035": 4
+   },
+   "top": [
+    {
+     "cr": 0.018,
+     "title": "File:Exhausted from work and exhausted from reading.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Segun Josef",
+     "w": 3024,
+     "h": 4032,
+     "page": "https://commons.wikimedia.org/wiki/File:Exhausted_from_work_and_exhausted_from_reading.jpg",
+     "kw": "notebook pen table"
+    },
+    {
+     "cr": 0.018,
+     "title": "File:Train the Trainer 2026 Swag Kit and Participant Merchandise by OKI at IIIT Hyderabad.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Dev Jadiya",
+     "w": 6120,
+     "h": 8160,
+     "page": "https://commons.wikimedia.org/wiki/File:Train_the_Trainer_2026_Swag_Kit_and_Participant_Merchandise_by_OKI_at_IIIT_Hyderabad.jpg",
+     "kw": "notebook pen table"
+    },
+    {
+     "cr": 0.051,
+     "title": "File:A.A. Bezborodko after Lampi (ca. 1800, Hillwood).jpg",
+     "lic": "Public domain",
+     "artist": "After Johann Baptist von Lampi the Elder",
+     "w": 1553,
+     "h": 2000,
+     "page": "https://commons.wikimedia.org/wiki/File:A.A._Bezborodko_after_Lampi_(ca._1800,_Hillwood).jpg",
+     "kw": "notebook pen table"
+    },
+    {
+     "cr": 0.095,
+     "title": "File:Doctor talking on the phone while sitting at a desk with a notebook and pen.jpg",
+     "lic": "CC BY 2.0",
+     "artist": "Shixart1985",
+     "w": 4032,
+     "h": 6048,
+     "page": "https://commons.wikimedia.org/wiki/File:Doctor_talking_on_the_phone_while_sitting_at_a_desk_with_a_notebook_and_pen.jpg",
+     "kw": "notebook pen table"
+    }
+   ]
+  }
+ ],
+ "train": [
+  {
+   "kw": "desk lamp paper night",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "not_bitmap": 40
+   },
+   "top": []
+  },
+  {
+   "kw": "hand writing desk lamp",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "crop_gt_035": 1,
+    "not_bitmap": 39
+   },
+   "top": []
+  },
+  {
+   "kw": "desk keyboard lamp",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "license": 1,
+    "not_bitmap": 19,
+    "crop_gt_035": 10,
+    "pass": 3,
+    "title_bad": 4,
+    "small": 3
+   },
+   "top": [
+    {
+     "cr": 0.165,
+     "title": "File:Camera zoom burst on a Microsoft computer keyboard in Tuntorp 9.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "W.carter",
+     "w": 5024,
+     "h": 2592,
+     "page": "https://commons.wikimedia.org/wiki/File:Camera_zoom_burst_on_a_Microsoft_computer_keyboard_in_Tuntorp_9.jpg",
+     "kw": "desk keyboard lamp"
+    },
+    {
+     "cr": 0.226,
+     "title": "File:Camera zoom burst on a Microsoft computer keyboard in Tuntorp 1.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "W.carter",
+     "w": 5160,
+     "h": 2872,
+     "page": "https://commons.wikimedia.org/wiki/File:Camera_zoom_burst_on_a_Microsoft_computer_keyboard_in_Tuntorp_1.jpg",
+     "kw": "desk keyboard lamp"
+    },
+    {
+     "cr": 0.295,
+     "title": "File:Camera zoom burst on a Microsoft computer keyboard in Tuntorp 2.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "W.carter",
+     "w": 5139,
+     "h": 3138,
+     "page": "https://commons.wikimedia.org/wiki/File:Camera_zoom_burst_on_a_Microsoft_computer_keyboard_in_Tuntorp_2.jpg",
+     "kw": "desk keyboard lamp"
+    }
+   ]
+  },
+  {
+   "kw": "work desk lamp evening",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "not_bitmap": 40
+   },
+   "top": []
+  }
+ ],
+ "settle": [
+  {
+   "kw": "old paper ink pen",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "small": 17,
+    "pass": 5,
+    "crop_gt_035": 4,
+    "not_bitmap": 13,
+    "title_bad": 1
+   },
+   "top": [
+    {
+     "cr": 0.213,
+     "title": "File:Carpaccio - A monk and three musicians in a room, with vessels on a shelf behind Pen and brown ink, with brown wash, on grey prepared paper, 1895,0915.806.jpg",
+     "lic": "Public domain",
+     "artist": "Vittore Carpaccio",
+     "w": 2500,
+     "h": 1967,
+     "page": "https://commons.wikimedia.org/wiki/File:Carpaccio_-_A_monk_and_three_musicians_in_a_room,_with_vessels_on_a_shelf_behind_Pen_and_brown_ink,_with_brown_wash,_on_grey_prepared_paper,_1895,0915.806.jpg",
+     "kw": "old paper ink pen"
+    },
+    {
+     "cr": 0.236,
+     "title": "File:Raphael - Studies for 'Madonna of the Meadow', pen and brown ink on paper.jpg",
+     "lic": "Public domain",
+     "artist": "Raphael",
+     "w": 1529,
+     "h": 2000,
+     "page": "https://commons.wikimedia.org/wiki/File:Raphael_-_Studies_for_%27Madonna_of_the_Meadow%27,_pen_and_brown_ink_on_paper.jpg",
+     "kw": "old paper ink pen"
+    },
+    {
+     "cr": 0.239,
+     "title": "File:Carpaccio - Verso A scholar in his study, viewed through an open window Pen and brown ink, on grey prepared paper, 1895,0915.806.jpg",
+     "lic": "Public domain",
+     "artist": "Vittore Carpaccio",
+     "w": 2500,
+     "h": 1902,
+     "page": "https://commons.wikimedia.org/wiki/File:Carpaccio_-_Verso_A_scholar_in_his_study,_viewed_through_an_open_window_Pen_and_brown_ink,_on_grey_prepared_paper,_1895,0915.806.jpg",
+     "kw": "old paper ink pen"
+    },
+    {
+     "cr": 0.253,
+     "title": "File:Victor Hugo, Château in the Trees (c. 1847-50), pen, ink wash, charcoal, on paper, dimensions unknown, private collection.jpg",
+     "lic": "Public domain",
+     "artist": "Victor Hugo",
+     "w": 1873,
+     "h": 1400,
+     "page": "https://commons.wikimedia.org/wiki/File:Victor_Hugo,_Ch%C3%A2teau_in_the_Trees_(c._1847-50),_pen,_ink_wash,_charcoal,_on_paper,_dimensions_unknown,_private_collection.jpg",
+     "kw": "old paper ink pen"
+    },
+    {
+     "cr": 0.266,
+     "title": "File:Ke'eaumoku with officer and chief, pencil, pen, ink and brown wash on paper by Alphonse Pellion, Honolulu.JPG",
+     "lic": "Public domain",
+     "artist": "Marie Joseph Alphonse Pellion",
+     "w": 1656,
+     "h": 1216,
+     "page": "https://commons.wikimedia.org/wiki/File:Ke%27eaumoku_with_officer_and_chief,_pencil,_pen,_ink_and_brown_wash_on_paper_by_Alphonse_Pellion,_Honolulu.JPG",
+     "kw": "old paper ink pen"
+    }
+   ]
+  },
+  {
+   "kw": "letter paper pen desk",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "not_bitmap": 39,
+    "pass": 1
+   },
+   "top": [
+    {
+     "cr": 0.32,
+     "title": "File:004 2019 12 09 Bueromaterial.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "Friedrich Haag",
+     "w": 2711,
+     "h": 1844,
+     "page": "https://commons.wikimedia.org/wiki/File:004_2019_12_09_Bueromaterial.jpg",
+     "kw": "letter paper pen desk"
+    }
+   ]
+  },
+  {
+   "kw": "document paper desk",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "not_bitmap": 37,
+    "pass": 2,
+    "title_bad": 1
+   },
+   "top": [
+    {
+     "cr": 0.213,
+     "title": "File:Russian - Desk with Animals and Decoration - Walters 71429.jpg",
+     "lic": "Public domain",
+     "artist": "Anonymous ( Russia ) Unknown author",
+     "w": 1416,
+     "h": 1800,
+     "page": "https://commons.wikimedia.org/wiki/File:Russian_-_Desk_with_Animals_and_Decoration_-_Walters_71429.jpg",
+     "kw": "document paper desk"
+    },
+    {
+     "cr": 0.218,
+     "title": "File:Russian - Desk with Animals and Decoration - Walters 71429 - Three Quarter.jpg",
+     "lic": "Public domain",
+     "artist": "Anonymous ( Russia ) Unknown author",
+     "w": 1408,
+     "h": 1800,
+     "page": "https://commons.wikimedia.org/wiki/File:Russian_-_Desk_with_Animals_and_Decoration_-_Walters_71429_-_Three_Quarter.jpg",
+     "kw": "document paper desk"
+    }
+   ]
+  },
+  {
+   "kw": "notebook pen closeup",
+   "n": 0,
+   "counts": {},
+   "top": []
+  }
+ ],
+ "band": [
+  {
+   "kw": "linen texture",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "title_bad": 3,
+    "small": 3,
+    "crop_gt_035": 7,
+    "not_bitmap": 24,
+    "license": 3
+   },
+   "top": []
+  },
+  {
+   "kw": "frosted glass",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "crop_gt_035": 27,
+    "small": 11,
+    "title_bad": 1,
+    "license": 1
+   },
+   "top": []
+  },
+  {
+   "kw": "rain window",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "crop_gt_035": 37,
+    "small": 2,
+    "pass": 1
+   },
+   "top": [
+    {
+     "cr": 0.343,
+     "title": "File:Slush on window in three lights.jpg",
+     "lic": "CC BY-SA 4.0",
+     "artist": "W.carter",
+     "w": 7330,
+     "h": 2480,
+     "page": "https://commons.wikimedia.org/wiki/File:Slush_on_window_in_three_lights.jpg",
+     "kw": "rain window"
+    }
+   ]
+  },
+  {
+   "kw": "fog texture",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "crop_gt_035": 32,
+    "license": 1,
+    "not_bitmap": 5,
+    "title_bad": 2
+   },
+   "top": []
+  },
+  {
+   "kw": "fabric texture closeup",
+   "n": 15,
+   "counts": {
+    "img_ext_ok": 15,
+    "not_bitmap": 11,
+    "title_bad": 3,
+    "crop_gt_035": 1
+   },
+   "top": []
+  },
+  {
+   "kw": "water surface texture",
+   "n": 40,
+   "counts": {
+    "img_ext_ok": 40,
+    "title_bad": 11,
+    "crop_gt_035": 29
+   },
+   "top": []
+  }
+ ]
+}

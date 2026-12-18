@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 解读</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   解读 —— 玻璃后面是那杯手冲。
+   我们想说的是：这层解释是透明的，你能看见它背后是什么，
+   也能把它拆下来。
+   ============================================================ */
+.screen{ background:var(--void); }
+.plate img{ object-position:50% 55%; filter:saturate(.50) contrast(1.14) brightness(.56); }
+.plate .grade{
+  background:
+    linear-gradient(90deg, rgba(8,7,10,.94) 0%, rgba(8,7,10,.70) 40%, rgba(8,7,10,.26) 70%, rgba(8,7,10,.86) 100%),
+    radial-gradient(46% 46% at 62% 46%, rgba(255,214,168,.28), transparent 72%),
+    linear-gradient(180deg, rgba(8,7,10,.78) 0%, transparent 34%, rgba(8,7,10,.88) 94%);
+}
+
+/* 左：理念，只有两行字与一条线 */
+.claim{ position:absolute; left:var(--pad); top:150px; width:470px; z-index:6; }
+.claim h2{ margin-top:22px; font-family:var(--serif); font-weight:600;
+  font-size:var(--f-h1); line-height:1.22; color:var(--t-1); letter-spacing:.01em; }
+.claim h2 em{ font-style:normal; color:var(--glow-1); }
+.claim p{ margin-top:26px; font-size:var(--f-b); line-height:1.88; color:var(--t-2); }
+.claim .keys .btn, .keys a.btn{ min-width:198px; height:52px; }
+.keys{ margin-top:34px; padding-top:22px; border-top:1px solid var(--line-2);
+  display:flex; flex-direction:column; gap:12px; }
+.claim .keys .r{ display:flex; align-items:baseline; gap:14px; font-size:var(--f-c); }
+.claim .keys .r .k{ flex:0 0 76px; color:var(--t-2); letter-spacing:.02em; }
+.claim .keys .r .v{ color:var(--t-1); letter-spacing:.01em; }
+
+/* 右：玻璃。烘焙虚化底 + 斜向高光 + 内暗边 */
+.panel{
+  position:absolute; right:var(--pad); top:112px; width:612px; height:672px; z-index:7;
+  border-radius:var(--r2); padding:30px 32px 26px;
+  display:flex; flex-direction:column;
+  --bake:url("../assets/glass/plate-05-ai-glass.jpg");
+}
+.panel.glass{ box-shadow: inset 0 0 0 999px rgba(12,10,8,.34), inset 0 1px 0 rgba(255,248,236,.30), inset 0 0 0 1px rgba(255,240,214,.18), 0 40px 90px -30px rgba(0,0,0,.6); }
+.panel .catch{ right:-90px; bottom:-120px; left:auto; top:auto; width:340px; height:300px; }
+
+.panel .ph{ display:flex; align-items:baseline; justify-content:space-between; }
+.panel .ph .t{ font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.panel .ph .b{ display:inline-flex; align-items:center; gap:8px; font-size:var(--f-c);
+  letter-spacing:.02em; color:var(--glow-1); }
+.panel .ph .b i{ width:5px; height:5px; border-radius:50%; background:#6BBF86;
+  box-shadow:0 0 10px rgba(107,191,134,.8); }
+
+/* 模型：一行下拉，真的能开 */
+.model{ position:relative; margin-top:20px; }
+.model .trg{ display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:12px 16px; min-height:44px; border-radius:var(--r1);
+  background:rgba(255,246,230,.055); border:1px solid rgba(255,232,196,.20);
+  font-size:var(--f-c); color:var(--t-1); letter-spacing:.02em; cursor:pointer; }
+.model .trg .r{ display:flex; align-items:center; gap:10px; color:var(--t-2); font-size:var(--f-c); }
+.model .trg .r .mono{ font-family:var(--mono); letter-spacing:.10em; color:var(--t-2); }
+.model .menu{
+  position:absolute; left:0; right:0; top:calc(100% + 8px); z-index:9;
+  background:rgba(18,15,17,.96); border:1px solid rgba(255,232,196,.18);
+  border-radius:var(--r1); padding:6px;
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.9);
+  visibility:hidden; opacity:0; transform:translateY(-6px);
+  transition:opacity .22s var(--ease), transform .22s var(--ease), visibility .22s;
+}
+.model.open .menu{ visibility:visible; opacity:1; transform:none; }
+.model .menu a{ display:block; padding:10px 12px; min-height:40px; text-decoration:none;
+  font-size:var(--f-c); color:var(--t-2); border-radius:2px; letter-spacing:.02em; }
+.model .menu a:hover, .model .menu a:focus-visible{ background:rgba(255,232,196,.08); color:var(--glow-hi); }
+
+/* 解读正文：一段 3 句，其中一句带可点的依据 */
+.panel .txt{ margin-top:28px; font-family:var(--serif); font-weight:400;
+  font-size:var(--f-h2); line-height:1.66; color:var(--t-1); letter-spacing:.01em; }
+.panel .txt em{ font-style:normal; color:var(--glow-1); }
+.panel .txt .ref{ font-family:var(--sans); font-size:var(--f-c); color:var(--t-2);
+  border-bottom:1px solid rgba(255,206,150,.36); cursor:help; }
+.panel .src{ margin-top:20px; display:flex; align-items:center; gap:10px;
+  font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.panel .src .tag{ padding:3px 9px; border:1px solid rgba(255,232,196,.22); border-radius:2px;
+  font-size:var(--f-c); color:var(--t-2); }
+
+/* 底：一行免责 + 换模型按钮 */
+.panel .pf{ margin-top:auto; padding-top:22px; border-top:1px solid rgba(255,232,196,.12);
+  display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.panel .pf .note{ font-size:var(--f-c); line-height:1.6; color:var(--t-2); max-width:330px; }
+
+.byok{ position:absolute; right:var(--pad); bottom:40px; z-index:8;
+  display:flex; align-items:center; gap:14px; font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.byok .mono{ font-family:var(--mono); letter-spacing:.10em; color:var(--t-2); }
+.byok .mono .zh{ font-family:var(--sans); letter-spacing:.02em; }
+
+.foot{ position:absolute; left:var(--pad); bottom:40px; z-index:8; font-size:var(--f-c);
+  letter-spacing:.02em; color:var(--t-2); }
+
+/* contrast fix */
+.panel.glass{ box-shadow: inset 0 0 0 999px rgba(12,10,8,.46), inset 0 1px 0 rgba(255,248,236,.30), inset 0 0 0 1px rgba(255,240,214,.18), 0 40px 90px -30px rgba(0,0,0,.6) !important; }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+
+  <div class="plate">
+    <img src="../assets/plate/plate-05-ai.jpg" alt="">
+    <div class="grade"></div><div class="vig"></div>
+  </div>
+  <div class="shaft"><div class="bands"></div><div class="core"></div></div>
+  <div class="haze"></div>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+      <nav class="nav" style="margin-left:auto">
+        <a href="02-today.html" data-name="今天 · 余额与处方">今天</a>
+        <a href="11-train.html" data-name="训练 · 一次一条">训练</a>
+        <a href="03-trend.html" data-name="趋势 · 三十天">趋势</a>
+        <a href="04-evidence.html" data-name="依据 · 哪些敢说">依据</a>
+        <a href="#m-more" data-menu="m-more" data-name="更多">更多</a>
+      </nav>
+      <div class="hr"></div>
+      <div class="dropdown" id="m-more">
+        <a href="05-ai.html">AI 解读</a>
+        <a href="07-mobile.html">手机上用</a>
+        <a href="15-effects.html">交互细节</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="claim">
+    <div class="eyebrow"><i></i><span>AI 解读 · 可选</span></div>
+    <h2>帮你读懂结果，<br><em>不改数</em></h2>
+    <p>数由测量给。模型只把它翻成一句话，改不了任何一个数。</p>
+    <div class="keys">
+      <div class="r"><span class="k">模型</span><span class="v">你自己的密钥，存在本机</span></div>
+      <div class="r"><span class="k">权限</span><span class="v">只读，不能写入记录</span></div>
+      <div class="r"><span class="k">随时随时随时可撤</span><span class="v">关掉后和免费版一样</span></div>
+    </div>
+  </div>
+
+  <section class="panel glass cropable" data-reveal>
+    <div class="catch"></div>
+    <div class="ph">
+      <span class="t">今天的解读</span>
+      <span class="b"><i></i>已连接</span>
+    </div>
+
+    <div class="model">
+      <div class="trg" role="button" tabindex="0" aria-expanded="false">
+        <span>DeepSeek V4 Flash</span>
+        <span class="r">切换<span class="mono">⌄</span></span>
+      </div>
+      <div class="menu">
+        <a href="#">DeepSeek V4 Flash</a>
+        <a href="#">DeepSeek V4 Pro</a>
+        <a href="#">豆包 · Doubao Pro</a>
+      </div>
+    </div>
+
+    <p class="txt">你今天的余额是 <em>57</em>，比昨天高 1 分。这个差值不到门槛 4.4，所以<b>它还不是变化</b>——只是今天量出来的一个点。
+    真正值得看的是睡眠：六小时四十分，比上周少四十分钟。</p>
+
+    <div class="src">
+      <span class="tag">依据 3 条</span>
+      <span>数来自测量 · 话来自模型 · 分开存</span>
+    </div>
+
+    <div class="pf">
+      <span class="note">可能出错。每句都挂出处，可逐条核对。</span>
+      <a class="btn btn-ghost" href="#" data-name="换一个模型">换一个模型</a>
+    </div>
+  </section>
+
+  <div class="byok"><span>连接状态</span><span class="mono">已连接 <span class="zh">· 本机</span></span></div>
+  <div class="foot">不承诺变聪明 · 不排名 · 不做医疗诊断</div>
+
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

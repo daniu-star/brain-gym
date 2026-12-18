@@ -1,0 +1,148 @@
+{
+ "track": [
+  [
+   "SPAN.zh",
+   26,
+   0.16,
+   "回神"
+  ],
+  [
+   "A.on",
+   13,
+   0.06,
+   "今天"
+  ],
+  [
+   "A.",
+   13,
+   0.06,
+   "训练"
+  ],
+  [
+   "A.",
+   13,
+   0.06,
+   "趋势"
+  ],
+  [
+   "A.",
+   13,
+   0.06,
+   "依据"
+  ],
+  [
+   "A.",
+   13,
+   0.06,
+   "更多"
+  ],
+  [
+   "DIV.w",
+   44,
+   0.06,
+   "发闷"
+  ],
+  [
+   "DIV.u",
+   13,
+   0.14,
+   "/ 100 · 余额"
+  ],
+  [
+   "SPAN.t",
+   13,
+   0.1,
+   "近七天"
+  ],
+  [
+   "DIV.lb",
+   13,
+   0.06,
+   "四"
+  ],
+  [
+   "DIV.lb",
+   13,
+   0.06,
+   "五"
+  ],
+  [
+   "DIV.lb",
+   13,
+   0.06,
+   "六"
+  ],
+  [
+   "DIV.lb",
+   13,
+   0.06,
+   "日"
+  ],
+  [
+   "DIV.lb",
+   13,
+   0.06,
+   "一"
+  ],
+  [
+   "DIV.lb",
+   13,
+   0.06,
+   "二"
+  ],
+  [
+   "DIV.lb",
+   13,
+   0.06,
+   "今天"
+  ],
+  [
+   "SPAN.a",
+   17,
+   0.06,
+   "开始"
+  ]
+ ],
+ "mono": [
+  [
+   "DIV.u",
+   "\"IBM Plex Mono\", \"SF Mono\", ui-monospace",
+   "/ 100 · 余额"
+  ],
+  [
+   "DIV.lb",
+   "\"IBM Plex Mono\", \"SF Mono\", ui-monospace",
+   "四"
+  ],
+  [
+   "DIV.lb",
+   "\"IBM Plex Mono\", \"SF Mono\", ui-monospace",
+   "五"
+  ],
+  [
+   "DIV.lb",
+   "\"IBM Plex Mono\", \"SF Mono\", ui-monospace",
+   "六"
+  ],
+  [
+   "DIV.lb",
+   "\"IBM Plex Mono\", \"SF Mono\", ui-monospace",
+   "日"
+  ],
+  [
+   "DIV.lb",
+   "\"IBM Plex Mono\", \"SF Mono\", ui-monospace",
+   "一"
+  ],
+  [
+   "DIV.lb",
+   "\"IBM Plex Mono\", \"SF Mono\", ui-monospace",
+   "二"
+  ],
+  [
+   "DIV.lb",
+   "\"IBM Plex Mono\", \"SF Mono\", ui-monospace",
+   "今天"
+  ]
+ ]
+}

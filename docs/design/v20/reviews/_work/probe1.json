@@ -1,0 +1,4797 @@
+[
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 纸本第一版",
+  "docH": 900,
+  "charsViewport": 282,
+  "charsAria": 1,
+  "charsDoc": 8813,
+  "textNodes": 36,
+  "sample": [
+   {
+    "t": "回 神",
+    "c": 2
+   },
+   {
+    "t": "RESNAP PAPER EDITION",
+    "c": 18
+   },
+   {
+    "t": "每天四分钟，",
+    "c": 6
+   },
+   {
+    "t": "量一次今天的脑力。",
+    "c": 9
+   },
+   {
+    "t": "它不做诊断，不承诺变聪明。",
+    "c": 13
+   },
+   {
+    "t": "只把今天量到的那个数，跟昨天的你自己比。",
+    "c": 20
+   },
+   {
+    "t": "四分钟",
+    "c": 3
+   },
+   {
+    "t": "n-back",
+    "c": 6
+   },
+   {
+    "t": "只读不判断",
+    "c": 5
+   },
+   {
+    "t": "INDEX · 11 SCREENS",
+    "c": 15
+   },
+   {
+    "t": "2026.12",
+    "c": 7
+   },
+   {
+    "t": "雾在退之前，",
+    "c": 6
+   }
+  ],
+  "tabbable": 1,
+  "tabbableInView": 1,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "从今天开始 →",
+    "href": "02-today.html",
+    "rect": [
+     1264,
+     826,
+     100,
+     30
+    ]
+   }
+  ],
+  "anchors": 1,
+  "buttons": 0,
+  "deadLinks": 0,
+  "hrefs": {
+   "02-today.html": 1
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": false,
+  "spotHost": false,
+  "nameHosts": 0,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 37,
+   "overImg": 0,
+   "fails": 1,
+   "worst": {
+    "ratio": 1.08,
+    "need": 4.5,
+    "fs": 16,
+    "color": "rgb(30, 27, 21)",
+    "bg": "rgb(21,19,15)",
+    "txt": "回 神\n      RESNAP PAP"
+   }
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "00-cover",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "从今天开始 →",
+    "href": "02-today.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1264,
+     826,
+     100,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "从今天开始 →",
+    "href": "02-today.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1264,
+     826,
+     100,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "从今天开始 →",
+    "href": "02-today.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1264,
+     826,
+     100,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "从今天开始 →",
+    "href": "02-today.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1264,
+     826,
+     100,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "从今天开始 →",
+    "href": "02-today.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1264,
+     826,
+     100,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "从今天开始 →",
+    "href": "02-today.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1264,
+     826,
+     100,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "从今天开始 →",
+    "href": "02-today.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1264,
+     826,
+     100,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   }
+  ],
+  "traps": [
+   "escaped-to-body@1",
+   "escaped-to-body@3",
+   "escaped-to-body@5",
+   "escaped-to-body@7",
+   "escaped-to-body@9",
+   "escaped-to-body@11",
+   "escaped-to-body@13"
+  ],
+  "tabSteps": 7,
+  "ringCount": 7,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 落地",
+  "docH": 3636,
+  "charsViewport": 257,
+  "charsAria": 0,
+  "charsDoc": 9522,
+  "textNodes": 39,
+  "sample": [
+   {
+    "t": "回神",
+    "c": 2
+   },
+   {
+    "t": "RESNAP · PAPER EDITION",
+    "c": 19
+   },
+   {
+    "t": "今天",
+    "c": 2
+   },
+   {
+    "t": "训练",
+    "c": 2
+   },
+   {
+    "t": "趋势",
+    "c": 2
+   },
+   {
+    "t": "依据",
+    "c": 2
+   },
+   {
+    "t": "开始测量",
+    "c": 4
+   },
+   {
+    "t": "每天四分钟，",
+    "c": 6
+   },
+   {
+    "t": "量一次",
+    "c": 3
+   },
+   {
+    "t": "今天的脑力",
+    "c": 5
+   },
+   {
+    "t": "。",
+    "c": 1
+   },
+   {
+    "t": "不是测你有多聪明。是测今天这一点余额，够不够撑完下午",
+    "c": 43
+   }
+  ],
+  "tabbable": 6,
+  "tabbableInView": 6,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "rect": [
+     662,
+     16,
+     46,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "rect": [
+     743,
+     16,
+     46,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "rect": [
+     823,
+     16,
+     46,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "rect": [
+     903,
+     16,
+     46,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-ghost magnet",
+    "txt": "开始测量",
+    "href": "#/assess",
+    "rect": [
+     1227,
+     16,
+     93,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-primary",
+    "txt": "先测一次 · 六分钟",
+    "href": "#/assess",
+    "rect": [
+     120,
+     772,
+     198,
+     52
+    ]
+   }
+  ],
+  "anchors": 8,
+  "buttons": 0,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 2,
+   "#/train": 2,
+   "#/trend": 1,
+   "#/evidence": 1,
+   "#/assess": 2
+  },
+  "prim": [
+   {
+    "cls": "cropable btn btn-primary",
+    "text": "先测一次 · 六分钟",
+    "href": "#/assess",
+    "bg": "rgb(251, 247, 239)",
+    "rect": [
+     120,
+     772,
+     198,
+     52
+    ]
+   },
+   {
+    "cls": "cropable btn btn-primary",
+    "text": "现在开始",
+    "href": "#/train",
+    "bg": "rgb(30, 27, 21)",
+    "rect": [
+     120,
+     3288,
+     125,
+     52
+    ]
+   }
+  ],
+  "reveal": [
+   {
+    "delay": null,
+    "op": "0",
+    "tr": "matrix(1, 0, 0, 1, 0, 16)",
+    "inFold": false,
+    "top": 916,
+    "h": 476
+   },
+   {
+    "delay": null,
+    "op": "0",
+    "tr": "matrix(1, 0, 0, 1, 0, 16)",
+    "inFold": false,
+    "top": 1392,
+    "h": 700
+   },
+   {
+    "delay": null,
+    "op": "0",
+    "tr": "matrix(1, 0, 0, 1, 0, 16)",
+    "inFold": false,
+    "top": 2092,
+    "h": 629
+   },
+   {
+    "delay": null,
+    "op": "0",
+    "tr": "matrix(1, 0, 0, 1, 0, 16)",
+    "inFold": false,
+    "top": 2721,
+    "h": 915
+   }
+  ],
+  "dropdown": [],
+  "magnet": 1,
+  "tilt": 0,
+  "measureAttr": false,
+  "spotHost": false,
+  "nameHosts": 4,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 27,
+   "overImg": 8,
+   "fails": 4,
+   "worst": {
+    "ratio": 1.14,
+    "need": 4.5,
+    "fs": 16,
+    "color": "rgb(30, 27, 21)",
+    "bg": "rgb(14,12,10)",
+    "txt": "不承诺变聪明 · 不排名 · 不卖记忆课"
+   }
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "01-landing",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     662,
+     16,
+     46,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     743,
+     16,
+     46,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     823,
+     16,
+     46,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     903,
+     16,
+     46,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-ghost magnet",
+    "txt": "开始测量",
+    "href": "#/assess",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1227,
+     16,
+     93,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-primary",
+    "txt": "先测一次 · 六分钟",
+    "href": "#/assess",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     120,
+     772,
+     198,
+     52
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-primary",
+    "txt": "现在开始",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     120,
+     552,
+     125,
+     52
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-ghost",
+    "txt": "按月订",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     602,
+     552,
+     109,
+     52
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     662,
+     16,
+     46,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     743,
+     16,
+     46,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     823,
+     16,
+     46,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     903,
+     16,
+     46,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-ghost magnet",
+    "txt": "开始测量",
+    "href": "#/assess",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1227,
+     16,
+     93,
+     44
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "escaped-to-body@8"
+  ],
+  "tabSteps": 13,
+  "ringCount": 13,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 今天",
+  "docH": 900,
+  "charsViewport": 268,
+  "charsAria": 15,
+  "charsDoc": 8839,
+  "textNodes": 57,
+  "sample": [
+   {
+    "t": "回神",
+    "c": 2
+   },
+   {
+    "t": "RESNAP",
+    "c": 6
+   },
+   {
+    "t": "今天",
+    "c": 2
+   },
+   {
+    "t": "训练",
+    "c": 2
+   },
+   {
+    "t": "趋势",
+    "c": 2
+   },
+   {
+    "t": "依据",
+    "c": 2
+   },
+   {
+    "t": "更多",
+    "c": 2
+   },
+   {
+    "t": "14:10",
+    "c": 5
+   },
+   {
+    "t": "今天量过了 · 比上次高 1 分",
+    "c": 12
+   },
+   {
+    "t": "57",
+    "c": 2
+   },
+   {
+    "t": "发闷",
+    "c": 2
+   },
+   {
+    "t": "/ 100 余额",
+    "c": 6
+   }
+  ],
+  "tabbable": 6,
+  "tabbableInView": 6,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "rect": [
+     512,
+     76,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "rect": [
+     570,
+     76,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "rect": [
+     629,
+     76,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "rect": [
+     687,
+     76,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "更多 · 设置与导出",
+    "href": "#/more",
+    "rect": [
+     745,
+     76,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "go magnet",
+    "txt": "开始 · 四分钟",
+    "href": "11-train.html",
+    "rect": [
+     600,
+     659,
+     112,
+     112
+    ]
+   }
+  ],
+  "anchors": 10,
+  "buttons": 0,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 3,
+   "#/train": 1,
+   "#/trend": 1,
+   "#/evidence": 1,
+   "#/more": 1,
+   "#/report": 1,
+   "#/ai": 1,
+   "11-train.html": 1
+  },
+  "prim": [
+   {
+    "cls": "go magnet",
+    "text": "开始 · 四分钟",
+    "href": "11-train.html",
+    "bg": "rgba(0, 0, 0, 0)",
+    "rect": [
+     600,
+     659,
+     112,
+     112
+    ]
+   }
+  ],
+  "reveal": [
+   {
+    "delay": "0",
+    "op": "0.937997",
+    "tr": "matrix(1, 0, 0, 1, 0, 0.992046)",
+    "inFold": true,
+    "top": 157,
+    "h": 22
+   },
+   {
+    "delay": "70",
+    "op": "0.937997",
+    "tr": "matrix(1, 0, 0, 1, 0, 0.992046)",
+    "inFold": true,
+    "top": 198,
+    "h": 141
+   },
+   {
+    "delay": "140",
+    "op": "0.937997",
+    "tr": "matrix(1, 0, 0, 1, 0, 0.992046)",
+    "inFold": true,
+    "top": 360,
+    "h": 42
+   },
+   {
+    "delay": "190",
+    "op": "0.937997",
+    "tr": "matrix(1, 0, 0, 1, 0, 0.992046)",
+    "inFold": true,
+    "top": 414,
+    "h": 22
+   },
+   {
+    "delay": "240",
+    "op": "0.937997",
+    "tr": "matrix(1, 0, 0, 1, 0, 0.992046)",
+    "inFold": true,
+    "top": 640,
+    "h": 131
+   },
+   {
+    "delay": "120",
+    "op": "0.937997",
+    "tr": "matrix(1, 0, 0, 1, 0, 0.992046)",
+    "inFold": true,
+    "top": 220,
+    "h": 617
+   }
+  ],
+  "dropdown": [
+   {
+    "vis": "hidden",
+    "op": "0",
+    "links": 4,
+    "rect": [
+     829,
+     145,
+     193,
+     191
+    ]
+   }
+  ],
+  "magnet": 1,
+  "tilt": 0,
+  "measureAttr": false,
+  "spotHost": true,
+  "nameHosts": 9,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 5,
+   "overImg": 67,
+   "fails": 1,
+   "worst": {
+    "ratio": 1.14,
+    "need": 4.5,
+    "fs": 16,
+    "color": "rgb(30, 27, 21)",
+    "bg": "rgb(14,12,10)",
+    "txt": "10 DEC · THU · 14:10"
+   }
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible",
+   ".dropdown a:hover, .dropdown a:focus-visible"
+  ],
+  "name": "02-today",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     512,
+     76,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     570,
+     76,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     629,
+     76,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     687,
+     76,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "更多 · 设置与导出",
+    "href": "#/more",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     745,
+     76,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "导出这一季的记录",
+    "href": "#/report",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     841,
+     159,
+     169,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "换一个模型解读",
+    "href": "#/ai",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     841,
+     204,
+     170,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "设备与数据",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     841,
+     249,
+     170,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "关于测量口径",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     841,
+     293,
+     170,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "go magnet",
+    "txt": "开始 · 四分钟",
+    "href": "11-train.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     600,
+     658,
+     112,
+     112
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     512,
+     76,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     570,
+     76,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     629,
+     76,
+     44,
+     44
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "escaped-to-body@10"
+  ],
+  "tabSteps": 13,
+  "ringCount": 13,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 · 趋势",
+  "docH": 900,
+  "charsViewport": 258,
+  "charsAria": 0,
+  "charsDoc": 8788,
+  "textNodes": 40,
+  "sample": [
+   {
+    "t": "回神",
+    "c": 2
+   },
+   {
+    "t": "RESNAP",
+    "c": 6
+   },
+   {
+    "t": "今天",
+    "c": 2
+   },
+   {
+    "t": "训练",
+    "c": 2
+   },
+   {
+    "t": "趋势",
+    "c": 2
+   },
+   {
+    "t": "依据",
+    "c": 2
+   },
+   {
+    "t": "10 DEC · 14:10",
+    "c": 11
+   },
+   {
+    "t": "最近 30 天 · 12 次测量",
+    "c": 11
+   },
+   {
+    "t": "三十天，",
+    "c": 4
+   },
+   {
+    "t": "抬高 6.4",
+    "c": 5
+   },
+   {
+    "t": "也就是一档。",
+    "c": 6
+   },
+   {
+    "t": "差值不到 4.4 的点，画平。连续 3 次同向，才连",
+    "c": 26
+   }
+  ],
+  "tabbable": 4,
+  "tabbableInView": 4,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "rect": [
+     884,
+     14,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "rect": [
+     960,
+     14,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "rect": [
+     1037,
+     14,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "rect": [
+     1113,
+     14,
+     44,
+     44
+    ]
+   }
+  ],
+  "anchors": 4,
+  "buttons": 0,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 1,
+   "#/train": 1,
+   "#/trend": 1,
+   "#/evidence": 1
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": false,
+  "spotHost": true,
+  "nameHosts": 4,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 0,
+   "overImg": 35,
+   "fails": 0,
+   "worst": null
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "03-trend",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     884,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     960,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1037,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1113,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     884,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     960,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1037,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1113,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     884,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     960,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1037,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1113,
+     14,
+     44,
+     44
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "escaped-to-body@4",
+   "escaped-to-body@9"
+  ],
+  "tabSteps": 12,
+  "ringCount": 12,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 依据",
+  "docH": 900,
+  "charsViewport": 508,
+  "charsAria": 0,
+  "charsDoc": 9038,
+  "textNodes": 45,
+  "sample": [
+   {
+    "t": "回神",
+    "c": 2
+   },
+   {
+    "t": "RESNAP",
+    "c": 6
+   },
+   {
+    "t": "今天",
+    "c": 2
+   },
+   {
+    "t": "训练",
+    "c": 2
+   },
+   {
+    "t": "趋势",
+    "c": 2
+   },
+   {
+    "t": "依据",
+    "c": 2
+   },
+   {
+    "t": "10 DEC · 14:10",
+    "c": 11
+   },
+   {
+    "t": "What we claim",
+    "c": 11
+   },
+   {
+    "t": "敢说的四条。",
+    "c": 6
+   },
+   {
+    "t": "01 · 近迁移",
+    "c": 6
+   },
+   {
+    "t": "四周的训练，能改善你正在练的这项任务。",
+    "c": 19
+   },
+   {
+    "t": "n=173",
+    "c": 5
+   }
+  ],
+  "tabbable": 4,
+  "tabbableInView": 4,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "rect": [
+     892,
+     16,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "rect": [
+     968,
+     16,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "rect": [
+     1045,
+     16,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "rect": [
+     1121,
+     16,
+     44,
+     44
+    ]
+   }
+  ],
+  "anchors": 4,
+  "buttons": 0,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 1,
+   "#/train": 1,
+   "#/trend": 1,
+   "#/evidence": 1
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": false,
+  "spotHost": true,
+  "nameHosts": 4,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 13,
+   "overImg": 32,
+   "fails": 4,
+   "worst": {
+    "ratio": 1.15,
+    "need": 4.5,
+    "fs": 16,
+    "color": "rgb(30, 27, 21)",
+    "bg": "rgb(12,11,9)",
+    "txt": "宁可不标，也不往上凑。\n    标「待证"
+   }
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "04-evidence",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     892,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     968,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1045,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1121,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     892,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     968,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1045,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1121,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     892,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     968,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1045,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1121,
+     16,
+     44,
+     44
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "escaped-to-body@4",
+   "escaped-to-body@9"
+  ],
+  "tabSteps": 12,
+  "ringCount": 12,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "05 AI 解读 · 回神",
+  "docH": 900,
+  "charsViewport": 334,
+  "charsAria": 0,
+  "charsDoc": 8864,
+  "textNodes": 44,
+  "sample": [
+   {
+    "t": "回神",
+    "c": 2
+   },
+   {
+    "t": "RESNAP",
+    "c": 6
+   },
+   {
+    "t": "今天",
+    "c": 2
+   },
+   {
+    "t": "训练",
+    "c": 2
+   },
+   {
+    "t": "趋势",
+    "c": 2
+   },
+   {
+    "t": "依据",
+    "c": 2
+   },
+   {
+    "t": "解读",
+    "c": 2
+   },
+   {
+    "t": "10 DEC · 14:10",
+    "c": 11
+   },
+   {
+    "t": "这一局的解读 · 第 12 次记录",
+    "c": 13
+   },
+   {
+    "t": "它只解释，",
+    "c": 5
+   },
+   {
+    "t": "不算数",
+    "c": 3
+   },
+   {
+    "t": "。",
+    "c": 1
+   }
+  ],
+  "tabbable": 6,
+  "tabbableInView": 6,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "rect": [
+     570,
+     21,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "rect": [
+     628,
+     21,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "rect": [
+     687,
+     21,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "rect": [
+     745,
+     21,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "解读",
+    "href": "#/today",
+    "rect": [
+     803,
+     21,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-ghost",
+    "txt": "换一个模型",
+    "href": "#/ai",
+    "rect": [
+     1180,
+     708,
+     140,
+     52
+    ]
+   }
+  ],
+  "anchors": 6,
+  "buttons": 0,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 2,
+   "#/train": 1,
+   "#/trend": 1,
+   "#/evidence": 1,
+   "#/ai": 1
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": false,
+  "spotHost": true,
+  "nameHosts": 4,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 28,
+   "overImg": 0,
+   "fails": 0,
+   "worst": null
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "05-ai",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     570,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     628,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     687,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     745,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "解读",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     803,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-ghost",
+    "txt": "换一个模型",
+    "href": "#/ai",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1180,
+     708,
+     140,
+     52
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     570,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     628,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     687,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     745,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "解读",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     803,
+     21,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-ghost",
+    "txt": "换一个模型",
+    "href": "#/ai",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1180,
+     708,
+     140,
+     52
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   }
+  ],
+  "traps": [
+   "escaped-to-body@6",
+   "escaped-to-body@13"
+  ],
+  "tabSteps": 12,
+  "ringCount": 12,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 390,
+  "vh": 844,
+  "title": "回神 Resnap · 手机",
+  "docH": 844,
+  "charsViewport": 109,
+  "charsAria": 0,
+  "charsDoc": 8639,
+  "textNodes": 24,
+  "sample": [
+   {
+    "t": "回神",
+    "c": 2
+   },
+   {
+    "t": "14:10",
+    "c": 5
+   },
+   {
+    "t": "今天量过了 · 比上次高 1 分",
+    "c": 12
+   },
+   {
+    "t": "57",
+    "c": 2
+   },
+   {
+    "t": "发闷",
+    "c": 2
+   },
+   {
+    "t": "/ 100",
+    "c": 4
+   },
+   {
+    "t": "四分钟",
+    "c": 3
+   },
+   {
+    "t": "今天切活会慢半拍。",
+    "c": 9
+   },
+   {
+    "t": "练完不加，明天再测。",
+    "c": 10
+   },
+   {
+    "t": "工作记忆，四分钟",
+    "c": 8
+   },
+   {
+    "t": "START",
+    "c": 5
+   },
+   {
+    "t": "七天",
+    "c": 2
+   }
+  ],
+  "tabbable": 4,
+  "tabbableInView": 4,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天",
+    "href": "#/today",
+    "rect": [
+     0,
+     757,
+     130,
+     30
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练",
+    "href": "11-train.html",
+    "rect": [
+     130,
+     757,
+     130,
+     30
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势",
+    "href": "#/trend",
+    "rect": [
+     260,
+     757,
+     130,
+     30
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据",
+    "href": "#/evidence",
+    "rect": [
+     0,
+     787,
+     130,
+     30
+    ]
+   }
+  ],
+  "anchors": 4,
+  "buttons": 0,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 1,
+   "11-train.html": 1,
+   "#/trend": 1,
+   "#/evidence": 1
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": false,
+  "spotHost": false,
+  "nameHosts": 0,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 7,
+   "overImg": 25,
+   "fails": 0,
+   "worst": null
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "07-mobile",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     0,
+     757,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练",
+    "href": "11-train.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     130,
+     757,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     260,
+     757,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     0,
+     787,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     0,
+     757,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练",
+    "href": "11-train.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     130,
+     757,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     260,
+     757,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     0,
+     787,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     0,
+     757,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "训练",
+    "href": "11-train.html",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     130,
+     757,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     260,
+     757,
+     130,
+     30
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     0,
+     787,
+     130,
+     30
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "escaped-to-body@4",
+   "escaped-to-body@9"
+  ],
+  "tabSteps": 12,
+  "ringCount": 12,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 换挡",
+  "docH": 900,
+  "charsViewport": 91,
+  "charsAria": 0,
+  "charsDoc": 8621,
+  "textNodes": 17,
+  "sample": [
+   {
+    "t": "← 回今天",
+    "c": 4
+   },
+   {
+    "t": "SHIFTING ·",
+    "c": 9
+   },
+   {
+    "t": "第 1 段",
+    "c": 3
+   },
+   {
+    "t": "规则会",
+    "c": 3
+   },
+   {
+    "t": "换",
+    "c": 1
+   },
+   {
+    "t": "，",
+    "c": 1
+   },
+   {
+    "t": "手别停。",
+    "c": 4
+   },
+   {
+    "t": "前半段按颜色分，后半段按形状分。",
+    "c": 16
+   },
+   {
+    "t": "换的那一刻不提示",
+    "c": 8
+   },
+   {
+    "t": "，只看你切换后慢了多少。",
+    "c": 12
+   },
+   {
+    "t": "段内没有分数，",
+    "c": 7
+   },
+   {
+    "t": "也没有倒计时。",
+    "c": 7
+   }
+  ],
+  "tabbable": 3,
+  "tabbableInView": 3,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ]
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "F",
+    "href": null,
+    "rect": [
+     1198,
+     691,
+     84,
+     84
+    ]
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE",
+    "href": null,
+    "rect": [
+     1296,
+     691,
+     84,
+     84
+    ]
+   }
+  ],
+  "anchors": 1,
+  "buttons": 2,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 1
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": true,
+  "spotHost": true,
+  "nameHosts": 0,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 13,
+   "overImg": 0,
+   "fails": 7,
+   "worst": {
+    "ratio": 1.12,
+    "need": 3,
+    "fs": 48,
+    "color": "rgb(30, 27, 21)",
+    "bg": "rgb(16,14,11)",
+    "txt": "规则会换，手别停。"
+   }
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "08-switch",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "F",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1198,
+     691,
+     84,
+     84
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1296,
+     691,
+     84,
+     84
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "F",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1198,
+     691,
+     84,
+     84
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1296,
+     691,
+     84,
+     84
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "F",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1198,
+     691,
+     84,
+     84
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1296,
+     691,
+     84,
+     84
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "F",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1198,
+     691,
+     84,
+     84
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "escaped-to-body@3",
+   "escaped-to-body@7",
+   "escaped-to-body@11"
+  ],
+  "tabSteps": 11,
+  "ringCount": 11,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 训练台",
+  "docH": 900,
+  "charsViewport": 246,
+  "charsAria": 0,
+  "charsDoc": 8776,
+  "textNodes": 46,
+  "sample": [
+   {
+    "t": "回神",
+    "c": 2
+   },
+   {
+    "t": "RESNAP",
+    "c": 6
+   },
+   {
+    "t": "今天",
+    "c": 2
+   },
+   {
+    "t": "训练",
+    "c": 2
+   },
+   {
+    "t": "趋势",
+    "c": 2
+   },
+   {
+    "t": "依据",
+    "c": 2
+   },
+   {
+    "t": "10 DEC · 14:10",
+    "c": 11
+   },
+   {
+    "t": "按今天的处方来。",
+    "c": 8
+   },
+   {
+    "t": "一次做一条，做完可以停。",
+    "c": 12
+   },
+   {
+    "t": "3",
+    "c": 1
+   },
+   {
+    "t": "可选，今天只排一条",
+    "c": 9
+   },
+   {
+    "t": "2–6 分钟",
+    "c": 5
+   }
+  ],
+  "tabbable": 7,
+  "tabbableInView": 7,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "rect": [
+     599,
+     15,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "rect": [
+     658,
+     15,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "rect": [
+     716,
+     15,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "rect": [
+     774,
+     15,
+     44,
+     44
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-primary magnet",
+    "txt": "开始",
+    "href": "#/train",
+    "rect": [
+     264,
+     726,
+     399,
+     63
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-ghost",
+    "txt": "开始",
+    "href": "#/train",
+    "rect": [
+     699,
+     708,
+     339,
+     59
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-ghost",
+    "txt": "开始",
+    "href": "#/train",
+    "rect": [
+     1071,
+     704,
+     339,
+     56
+    ]
+   }
+  ],
+  "anchors": 7,
+  "buttons": 0,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 1,
+   "#/train": 4,
+   "#/trend": 1,
+   "#/evidence": 1
+  },
+  "prim": [
+   {
+    "cls": "cropable btn btn-primary magnet",
+    "text": "开始",
+    "href": "#/train",
+    "bg": "rgb(252, 250, 244)",
+    "rect": [
+     264,
+     726,
+     399,
+     63
+    ]
+   }
+  ],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 1,
+  "tilt": 3,
+  "measureAttr": false,
+  "spotHost": true,
+  "nameHosts": 4,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 15,
+   "overImg": 50,
+   "fails": 0,
+   "worst": null
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "11-train",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     599,
+     15,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     658,
+     15,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     716,
+     15,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     774,
+     15,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-primary magnet",
+    "txt": "开始",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     264,
+     726,
+     399,
+     63
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-ghost",
+    "txt": "开始",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     699,
+     708,
+     339,
+     59
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-ghost",
+    "txt": "开始",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1071,
+     704,
+     339,
+     56
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "今天 · 余额与处方",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     599,
+     15,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "on",
+    "txt": "训练 · 一次一条",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     658,
+     15,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "趋势 · 三十天",
+    "href": "#/trend",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     716,
+     15,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "",
+    "txt": "依据 · 哪些敢说",
+    "href": "#/evidence",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     774,
+     15,
+     44,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-primary magnet",
+    "txt": "开始",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     264,
+     726,
+     399,
+     63
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "cropable btn btn-ghost",
+    "txt": "开始",
+    "href": "#/train",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     699,
+     708,
+     339,
+     59
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "stuck@6",
+   "escaped-to-body@7"
+  ],
+  "tabSteps": 13,
+  "ringCount": 13,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 注意控制",
+  "docH": 900,
+  "charsViewport": 106,
+  "charsAria": 0,
+  "charsDoc": 8636,
+  "textNodes": 19,
+  "sample": [
+   {
+    "t": "← 回今天",
+    "c": 4
+   },
+   {
+    "t": "INHIBITION · FLANKER",
+    "c": 18
+   },
+   {
+    "t": "只看中间那个",
+    "c": 6
+   },
+   {
+    "t": "箭头",
+    "c": 2
+   },
+   {
+    "t": "。",
+    "c": 1
+   },
+   {
+    "t": "两边箭头方向相反。中间朝左就按手，朝右就按另一只手；",
+    "c": 33
+   },
+   {
+    "t": "→",
+    "c": 1
+   },
+   {
+    "t": "→",
+    "c": 1
+   },
+   {
+    "t": "←",
+    "c": 1
+   },
+   {
+    "t": "→",
+    "c": 1
+   },
+   {
+    "t": "→",
+    "c": 1
+   },
+   {
+    "t": "F",
+    "c": 1
+   }
+  ],
+  "tabbable": 3,
+  "tabbableInView": 3,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ]
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key l",
+    "txt": "F 左方向键 朝左就按",
+    "href": null,
+    "rect": [
+     120,
+     734,
+     240,
+     88
+    ]
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key r",
+    "txt": "J 右方向键 朝右就按",
+    "href": null,
+    "rect": [
+     1080,
+     734,
+     240,
+     88
+    ]
+   }
+  ],
+  "anchors": 1,
+  "buttons": 2,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 1
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": true,
+  "spotHost": true,
+  "nameHosts": 0,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 10,
+   "overImg": 0,
+   "fails": 5,
+   "worst": {
+    "ratio": 1.02,
+    "need": 4.5,
+    "fs": 13,
+    "color": "rgba(246, 240, 228, 0.44)",
+    "bg": "rgb(246,242,233)",
+    "txt": "24 试次，段内没有分数。做完才给结果。"
+   }
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "12-flanker",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key l",
+    "txt": "F 左方向键 朝左就按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     120,
+     734,
+     240,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key r",
+    "txt": "J 右方向键 朝右就按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1080,
+     734,
+     240,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key l",
+    "txt": "F 左方向键 朝左就按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     120,
+     734,
+     240,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key r",
+    "txt": "J 右方向键 朝右就按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1080,
+     734,
+     240,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key l",
+    "txt": "F 左方向键 朝左就按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     120,
+     734,
+     240,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key r",
+    "txt": "J 右方向键 朝右就按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1080,
+     734,
+     240,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key l",
+    "txt": "F 左方向键 朝左就按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     120,
+     734,
+     240,
+     88
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "escaped-to-body@3",
+   "escaped-to-body@7",
+   "escaped-to-body@11"
+  ],
+  "tabSteps": 11,
+  "ringCount": 11,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 工作记忆",
+  "docH": 900,
+  "charsViewport": 74,
+  "charsAria": 0,
+  "charsDoc": 8604,
+  "textNodes": 10,
+  "sample": [
+   {
+    "t": "← 回今天",
+    "c": 4
+   },
+   {
+    "t": "工作记忆 · 第 1 段 / 共 4 段",
+    "c": 12
+   },
+   {
+    "t": "12 / 48",
+    "c": 5
+   },
+   {
+    "t": "和两步前一样，就按空格。",
+    "c": 12
+   },
+   {
+    "t": "K",
+    "c": 1
+   },
+   {
+    "t": "Space",
+    "c": 5
+   },
+   {
+    "t": "一样",
+    "c": 2
+   },
+   {
+    "t": "别的都不用按",
+    "c": 6
+   },
+   {
+    "t": "段内没有分数，也没有倒计时。",
+    "c": 14
+   },
+   {
+    "t": "做完这一段，才看得到结果。",
+    "c": 13
+   }
+  ],
+  "tabbable": 2,
+  "tabbableInView": 2,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ]
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE 一样 别的都不用按",
+    "href": null,
+    "rect": [
+     1274,
+     734,
+     82,
+     88
+    ]
+   }
+  ],
+  "anchors": 1,
+  "buttons": 1,
+  "deadLinks": 0,
+  "hrefs": {
+   "#/today": 1
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": true,
+  "spotHost": true,
+  "nameHosts": 0,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 9,
+   "overImg": 0,
+   "fails": 4,
+   "worst": {
+    "ratio": 1.02,
+    "need": 4.5,
+    "fs": 13,
+    "color": "rgba(246, 242, 233, 0.38)",
+    "bg": "rgb(240,240,240)",
+    "txt": "Space"
+   }
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "13-nback",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE 一样 别的都不用按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1274,
+     734,
+     82,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE 一样 别的都不用按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1274,
+     734,
+     82,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE 一样 别的都不用按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1274,
+     734,
+     82,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE 一样 别的都不用按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1274,
+     734,
+     82,
+     88
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "exit",
+    "txt": "← 回今天",
+    "href": "#/today",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1256,
+     26,
+     64,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "key",
+    "txt": "SPACE 一样 别的都不用按",
+    "href": null,
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1274,
+     734,
+     82,
+     88
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "escaped-to-body@2",
+   "escaped-to-body@5",
+   "escaped-to-body@8",
+   "escaped-to-body@11"
+  ],
+  "tabSteps": 10,
+  "ringCount": 10,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 今天量到的数",
+  "docH": 900,
+  "charsViewport": 187,
+  "charsAria": 8,
+  "charsDoc": 8725,
+  "textNodes": 30,
+  "sample": [
+   {
+    "t": "10 DEC · THU · 20:41",
+    "c": 15
+   },
+   {
+    "t": "今天量到的数 · 第 12 次记录",
+    "c": 13
+   },
+   {
+    "t": "比上次高",
+    "c": 4
+   },
+   {
+    "t": "1",
+    "c": 1
+   },
+   {
+    "t": "，还在误差里。",
+    "c": 7
+   },
+   {
+    "t": "57",
+    "c": 2
+   },
+   {
+    "t": "/ 100",
+    "c": 4
+   },
+   {
+    "t": "上一次",
+    "c": 3
+   },
+   {
+    "t": "56.0",
+    "c": 4
+   },
+   {
+    "t": "门槛",
+    "c": 2
+   },
+   {
+    "t": "4.4",
+    "c": 3
+   },
+   {
+    "t": "今天的余额，够做完一件事。",
+    "c": 13
+   }
+  ],
+  "tabbable": 2,
+  "tabbableInView": 2,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "p",
+    "txt": "看趋势",
+    "href": "#",
+    "rect": [
+     1216,
+     690,
+     128,
+     56
+    ]
+   },
+   {
+    "tag": "A",
+    "cls": "g",
+    "txt": "回今天 →",
+    "href": "#",
+    "rect": [
+     1289,
+     760,
+     55,
+     44
+    ]
+   }
+  ],
+  "anchors": 2,
+  "buttons": 0,
+  "deadLinks": 2,
+  "hrefs": {
+   "#": 2
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": false,
+  "spotHost": true,
+  "nameHosts": 0,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 4,
+   "overImg": 26,
+   "fails": 1,
+   "worst": {
+    "ratio": 1.11,
+    "need": 4.5,
+    "fs": 16,
+    "color": "rgb(30, 27, 21)",
+    "bg": "rgb(18,16,13)",
+    "txt": "看趋势回今天 →"
+   }
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "14-settle",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "p",
+    "txt": "看趋势",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1216,
+     690,
+     128,
+     56
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "g",
+    "txt": "回今天 →",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1289,
+     760,
+     55,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "p",
+    "txt": "看趋势",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1216,
+     690,
+     128,
+     56
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "g",
+    "txt": "回今天 →",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1289,
+     760,
+     55,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "p",
+    "txt": "看趋势",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1216,
+     690,
+     128,
+     56
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "g",
+    "txt": "回今天 →",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1289,
+     760,
+     55,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "p",
+    "txt": "看趋势",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1216,
+     690,
+     128,
+     56
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "g",
+    "txt": "回今天 →",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1289,
+     760,
+     55,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "p",
+    "txt": "看趋势",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1216,
+     690,
+     128,
+     56
+    ],
+    "focusVisible": true
+   },
+   {
+    "tag": "A",
+    "cls": "g",
+    "txt": "回今天 →",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     1289,
+     760,
+     55,
+     44
+    ],
+    "focusVisible": true
+   }
+  ],
+  "traps": [
+   "escaped-to-body@2",
+   "escaped-to-body@5",
+   "escaped-to-body@8",
+   "escaped-to-body@11"
+  ],
+  "tabSteps": 10,
+  "ringCount": 10,
+  "offViewFocus": 0
+ },
+ {
+  "vw": 1440,
+  "vh": 900,
+  "title": "回神 Resnap · 六种手上的反应",
+  "docH": 900,
+  "charsViewport": 509,
+  "charsAria": 0,
+  "charsDoc": 9039,
+  "textNodes": 37,
+  "sample": [
+   {
+    "t": "六种手上的反应。",
+    "c": 8
+   },
+   {
+    "t": "都只在指针或焦点到达时发生；离开就退回去。测量屏一件",
+    "c": 29
+   },
+   {
+    "t": "Interaction Spec · 6 items",
+    "c": 31
+   },
+   {
+    "t": "01 / POINT",
+    "c": 8
+   },
+   {
+    "t": "指向痕迹",
+    "c": 4
+   },
+   {
+    "t": "可点对象在四角长出 14px 墨线，不是换光标。",
+    "c": 22
+   },
+   {
+    "t": "开始今天的测量",
+    "c": 7
+   },
+   {
+    "t": "INSET -7PX · LINE 14PX · O",
+    "c": 30
+   },
+   {
+    "t": "02 / NAME",
+    "c": 7
+   },
+   {
+    "t": "悬停显名",
+    "c": 4
+   },
+   {
+    "t": "名字锚在对象外侧，不跟着指针跑。",
+    "c": 16
+   },
+   {
+    "t": "12 月 10 日 · 14:10",
+    "c": 12
+   }
+  ],
+  "tabbable": 1,
+  "tabbableInView": 1,
+  "tabList": [
+   {
+    "tag": "A",
+    "cls": "demo-btn",
+    "txt": "开始今天的测量",
+    "href": "#",
+    "rect": [
+     245,
+     358,
+     135,
+     44
+    ]
+   }
+  ],
+  "anchors": 1,
+  "buttons": 0,
+  "deadLinks": 1,
+  "hrefs": {
+   "#": 1
+  },
+  "prim": [],
+  "reveal": [],
+  "dropdown": [],
+  "magnet": 0,
+  "tilt": 0,
+  "measureAttr": false,
+  "spotHost": false,
+  "nameHosts": 1,
+  "nameplateShown": false,
+  "contrast": {
+   "checked": 8,
+   "overImg": 33,
+   "fails": 1,
+   "worst": {
+    "ratio": 1.06,
+    "need": 4.5,
+    "fs": 13,
+    "color": "rgb(246, 242, 233)",
+    "bg": "rgb(241,235,222)",
+    "txt": "账本行 · 12 月 10 日"
+   }
+  },
+  "reduceMotion": false,
+  "finePointer": true,
+  "cssFocusVisible": [
+   "a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex=\"-1\"]):focus-visible",
+   "a[href]:focus-visible::after, button:focus-visible::after",
+   ".cropable:hover > .crop, .cropable:focus-visible > .crop",
+   ".host-hint:hover .hover-hint, .host-hint:focus-within .hover-hint",
+   ".host-focus",
+   ".host-focus:focus-visible"
+  ],
+  "name": "15-effects",
+  "jsErrors": [],
+  "tabSeq": [
+   {
+    "tag": "A",
+    "cls": "demo-btn",
+    "txt": "开始今天的测量",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     245,
+     358,
+     135,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "demo-btn",
+    "txt": "开始今天的测量",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     245,
+     358,
+     135,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "demo-btn",
+    "txt": "开始今天的测量",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     245,
+     358,
+     135,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "demo-btn",
+    "txt": "开始今天的测量",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     245,
+     358,
+     135,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "demo-btn",
+    "txt": "开始今天的测量",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     245,
+     358,
+     135,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "demo-btn",
+    "txt": "开始今天的测量",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     245,
+     358,
+     135,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   },
+   {
+    "tag": "A",
+    "cls": "demo-btn",
+    "txt": "开始今天的测量",
+    "href": "#",
+    "outline": "2px solid rgb(168, 69, 24)",
+    "outlineVisible": true,
+    "ringAfter": "rgba(176, 73, 29, 0.12) 0px 0px 0px 6px",
+    "inView": true,
+    "rect": [
+     245,
+     358,
+     135,
+     44
+    ],
+    "focusVisible": true
+   },
+   {
+    "none": true,
+    "tag": "BODY"
+   }
+  ],
+  "traps": [
+   "escaped-to-body@1",
+   "escaped-to-body@3",
+   "escaped-to-body@5",
+   "escaped-to-body@7",
+   "escaped-to-body@9",
+   "escaped-to-body@11",
+   "escaped-to-body@13"
+  ],
+  "tabSteps": 7,
+  "ringCount": 7,
+  "offViewFocus": 0
+ }
+]

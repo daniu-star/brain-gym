@@ -1,0 +1,790 @@
+[
+ {
+  "hard": [],
+  "spill": [
+   {
+    "t": "神",
+    "cls": "",
+    "cut": {
+     "p": "deep",
+     "dx": 34,
+     "dy": 0,
+     "pov": "hidden"
+    },
+    "x": 604,
+    "y": 588
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "w": 638,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "ocs/design/v18/assets/plate/plate-band-1.jpg\")"
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "w": 638,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "220px 220px",
+    "nat": null,
+    "cut": {
+     "p": "deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-grain.png\")"
+   }
+  ],
+  "file": "00-cover.html",
+  "H": 900
+ },
+ {
+  "hard": [],
+  "spill": [
+   {
+    "t": "这一段不发光",
+    "cls": "a-txt",
+    "cut": {
+     "p": "deep",
+     "dx": 0,
+     "dy": 77,
+     "pov": "hidden"
+    },
+    "x": 0,
+    "y": 1347
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": {
+     "p": "hero",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "hero-plate",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "hero",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "ocs/design/v18/assets/plate/plate-hero-1.jpg\")"
+   },
+   {
+    "tag": "div",
+    "cls": "grain",
+    "w": 138,
+    "h": 138,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": {
+     "p": "hero",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "0' filter='url(%23n)' opacity='0.18'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "ledger-col",
+    "w": 486,
+    "h": 760,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "hero",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "/docs/design/v18/assets/blur/blur-hero-1.jpg\")"
+   },
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "w": 1440,
+    "h": 392,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "ocs/design/v18/assets/plate/plate-band-1.jpg\")"
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "w": 1440,
+    "h": 392,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "220px 220px",
+    "nat": null,
+    "cut": {
+     "p": "deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-grain.png\")"
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "w": 1440,
+    "h": 392,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "260px 260px",
+    "nat": null,
+    "cut": {
+     "p": "deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-glass.png\")"
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 700,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 629,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 915,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   }
+  ],
+  "file": "01-landing.html",
+  "H": 3620
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "w": 660,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "260px 260px",
+    "nat": null,
+    "cut": {
+     "p": "window",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-glass.png\")"
+   },
+   {
+    "tag": "img",
+    "cls": "plate",
+    "w": 700,
+    "h": 940,
+    "op": "52% 50%",
+    "fit": "cover",
+    "bgsize": "auto",
+    "nat": [
+     2400,
+     1600
+    ],
+    "cut": {
+     "p": "window",
+     "L": 20,
+     "R2": 20,
+     "T": 20,
+     "B": 20
+    },
+    "src": "plate/plate-glass-1.jpg"
+   },
+   {
+    "tag": "aside",
+    "cls": "side is-in",
+    "w": 508,
+    "h": 698,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "screen",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "docs/design/v18/assets/blur/blur-glass-1.jpg\")"
+   }
+  ],
+  "file": "02-today.html",
+  "H": 900
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   }
+  ],
+  "file": "03-trend.html",
+  "H": 900
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "img",
+    "cls": "",
+    "w": 1200,
+    "h": 240,
+    "op": "50% 50%",
+    "fit": "cover",
+    "bgsize": "auto",
+    "nat": [
+     2400,
+     900
+    ],
+    "cut": {
+     "p": "lead-plate",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "plate/plate-band-3.jpg"
+   },
+   {
+    "tag": "div",
+    "cls": "tex-cloth",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "120px 120px",
+    "nat": null,
+    "cut": null,
+    "src": "%91/docs/design/v18/assets/tex/tex-paper.png\")"
+   }
+  ],
+  "file": "04-evidence.html",
+  "H": 900
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-plate",
+    "w": 735,
+    "h": 732,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "panel",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "ocs/design/v18/assets/plate/plate-hero-2.jpg\")"
+   }
+  ],
+  "file": "05-ai.html",
+  "H": 900
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 390,
+    "h": 844,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": {
+     "p": "m",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "w": 390,
+    "h": 844,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "260px 260px",
+    "nat": null,
+    "cut": {
+     "p": "m",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-glass.png\")"
+   }
+  ],
+  "file": "07-mobile.html",
+  "H": 844
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "w": 1200,
+    "h": 518,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "200px 200px",
+    "nat": null,
+    "cut": {
+     "p": "arena deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-glass.png\")"
+   },
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "w": 1200,
+    "h": 518,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "arena deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "cs/design/v18/assets/plate/plate-glass-2.jpg\")"
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "w": 1200,
+    "h": 518,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "220px 220px",
+    "nat": null,
+    "cut": {
+     "p": "arena deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-grain.png\")"
+   }
+  ],
+  "file": "08-switch.html",
+  "H": 900
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "tex-cloth",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "120px 120px",
+    "nat": null,
+    "cut": null,
+    "src": "%91/docs/design/v18/assets/tex/tex-paper.png\")"
+   },
+   {
+    "tag": "i",
+    "cls": "",
+    "w": 382,
+    "h": 108,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "plate",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "n/v18/out/'../assets/plate/plate-card-1.jpg'\")"
+   },
+   {
+    "tag": "i",
+    "cls": "",
+    "w": 382,
+    "h": 108,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "plate",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "n/v18/out/'../assets/plate/plate-card-2.jpg'\")"
+   },
+   {
+    "tag": "i",
+    "cls": "",
+    "w": 382,
+    "h": 108,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "plate",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "n/v18/out/'../assets/plate/plate-card-3.jpg'\")"
+   }
+  ],
+  "file": "11-train.html",
+  "H": 900
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "w": 1200,
+    "h": 518,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "200px 200px",
+    "nat": null,
+    "cut": {
+     "p": "arena deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-glass.png\")"
+   },
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "w": 1200,
+    "h": 518,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "arena deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "cs/design/v18/assets/plate/plate-glass-3.jpg\")"
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "w": 1200,
+    "h": 518,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "220px 220px",
+    "nat": null,
+    "cut": {
+     "p": "arena deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-grain.png\")"
+   }
+  ],
+  "file": "12-flanker.html",
+  "H": 900
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "w": 1200,
+    "h": 518,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "200px 200px",
+    "nat": null,
+    "cut": {
+     "p": "arena deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-glass.png\")"
+   },
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "w": 1200,
+    "h": 518,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "cover",
+    "nat": null,
+    "cut": {
+     "p": "arena deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "ocs/design/v18/assets/plate/plate-band-2.jpg\")"
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "w": 1200,
+    "h": 518,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "220px 220px",
+    "nat": null,
+    "cut": {
+     "p": "arena deep",
+     "L": 0,
+     "R2": 0,
+     "T": 0,
+     "B": 0
+    },
+    "src": "%91/docs/design/v18/assets/tex/tex-grain.png\")"
+   }
+  ],
+  "file": "13-nback.html",
+  "H": 900
+ },
+ {
+  "hard": [],
+  "spill": [],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "w": 1440,
+    "h": 900,
+    "op": "50% 50%",
+    "fit": "fill",
+    "bgsize": "auto",
+    "nat": null,
+    "cut": null,
+    "src": "0' filter='url(%23n)' opacity='0.30'/></svg>\")"
+   }
+  ],
+  "file": "14-settle.html",
+  "H": 900
+ }
+]

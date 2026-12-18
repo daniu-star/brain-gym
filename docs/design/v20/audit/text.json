@@ -1,0 +1,8394 @@
+{
+ "00-cover": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "量一次",
+    "tag": "DIV.col",
+    "x": 243,
+    "y": 126,
+    "w": 102,
+    "h": 294,
+    "fs": 96,
+    "lh": 101.76,
+    "ff": "Noto Serif SC",
+    "ls": "1.92px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天的脑力",
+    "tag": "DIV.col",
+    "x": 96,
+    "y": 126,
+    "w": 102,
+    "h": 490,
+    "fs": 96,
+    "lh": 101.76,
+    "ff": "Noto Serif SC",
+    "ls": "1.92px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "12.10 14:10 量过一次",
+    "tag": "SPAN.",
+    "x": 1198,
+    "y": 118,
+    "w": 146,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "57",
+    "tag": "SPAN.n",
+    "x": 1152,
+    "y": 158,
+    "w": 192,
+    "h": 144,
+    "fs": 176,
+    "lh": 144.32,
+    "ff": "IBM Plex Mono",
+    "ls": "-10.56px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "发闷",
+    "tag": "SPAN.w",
+    "x": 1165,
+    "y": 315,
+    "w": 88,
+    "h": 77,
+    "fs": 44,
+    "lh": 77.44,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "余额 0–100",
+    "tag": "SPAN.u",
+    "x": 1267,
+    "y": 353,
+    "w": 77,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "Index",
+    "tag": "SPAN.k",
+    "x": 100,
+    "y": 717,
+    "w": 58,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.6px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "01 落地",
+    "tag": "A.",
+    "x": 100,
+    "y": 751,
+    "w": 58,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "02 今天",
+    "tag": "A.",
+    "x": 100,
+    "y": 788,
+    "w": 58,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "03 趋势",
+    "tag": "A.",
+    "x": 100,
+    "y": 826,
+    "w": 58,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "04 依据",
+    "tag": "A.",
+    "x": 222,
+    "y": 751,
+    "w": 52,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "05 解读",
+    "tag": "A.",
+    "x": 222,
+    "y": 788,
+    "w": 52,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "07 移动",
+    "tag": "A.",
+    "x": 222,
+    "y": 826,
+    "w": 52,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "08 换挡",
+    "tag": "A.",
+    "x": 338,
+    "y": 751,
+    "w": 75,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "11 训练台",
+    "tag": "A.",
+    "x": 338,
+    "y": 788,
+    "w": 75,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "12 Flanker",
+    "tag": "A.",
+    "x": 338,
+    "y": 826,
+    "w": 75,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "13 n-back",
+    "tag": "A.",
+    "x": 477,
+    "y": 751,
+    "w": 70,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "14 结算",
+    "tag": "A.",
+    "x": 477,
+    "y": 788,
+    "w": 70,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "15 交互",
+    "tag": "A.",
+    "x": 477,
+    "y": 826,
+    "w": 70,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "开始",
+    "tag": "A.enter",
+    "x": 1142,
+    "y": 818,
+    "w": 198,
+    "h": 52,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "→",
+    "tag": "SPAN.arrow",
+    "x": 1266,
+    "y": 818,
+    "w": 52,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不做医疗诊断，数字只跟你自己比",
+    "tag": "DIV.foot",
+    "x": 100,
+    "y": 860,
+    "w": 230,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 96,
+    "lh": 101.76,
+    "ff": "Noto Serif SC",
+    "ls": "1.92px"
+   },
+   {
+    "fs": 96,
+    "lh": 101.76,
+    "ff": "Noto Serif SC",
+    "ls": "1.92px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 176,
+    "lh": 144.32,
+    "ff": "IBM Plex Mono",
+    "ls": "-10.56px"
+   },
+   {
+    "fs": 44,
+    "lh": 77.44,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.6px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "量一次",
+    "fs": 96,
+    "lh": 101.76,
+    "kind": "lh"
+   },
+   {
+    "t": "今天的脑力",
+    "fs": 96,
+    "lh": 101.76,
+    "kind": "lh"
+   },
+   {
+    "t": "57",
+    "fs": 176,
+    "lh": 144.32,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "01-landing": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "回神",
+    "tag": "SPAN.zh",
+    "x": 100,
+    "y": 14,
+    "w": 53,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "RESNAP",
+    "tag": "SPAN.en",
+    "x": 164,
+    "y": 30,
+    "w": 75,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天",
+    "tag": "A.",
+    "x": 1051,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练",
+    "tag": "A.",
+    "x": 1116,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "趋势",
+    "tag": "A.",
+    "x": 1180,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据",
+    "tag": "A.",
+    "x": 1245,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "更多",
+    "tag": "A.",
+    "x": 1309,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "每天四分钟",
+    "tag": "SPAN.",
+    "x": 146,
+    "y": 104,
+    "w": 77,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天的余额， 够不够撑完",
+    "tag": "H1.",
+    "x": 100,
+    "y": 156,
+    "w": 640,
+    "h": 311,
+    "fs": 96,
+    "lh": 103.68,
+    "ff": "Noto Serif SC",
+    "ls": "0.96px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "下午",
+    "tag": "SPAN.",
+    "x": 100,
+    "y": 347,
+    "w": 194,
+    "h": 137,
+    "fs": 96,
+    "lh": 103.68,
+    "ff": "Noto Serif SC",
+    "ls": "0.96px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "把今天的注意力量成一个 0–100 的数。四分钟，一次。",
+    "tag": "P.",
+    "x": 100,
+    "y": 497,
+    "w": 520,
+    "h": 32,
+    "fs": 17,
+    "lh": 31.62,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "57",
+    "tag": "SPAN.n",
+    "x": 100,
+    "y": 760,
+    "w": 39,
+    "h": 44,
+    "fs": 44,
+    "lh": 44,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.64px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "发闷",
+    "tag": "SPAN.w",
+    "x": 165,
+    "y": 742,
+    "w": 50,
+    "h": 62,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "-0.765px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "14:10 量到，比上次高 1",
+    "tag": "SPAN.w1",
+    "x": 271,
+    "y": 718,
+    "w": 181,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不到门槛 4.4，算没变",
+    "tag": "SPAN.w2",
+    "x": 271,
+    "y": 758,
+    "w": 181,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "先测一次 · 六分钟",
+    "tag": "A.btn btn-lit",
+    "x": 1133,
+    "y": 700,
+    "w": 207,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不用注册 · 随时退出 · 数据只存这台设备",
+    "tag": "SPAN.hint",
+    "x": 1050,
+    "y": 766,
+    "w": 290,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "四分钟，就是一次测量",
+    "tag": "H2.",
+    "x": 160,
+    "y": 1030,
+    "w": 444,
+    "h": 51,
+    "fs": 44,
+    "lh": 51.04,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "48 个试次是有效剂量。再往后，正确率掉进噪声，数就不能用。",
+    "tag": "P.aside",
+    "x": 730,
+    "y": 1028,
+    "w": 360,
+    "h": 53,
+    "fs": 15,
+    "lh": 26.7,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "01 / MEASURE",
+    "tag": "DIV.no",
+    "x": 160,
+    "y": 1192,
+    "w": 276,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "量一次 48 个字母",
+    "tag": "H3.",
+    "x": 160,
+    "y": 1237,
+    "w": 276,
+    "h": 70,
+    "fs": 26,
+    "lh": 34.84,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "一次一个字母，和前面第二个一样就按空格。三段，段间可以停。",
+    "tag": "P.",
+    "x": 160,
+    "y": 1322,
+    "w": 276,
+    "h": 62,
+    "fs": 17,
+    "lh": 30.94,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "6 MIN",
+    "tag": "SPAN.",
+    "x": 160,
+    "y": 1408,
+    "w": 48,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "3 BLOCKS",
+    "tag": "SPAN.",
+    "x": 230,
+    "y": 1408,
+    "w": 76,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "02 / READ",
+    "tag": "DIV.no",
+    "x": 505,
+    "y": 1192,
+    "w": 241,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "拿一个数 0 到 100",
+    "tag": "H3.",
+    "x": 505,
+    "y": 1237,
+    "w": 241,
+    "h": 70,
+    "fs": 26,
+    "lh": 34.84,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "余额 0–100，加一个状态词。差值不到 4.4 不叫变化。",
+    "tag": "P.",
+    "x": 505,
+    "y": 1322,
+    "w": 241,
+    "h": 62,
+    "fs": 17,
+    "lh": 30.94,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "INDEX 0–100",
+    "tag": "SPAN.",
+    "x": 505,
+    "y": 1408,
+    "w": 113,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "MDC 4.4",
+    "tag": "SPAN.",
+    "x": 640,
+    "y": 1408,
+    "w": 67,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "03 / PRACTICE",
+    "tag": "DIV.no",
+    "x": 815,
+    "y": 1192,
+    "w": 241,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "照着练 今天只有一条",
+    "tag": "H3.",
+    "x": 815,
+    "y": 1237,
+    "w": 241,
+    "h": 70,
+    "fs": 26,
+    "lh": 34.84,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "按余额给你一条处方：练什么、多久、多难。打到刚好，不是最高。",
+    "tag": "P.",
+    "x": 815,
+    "y": 1322,
+    "w": 241,
+    "h": 93,
+    "fs": 17,
+    "lh": 30.94,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "TARGET ACC 80%",
+    "tag": "SPAN.",
+    "x": 815,
+    "y": 1439,
+    "w": 133,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "NO TIMER",
+    "tag": "SPAN.",
+    "x": 970,
+    "y": 1439,
+    "w": 76,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据 · 11 条说明",
+    "tag": "SPAN.",
+    "x": 346,
+    "y": 1748,
+    "w": 120,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "哪些敢说，哪些不说",
+    "tag": "H2.",
+    "x": 300,
+    "y": 1798,
+    "w": 740,
+    "h": 51,
+    "fs": 44,
+    "lh": 51.04,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "NO",
+    "tag": "SPAN.",
+    "x": 300,
+    "y": 1928,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "说法",
+    "tag": "SPAN.",
+    "x": 382,
+    "y": 1928,
+    "w": 266,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "可信度",
+    "tag": "SPAN.",
+    "x": 674,
+    "y": 1928,
+    "w": 150,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据",
+    "tag": "SPAN.",
+    "x": 850,
+    "y": 1928,
+    "w": 190,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "01",
+    "tag": "SPAN.i",
+    "x": 300,
+    "y": 1994,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练能帮到没练过的相近任务",
+    "tag": "SPAN.q",
+    "x": 382,
+    "y": 1991,
+    "w": 266,
+    "h": 28,
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "有据",
+    "tag": "SPAN.t a",
+    "x": 674,
+    "y": 1993,
+    "w": 150,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "相近任务有小幅提升，d≈0.3，n=86",
+    "tag": "SPAN.s",
+    "x": 850,
+    "y": 1994,
+    "w": 190,
+    "h": 49,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "02",
+    "tag": "SPAN.i",
+    "x": 300,
+    "y": 2091,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "练一次能提升当天的持续专注",
+    "tag": "SPAN.q",
+    "x": 382,
+    "y": 2088,
+    "w": 266,
+    "h": 28,
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "有据",
+    "tag": "SPAN.t a",
+    "x": 674,
+    "y": 2090,
+    "w": 150,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "Flanker 一致性效应已被反复验证",
+    "tag": "SPAN.s",
+    "x": 850,
+    "y": 2091,
+    "w": 190,
+    "h": 49,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "03",
+    "tag": "SPAN.i",
+    "x": 300,
+    "y": 2188,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "两周训练能提高总体智力",
+    "tag": "SPAN.q",
+    "x": 382,
+    "y": 2185,
+    "w": 266,
+    "h": 28,
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不说",
+    "tag": "SPAN.t x",
+    "x": 674,
+    "y": 2187,
+    "w": 150,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "现有研究不支持这个结论",
+    "tag": "SPAN.s",
+    "x": 850,
+    "y": 2188,
+    "w": 190,
+    "h": 24,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "04",
+    "tag": "SPAN.i",
+    "x": 300,
+    "y": 2262,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "睡眠不足会拉低当天的工作记忆",
+    "tag": "SPAN.q",
+    "x": 382,
+    "y": 2259,
+    "w": 266,
+    "h": 28,
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "待证",
+    "tag": "SPAN.t w",
+    "x": 674,
+    "y": 2261,
+    "w": 150,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "已有初步迹象，但观察周期还太短",
+    "tag": "SPAN.s",
+    "x": 850,
+    "y": 2262,
+    "w": 190,
+    "h": 49,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "05",
+    "tag": "SPAN.i",
+    "x": 300,
+    "y": 2359,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "这款产品能延缓认知衰退",
+    "tag": "SPAN.q",
+    "x": 382,
+    "y": 2356,
+    "w": 266,
+    "h": 28,
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不做",
+    "tag": "SPAN.t x",
+    "x": 674,
+    "y": 2358,
+    "w": 150,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "属于医疗判断，请咨询专业医生",
+    "tag": "SPAN.s",
+    "x": 850,
+    "y": 2359,
+    "w": 190,
+    "h": 49,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "4 / 11",
+    "tag": "B.",
+    "x": 300,
+    "y": 2486,
+    "w": 270,
+    "h": 173,
+    "fs": 96,
+    "lh": 86.4,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.88px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "4 条成立。其余标「待证」，或不说。",
+    "tag": "SPAN.",
+    "x": 590,
+    "y": 2542,
+    "w": 276,
+    "h": 54,
+    "fs": 17,
+    "lh": 27.2,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "看全部 11 条 →",
+    "tag": "A.",
+    "x": 925,
+    "y": 2595,
+    "w": 115,
+    "h": 64,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "价格 · 不卖记忆课",
+    "tag": "SPAN.",
+    "x": 186,
+    "y": 2923,
+    "w": 130,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "先测，再决定",
+    "tag": "H2.",
+    "x": 140,
+    "y": 2971,
+    "w": 1140,
+    "h": 51,
+    "fs": 44,
+    "lh": 51.04,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "自己用",
+    "tag": "SPAN.nm",
+    "x": 175,
+    "y": 3125,
+    "w": 302,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "¥0",
+    "tag": "B.",
+    "x": 175,
+    "y": 3168,
+    "w": 90,
+    "h": 86,
+    "fs": 96,
+    "lh": 86.4,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.88px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "永久",
+    "tag": "I.",
+    "x": 277,
+    "y": 3226,
+    "w": 30,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "无限次测量与训练",
+    "tag": "LI.",
+    "x": 175,
+    "y": 3282,
+    "w": 302,
+    "h": 47,
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "五维明细 · 30 天趋势",
+    "tag": "LI.",
+    "x": 175,
+    "y": 3329,
+    "w": 302,
+    "h": 47,
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "结果背后的依据可查",
+    "tag": "LI.",
+    "x": 175,
+    "y": 3376,
+    "w": 302,
+    "h": 47,
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "数据只存本地",
+    "tag": "LI.",
+    "x": 175,
+    "y": 3423,
+    "w": 302,
+    "h": 47,
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "先测一次",
+    "tag": "A.btn btn-lit",
+    "x": 175,
+    "y": 3498,
+    "w": 302,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "认真用",
+    "tag": "SPAN.nm",
+    "x": 575,
+    "y": 3125,
+    "w": 302,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "¥18",
+    "tag": "B.",
+    "x": 575,
+    "y": 3168,
+    "w": 135,
+    "h": 86,
+    "fs": 96,
+    "lh": 86.4,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.88px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "/ 月",
+    "tag": "I.",
+    "x": 722,
+    "y": 3226,
+    "w": 24,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "包含「自己用」全部功能功能",
+    "tag": "LI.",
+    "x": 575,
+    "y": 3282,
+    "w": 302,
+    "h": 47,
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "AI 解读：接入你自己的模型分析分数",
+    "tag": "LI.",
+    "x": 575,
+    "y": 3329,
+    "w": 302,
+    "h": 47,
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "A4 报告导出",
+    "tag": "LI.",
+    "x": 575,
+    "y": 3376,
+    "w": 302,
+    "h": 47,
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "跨设备同步",
+    "tag": "LI.",
+    "x": 575,
+    "y": 3423,
+    "w": 302,
+    "h": 47,
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "了解 AI 解读",
+    "tag": "A.btn btn-ghost",
+    "x": 575,
+    "y": 3498,
+    "w": 302,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不卖记忆课",
+    "tag": "H3.",
+    "x": 940,
+    "y": 3096,
+    "w": 340,
+    "h": 35,
+    "fs": 26,
+    "lh": 34.84,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练内容来自已发表的范式。没有付费解锁，也没有连续天数。",
+    "tag": "P.",
+    "x": 940,
+    "y": 3149,
+    "w": 340,
+    "h": 63,
+    "fs": 17,
+    "lh": 31.62,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "EST. 2026 · WUHAN",
+    "tag": "DIV.r",
+    "x": 940,
+    "y": 3238,
+    "w": 340,
+    "h": 47,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "2.1px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "如实记录当天状态",
+    "tag": "SPAN.",
+    "x": 100,
+    "y": 3814,
+    "w": 122,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "只和自己对比",
+    "tag": "SPAN.",
+    "x": 252,
+    "y": 3814,
+    "w": 92,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不做医疗诊断",
+    "tag": "SPAN.",
+    "x": 374,
+    "y": 3814,
+    "w": 92,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "RESNAP · 每天四分钟",
+    "tag": "DIV.r",
+    "x": 1182,
+    "y": 3814,
+    "w": 158,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 96,
+    "lh": 103.68,
+    "ff": "Noto Serif SC",
+    "ls": "0.96px"
+   },
+   {
+    "fs": 96,
+    "lh": 103.68,
+    "ff": "Noto Serif SC",
+    "ls": "0.96px"
+   },
+   {
+    "fs": 17,
+    "lh": 31.62,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "fs": 44,
+    "lh": 44,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.64px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "-0.765px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 44,
+    "lh": 51.04,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.7,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 34.84,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 17,
+    "lh": 30.94,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 34.84,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 17,
+    "lh": 30.94,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 34.84,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 17,
+    "lh": 30.94,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 44,
+    "lh": 51.04,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 17,
+    "lh": 28.22,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 96,
+    "lh": 86.4,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.88px"
+   },
+   {
+    "fs": 17,
+    "lh": 27.2,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 44,
+    "lh": 51.04,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 96,
+    "lh": 86.4,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.88px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 96,
+    "lh": 86.4,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.88px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 26,
+    "lh": 34.84,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 17,
+    "lh": 31.62,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "2.1px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "今天的余额， 够不够撑完",
+    "fs": 96,
+    "lh": 103.68,
+    "kind": "lh"
+   },
+   {
+    "t": "下午",
+    "fs": 96,
+    "lh": 103.68,
+    "kind": "lh"
+   },
+   {
+    "t": "57",
+    "fs": 44,
+    "lh": 44,
+    "kind": "lh"
+   },
+   {
+    "t": "四分钟，就是一次测量",
+    "fs": 44,
+    "lh": 51.04,
+    "kind": "lh"
+   },
+   {
+    "t": "哪些敢说，哪些不说",
+    "fs": 44,
+    "lh": 51.04,
+    "kind": "lh"
+   },
+   {
+    "t": "4 / 11",
+    "fs": 96,
+    "lh": 86.4,
+    "kind": "lh"
+   },
+   {
+    "t": "先测，再决定",
+    "fs": 44,
+    "lh": 51.04,
+    "kind": "lh"
+   },
+   {
+    "t": "¥0",
+    "fs": 96,
+    "lh": 86.4,
+    "kind": "lh"
+   },
+   {
+    "t": "¥18",
+    "fs": 96,
+    "lh": 86.4,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "02-today": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "10 DEC 2026 · THU",
+    "tag": "SPAN.",
+    "x": 41,
+    "y": 353,
+    "w": 26,
+    "h": 195,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "回神",
+    "tag": "SPAN.zh",
+    "x": 100,
+    "y": 14,
+    "w": 53,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "RESNAP",
+    "tag": "SPAN.en",
+    "x": 164,
+    "y": 30,
+    "w": 75,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天",
+    "tag": "A.on",
+    "x": 616,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练",
+    "tag": "A.",
+    "x": 680,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "趋势",
+    "tag": "A.",
+    "x": 745,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据",
+    "tag": "A.",
+    "x": 809,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "更多",
+    "tag": "A.",
+    "x": 874,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "14:10",
+    "tag": "SPAN.mono c",
+    "x": 1297,
+    "y": 25,
+    "w": 43,
+    "h": 24,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "IBM Plex Mono",
+    "ls": "0.6px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "57",
+    "tag": "DIV.n",
+    "x": 100,
+    "y": 163,
+    "w": 157,
+    "h": 141,
+    "fs": 176,
+    "lh": 140.8,
+    "ff": "IBM Plex Mono",
+    "ls": "-9.68px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "发闷",
+    "tag": "DIV.w",
+    "x": 293,
+    "y": 207,
+    "w": 90,
+    "h": 44,
+    "fs": 44,
+    "lh": 44,
+    "ff": "Noto Serif SC",
+    "ls": "0.88px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "/ 100 · 余额",
+    "tag": "DIV.u",
+    "x": 293,
+    "y": 263,
+    "w": 90,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "先练 ，别硬做切换",
+    "tag": "DIV.say is-in",
+    "x": 100,
+    "y": 346,
+    "w": 690,
+    "h": 42,
+    "fs": 26,
+    "lh": 42.12,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "记位",
+    "tag": "EM.",
+    "x": 153,
+    "y": 348,
+    "w": 53,
+    "h": 37,
+    "fs": 26,
+    "lh": 42.12,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "近七天",
+    "tag": "SPAN.t",
+    "x": 838,
+    "y": 372,
+    "w": 46,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "W42",
+    "tag": "SPAN.k",
+    "x": 1296,
+    "y": 372,
+    "w": 30,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "2.1px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "四",
+    "tag": "DIV.lb",
+    "x": 849,
+    "y": 484,
+    "w": 15,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "五",
+    "tag": "DIV.lb",
+    "x": 924,
+    "y": 484,
+    "w": 15,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "六",
+    "tag": "DIV.lb",
+    "x": 999,
+    "y": 484,
+    "w": 15,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "日",
+    "tag": "DIV.lb",
+    "x": 1074,
+    "y": 484,
+    "w": 15,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "一",
+    "tag": "DIV.lb",
+    "x": 1149,
+    "y": 484,
+    "w": 15,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "二",
+    "tag": "DIV.lb",
+    "x": 1225,
+    "y": 484,
+    "w": 15,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天",
+    "tag": "DIV.lb",
+    "x": 1292,
+    "y": 484,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "工作记忆",
+    "tag": "SPAN.k",
+    "x": 826,
+    "y": 541,
+    "w": 388,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "61",
+    "tag": "SPAN.v",
+    "x": 1226,
+    "y": 539,
+    "w": 44,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "中",
+    "tag": "SPAN.s",
+    "x": 1282,
+    "y": 541,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "注意控制",
+    "tag": "SPAN.k",
+    "x": 826,
+    "y": 588,
+    "w": 388,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "54",
+    "tag": "SPAN.v",
+    "x": 1226,
+    "y": 586,
+    "w": 44,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "偏弱",
+    "tag": "SPAN.s",
+    "x": 1282,
+    "y": 588,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "加工速度",
+    "tag": "SPAN.k",
+    "x": 826,
+    "y": 635,
+    "w": 388,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "58",
+    "tag": "SPAN.v",
+    "x": 1226,
+    "y": 633,
+    "w": 44,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "中",
+    "tag": "SPAN.s",
+    "x": 1282,
+    "y": 635,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "认知灵活性",
+    "tag": "SPAN.k",
+    "x": 826,
+    "y": 682,
+    "w": 388,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "—",
+    "tag": "SPAN.v",
+    "x": 1226,
+    "y": 680,
+    "w": 44,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "未测",
+    "tag": "SPAN.s",
+    "x": 1282,
+    "y": 682,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "情景记忆",
+    "tag": "SPAN.k",
+    "x": 826,
+    "y": 729,
+    "w": 388,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "—",
+    "tag": "SPAN.v",
+    "x": 1226,
+    "y": 727,
+    "w": 44,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "未测",
+    "tag": "SPAN.s",
+    "x": 1282,
+    "y": 729,
+    "w": 56,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "差值 <4.4 画平。连续 3 次同向才算动。",
+    "tag": "P.note",
+    "x": 826,
+    "y": 766,
+    "w": 390,
+    "h": 25,
+    "fs": 15,
+    "lh": 24.9,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "开始",
+    "tag": "SPAN.a",
+    "x": 1335,
+    "y": 775,
+    "w": 35,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "4:00",
+    "tag": "SPAN.b",
+    "x": 1333,
+    "y": 807,
+    "w": 38,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "看清每天的脑力状态",
+    "tag": "SPAN.",
+    "x": 100,
+    "y": 852,
+    "w": 138,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "只和自己比",
+    "tag": "SPAN.",
+    "x": 264,
+    "y": 852,
+    "w": 77,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不做医疗诊断",
+    "tag": "SPAN.",
+    "x": 366,
+    "y": 852,
+    "w": 92,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "MDC 4.4",
+    "tag": "SPAN.r",
+    "x": 484,
+    "y": 852,
+    "w": 71,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "2.1px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "IBM Plex Mono",
+    "ls": "0.6px"
+   },
+   {
+    "fs": 176,
+    "lh": 140.8,
+    "ff": "IBM Plex Mono",
+    "ls": "-9.68px"
+   },
+   {
+    "fs": 44,
+    "lh": 44,
+    "ff": "Noto Serif SC",
+    "ls": "0.88px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 42.12,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 26,
+    "lh": 42.12,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "2.1px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.9,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "2.1px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "57",
+    "fs": 176,
+    "lh": 140.8,
+    "kind": "lh"
+   },
+   {
+    "t": "发闷",
+    "fs": 44,
+    "lh": 44,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "03-trend": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "回神",
+    "tag": "SPAN.zh",
+    "x": 100,
+    "y": 14,
+    "w": 53,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "RESNAP",
+    "tag": "SPAN.en",
+    "x": 164,
+    "y": 30,
+    "w": 75,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天",
+    "tag": "A.",
+    "x": 1051,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练",
+    "tag": "A.",
+    "x": 1116,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "趋势",
+    "tag": "A.on",
+    "x": 1180,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据",
+    "tag": "A.",
+    "x": 1245,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "更多",
+    "tag": "A.",
+    "x": 1309,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "最近三十天 · 12 次测量",
+    "tag": "SPAN.",
+    "x": 146,
+    "y": 118,
+    "w": 166,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "三十天 抬了",
+    "tag": "H2.",
+    "x": 100,
+    "y": 164,
+    "w": 520,
+    "h": 106,
+    "fs": 44,
+    "lh": 52.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "一档",
+    "tag": "EM.",
+    "x": 189,
+    "y": 211,
+    "w": 89,
+    "h": 64,
+    "fs": 44,
+    "lh": 52.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "差值 <4.4 的点压成平的：有数据，没变化。",
+    "tag": "P.",
+    "x": 100,
+    "y": 294,
+    "w": 430,
+    "h": 32,
+    "fs": 17,
+    "lh": 31.62,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "一个点是 1 次测量，不是 1 天。 一天量两次，只取第一次。",
+    "tag": "DIV.rule",
+    "x": 100,
+    "y": 356,
+    "w": 430,
+    "h": 77,
+    "fs": 15,
+    "lh": 27,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "三十天余额变化",
+    "tag": "SPAN.",
+    "x": 1105,
+    "y": 126,
+    "w": 107,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "+6.4",
+    "tag": "B.",
+    "x": 1059,
+    "y": 175,
+    "w": 177,
+    "h": 83,
+    "fs": 96,
+    "lh": 82.56,
+    "ff": "IBM Plex Mono",
+    "ls": "-3.84px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "一档",
+    "tag": "SPAN.",
+    "x": 1252,
+    "y": 168,
+    "w": 88,
+    "h": 89,
+    "fs": 44,
+    "lh": 77.44,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "门槛 4.4，这次越过了",
+    "tag": "DIV.u",
+    "x": 1059,
+    "y": 270,
+    "w": 281,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "· 睡眠第一次过 7 小时",
+    "tag": "DIV.tx",
+    "x": 286,
+    "y": 486,
+    "w": 201,
+    "h": 23,
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "11.08",
+    "tag": "B.",
+    "x": 286,
+    "y": 486,
+    "w": 40,
+    "h": 21,
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "· 第一次看出明显变化",
+    "tag": "DIV.tx",
+    "x": 604,
+    "y": 403,
+    "w": 182,
+    "h": 45,
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "11.29 · 55",
+    "tag": "B.",
+    "x": 604,
+    "y": 403,
+    "w": 81,
+    "h": 21,
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "· 再高 1 分",
+    "tag": "DIV.tx",
+    "x": 892,
+    "y": 366,
+    "w": 210,
+    "h": 23,
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天 · 57",
+    "tag": "B.",
+    "x": 892,
+    "y": 366,
+    "w": 71,
+    "h": 21,
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "同一段时间里",
+    "tag": "DIV.h",
+    "x": 100,
+    "y": 576,
+    "w": 250,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "睡眠",
+    "tag": "SPAN.k",
+    "x": 100,
+    "y": 611,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "6.4   7.2 h",
+    "tag": "SPAN.v",
+    "x": 251,
+    "y": 612,
+    "w": 99,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "→",
+    "tag": "I.",
+    "x": 284,
+    "y": 617,
+    "w": 16,
+    "h": 15,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "咖啡",
+    "tag": "SPAN.k",
+    "x": 100,
+    "y": 658,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "2.5   1.6 杯",
+    "tag": "SPAN.v",
+    "x": 243,
+    "y": 659,
+    "w": 107,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "→",
+    "tag": "I.",
+    "x": 276,
+    "y": 664,
+    "w": 16,
+    "h": 15,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练",
+    "tag": "SPAN.k",
+    "x": 100,
+    "y": 704,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "4   5 次",
+    "tag": "SPAN.v",
+    "x": 276,
+    "y": 705,
+    "w": 74,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "→",
+    "tag": "I.",
+    "x": 292,
+    "y": 710,
+    "w": 16,
+    "h": 15,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "加班",
+    "tag": "SPAN.k",
+    "x": 100,
+    "y": 751,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "12   6 天",
+    "tag": "SPAN.v",
+    "x": 268,
+    "y": 752,
+    "w": 82,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "→",
+    "tag": "I.",
+    "x": 292,
+    "y": 757,
+    "w": 16,
+    "h": 15,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "同向，但不足以单独归因",
+    "tag": "SPAN.",
+    "x": 100,
+    "y": 852,
+    "w": 168,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "MDC 4.4 · 连续三次同向波动才算趋势",
+    "tag": "SPAN.",
+    "x": 1075,
+    "y": 852,
+    "w": 265,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "回今天 →",
+    "tag": "A.go-now",
+    "x": 100,
+    "y": 804,
+    "w": 198,
+    "h": 52,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 44,
+    "lh": 52.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "fs": 44,
+    "lh": 52.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "fs": 17,
+    "lh": 31.62,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 27,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 96,
+    "lh": 82.56,
+    "ff": "IBM Plex Mono",
+    "ls": "-3.84px"
+   },
+   {
+    "fs": 44,
+    "lh": 77.44,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 22.5,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.6px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "三十天 抬了",
+    "fs": 44,
+    "lh": 52.8,
+    "kind": "lh"
+   },
+   {
+    "t": "一档",
+    "fs": 44,
+    "lh": 52.8,
+    "kind": "lh"
+   },
+   {
+    "t": "+6.4",
+    "fs": 96,
+    "lh": 82.56,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "04-evidence": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "回神",
+    "tag": "SPAN.zh",
+    "x": 100,
+    "y": 14,
+    "w": 53,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "RESNAP",
+    "tag": "SPAN.en",
+    "x": 164,
+    "y": 30,
+    "w": 75,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天",
+    "tag": "A.",
+    "x": 1051,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练",
+    "tag": "A.",
+    "x": 1116,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "趋势",
+    "tag": "A.",
+    "x": 1180,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据",
+    "tag": "A.on",
+    "x": 1245,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "更多",
+    "tag": "A.",
+    "x": 1309,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "敢说",
+    "tag": "SPAN.k",
+    "x": 136,
+    "y": 148,
+    "w": 53,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Sans SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "VERIFIED",
+    "tag": "SPAN.n",
+    "x": 588,
+    "y": 164,
+    "w": 76,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "4",
+    "tag": "B.",
+    "x": 136,
+    "y": 235,
+    "w": 43,
+    "h": 79,
+    "fs": 96,
+    "lh": 78.72,
+    "ff": "IBM Plex Mono",
+    "ls": "-4.8px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "条可外引",
+    "tag": "I.",
+    "x": 197,
+    "y": 242,
+    "w": 159,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "11 条里剩 7 条不在本页",
+    "tag": "U.",
+    "x": 197,
+    "y": 277,
+    "w": 159,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "01",
+    "tag": "SPAN.i",
+    "x": 136,
+    "y": 354,
+    "w": 22,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "没练过的相近任务",
+    "tag": "SPAN.q",
+    "x": 172,
+    "y": 354,
+    "w": 447,
+    "h": 26,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练可以迁移到",
+    "tag": "B.",
+    "x": 172,
+    "y": 355,
+    "w": 106,
+    "h": 21,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "有据",
+    "tag": "SPAN.g a",
+    "x": 633,
+    "y": 354,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "02",
+    "tag": "SPAN.i",
+    "x": 136,
+    "y": 404,
+    "w": 22,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "当天的持续专注",
+    "tag": "SPAN.q",
+    "x": 172,
+    "y": 404,
+    "w": 447,
+    "h": 26,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "单次训练能提升",
+    "tag": "B.",
+    "x": 172,
+    "y": 405,
+    "w": 106,
+    "h": 21,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "有据",
+    "tag": "SPAN.g a",
+    "x": 633,
+    "y": 404,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "03",
+    "tag": "SPAN.i",
+    "x": 136,
+    "y": 453,
+    "w": 22,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "当天的工作记忆",
+    "tag": "SPAN.q",
+    "x": 172,
+    "y": 453,
+    "w": 447,
+    "h": 26,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "睡眠不足会拉低",
+    "tag": "B.",
+    "x": 172,
+    "y": 454,
+    "w": 106,
+    "h": 21,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "有据",
+    "tag": "SPAN.g a",
+    "x": 633,
+    "y": 453,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "04",
+    "tag": "SPAN.i",
+    "x": 136,
+    "y": 503,
+    "w": 22,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "近迁移效应量  ，样本 n=86",
+    "tag": "SPAN.q",
+    "x": 172,
+    "y": 503,
+    "w": 447,
+    "h": 26,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "d≈0.3",
+    "tag": "B.",
+    "x": 266,
+    "y": 504,
+    "w": 48,
+    "h": 21,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "有据",
+    "tag": "SPAN.g a",
+    "x": 633,
+    "y": 503,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "回今天",
+    "tag": "A.go-paper",
+    "x": 136,
+    "y": 700,
+    "w": 198,
+    "h": 52,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "P.01",
+    "tag": "SPAN.mono",
+    "x": 625,
+    "y": 714,
+    "w": 39,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.8px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不说的",
+    "tag": "SPAN.k",
+    "x": 786,
+    "y": 148,
+    "w": 79,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Sans SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "NOT CLAIMED",
+    "tag": "SPAN.n",
+    "x": 1200,
+    "y": 164,
+    "w": 105,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "7",
+    "tag": "B.",
+    "x": 786,
+    "y": 270,
+    "w": 20,
+    "h": 36,
+    "fs": 44,
+    "lh": 36.08,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.2px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "条主动放弃",
+    "tag": "I.",
+    "x": 824,
+    "y": 235,
+    "w": 138,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "包括最好卖的那几条",
+    "tag": "U.",
+    "x": 824,
+    "y": 270,
+    "w": 138,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "05",
+    "tag": "SPAN.i",
+    "x": 786,
+    "y": 347,
+    "w": 22,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "两周训练",
+    "tag": "SPAN.q",
+    "x": 822,
+    "y": 347,
+    "w": 437,
+    "h": 26,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "提高总体智力",
+    "tag": "B.",
+    "x": 883,
+    "y": 348,
+    "w": 91,
+    "h": 21,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不说",
+    "tag": "SPAN.g x",
+    "x": 1273,
+    "y": 347,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "06",
+    "tag": "SPAN.i",
+    "x": 786,
+    "y": 396,
+    "w": 22,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练能",
+    "tag": "SPAN.q",
+    "x": 822,
+    "y": 396,
+    "w": 437,
+    "h": 26,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "延缓认知衰退",
+    "tag": "B.",
+    "x": 867,
+    "y": 397,
+    "w": 91,
+    "h": 21,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不做",
+    "tag": "SPAN.g x",
+    "x": 1273,
+    "y": 396,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "07",
+    "tag": "SPAN.i",
+    "x": 786,
+    "y": 446,
+    "w": 22,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "能算出你的",
+    "tag": "SPAN.q",
+    "x": 822,
+    "y": 446,
+    "w": 437,
+    "h": 26,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "认知年龄",
+    "tag": "B.",
+    "x": 898,
+    "y": 447,
+    "w": 61,
+    "h": 21,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不做",
+    "tag": "SPAN.g x",
+    "x": 1273,
+    "y": 446,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "08",
+    "tag": "SPAN.i",
+    "x": 786,
+    "y": 495,
+    "w": 22,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "短期提升",
+    "tag": "SPAN.q",
+    "x": 822,
+    "y": 495,
+    "w": 437,
+    "h": 26,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "有确定的因果证据",
+    "tag": "B.",
+    "x": 883,
+    "y": 496,
+    "w": 121,
+    "h": 21,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "待证",
+    "tag": "SPAN.g w",
+    "x": 1273,
+    "y": 495,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "09",
+    "tag": "SPAN.i",
+    "x": 786,
+    "y": 545,
+    "w": 22,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "能替代",
+    "tag": "SPAN.q",
+    "x": 822,
+    "y": 545,
+    "w": 437,
+    "h": 26,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "睡眠或就医",
+    "tag": "B.",
+    "x": 867,
+    "y": 546,
+    "w": 76,
+    "h": 21,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不做",
+    "tag": "SPAN.g x",
+    "x": 1273,
+    "y": 545,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "先说清楚使用边界",
+    "tag": "SPAN.",
+    "x": 786,
+    "y": 725,
+    "w": 122,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "P.02",
+    "tag": "SPAN.mono",
+    "x": 1265,
+    "y": 726,
+    "w": 39,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.8px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "说明",
+    "tag": "SPAN.",
+    "x": 676,
+    "y": 563,
+    "w": 88,
+    "h": 77,
+    "fs": 44,
+    "lh": 77.44,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不承诺变聪明 · 不排名 · 不做医疗诊断",
+    "tag": "SPAN.",
+    "x": 100,
+    "y": 848,
+    "w": 275,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "版本 v3 · 最后核对 2026.12.04",
+    "tag": "SPAN.",
+    "x": 1124,
+    "y": 848,
+    "w": 216,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Sans SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 96,
+    "lh": 78.72,
+    "ff": "IBM Plex Mono",
+    "ls": "-4.8px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.8px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Sans SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 44,
+    "lh": 36.08,
+    "ff": "IBM Plex Mono",
+    "ls": "-2.2px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.8px"
+   },
+   {
+    "fs": 44,
+    "lh": 77.44,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "4",
+    "fs": 96,
+    "lh": 78.72,
+    "kind": "lh"
+   },
+   {
+    "t": "7",
+    "fs": 44,
+    "lh": 36.08,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "05-ai": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "回神",
+    "tag": "SPAN.zh",
+    "x": 100,
+    "y": 14,
+    "w": 53,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "RESNAP",
+    "tag": "SPAN.en",
+    "x": 164,
+    "y": 30,
+    "w": 75,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天",
+    "tag": "A.",
+    "x": 1051,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练",
+    "tag": "A.",
+    "x": 1116,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "趋势",
+    "tag": "A.",
+    "x": 1180,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据",
+    "tag": "A.",
+    "x": 1245,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "更多",
+    "tag": "A.",
+    "x": 1309,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "AI 解读 · 可选",
+    "tag": "SPAN.",
+    "x": 146,
+    "y": 150,
+    "w": 102,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "帮你读懂结果，",
+    "tag": "H2.",
+    "x": 100,
+    "y": 198,
+    "w": 470,
+    "h": 107,
+    "fs": 44,
+    "lh": 53.68,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不改数",
+    "tag": "EM.",
+    "x": 100,
+    "y": 246,
+    "w": 133,
+    "h": 64,
+    "fs": 44,
+    "lh": 53.68,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "数由测量给。模型只把它翻成一句话，改不了任何一个数。",
+    "tag": "P.",
+    "x": 100,
+    "y": 332,
+    "w": 470,
+    "h": 32,
+    "fs": 17,
+    "lh": 31.96,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "模型",
+    "tag": "SPAN.k",
+    "x": 100,
+    "y": 421,
+    "w": 76,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "你自己的密钥，存在本机",
+    "tag": "SPAN.v",
+    "x": 190,
+    "y": 421,
+    "w": 167,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "权限",
+    "tag": "SPAN.k",
+    "x": 100,
+    "y": 459,
+    "w": 76,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "只读，不能写入记录",
+    "tag": "SPAN.v",
+    "x": 190,
+    "y": 459,
+    "w": 136,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "随时随时随时可撤",
+    "tag": "SPAN.k",
+    "x": 100,
+    "y": 497,
+    "w": 76,
+    "h": 53,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "关掉后和免费版一样",
+    "tag": "SPAN.v",
+    "x": 190,
+    "y": 497,
+    "w": 136,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天的解读",
+    "tag": "SPAN.t",
+    "x": 760,
+    "y": 142,
+    "w": 77,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "已连接",
+    "tag": "SPAN.b",
+    "x": 1249,
+    "y": 145,
+    "w": 59,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "DeepSeek V4 Flash",
+    "tag": "SPAN.",
+    "x": 777,
+    "y": 205,
+    "w": 136,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "切换",
+    "tag": "SPAN.r",
+    "x": 1241,
+    "y": 205,
+    "w": 50,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "⌄",
+    "tag": "SPAN.mono",
+    "x": 1282,
+    "y": 205,
+    "w": 10,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "你今天的余额是  ，比昨天高 1 分。这个差值不到门槛 4.4，所以 ——只是今",
+    "tag": "P.txt",
+    "x": 760,
+    "y": 272,
+    "w": 548,
+    "h": 173,
+    "fs": 26,
+    "lh": 43.16,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "57",
+    "tag": "EM.",
+    "x": 951,
+    "y": 275,
+    "w": 29,
+    "h": 37,
+    "fs": 26,
+    "lh": 43.16,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "它还不是变化",
+    "tag": "B.",
+    "x": 989,
+    "y": 318,
+    "w": 158,
+    "h": 37,
+    "fs": 26,
+    "lh": 43.16,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据 3 条",
+    "tag": "SPAN.tag",
+    "x": 760,
+    "y": 465,
+    "w": 82,
+    "h": 34,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "数来自测量 · 话来自模型 · 分开存",
+    "tag": "SPAN.",
+    "x": 852,
+    "y": 469,
+    "w": 244,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "可能出错。每句都挂出处，可逐条核对。",
+    "tag": "SPAN.note",
+    "x": 760,
+    "y": 720,
+    "w": 270,
+    "h": 24,
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "换一个模型",
+    "tag": "A.btn btn-ghost",
+    "x": 1161,
+    "y": 706,
+    "w": 147,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "连接状态",
+    "tag": "SPAN.",
+    "x": 1153,
+    "y": 833,
+    "w": 61,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "已连接",
+    "tag": "SPAN.mono",
+    "x": 1228,
+    "y": 833,
+    "w": 112,
+    "h": 27,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "· 本机",
+    "tag": "SPAN.zh",
+    "x": 1290,
+    "y": 835,
+    "w": 50,
+    "h": 21,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不承诺变聪明 · 不排名 · 不做医疗诊断",
+    "tag": "DIV.foot",
+    "x": 100,
+    "y": 834,
+    "w": 275,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 44,
+    "lh": 53.68,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "fs": 44,
+    "lh": 53.68,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "fs": 17,
+    "lh": 31.96,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 26,
+    "lh": 43.16,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 26,
+    "lh": 43.16,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 26,
+    "lh": 43.16,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 24,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "帮你读懂结果，",
+    "fs": 44,
+    "lh": 53.68,
+    "kind": "lh"
+   },
+   {
+    "t": "不改数",
+    "fs": 44,
+    "lh": 53.68,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "07-mobile": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "14:10",
+    "tag": "SPAN.",
+    "x": 22,
+    "y": 28,
+    "w": 45,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.9px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "5G · 82%",
+    "tag": "SPAN.",
+    "x": 289,
+    "y": 28,
+    "w": 79,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.9px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "回神",
+    "tag": "SPAN.zh",
+    "x": 22,
+    "y": 78,
+    "w": 54,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "1.04px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "RESNAP",
+    "tag": "SPAN.en",
+    "x": 84,
+    "y": 94,
+    "w": 70,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.6px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "12.10 周四",
+    "tag": "DIV.d",
+    "x": 295,
+    "y": 88,
+    "w": 73,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天的余额",
+    "tag": "DIV.k",
+    "x": 22,
+    "y": 150,
+    "w": 346,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "57",
+    "tag": "DIV.n",
+    "x": 22,
+    "y": 186,
+    "w": 346,
+    "h": 81,
+    "fs": 96,
+    "lh": 80.64,
+    "ff": "IBM Plex Mono",
+    "ls": "-4.8px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "发闷",
+    "tag": "SPAN.w",
+    "x": 22,
+    "y": 283,
+    "w": 88,
+    "h": 77,
+    "fs": 44,
+    "lh": 77.44,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "0–100 · 比上次高 1",
+    "tag": "SPAN.u",
+    "x": 122,
+    "y": 321,
+    "w": 139,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "切活慢半拍。先做短的。",
+    "tag": "DIV.say",
+    "x": 22,
+    "y": 380,
+    "w": 346,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "近七天",
+    "tag": "SPAN.t",
+    "x": 36,
+    "y": 472,
+    "w": 46,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "W42",
+    "tag": "SPAN.k",
+    "x": 326,
+    "y": 473,
+    "w": 29,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天练这个",
+    "tag": "B.",
+    "x": 36,
+    "y": 628,
+    "w": 130,
+    "h": 30,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "工作记忆 · 四分钟",
+    "tag": "SPAN.",
+    "x": 36,
+    "y": 662,
+    "w": 130,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "开始",
+    "tag": "A.orb",
+    "x": 258,
+    "y": 610,
+    "w": 96,
+    "h": 96,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Serif SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天",
+    "tag": "A.on",
+    "x": 0,
+    "y": 747,
+    "w": 98,
+    "h": 64,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练",
+    "tag": "A.",
+    "x": 98,
+    "y": 747,
+    "w": 98,
+    "h": 64,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "趋势",
+    "tag": "A.",
+    "x": 195,
+    "y": 747,
+    "w": 98,
+    "h": 64,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据",
+    "tag": "A.",
+    "x": 293,
+    "y": 747,
+    "w": 98,
+    "h": 64,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.9px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.9px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "1.04px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3.6px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 96,
+    "lh": 80.64,
+    "ff": "IBM Plex Mono",
+    "ls": "-4.8px"
+   },
+   {
+    "fs": 44,
+    "lh": 77.44,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.17px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Serif SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "57",
+    "fs": 96,
+    "lh": 80.64,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "08-switch": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "回训练台 →",
+    "tag": "A.exit",
+    "x": 1260,
+    "y": 26,
+    "w": 80,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "第 1 段 · 共 2 段 · 这段不计分",
+    "tag": "DIV.k",
+    "x": 100,
+    "y": 112,
+    "w": 520,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "按颜色",
+    "tag": "H1.",
+    "x": 100,
+    "y": 154,
+    "w": 520,
+    "h": 53,
+    "fs": 44,
+    "lh": 52.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "看到 按 F，看到 按 J。 下一张可能换成按形状，按新规则选就行。",
+    "tag": "DIV.rule",
+    "x": 100,
+    "y": 225,
+    "w": 520,
+    "h": 68,
+    "fs": 15,
+    "lh": 25.5,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "红",
+    "tag": "B.",
+    "x": 130,
+    "y": 244,
+    "w": 15,
+    "h": 21,
+    "fs": 15,
+    "lh": 25.5,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "蓝",
+    "tag": "B.",
+    "x": 217,
+    "y": 244,
+    "w": 15,
+    "h": 21,
+    "fs": 15,
+    "lh": 25.5,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "第 1 段 · 记着这一条就够",
+    "tag": "DIV.cap",
+    "x": 597,
+    "y": 633,
+    "w": 338,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "两段之间会停一下",
+    "tag": "DIV.k",
+    "x": 1072,
+    "y": 150,
+    "w": 268,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "2",
+    "tag": "DIV.big",
+    "x": 1072,
+    "y": 190,
+    "w": 268,
+    "h": 49,
+    "fs": 26,
+    "lh": 26,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.78px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "段 · 每段 32 试次",
+    "tag": "SMALL.",
+    "x": 1072,
+    "y": 224,
+    "w": 268,
+    "h": 15,
+    "fs": 15,
+    "lh": 15,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "第一段按颜色，第二段按形状，看你换规则快不快。",
+    "tag": "DIV.n",
+    "x": 1072,
+    "y": 265,
+    "w": 268,
+    "h": 112,
+    "fs": 26,
+    "lh": 37.44,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "F",
+    "tag": "BUTTON.b",
+    "x": 1020,
+    "y": 652,
+    "w": 100,
+    "h": 88,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "1.56px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "红",
+    "tag": "DIV.l",
+    "x": 1053,
+    "y": 750,
+    "w": 33,
+    "h": 32,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "J",
+    "tag": "BUTTON.b",
+    "x": 1240,
+    "y": 652,
+    "w": 100,
+    "h": 88,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "1.56px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "蓝",
+    "tag": "DIV.l",
+    "x": 1273,
+    "y": 750,
+    "w": 33,
+    "h": 32,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "数据只存这台设备",
+    "tag": "SPAN.",
+    "x": 108,
+    "y": 846,
+    "w": 138,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "64 试次 · 无倒计时",
+    "tag": "SPAN.",
+    "x": 1181,
+    "y": 846,
+    "w": 151,
+    "h": 30,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 44,
+    "lh": 52.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "fs": 15,
+    "lh": 25.5,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 25.5,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 25.5,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 26,
+    "ff": "IBM Plex Mono",
+    "ls": "-0.78px"
+   },
+   {
+    "fs": 15,
+    "lh": 15,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 37.44,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "1.56px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "1.56px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "按颜色",
+    "fs": 44,
+    "lh": 52.8,
+    "kind": "lh"
+   },
+   {
+    "t": "2",
+    "fs": 26,
+    "lh": 26,
+    "kind": "lh"
+   },
+   {
+    "t": "段 · 每段 32 试次",
+    "fs": 15,
+    "lh": 15,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "11-train": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "回神",
+    "tag": "SPAN.zh",
+    "x": 100,
+    "y": 14,
+    "w": 53,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "RESNAP",
+    "tag": "SPAN.en",
+    "x": 164,
+    "y": 30,
+    "w": 75,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天",
+    "tag": "A.",
+    "x": 1051,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练",
+    "tag": "A.on",
+    "x": 1116,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "趋势",
+    "tag": "A.",
+    "x": 1180,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据",
+    "tag": "A.",
+    "x": 1245,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "更多",
+    "tag": "A.",
+    "x": 1309,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练台 · 今天排一条",
+    "tag": "SPAN.",
+    "x": 146,
+    "y": 104,
+    "w": 145,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "按今天的处方来",
+    "tag": "H1.",
+    "x": 100,
+    "y": 150,
+    "w": 311,
+    "h": 50,
+    "fs": 44,
+    "lh": 50.16,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "余额偏低，别加难度，做完这一条就可以停。",
+    "tag": "P.",
+    "x": 100,
+    "y": 217,
+    "w": 311,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "1",
+    "tag": "B.",
+    "x": 1264,
+    "y": 173,
+    "w": 77,
+    "h": 40,
+    "fs": 44,
+    "lh": 39.6,
+    "ff": "IBM Plex Mono",
+    "ls": "-1.32px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天的训练",
+    "tag": "SPAN.",
+    "x": 1264,
+    "y": 218,
+    "w": 77,
+    "h": 21,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "01 / WORKING MEMORY",
+    "tag": "DIV.no",
+    "x": 129,
+    "y": 419,
+    "w": 338,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "记住上一个 跟现在比",
+    "tag": "H3.",
+    "x": 129,
+    "y": 461,
+    "w": 338,
+    "h": 68,
+    "fs": 26,
+    "lh": 33.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "每次出一个字母，和前面第二个一样就按空格",
+    "tag": "P.",
+    "x": 129,
+    "y": 541,
+    "w": 338,
+    "h": 26,
+    "fs": 15,
+    "lh": 25.8,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "时长",
+    "tag": "SPAN.k",
+    "x": 129,
+    "y": 600,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "4 分钟",
+    "tag": "SPAN.v",
+    "x": 424,
+    "y": 600,
+    "w": 43,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "题数",
+    "tag": "SPAN.k",
+    "x": 129,
+    "y": 647,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "48",
+    "tag": "SPAN.v num",
+    "x": 450,
+    "y": 648,
+    "w": 17,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "难度",
+    "tag": "SPAN.k",
+    "x": 129,
+    "y": 696,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "随表现调整",
+    "tag": "SPAN.v",
+    "x": 391,
+    "y": 696,
+    "w": 77,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "开始 · 四分钟",
+    "tag": "A.btn",
+    "x": 129,
+    "y": 757,
+    "w": 338,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "过程中不显示分数和倒计时",
+    "tag": "DIV.note",
+    "x": 129,
+    "y": 821,
+    "w": 338,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "02 / INHIBITION",
+    "tag": "DIV.no",
+    "x": 551,
+    "y": 411,
+    "w": 338,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "只看方向， 别管颜色。",
+    "tag": "H3.",
+    "x": 551,
+    "y": 453,
+    "w": 338,
+    "h": 68,
+    "fs": 26,
+    "lh": 33.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "五个箭头中间那个朝哪边，就按哪边。",
+    "tag": "P.",
+    "x": 551,
+    "y": 533,
+    "w": 338,
+    "h": 26,
+    "fs": 15,
+    "lh": 25.8,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "时长",
+    "tag": "SPAN.k",
+    "x": 551,
+    "y": 592,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "90 秒",
+    "tag": "SPAN.v",
+    "x": 853,
+    "y": 592,
+    "w": 36,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "题数",
+    "tag": "SPAN.k",
+    "x": 551,
+    "y": 639,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "24",
+    "tag": "SPAN.v num",
+    "x": 872,
+    "y": 640,
+    "w": 17,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "难度",
+    "tag": "SPAN.k",
+    "x": 551,
+    "y": 688,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "固定",
+    "tag": "SPAN.v",
+    "x": 858,
+    "y": 688,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "开始 · 90 秒",
+    "tag": "A.btn btn-ghost",
+    "x": 551,
+    "y": 787,
+    "w": 338,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "03 / SPEED",
+    "tag": "DIV.no",
+    "x": 973,
+    "y": 423,
+    "w": 338,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "同样题数 节奏更紧",
+    "tag": "H3.",
+    "x": 973,
+    "y": 465,
+    "w": 338,
+    "h": 68,
+    "fs": 26,
+    "lh": 33.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "规则随时会换，注意这轮看颜色还是形状。",
+    "tag": "P.",
+    "x": 973,
+    "y": 545,
+    "w": 338,
+    "h": 26,
+    "fs": 15,
+    "lh": 25.8,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "时长",
+    "tag": "SPAN.k",
+    "x": 973,
+    "y": 604,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "4 分钟",
+    "tag": "SPAN.v",
+    "x": 1268,
+    "y": 604,
+    "w": 43,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "试次",
+    "tag": "SPAN.k",
+    "x": 973,
+    "y": 651,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "64",
+    "tag": "SPAN.v num",
+    "x": 1294,
+    "y": 652,
+    "w": 17,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "难度",
+    "tag": "SPAN.k",
+    "x": 973,
+    "y": 700,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "两段",
+    "tag": "SPAN.v",
+    "x": 1280,
+    "y": 700,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "开始 · 四分钟",
+    "tag": "A.btn btn-ghost",
+    "x": 973,
+    "y": 799,
+    "w": 338,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "余额只按测量结果算",
+    "tag": "SPAN.",
+    "x": 100,
+    "y": 852,
+    "w": 138,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "一次一条，做完可以停",
+    "tag": "SPAN.",
+    "x": 1187,
+    "y": 852,
+    "w": 153,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 44,
+    "lh": 50.16,
+    "ff": "Noto Serif SC",
+    "ls": "0.44px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 44,
+    "lh": 39.6,
+    "ff": "IBM Plex Mono",
+    "ls": "-1.32px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3px"
+   },
+   {
+    "fs": 26,
+    "lh": 33.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 25.8,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3px"
+   },
+   {
+    "fs": 26,
+    "lh": 33.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 25.8,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "3px"
+   },
+   {
+    "fs": 26,
+    "lh": 33.8,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 25.8,
+    "ff": "Noto Sans SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "按今天的处方来",
+    "fs": 44,
+    "lh": 50.16,
+    "kind": "lh"
+   },
+   {
+    "t": "1",
+    "fs": 44,
+    "lh": 39.6,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "12-flanker": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "← 回训练台",
+    "tag": "A.exit",
+    "x": 100,
+    "y": 26,
+    "w": 80,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "只看中间那个，朝哪边就按哪边",
+    "tag": "DIV.t",
+    "x": 0,
+    "y": 96,
+    "w": 1440,
+    "h": 37,
+    "fs": 26,
+    "lh": 37.44,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "两侧是干扰 · 24 试次",
+    "tag": "DIV.s",
+    "x": 0,
+    "y": 143,
+    "w": 1440,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "→",
+    "tag": "SPAN.",
+    "x": 428,
+    "y": 402,
+    "w": 96,
+    "h": 96,
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "→",
+    "tag": "SPAN.",
+    "x": 550,
+    "y": 402,
+    "w": 96,
+    "h": 96,
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "←",
+    "tag": "SPAN.mid",
+    "x": 672,
+    "y": 402,
+    "w": 96,
+    "h": 96,
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "→",
+    "tag": "SPAN.",
+    "x": 794,
+    "y": 402,
+    "w": 96,
+    "h": 96,
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "→",
+    "tag": "SPAN.",
+    "x": 916,
+    "y": 402,
+    "w": 96,
+    "h": 96,
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "F",
+    "tag": "BUTTON.b",
+    "x": 100,
+    "y": 664,
+    "w": 104,
+    "h": 88,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "向左",
+    "tag": "DIV.l",
+    "x": 100,
+    "y": 762,
+    "w": 104,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "J",
+    "tag": "BUTTON.b",
+    "x": 1236,
+    "y": 664,
+    "w": 104,
+    "h": 88,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "向右",
+    "tag": "DIV.l",
+    "x": 1236,
+    "y": 762,
+    "w": 104,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "数据只存这台设备",
+    "tag": "SPAN.",
+    "x": 100,
+    "y": 852,
+    "w": 122,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "90 秒 · 过程中不显示分数",
+    "tag": "SPAN.",
+    "x": 1159,
+    "y": 852,
+    "w": 181,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 37.44,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 96,
+    "lh": 96,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "→",
+    "fs": 96,
+    "lh": 96,
+    "kind": "lh"
+   },
+   {
+    "t": "→",
+    "fs": 96,
+    "lh": 96,
+    "kind": "lh"
+   },
+   {
+    "t": "←",
+    "fs": 96,
+    "lh": 96,
+    "kind": "lh"
+   },
+   {
+    "t": "→",
+    "fs": 96,
+    "lh": 96,
+    "kind": "lh"
+   },
+   {
+    "t": "→",
+    "fs": 96,
+    "lh": 96,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "13-nback": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "← 回训练台",
+    "tag": "A.exit",
+    "x": 100,
+    "y": 26,
+    "w": 80,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "一",
+    "tag": "B.",
+    "x": 79,
+    "y": 367,
+    "w": 46,
+    "h": 26,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "二",
+    "tag": "B.",
+    "x": 79,
+    "y": 437,
+    "w": 46,
+    "h": 26,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "三",
+    "tag": "B.",
+    "x": 79,
+    "y": 507,
+    "w": 46,
+    "h": 26,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "和两步前一样就按",
+    "tag": "DIV.t",
+    "x": 0,
+    "y": 104,
+    "w": 1440,
+    "h": 36,
+    "fs": 26,
+    "lh": 36.4,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "第 1 段 · 12 / 48 · 暂不出分",
+    "tag": "DIV.s",
+    "x": 0,
+    "y": 150,
+    "w": 1440,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "K",
+    "tag": "DIV.stim",
+    "x": 678,
+    "y": 347,
+    "w": 84,
+    "h": 158,
+    "fs": 176,
+    "lh": 158.4,
+    "ff": "IBM Plex Mono",
+    "ls": "-3.52px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "空格",
+    "tag": "BUTTON.b",
+    "x": 596,
+    "y": 728,
+    "w": 248,
+    "h": 76,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "4.16px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "一样",
+    "tag": "SPAN.zh",
+    "x": 742,
+    "y": 753,
+    "w": 31,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "数据只存这台设备",
+    "tag": "SPAN.",
+    "x": 100,
+    "y": 854,
+    "w": 122,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "第 1 段 / 共 3 段",
+    "tag": "SPAN.",
+    "x": 1233,
+    "y": 854,
+    "w": 107,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "normal"
+   },
+   {
+    "fs": 26,
+    "lh": 36.4,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 176,
+    "lh": 158.4,
+    "ff": "IBM Plex Mono",
+    "ls": "-3.52px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "IBM Plex Mono",
+    "ls": "4.16px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "K",
+    "fs": 176,
+    "lh": 158.4,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ },
+ "14-settle": {
+  "nodes": [
+   {
+    "el": "ref: <Node>",
+    "t": "回神",
+    "tag": "SPAN.zh",
+    "x": 100,
+    "y": 14,
+    "w": 53,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "RESNAP",
+    "tag": "SPAN.en",
+    "x": 164,
+    "y": 30,
+    "w": 75,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "今天",
+    "tag": "A.",
+    "x": 1051,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "训练",
+    "tag": "A.",
+    "x": 1116,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "趋势",
+    "tag": "A.",
+    "x": 1180,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "依据",
+    "tag": "A.",
+    "x": 1245,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "更多",
+    "tag": "A.",
+    "x": 1309,
+    "y": 15,
+    "w": 31,
+    "h": 44,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "测量完成 · 12 月 10 日 14:16",
+    "tag": "SPAN.k",
+    "x": 148,
+    "y": 118,
+    "w": 203,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "NO.012",
+    "tag": "SPAN.n",
+    "x": 627,
+    "y": 119,
+    "w": 57,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "57",
+    "tag": "SPAN.n",
+    "x": 148,
+    "y": 210,
+    "w": 86,
+    "h": 77,
+    "fs": 96,
+    "lh": 76.8,
+    "ff": "IBM Plex Mono",
+    "ls": "-4.8px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "发闷",
+    "tag": "SPAN.w",
+    "x": 260,
+    "y": 194,
+    "w": 151,
+    "h": 46,
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "余额 0–100 · 上次 56",
+    "tag": "SPAN.u",
+    "x": 260,
+    "y": 248,
+    "w": 151,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "比上次高   分 门槛 4.4，这次",
+    "tag": "P.sentence",
+    "x": 148,
+    "y": 315,
+    "w": 536,
+    "h": 79,
+    "fs": 26,
+    "lh": 39.52,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "1",
+    "tag": "EM.",
+    "x": 260,
+    "y": 316,
+    "w": 12,
+    "h": 37,
+    "fs": 26,
+    "lh": 39.52,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不算变化",
+    "tag": "B.",
+    "x": 325,
+    "y": 355,
+    "w": 105,
+    "h": 37,
+    "fs": 26,
+    "lh": 39.52,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "01",
+    "tag": "SPAN.i",
+    "x": 148,
+    "y": 440,
+    "w": 20,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "余额 0–100 只由测量给出，训练不加分",
+    "tag": "SPAN.t",
+    "x": 184,
+    "y": 440,
+    "w": 500,
+    "h": 24,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "02",
+    "tag": "SPAN.i",
+    "x": 148,
+    "y": 489,
+    "w": 20,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "连着三次往同一个方向变，才算趋势。",
+    "tag": "SPAN.t",
+    "x": 184,
+    "y": 489,
+    "w": 500,
+    "h": 24,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "03",
+    "tag": "SPAN.i",
+    "x": 148,
+    "y": 538,
+    "w": 20,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "认知灵活性和情景记忆还没测，暂时显示「—」。",
+    "tag": "SPAN.t",
+    "x": 184,
+    "y": 538,
+    "w": 500,
+    "h": 24,
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "这次和上次比",
+    "tag": "SPAN.k",
+    "x": 820,
+    "y": 150,
+    "w": 92,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "同一根轴，同一次任务",
+    "tag": "SPAN.v",
+    "x": 1187,
+    "y": 150,
+    "w": 153,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "上次 · 11 月 29 日",
+    "tag": "SPAN.",
+    "x": 820,
+    "y": 225,
+    "w": 129,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "56",
+    "tag": "B.",
+    "x": 1322,
+    "y": 225,
+    "w": 18,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "这一次 · 今天 14:16",
+    "tag": "SPAN.",
+    "x": 820,
+    "y": 298,
+    "w": 142,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "57",
+    "tag": "B.",
+    "x": 1322,
+    "y": 298,
+    "w": 18,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "只差 1 分。门槛那格是 4.4，两条几乎一样高。",
+    "tag": "P.note",
+    "x": 820,
+    "y": 370,
+    "w": 470,
+    "h": 27,
+    "fs": 15,
+    "lh": 26.7,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "看趋势",
+    "tag": "A.btn btn-ghost",
+    "x": 926,
+    "y": 730,
+    "w": 198,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "回今天",
+    "tag": "A.btn btn-lit",
+    "x": 1142,
+    "y": 730,
+    "w": 198,
+    "h": 52,
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "不承诺变聪明 · 不排名 · 不做医疗诊断",
+    "tag": "SPAN.",
+    "x": 100,
+    "y": 840,
+    "w": 275,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "el": "ref: <Node>",
+    "t": "波动参考 MDC 4.4 · 记录 No.012",
+    "tag": "SPAN.",
+    "x": 1109,
+    "y": 840,
+    "w": 231,
+    "h": 26,
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "texts": [
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.52px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "4.5px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "1.5px"
+   },
+   {
+    "fs": 96,
+    "lh": 76.8,
+    "ff": "IBM Plex Mono",
+    "ls": "-4.8px"
+   },
+   {
+    "fs": 26,
+    "lh": 45.76,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 26,
+    "lh": 39.52,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 26,
+    "lh": 39.52,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 26,
+    "lh": 39.52,
+    "ff": "Noto Serif SC",
+    "ls": "0.26px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "IBM Plex Mono",
+    "ls": "normal"
+   },
+   {
+    "fs": 15,
+    "lh": 24.3,
+    "ff": "Noto Sans SC",
+    "ls": "0.15px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.7,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 17,
+    "lh": 29.92,
+    "ff": "Noto Sans SC",
+    "ls": "0.34px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   },
+   {
+    "fs": 15,
+    "lh": 26.4,
+    "ff": "Noto Sans SC",
+    "ls": "0.3px"
+   }
+  ],
+  "clips": [],
+  "warps": [],
+  "tiny": [
+   {
+    "t": "57",
+    "fs": 96,
+    "lh": 76.8,
+    "kind": "lh"
+   }
+  ],
+  "rext": []
+ }
+}

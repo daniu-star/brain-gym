@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>10 规范板</title>
+<style>
+:root{--paper:#F6F2E9;--card:#FFFCF6;--ink:#171512;--ink2:#5A554B;--ink3:#726D60;
+  --line:#DFD8C8;--bar:#E6DFD0;--terra:#B0491D;--glow:#FF8F5A;--lime:#D6F25F;
+  --fog:#2E7A6F;--moss:#3F6550;--night:#121114;--nink:#EFE9DC;--nink2:#B5AEA0;--nink3:#8C8577}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;padding:56px 64px 64px;position:relative}
+.mesh{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(760px 560px at 4% -6%, rgba(255,143,90,.16), rgba(255,143,90,0) 64%),
+             radial-gradient(620px 520px at 100% 4%, rgba(46,122,111,.12), rgba(46,122,111,0) 62%)}
+.hd{position:relative;display:flex;align-items:flex-end;justify-content:space-between;
+  border-bottom:1px solid rgba(223,216,200,.9);padding-bottom:22px}
+.hd h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:46px;letter-spacing:-1.5px;line-height:1}
+.hd .meta{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:2px;color:var(--ink3);line-height:1.9;text-align:right}
+.sec{position:relative;margin-top:40px}
+.h4{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:4px;color:var(--ink3);margin-bottom:18px;
+  display:flex;align-items:center;gap:12px}
+.h4:after{content:"";flex:1;height:1px;background:rgba(223,216,200,.9)}
+
+/* 色板 */
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sw .c{border-radius:14px;overflow:hidden;border:1px solid rgba(23,21,18,.06)}
+.sw .chip{height:76px}
+.sw .info{padding:10px 12px;background:rgba(255,255,255,.6)}
+.sw .info b{display:block;font-size:12px;font-weight:500;letter-spacing:.3px}
+.sw .info span{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink3);letter-spacing:.5px}
+
+/* 字阶 */
+.type{display:flex;flex-direction:column;gap:14px}
+.trow{display:flex;align-items:baseline;gap:22px;border-bottom:1px dashed rgba(223,216,200,.9);padding-bottom:12px}
+.trow .k{width:112px;font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink3);letter-spacing:1px}
+.trow .v{flex:1;line-height:1.05}
+.s176{font-family:"Noto Serif SC",serif;font-weight:900;font-size:72px;letter-spacing:-3px}
+.s132{font-family:"Noto Serif SC",serif;font-weight:900;font-size:56px;letter-spacing:-2px}
+.s72{font-family:"Noto Serif SC",serif;font-weight:900;font-size:40px;letter-spacing:-1px}
+.s40{font-family:"Noto Serif SC",serif;font-weight:700;font-size:26px;letter-spacing:-.5px}
+.s28{font-size:20px;font-weight:500;letter-spacing:.3px}
+.s22{font-size:16px;color:var(--ink2);letter-spacing:.3px}
+.s18{font-size:14px;color:var(--ink2)}
+.s15{font-size:12px;color:var(--ink3);letter-spacing:.5px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:1.5px;color:var(--ink3)}
+
+/* 按钮 */
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bcol{display:flex;flex-direction:column;gap:10px}
+.bcol .cap{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:2px;color:var(--ink3)}
+.btn{height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:1px}
+.b1{background:var(--terra);color:#FFFCF6;box-shadow:0 12px 28px rgba(176,73,29,.26)}
+.b1h{background:#9A3F19;color:#FFFCF6}
+.b1p{background:#8A3612;color:#FFFCF6;box-shadow:none}
+.b1d{background:#E6DFD0;color:#A39C8E}
+.b2{border:1px solid rgba(23,21,18,.22);color:var(--ink)}
+.b2h{border:1px solid rgba(23,21,18,.5);color:var(--ink)}
+.b2p{background:rgba(23,21,18,.06);border:1px solid rgba(23,21,18,.5);color:var(--ink)}
+.b3{color:var(--terra)}
+.b3d{color:#A39C8E}
+
+/* 输入 */
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:11px;color:var(--ink3);letter-spacing:1px}
+.inp{height:46px;border-radius:12px;border:1px solid rgba(23,21,18,.16);background:rgba(255,255,255,.7);
+  display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--ink2)}
+.inp.focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(23,21,18,.08)}
+.inp.err{border-color:#A33A24;box-shadow:0 0 0 3px rgba(163,58,36,.10);color:#A33A24}
+.inp.off{background:#EFE9DC;color:#A39C8E}
+
+/* 徽章 */
+.badges{display:flex;gap:12px;flex-wrap:wrap}
+.bdg{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:1.5px;padding:6px 11px;border-radius:999px}
+.bdg.g{background:rgba(63,101,80,.14);color:#2F4E3D}
+.bdg.o{background:rgba(176,73,29,.12);color:#8A3612}
+.bdg.n{background:rgba(23,21,18,.86);color:#EFE9DC}
+.bdg.l{background:rgba(214,242,95,.55);color:#2C3606}
+
+/* 图标 */
+.icons{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.icons svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* 玻璃 */
+.glasses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gbox{height:150px;border-radius:16px;padding:16px;position:relative;overflow:hidden;
+  background:radial-gradient(300px 200px at 20% 10%, rgba(255,143,90,.5), rgba(255,143,90,0) 70%),
+             radial-gradient(260px 200px at 90% 90%, rgba(46,122,111,.45), rgba(46,122,111,0) 70%), var(--paper)}
+.glass{position:absolute;left:16px;right:16px;bottom:16px;height:74px;border-radius:12px;padding:12px 14px;
+  background:rgba(255,252,246,.62);backdrop-filter:blur(12px) saturate(1.1);
+  border:1px solid rgba(255,255,255,.8);box-shadow:0 16px 36px rgba(23,21,18,.12)}
+.glass b{display:block;font-size:13px;font-weight:500}
+.glass span{font-size:11px;color:var(--ink2)}
+.gbox.dark{background:radial-gradient(300px 200px at 20% 10%, rgba(255,143,90,.34), rgba(255,143,90,0) 70%),
+  radial-gradient(260px 200px at 90% 90%, rgba(46,122,111,.3), rgba(46,122,111,0) 70%), var(--night)}
+.gbox.dark .glass{background:rgba(49,57,58,.72);border-color:rgba(255,255,255,.12)}
+.gbox.dark .glass b{color:var(--nink)}
+.gbox.dark .glass span{color:var(--nink2)}
+
+/* 阴影 / 圆角 */
+.tokens{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tk{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tk .box{width:100%;height:64px;border-radius:12px;background:var(--card)}
+.e1{box-shadow:0 2px 6px rgba(23,21,18,.06)}
+.e2{box-shadow:0 8px 20px rgba(23,21,18,.08)}
+.e3{box-shadow:0 24px 48px rgba(23,21,18,.10)}
+.e4{box-shadow:0 40px 80px rgba(23,21,18,.14)}
+.tk .lbl{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:1px;color:var(--ink3)}
+.r4{border-radius:4px}.r8{border-radius:8px}.r18{border-radius:18px}.r999{border-radius:999px}
+
+/* 图表 */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chartbox{background:rgba(255,252,246,.8);border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:18px 20px;
+  box-shadow:0 18px 36px rgba(23,21,18,.07)}
+.chartbox .cap{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:2px;color:var(--ink3);margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+
+<div class="hd">
+  <div>
+    <h1>纸上光 · 规范板</h1>
+    <div style="font-size:13px;color:var(--ink3);margin-top:12px;letter-spacing:.5px">回神 Resnap — 视觉语言 v3：纸 / 光 / 雾 / 亚克力</div>
+  </div>
+  <div class="meta">v3 · 2026-12-04<br>138 primitive · 85 semantic · 55 component<br>基线色已锁 · 训练刺激 #1F1D18 不可变</div>
+</div>
+
+<div class="sec">
+  <div class="h4">01 — 色彩 · 全部实测对比度</div>
+  <div class="sw">
+    <div class="c"><div class="chip" style="background:#F6F2E9"></div><div class="info"><b>纸 Paper</b><span>#F6F2E9 · 底</span></div></div>
+    <div class="c"><div class="chip" style="background:#FFFCF6"></div><div class="info"><b>抬升面</b><span>#FFFCF6 · 17.8:1</span></div></div>
+    <div class="c"><div class="chip" style="background:#171512"></div><div class="info"><b>墨 Ink</b><span>#171512 · 16.3:1</span></div></div>
+    <div class="c"><div class="chip" style="background:#B0491D"></div><div class="info"><b>朱砂 主色</b><span>#B0491D · 4.92:1</span></div></div>
+    <div class="c"><div class="chip" style="background:#FF8F5A"></div><div class="info"><b>霞橙 光</b><span>#FF8F5A · 只作光</span></div></div>
+    <div class="c"><div class="chip" style="background:#D6F25F"></div><div class="info"><b>青柠 记号</b><span>#D6F25F · 每屏≤1</span></div></div>
+    <div class="c"><div class="chip" style="background:#2E7A6F"></div><div class="info"><b>雾青</b><span>#2E7A6F · 4.55:1</span></div></div>
+    <div class="c"><div class="chip" style="background:#3F6550"></div><div class="info"><b>苔绿 恢复</b><span>#3F6550 · 5.89:1</span></div></div>
+    <div class="c"><div class="chip" style="background:#121114"></div><div class="info"><b>夜</b><span>#121114 · 场地 B</span></div></div>
+    <div class="c"><div class="chip" style="background:#EFE9DC"></div><div class="info"><b>夜 正文</b><span>#EFE9DC · 15.6:1</span></div></div>
+    <div class="c"><div class="chip" style="background:#B5AEA0"></div><div class="info"><b>夜 次文</b><span>#B5AEA0 · 8.5:1</span></div></div>
+    <div class="c"><div class="chip" style="background:#8C8577"></div><div class="info"><b>夜 说明</b><span>#8C8577 · 5.1:1</span></div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="h4">02 — 字阶 · 中文标题用衬线做情绪，正文永不加载中文字形</div>
+  <div class="type">
+    <div class="trow"><div class="k">DISPLAY / 176</div><div class="v s176">雾会散</div></div>
+    <div class="trow"><div class="k">DISPLAY / 132</div><div class="v s132">偏涩</div></div>
+    <div class="trow"><div class="k">TITLE / 72</div><div class="v s72">清了一次</div></div>
+    <div class="trow"><div class="k">HEAD / 40</div><div class="v s40">状态与趋势</div></div>
+    <div class="trow"><div class="k">SUB / 28</div><div class="v s28">比上次高 0.3，还在误差里。</div></div>
+    <div class="trow"><div class="k">BODY / 22</div><div class="v s22">每天四分钟，把脑子还给自己。</div></div>
+    <div class="trow"><div class="k">UI / 18</div><div class="v s18">开始今日训练 · 4 分钟 · 3 个模块</div></div>
+    <div class="trow"><div class="k">CAPTION / 15</div><div class="v s15">分数只跟自己比，跨人不可比</div></div>
+    <div class="trow" style="border-bottom:none"><div class="k">MONO / 12</div><div class="v"><span class="mono">80% CI 62 – 74 · MDC 0.9 · N=14</span></div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="h4">03 — 按钮 · 3 变体 × 4 态</div>
+  <div class="btns">
+    <div class="bcol"><div class="cap">PRIMARY / DEFAULT</div><div class="btn b1">开始今日训练</div><div class="btn b2" style="margin-top:0">次级按钮</div><div class="btn b3">看依据</div></div>
+    <div class="bcol"><div class="cap">HOVER</div><div class="btn b1h">开始今日训练</div><div class="btn b2h">次级按钮</div><div class="btn b3">看依据</div></div>
+    <div class="bcol"><div class="cap">PRESSED</div><div class="btn b1p">开始今日训练</div><div class="btn b2p">次级按钮</div><div class="btn b3">看依据</div></div>
+    <div class="bcol"><div class="cap">DISABLED</div><div class="btn b1d">开始今日训练</div><div class="btn b2" style="opacity:.4">次级按钮</div><div class="btn b3d">看依据</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="h4">04 — 输入 · 三态</div>
+  <div class="inputs">
+    <div class="field"><label>默认</label><div class="inp">API Key</div></div>
+    <div class="field"><label>聚焦</label><div class="inp focus">sk-••••••••3f2a</div></div>
+    <div class="field"><label>错误</label><div class="inp err">Key 无效，检查一下</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="h4">05 — 徽章 · 语义只绑事实，不绑鼓励</div>
+  <div class="badges">
+    <span class="bdg g">证据 · 强</span>
+    <span class="bdg o">证据 · 无</span>
+    <span class="bdg n">第 12 天</span>
+    <span class="bdg l">今日</span>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="h4">06 — 图标 · 24 网格 / 1.6 描边 / 圆角端点</div>
+  <div class="icons">
+    <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M4 15l5-5 4 4 6-7"/><path d="M4 20h16"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="7" width="6" height="10" rx="1.5"/><rect x="12" y="4" width="6" height="16" rx="1.5"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M6 4h9l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 21c4 0 7-3 7-7 0-5-7-11-7-11S5 9 5 14c0 4 3 7 7 7z"/><path d="M12 21v-6"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="h4">07 — 玻璃 · 只压在有光或有色的底上</div>
+  <div class="glasses">
+    <div class="gbox"><div class="glass"><b>顶栏</b><span>blur 12px · 内文 ≥16px</span></div></div>
+    <div class="gbox"><div class="glass" style="background:rgba(255,252,246,.78)"><b>浮层 / Sheet</b><span>同屏 ≤3 面，不嵌套</span></div></div>
+    <div class="gbox dark"><div class="glass"><b>暗场玻璃</b><span>背后光池 ≤12%，否则字读不出</span></div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="h4">08 — 阴影 / 圆角</div>
+  <div class="tokens">
+    <div class="tk"><div class="box e1"></div><div class="lbl">elevation-1</div></div>
+    <div class="tk"><div class="box e2"></div><div class="lbl">elevation-2</div></div>
+    <div class="tk"><div class="box e3"></div><div class="lbl">elevation-3</div></div>
+    <div class="tk"><div class="box e4"></div><div class="lbl">elevation-4</div></div>
+    <div class="tk"><div class="box" style="background:#171512"></div><div class="lbl">disabled 面</div></div>
+  </div>
+  <div class="tokens" style="margin-top:16px">
+    <div class="tk"><div class="box r4" style="background:var(--bar)"></div><div class="lbl">R4 图注</div></div>
+    <div class="tk"><div class="box r8" style="background:var(--bar)"></div><div class="lbl">R8 小件</div></div>
+    <div class="tk"><div class="box r18" style="background:var(--bar)"></div><div class="lbl">R18 卡片</div></div>
+    <div class="tk"><div class="box r999" style="background:var(--bar)"></div><div class="lbl">R999 胶囊</div></div>
+    <div class="tk"><div class="box" style="background:var(--lime);border-radius:2px;height:8px;margin-top:28px"></div><div class="lbl">记号笔 4px</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="h4">09 — 图表 · 数字用等宽，区间必须画出来</div>
+  <div class="charts">
+    <div class="chartbox">
+      <div class="cap">SPARKLINE · 7 天 + 80% 区间带</div>
+      <svg width="480" height="110" viewBox="0 0 480 110" fill="none">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#B0491D" stop-opacity=".18"/><stop offset="1" stop-color="#B0491D" stop-opacity="0"/>
+        </linearGradient></defs>
+        <path d="M0 58 L80 50 L160 56 L240 38 L320 44 L400 30 L480 26 L480 84 L0 84 Z" fill="url(#g1)"/>
+        <path d="M0 58 L80 50 L160 56 L240 38 L320 44 L400 30 L480 26" stroke="#B0491D" stroke-width="2" stroke-linecap="round"/>
+        <path d="M0 46H480" stroke="#726D60" stroke-width="1" stroke-dasharray="4 5"/>
+        <circle cx="480" cy="26" r="4" fill="#171512"/>
+      </svg>
+    </div>
+    <div class="chartbox">
+      <div class="cap">DOT PLOT · 点=本次 / 竖线=上次 / 横线=区间</div>
+      <div style="display:flex;flex-direction:column;gap:12px;padding-top:6px">
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:64px;font-size:11px;color:#726D60">工作记忆</span><div style="flex:1;position:relative;height:20px"><div style="position:absolute;left:0;right:0;top:9px;height:2px;background:#E6DFD0"></div><div style="position:absolute;left:44%;width:26%;top:9px;height:2px;background:rgba(23,21,18,.3)"></div><div style="position:absolute;left:64%;top:5px;width:2px;height:10px;background:rgba(23,21,18,.3)"></div><div style="position:absolute;left:70%;top:3px;width:13px;height:13px;border-radius:50%;background:#171512"></div></div></div>
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:64px;font-size:11px;color:#726D60">注意控制</span><div style="flex:1;position:relative;height:20px"><div style="position:absolute;left:0;right:0;top:9px;height:2px;background:#E6DFD0"></div><div style="position:absolute;left:36%;width:22%;top:9px;height:2px;background:rgba(23,21,18,.3)"></div><div style="position:absolute;left:58%;top:5px;width:2px;height:10px;background:rgba(23,21,18,.3)"></div><div style="position:absolute;left:56%;top:3px;width:13px;height:13px;border-radius:50%;background:#171512"></div></div></div>
+        <div style="display:flex;align-items:center;gap:12px"><span style="width:64px;font-size:11px;color:#726D60">认知灵活</span><div style="flex:1;position:relative;height:20px"><div style="position:absolute;left:0;right:0;top:9px;height:2px;background:#E6DFD0"></div><div style="position:absolute;left:32%;width:18%;top:9px;height:2px;background:rgba(23,21,18,.3)"></div><div style="position:absolute;left:50%;top:5px;width:2px;height:10px;background:rgba(23,21,18,.3)"></div><div style="position:absolute;left:44%;top:3px;width:13px;height:13px;border-radius:50%;background:#171512"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:44px;padding-top:20px;border-top:1px solid rgba(223,216,200,.9);
+  display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10px;
+  letter-spacing:1.5px;color:var(--ink3)">
+  <span>训练页例外：零材质 · 零渐变 · 零阴影 · 刺激 #1F1D18 对比 16.3:1</span>
+  <span>RESNAP · 回神</span>
+</div>
+</body>
+</html>

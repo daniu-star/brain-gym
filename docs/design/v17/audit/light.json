@@ -1,0 +1,254 @@
+[
+ {
+  "file": "00-cover.png",
+  "corners": {
+   "TL": 225.3,
+   "TR": 234.8,
+   "BL": 214.8,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 33.5,
+  "corner_range": 43.0,
+  "warm_pct": 60.0,
+  "p5_p50_p95": [
+   196.6,
+   231.3,
+   240.2
+  ],
+  "p95_minus_p5": 43.6,
+  "grey_levels": 2,
+  "grain_hp_std": 12.9,
+  "grain_slope": -1.32
+ },
+ {
+  "file": "01-landing.png",
+  "corners": {
+   "TL": 222.5,
+   "TR": 232.4,
+   "BL": 211.2,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 30.7,
+  "corner_range": 40.6,
+  "warm_pct": 58.4,
+  "p5_p50_p95": [
+   197.6,
+   231.3,
+   240.4
+  ],
+  "p95_minus_p5": 42.9,
+  "grey_levels": 2,
+  "grain_hp_std": 16.14,
+  "grain_slope": -1.08
+ },
+ {
+  "file": "02-today.png",
+  "corners": {
+   "TL": 236.1,
+   "TR": 146.5,
+   "BL": 218.6,
+   "BR": 49.8
+  },
+  "TL_minus_BR": 186.3,
+  "corner_range": 186.3,
+  "warm_pct": 36.4,
+  "p5_p50_p95": [
+   51.8,
+   221.3,
+   244.6
+  ],
+  "p95_minus_p5": 192.8,
+  "grey_levels": 4,
+  "grain_hp_std": 13.52,
+  "grain_slope": -1.12
+ },
+ {
+  "file": "03-trend.png",
+  "corners": {
+   "TL": 225.3,
+   "TR": 234.8,
+   "BL": 214.8,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 33.5,
+  "corner_range": 43.0,
+  "warm_pct": 61.3,
+  "p5_p50_p95": [
+   201.5,
+   230.3,
+   240.2
+  ],
+  "p95_minus_p5": 38.7,
+  "grey_levels": 2,
+  "grain_hp_std": 14.35,
+  "grain_slope": -1.05
+ },
+ {
+  "file": "04-evidence.png",
+  "corners": {
+   "TL": 225.3,
+   "TR": 234.8,
+   "BL": 214.8,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 33.5,
+  "corner_range": 43.0,
+  "warm_pct": 60.2,
+  "p5_p50_p95": [
+   202.1,
+   231.3,
+   240.2
+  ],
+  "p95_minus_p5": 38.1,
+  "grey_levels": 2,
+  "grain_hp_std": 16.01,
+  "grain_slope": -0.72
+ },
+ {
+  "file": "05-ai.png",
+  "corners": {
+   "TL": 225.3,
+   "TR": 234.8,
+   "BL": 214.8,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 33.5,
+  "corner_range": 43.0,
+  "warm_pct": 61.6,
+  "p5_p50_p95": [
+   204.5,
+   231.3,
+   240.2
+  ],
+  "p95_minus_p5": 35.7,
+  "grey_levels": 2,
+  "grain_hp_std": 12.88,
+  "grain_slope": -0.68
+ },
+ {
+  "file": "07-mobile.png",
+  "corners": {
+   "TL": 223.7,
+   "TR": 236.0,
+   "BL": 224.9,
+   "BR": 215.1
+  },
+  "TL_minus_BR": 8.6,
+  "corner_range": 20.9,
+  "warm_pct": 49.4,
+  "p5_p50_p95": [
+   25.1,
+   231.5,
+   241.1
+  ],
+  "p95_minus_p5": 216.0,
+  "grey_levels": 3,
+  "grain_hp_std": 19.54,
+  "grain_slope": -1.2
+ },
+ {
+  "file": "08-switch.png",
+  "corners": {
+   "TL": 225.3,
+   "TR": 234.8,
+   "BL": 214.8,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 33.5,
+  "corner_range": 43.0,
+  "warm_pct": 59.9,
+  "p5_p50_p95": [
+   206.3,
+   232.0,
+   240.2
+  ],
+  "p95_minus_p5": 33.9,
+  "grey_levels": 2,
+  "grain_hp_std": 7.11,
+  "grain_slope": -1.03
+ },
+ {
+  "file": "11-train.png",
+  "corners": {
+   "TL": 225.3,
+   "TR": 234.8,
+   "BL": 214.8,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 33.5,
+  "corner_range": 43.0,
+  "warm_pct": 29.2,
+  "p5_p50_p95": [
+   21.2,
+   234.6,
+   243.0
+  ],
+  "p95_minus_p5": 221.8,
+  "grey_levels": 3,
+  "grain_hp_std": 16.42,
+  "grain_slope": -1.07
+ },
+ {
+  "file": "12-flanker.png",
+  "corners": {
+   "TL": 225.3,
+   "TR": 234.8,
+   "BL": 214.8,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 33.5,
+  "corner_range": 43.0,
+  "warm_pct": 59.4,
+  "p5_p50_p95": [
+   207.9,
+   232.1,
+   240.2
+  ],
+  "p95_minus_p5": 32.3,
+  "grey_levels": 2,
+  "grain_hp_std": 8.76,
+  "grain_slope": -1.06
+ },
+ {
+  "file": "13-nback.png",
+  "corners": {
+   "TL": 225.3,
+   "TR": 234.8,
+   "BL": 214.8,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 33.5,
+  "corner_range": 43.0,
+  "warm_pct": 60.0,
+  "p5_p50_p95": [
+   209.2,
+   231.6,
+   240.2
+  ],
+  "p95_minus_p5": 31.0,
+  "grey_levels": 2,
+  "grain_hp_std": 8.04,
+  "grain_slope": -1.18
+ },
+ {
+  "file": "14-settle.png",
+  "corners": {
+   "TL": 225.3,
+   "TR": 234.8,
+   "BL": 214.8,
+   "BR": 191.8
+  },
+  "TL_minus_BR": 33.5,
+  "corner_range": 43.0,
+  "warm_pct": 59.6,
+  "p5_p50_p95": [
+   195.7,
+   231.2,
+   240.2
+  ],
+  "p95_minus_p5": 44.5,
+  "grey_levels": 2,
+  "grain_hp_std": 14.3,
+  "grain_slope": -1.12
+ }
+]

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>01 落地页</title>
+<style>
+:root{
+  --night:#121114; --ink:#EFE9DC; --ink2:#B5AEA0; --ink3:#8C8577; --line:#3A373E;
+  --glow:#FF8F5A; --lime:#D6F25F; --fog:#7FD4C6; --moss:#8FB086;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;overflow:hidden}
+body{background:var(--night);color:var(--ink);position:relative;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.mesh{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(1100px 780px at 18% -6%, rgba(255,143,90,.34), rgba(255,143,90,0) 66%),
+    radial-gradient(900px 700px at 96% 14%, rgba(46,122,111,.30), rgba(46,122,111,0) 64%),
+    radial-gradient(760px 620px at 46% 46%, rgba(214,242,95,.10), rgba(214,242,95,0) 62%),
+    radial-gradient(900px 760px at 82% 86%, rgba(255,143,90,.14), rgba(255,143,90,0) 66%);
+}
+.page{position:relative;width:1440px}
+section{padding:0 88px}
+
+/* nav */
+.nav{height:88px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:28px;height:28px;border:2px solid var(--ink);border-radius:7px;position:relative}
+.mark:after{content:"";position:absolute;right:-2px;top:-2px;width:11px;height:11px;background:var(--night);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);border-radius:0 0 0 4px}
+.word{font-family:"Noto Serif SC",serif;font-weight:900;font-size:24px;letter-spacing:3px}
+.eng{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:4px;color:var(--ink3);margin-left:4px}
+.navmid{display:flex;gap:38px;font-size:14px;color:var(--ink2);letter-spacing:1px}
+.navR{display:flex;align-items:center;gap:18px}
+.navR .login{font-size:14px;color:var(--ink2);letter-spacing:1px}
+.pill{height:52px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;
+  font-size:15px;letter-spacing:1px;font-weight:500}
+.pill.pri{background:var(--glow);color:var(--night);box-shadow:0 12px 34px rgba(255,143,90,.30)}
+.pill.gho{border:1px solid var(--line);color:var(--ink)}
+.pill.sm{height:44px;padding:0 20px;font-size:13px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 460px;gap:60px;align-items:center;padding-top:64px;padding-bottom:96px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:5px;color:var(--fog)}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:168px;line-height:.94;letter-spacing:-8px;margin:26px 0 0}
+h1 .accent{position:relative;display:inline-block}
+h1 .accent:after{content:"";position:absolute;left:6px;right:-10px;bottom:16px;height:10px;border-radius:5px;background:var(--lime);opacity:.9}
+.lead{font-size:21px;line-height:1.75;color:var(--ink2);margin-top:34px;letter-spacing:.6px;max-width:560px}
+.cta{display:flex;gap:14px;margin-top:40px;align-items:center}
+.facts{display:flex;gap:26px;margin-top:34px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:1.5px;color:var(--ink3)}
+.facts b{color:var(--ink);font-weight:500}
+
+/* hero card */
+.hcard{border-radius:26px;padding:28px 30px;position:relative;overflow:hidden;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 40px 90px rgba(0,0,0,.45);backdrop-filter:blur(14px) saturate(1.1)}
+.hcard .lab{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:4px;color:var(--ink3)}
+.hcard .num{font-family:"Noto Serif SC",serif;font-weight:900;font-size:96px;line-height:1;letter-spacing:-4px;margin:12px 0 6px}
+.hcard .say{font-size:15px;color:var(--ink2);letter-spacing:.5px}
+.hdims{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;gap:13px}
+.hdim{display:flex;align-items:center;gap:14px}
+.hdim span{font-size:12px;color:var(--ink3);width:74px;letter-spacing:1px}
+.hdim .bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);position:relative}
+.hdim .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--glow)}
+.hdim em{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:11px;color:var(--ink2);width:24px;text-align:right}
+.hcard .tag{position:absolute;right:24px;top:26px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:2px;
+  color:var(--night);background:var(--lime);padding:5px 10px;border-radius:999px}
+
+/* section head */
+.shead{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:5px;color:var(--ink3);margin-bottom:26px}
+h2{font-family:"Noto Serif SC",serif;font-weight:900;font-size:64px;line-height:1.1;letter-spacing:-2px}
+
+/* demo */
+.demo{padding-top:40px;padding-bottom:110px}
+.demoRow{display:flex;gap:22px;margin-top:44px}
+.shot{flex:1;border-radius:20px;padding:22px;height:320px;position:relative;overflow:hidden;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.shot.paper{background:#F6F2E9;border-color:rgba(255,255,255,.5)}
+.shot .sh{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:3px;color:var(--ink3)}
+.shot.paper .sh{color:#726D60}
+.shot .t{font-family:"Noto Serif SC",serif;font-weight:900;font-size:44px;letter-spacing:-1px;margin-top:14px;color:var(--ink)}
+.shot.paper .t{color:#171512}
+.shot .line{height:8px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:12px}
+.shot.paper .line{background:#E6DFD0}
+.shot .btn{position:absolute;left:22px;right:22px;bottom:22px;height:46px;border-radius:999px;background:var(--glow);
+  color:var(--night);display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:1px}
+.shot .cap{position:absolute;left:22px;bottom:80px;font-size:12px;color:var(--ink3)}
+.shot.paper .cap{color:#726D60}
+
+/* evidence */
+.evi{padding-top:20px;padding-bottom:110px}
+.ecards{display:flex;gap:18px;margin-top:44px}
+.ecard{flex:1;border-radius:18px;padding:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+.ecard .top{display:flex;align-items:center;justify-content:space-between}
+.ecard h4{font-size:17px;font-weight:500;letter-spacing:.5px}
+.grade{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:2px;padding:4px 9px;border-radius:999px}
+.grade.a{background:rgba(143,176,134,.18);color:var(--moss)}
+.grade.b{background:rgba(127,212,198,.16);color:var(--fog)}
+.grade.c{background:rgba(255,255,255,.08);color:var(--ink3)}
+.ecard p{font-size:13px;line-height:1.7;color:var(--ink3);margin-top:14px;letter-spacing:.3px}
+
+/* not doing */
+.nodo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.nd{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink2);line-height:1.6}
+.nd i{width:18px;height:18px;flex:none;margin-top:2px;border:1px solid var(--line);border-radius:5px;position:relative}
+.nd i:after{content:"";position:absolute;left:3px;right:3px;top:8px;height:1px;background:var(--ink3)}
+
+/* pricing */
+.price{padding-top:20px;padding-bottom:120px}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.pcard{border-radius:22px;padding:34px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10)}
+.pcard.hot{background:linear-gradient(160deg, rgba(255,143,90,.16), rgba(255,143,90,.03));border-color:rgba(255,143,90,.34)}
+.pcard .nm{font-size:15px;letter-spacing:2px;color:var(--ink2)}
+.pcard .pr{font-family:"Noto Serif SC",serif;font-weight:900;font-size:64px;letter-spacing:-2px;margin:16px 0 6px}
+.pcard .pr small{font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:400;color:var(--ink3);letter-spacing:0}
+.pcard ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:11px;font-size:13px;color:var(--ink2)}
+.pcard li{display:flex;gap:10px}
+.pcard li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--fog);margin-top:7px;flex:none}
+.pcard.hot li:before{background:var(--lime)}
+
+/* footer */
+footer{padding:56px 88px 70px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:40px}
+.fcol h5{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:3px;color:var(--ink3);margin-bottom:14px}
+.fcol a{display:block;font-size:13px;color:var(--ink2);margin-bottom:9px;letter-spacing:.5px}
+.fnote{font-size:12px;color:var(--ink3);line-height:1.8;max-width:300px}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="page">
+
+  <section class="nav">
+    <div class="brand"><div class="mark"></div><div class="word">回神</div><div class="eng">RESNAP</div></div>
+    <div class="navmid"><span>怎么用</span><span>证据</span><span>定价</span><span>关于</span></div>
+    <div class="navR"><span class="login">登录</span><div class="pill pri sm">免费测一次</div></div>
+  </section>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">认知负荷管理 · 网页版</div>
+      <h1>雾<span class="accent">会散</span>。</h1>
+      <p class="lead">每天四分钟，把脑子还给自己。<br>先测一次，再谈努力——我们会告诉你今天该练什么，以及它到底有没有用。</p>
+      <div class="cta">
+        <div class="pill pri" style="width:300px">免费测一次 · 6 分钟</div>
+        <div class="pill gho" style="width:200px">看它怎么算的</div>
+      </div>
+      <div class="facts"><span><b>5</b> 项能力</span><span><b>4</b> 分钟一天</span><span>不用注册</span></div>
+    </div>
+    <div class="hcard">
+      <div class="tag">今天</div>
+      <div class="lab">脑力余额</div>
+      <div class="num">偏涩</div>
+      <div class="say">比平时低一点，练短一点。</div>
+      <div class="hdims">
+        <div class="hdim"><span>工作记忆</span><div class="bar"><i style="width:72%"></i></div><em>72</em></div>
+        <div class="hdim"><span>注意控制</span><div class="bar"><i style="width:58%"></i></div><em>58</em></div>
+        <div class="hdim"><span>加工速度</span><div class="bar"><i style="width:64%"></i></div><em>64</em></div>
+        <div class="hdim"><span>认知灵活</span><div class="bar"><i style="width:46%"></i></div><em>46</em></div>
+        <div class="hdim"><span>情景记忆</span><div class="bar"><i style="width:51%"></i></div><em>51</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <div class="shead">它是怎么工作的</div>
+    <h2>测一次，开处方，然后记账。</h2>
+    <div class="demoRow">
+      <div class="shot paper">
+        <div class="sh">01 / 测</div>
+        <div class="t">先测<br>再谈</div>
+        <div class="line" style="width:70%"></div>
+        <div class="line" style="width:52%"></div>
+        <div class="cap">6 分钟 · 5 项</div>
+        <div class="btn">开始</div>
+      </div>
+      <div class="shot paper">
+        <div class="sh">02 / 练</div>
+        <div class="t">4 分钟<br>就够</div>
+        <div class="line" style="width:82%"></div>
+        <div class="line" style="width:40%"></div>
+        <div class="cap">3 个模块 · 目标 80%</div>
+        <div class="btn">开始今日训练</div>
+      </div>
+      <div class="shot">
+        <div class="sh">03 / 记</div>
+        <div class="t" style="color:#EFE9DC">+0.3<br>还在<br>误差里</div>
+        <div class="cap">本次 vs 上次 · 80% 区间</div>
+        <div class="btn" style="background:#D6F25F">看依据</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="evi">
+    <div class="shead">证据边界</div>
+    <h2>哪些我们敢说，哪些不敢。</h2>
+    <div class="ecards">
+      <div class="ecard">
+        <div class="top"><h4>工作记忆训练，练的事上有效</h4><span class="grade a">强</span></div>
+        <p>对同一类任务的表现提升可靠；换到完全无关的日常任务，证据不足。</p>
+      </div>
+      <div class="ecard">
+        <div class="top"><h4>注意控制，与日常专注相关</h4><span class="grade b">中</span></div>
+        <p>训练效应可测，但迁移到真实工作场景的幅度小，个体差异大。</p>
+      </div>
+      <div class="ecard">
+        <div class="top"><h4>变聪明、变年轻</h4><span class="grade c">无</span></div>
+        <p>我们不提供这类结论。任何把健脑说成提升智力的说法，都是过度外推。</p>
+      </div>
+    </div>
+    <div class="nodo">
+      <div class="nd"><i></i><span>不做脑龄测试——没有可靠常模。</span></div>
+      <div class="nd"><i></i><span>不做分数排行榜——跨人比不了。</span></div>
+      <div class="nd"><i></i><span>不承诺提升 IQ。</span></div>
+      <div class="nd"><i></i><span>不做 21 天养成神话。</span></div>
+    </div>
+  </section>
+
+  <section class="price">
+    <div class="shead">定价</div>
+    <h2>要么免费够用，要么便宜到不用想。</h2>
+    <div class="pcards">
+      <div class="pcard">
+        <div class="nm">免费</div>
+        <div class="pr">¥0<small> / 永久</small></div>
+        <ul>
+          <li>完整基线测评 1 次</li>
+          <li>每日处方 + 训练</li>
+          <li>脑力余额与 7 天趋势</li>
+          <li>证据页全文</li>
+        </ul>
+      </div>
+      <div class="pcard hot">
+        <div class="nm">Pro</div>
+        <div class="pr">¥18<small> / 月，或 ¥128 一年</small></div>
+        <ul>
+          <li>多次复测与长期趋势</li>
+          <li>协变量分析：睡眠、咖啡因、屏幕时长</li>
+          <li>AI 解读（可自带 Key）</li>
+          <li>分享卡与周报</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fcol">
+      <div class="brand" style="margin-bottom:16px"><div class="mark"></div><div class="word" style="font-size:20px">回神</div></div>
+      <div class="fnote">不承诺变聪明。<br>只承诺今天比昨天清醒一点。</div>
+    </div>
+    <div class="fcol"><h5>产品</h5><a>怎么用</a><a>证据边界</a><a>定价</a></div>
+    <div class="fcol"><h5>资源</h5><a>认知科学笔记</a><a>更新日志</a><a>帮助</a></div>
+    <div class="fcol"><h5>合法</h5><a>隐私政策</a><a>服务条款</a><a>非医疗器械声明</a></div>
+  </footer>
+</div>
+</body>
+</html>

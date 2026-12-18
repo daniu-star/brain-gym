@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{overflow:hidden;position:relative;background:#0E0D11;-webkit-font-smoothing:antialiased;}
+.serif{font-family:"Noto Serif SC",serif;font-weight:900;}
+.sans{font-family:"Noto Sans SC",sans-serif;}
+.mono{font-family:"IBM Plex Mono",monospace;font-weight:500;font-variant-numeric:tabular-nums;}
+.abs{position:absolute;}
+.ph{position:absolute;background-size:cover;background-position:center;}
+/* 真玻璃：底下一层压暗渐变，保证文字对比；blur 让照片在玻璃后继续可读 */
+.G{backdrop-filter:none;-webkit-backdrop-filter:none;position:absolute;-webkit-backdrop-filter:blur(40px) saturate(1.12);backdrop-filter:blur(40px) saturate(1.12);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.16),inset 0 0 0 1px rgba(255,246,236,.07),
+             0 40px 90px rgba(0,0,0,.55);}
+.Ga{background:linear-gradient(180deg,rgba(255,246,236,.045) 0%,rgba(255,246,236,.015) 46%,rgba(12,11,14,.22) 100%);}
+.Gb{background:linear-gradient(180deg,rgba(255,246,236,.07) 0%,rgba(14,13,17,.30) 100%);}
+.pill{border-radius:999px;}
+.hair{position:absolute;height:1px;background:linear-gradient(90deg,rgba(246,240,228,.14) 0%,rgba(246,240,228,.03) 100%);}
+.vhair{position:absolute;width:1px;background:rgba(246,240,228,.14);}
+.dot{position:absolute;border-radius:999px;}
+.row{display:flex;align-items:baseline;height:58px;}
+.row .n{font-size:19px;color:#F6F0E4;}
+.row .t{margin-left:auto;font-size:12px;color:#A79F91;letter-spacing:.10em;}
+.dim{display:flex;align-items:baseline;height:58px;}
+.dim .d1{font-size:16px;color:#CFC7B8;}
+.dim .d2{margin-left:auto;font-size:20px;color:#F6F0E4;font-variant-numeric:tabular-nums;}
+</style></head>
+<body style="width:1440px;height:900px">
+<div class="abs" style="left:0;top:0;width:1440px;height:900px;background:#F6F2E9"></div>
+<div class="abs" style="left:88px;top:60px;width:22px;height:22px;border:1.6px solid #171512;border-radius:6px"></div><div class="abs" style="left:99px;top:55px;width:8px;height:8px;background:#FF8F5A"></div><div class="abs sans" style="left:122px;top:62px;font-size:19px;font-weight:700;color:#171512;letter-spacing:.14em">回神</div><div class="abs mono" style="left:122px;top:94px;font-size:10px;color:#6B6455;letter-spacing:.28em">RESNAP</div><div class="abs mono" style="right:88px;top:66px;font-size:12.5px;color:#6B6455;letter-spacing:.16em">本周已练 4 次 · 连续 12 天</div>
+<div class="abs mono" style="left:88px;top:172px;font-size:11px;color:#8C8577;letter-spacing:.28em">训练台</div>
+<div class="abs sans" style="left:84px;top:200px;font-size:52px;color:#171512;letter-spacing:.01em">今天只做一件。</div>
+<div class="abs sans" style="left:88px;top:274px;font-size:15px;color:#6B6455">挑一项，2–6 分钟。做完才给结果，段内没有分数。</div>
+
+<div class="abs" style="left:88px;top:330px;width:392px;height:300px;border-radius:26px;background:#171512;
+  box-shadow:0 30px 60px rgba(23,21,18,.20)">
+  <div class="abs pill" style="left:24px;top:24px;padding:7px 14px;background:#D6F25F"><span class="sans" style="font-size:11.5px;color:#1A1D0E">今天推荐</span></div>
+  <div class="abs sans" style="left:24px;top:92px;font-size:30px;color:#F6F0E4;letter-spacing:.02em">n-back</div>
+  <div class="abs sans" style="left:24px;top:138px;font-size:14px;color:rgba(246,240,228,.66)">记住前两个，压住手</div>
+  <div class="abs" style="left:24px;right:24px;top:190px;height:1px;background:rgba(246,240,228,.18)"></div>
+  <div class="abs mono" style="left:24px;top:208px;font-size:12.5px;color:rgba(246,240,228,.66);letter-spacing:.04em">约 4 分钟　·　48 试次</div>
+  <div class="abs pill" style="left:24px;top:246px;width:200px;height:46px;background:#FF8F5A;display:flex;align-items:center;justify-content:center"><span class="sans" style="font-size:13.5px;color:#1A1512">开始 · 空格</span></div>
+</div>
+
+<div class="abs" style="left:504px;top:330px;width:392px;height:300px;border-radius:26px;background:#FFFDF8;
+  box-shadow:inset 0 0 0 1px rgba(23,21,18,.10)">
+  <div class="abs mono" style="left:24px;top:26px;font-size:10px;color:#8C8577;letter-spacing:.26em">INHIBITION</div>
+  <div class="abs sans" style="left:24px;top:92px;font-size:30px;color:#171512;letter-spacing:.02em">Flanker</div>
+  <div class="abs sans" style="left:24px;top:138px;font-size:14px;color:#6B6455">两侧是干扰，只看中间</div>
+  <div class="abs" style="left:24px;right:24px;top:190px;height:1px;background:rgba(23,21,18,.10)"></div>
+  <div class="abs mono" style="left:24px;top:208px;font-size:12.5px;color:#6B6455;letter-spacing:.04em">约 2 分钟　·　24 试次</div>
+  <div class="abs pill" style="left:24px;top:246px;width:200px;height:46px;background:transparent;shadow:none;box-shadow:inset 0 0 0 1px rgba(23,21,18,.16);display:flex;align-items:center;justify-content:center"><span class="sans" style="font-size:13.5px;color:#171512">开始 →</span></div>
+</div>
+
+<div class="abs" style="left:920px;top:330px;width:392px;height:300px;border-radius:26px;background:#FFFDF8;
+  box-shadow:inset 0 0 0 1px rgba(23,21,18,.10)">
+  <div class="abs mono" style="left:24px;top:26px;font-size:10px;color:#8C8577;letter-spacing:.26em">SHIFTING</div>
+  <div class="abs sans" style="left:24px;top:92px;font-size:30px;color:#171512;letter-spacing:.02em">换挡</div>
+  <div class="abs sans" style="left:24px;top:138px;font-size:14px;color:#6B6455">规则会变，别按惯性走</div>
+  <div class="abs" style="left:24px;right:24px;top:190px;height:1px;background:rgba(23,21,18,.10)"></div>
+  <div class="abs mono" style="left:24px;top:208px;font-size:12.5px;color:#6B6455;letter-spacing:.04em">约 4 分钟　·　64 试次</div>
+  <div class="abs pill" style="left:24px;top:246px;width:200px;height:46px;background:transparent;shadow:none;box-shadow:inset 0 0 0 1px rgba(23,21,18,.16);display:flex;align-items:center;justify-content:center"><span class="sans" style="font-size:13.5px;color:#171512">开始 →</span></div>
+</div>
+<div class="abs" style="left:88px;top:700px;width:1264px;height:1px;background:rgba(23,21,18,.10)"></div>
+<div class="abs sans" style="left:88px;top:724px;font-size:13px;color:#6B6455">训练不进余额 — 余额只认测量。</div>
+<div class="abs mono" style="left:760px;top:722px;font-size:12px;color:#6B6455;letter-spacing:.18em">上周 3 次 · 本月 11 次 · 每次平均 4 分 6 秒</div>
+<div class="abs mono" style="left:88px;top:770px;font-size:12px;color:#6B6455;letter-spacing:.18em">三段同节奏才有可比性 · 段内禁止弹窗与读秒</div>
+</body></html>

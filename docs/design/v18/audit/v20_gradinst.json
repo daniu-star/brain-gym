@@ -1,0 +1,1081 @@
+{
+ "v18:00-cover": {
+  "items": [
+   {
+    "kind": "radial",
+    "n": 3,
+    "w": 638,
+    "h": 900,
+    "area": 44.31,
+    "hue": 344.9,
+    "sat": 0.158,
+    "Lspan": 57.2,
+    "Lmed": 34.9
+   }
+  ],
+  "n": 1,
+  "areaUnion": 44.3,
+  "page": "00-cover"
+ },
+ "v18:01-landing": {
+  "items": [
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 303.2,
+    "sat": 0.122,
+    "Lspan": 197.5,
+    "Lmed": 90.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 980,
+    "h": 380,
+    "area": 28.73,
+    "hue": 360.0,
+    "sat": 0.109,
+    "Lspan": 25.0,
+    "Lmed": 231.2
+   },
+   {
+    "kind": "linear",
+    "n": 2,
+    "w": 980,
+    "h": 380,
+    "area": 28.73,
+    "hue": 360.0,
+    "sat": 0.109,
+    "Lspan": 25.0,
+    "Lmed": 231.2
+   }
+  ],
+  "n": 3,
+  "areaUnion": 100,
+  "page": "01-landing"
+ },
+ "v18:02-today": {
+  "items": [
+   {
+    "kind": "radial",
+    "n": 3,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 359.9,
+    "sat": 0.105,
+    "Lspan": 129.2,
+    "Lmed": 201.1
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1128,
+    "h": 820,
+    "area": 71.37,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 32.0,
+    "Lmed": 233.2
+   },
+   {
+    "kind": "linear",
+    "n": 2,
+    "w": 1128,
+    "h": 820,
+    "area": 71.37,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 32.0,
+    "Lmed": 233.2
+   },
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 1128,
+    "h": 820,
+    "area": 71.37,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 32.0,
+    "Lmed": 233.2
+   },
+   {
+    "kind": "linear",
+    "n": 2,
+    "w": 400,
+    "h": 617,
+    "area": 19.04,
+    "hue": 359.1,
+    "sat": 0.12,
+    "Lspan": 17.3,
+    "Lmed": 235.2
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 359.9,
+    "sat": 0.105,
+    "Lspan": 129.2,
+    "Lmed": 201.1
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 359.9,
+    "sat": 0.105,
+    "Lspan": 129.2,
+    "Lmed": 201.1
+   }
+  ],
+  "n": 7,
+  "areaUnion": 100,
+  "page": "02-today"
+ },
+ "v18:03-trend": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1440,
+    "h": 132,
+    "area": 14.67,
+    "hue": 139.6,
+    "sat": 0.15,
+    "Lspan": 207.5,
+    "Lmed": 98.0
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 359.4,
+    "sat": 0.101,
+    "Lspan": 118.1,
+    "Lmed": 223.3
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 359.4,
+    "sat": 0.101,
+    "Lspan": 118.1,
+    "Lmed": 223.3
+   }
+  ],
+  "n": 3,
+  "areaUnion": 100,
+  "page": "03-trend"
+ },
+ "v18:04-evidence": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1456,
+    "h": 640,
+    "area": 68.89,
+    "hue": 359.2,
+    "sat": 0.107,
+    "Lspan": 144.2,
+    "Lmed": 222.1
+   },
+   {
+    "kind": "linear",
+    "n": 2,
+    "w": 1456,
+    "h": 640,
+    "area": 68.89,
+    "hue": 359.2,
+    "sat": 0.107,
+    "Lspan": 144.2,
+    "Lmed": 222.1
+   },
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 359.3,
+    "sat": 0.109,
+    "Lspan": 147.1,
+    "Lmed": 197.1
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 604,
+    "h": 756,
+    "area": 35.23,
+    "hue": 360.0,
+    "sat": 0.101,
+    "Lspan": 75.6,
+    "Lmed": 229.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 604,
+    "h": 756,
+    "area": 35.23,
+    "hue": 360.0,
+    "sat": 0.101,
+    "Lspan": 75.6,
+    "Lmed": 229.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 604,
+    "h": 756,
+    "area": 35.23,
+    "hue": 360.0,
+    "sat": 0.102,
+    "Lspan": 78.9,
+    "Lmed": 229.1
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 604,
+    "h": 756,
+    "area": 35.23,
+    "hue": 360.0,
+    "sat": 0.102,
+    "Lspan": 78.9,
+    "Lmed": 229.1
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1440,
+    "h": 132,
+    "area": 14.67,
+    "hue": 358.8,
+    "sat": 0.127,
+    "Lspan": 178.3,
+    "Lmed": 116.3
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 359.3,
+    "sat": 0.109,
+    "Lspan": 147.1,
+    "Lmed": 197.1
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 359.3,
+    "sat": 0.109,
+    "Lspan": 147.1,
+    "Lmed": 197.1
+   }
+  ],
+  "n": 10,
+  "areaUnion": 100,
+  "page": "04-evidence"
+ },
+ "v18:05-ai": {
+  "items": [
+   {
+    "kind": "radial",
+    "n": 3,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 206.0,
+    "sat": 0.124,
+    "Lspan": 49.0,
+    "Lmed": 33.0
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 206.0,
+    "sat": 0.124,
+    "Lspan": 49.0,
+    "Lmed": 33.0
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 206.0,
+    "sat": 0.124,
+    "Lspan": 49.0,
+    "Lmed": 33.0
+   }
+  ],
+  "n": 3,
+  "areaUnion": 100,
+  "page": "05-ai"
+ },
+ "v18:07-mobile": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 2,
+    "w": 390,
+    "h": 844,
+    "area": 25.4,
+    "hue": 359.7,
+    "sat": 0.13,
+    "Lspan": 72.7,
+    "Lmed": 226.1
+   },
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 390,
+    "h": 844,
+    "area": 25.4,
+    "hue": 359.7,
+    "sat": 0.13,
+    "Lspan": 72.7,
+    "Lmed": 226.1
+   }
+  ],
+  "n": 2,
+  "areaUnion": 50.8,
+  "page": "07-mobile"
+ },
+ "v18:08-switch": {
+  "items": [
+   {
+    "kind": "radial",
+    "n": 3,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 350.0,
+    "sat": 0.175,
+    "Lspan": 192.3,
+    "Lmed": 224.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 350.0,
+    "sat": 0.175,
+    "Lspan": 192.3,
+    "Lmed": 224.3
+   },
+   {
+    "kind": "linear",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 350.0,
+    "sat": 0.175,
+    "Lspan": 192.3,
+    "Lmed": 224.3
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 350.0,
+    "sat": 0.175,
+    "Lspan": 192.3,
+    "Lmed": 224.3
+   }
+  ],
+  "n": 4,
+  "areaUnion": 100,
+  "page": "08-switch"
+ },
+ "v18:11-train": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 360.0,
+    "sat": 0.129,
+    "Lspan": 152.3,
+    "Lmed": 211.3
+   },
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 360.0,
+    "sat": 0.129,
+    "Lspan": 152.3,
+    "Lmed": 211.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 401,
+    "h": 444,
+    "area": 13.74,
+    "hue": 360.0,
+    "sat": 0.105,
+    "Lspan": 94.9,
+    "Lmed": 226.2
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 397,
+    "h": 456,
+    "area": 13.97,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 58.8,
+    "Lmed": 234.3
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 360.0,
+    "sat": 0.129,
+    "Lspan": 152.3,
+    "Lmed": 211.3
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 360.0,
+    "sat": 0.129,
+    "Lspan": 152.3,
+    "Lmed": 211.3
+   }
+  ],
+  "n": 6,
+  "areaUnion": 100,
+  "page": "11-train"
+ },
+ "v18:12-flanker": {
+  "items": [
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 1440,
+    "h": 286,
+    "area": 31.78,
+    "hue": 359.9,
+    "sat": 0.146,
+    "Lspan": 111.1,
+    "Lmed": 58.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1440,
+    "h": 26,
+    "area": 2.89,
+    "hue": 359.6,
+    "sat": 0.14,
+    "Lspan": 29.4,
+    "Lmed": 146.4
+   },
+   {
+    "kind": "linear",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 359.9,
+    "sat": 0.107,
+    "Lspan": 183.1,
+    "Lmed": 212.7
+   },
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 359.9,
+    "sat": 0.107,
+    "Lspan": 183.1,
+    "Lmed": 212.7
+   }
+  ],
+  "n": 4,
+  "areaUnion": 100,
+  "page": "12-flanker"
+ },
+ "v18:13-nback": {
+  "items": [
+   {
+    "kind": "radial",
+    "n": 3,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 338.7,
+    "sat": 0.127,
+    "Lspan": 63.1,
+    "Lmed": 55.1
+   }
+  ],
+  "n": 1,
+  "areaUnion": 100.0,
+  "page": "13-nback"
+ },
+ "v18:14-settle": {
+  "items": [
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 760,
+    "h": 840,
+    "area": 49.26,
+    "hue": 360.0,
+    "sat": 0.102,
+    "Lspan": 89.8,
+    "Lmed": 219.4
+   },
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 359.8,
+    "sat": 0.133,
+    "Lspan": 203.0,
+    "Lmed": 124.2
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 790,
+    "h": 800,
+    "area": 48.77,
+    "hue": 360.0,
+    "sat": 0.106,
+    "Lspan": 76.9,
+    "Lmed": 229.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 790,
+    "h": 800,
+    "area": 48.77,
+    "hue": 360.0,
+    "sat": 0.106,
+    "Lspan": 76.9,
+    "Lmed": 229.3
+   },
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 790,
+    "h": 800,
+    "area": 48.77,
+    "hue": 360.0,
+    "sat": 0.106,
+    "Lspan": 76.9,
+    "Lmed": 229.3
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 359.8,
+    "sat": 0.133,
+    "Lspan": 203.0,
+    "Lmed": 124.2
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 2880,
+    "h": 1800,
+    "area": 100.0,
+    "hue": 359.8,
+    "sat": 0.133,
+    "Lspan": 203.0,
+    "Lmed": 124.2
+   }
+  ],
+  "n": 7,
+  "areaUnion": 100,
+  "page": "14-settle"
+ },
+ "v18:15-effects": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 360.0,
+    "sat": 0.132,
+    "Lspan": 24.0,
+    "Lmed": 228.1
+   },
+   {
+    "kind": "radial",
+    "n": 2,
+    "w": 1440,
+    "h": 900,
+    "area": 100.0,
+    "hue": 360.0,
+    "sat": 0.132,
+    "Lspan": 24.0,
+    "Lmed": 228.1
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 384,
+    "h": 280,
+    "area": 8.3,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 64.9,
+    "Lmed": 226.1
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 384,
+    "h": 280,
+    "area": 8.3,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 51.1,
+    "Lmed": 226.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 384,
+    "h": 280,
+    "area": 8.3,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 15.9,
+    "Lmed": 229.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 166,
+    "h": 110,
+    "area": 1.41,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 20.1,
+    "Lmed": 229.0
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 384,
+    "h": 280,
+    "area": 8.3,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 44.1,
+    "Lmed": 227.5
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 342,
+    "h": 116,
+    "area": 3.06,
+    "hue": 284.9,
+    "sat": 0.123,
+    "Lspan": 103.9,
+    "Lmed": 227.7
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 56,
+    "h": 56,
+    "area": 0.24,
+    "hue": 359.6,
+    "sat": 0.333,
+    "Lspan": 78.0,
+    "Lmed": 54.7
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 384,
+    "h": 280,
+    "area": 8.3,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 32.3,
+    "Lmed": 227.3
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 384,
+    "h": 280,
+    "area": 8.3,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 17.1,
+    "Lmed": 229.0
+   }
+  ],
+  "n": 11,
+  "areaUnion": 100,
+  "page": "15-effects"
+ },
+ "v10:01-landing": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1440,
+    "h": 1000,
+    "area": 100.0,
+    "hue": 153.9,
+    "sat": 0.183,
+    "Lspan": 81.4,
+    "Lmed": 46.9
+   }
+  ],
+  "n": 1,
+  "areaUnion": 100.0,
+  "page": "01-landing"
+ },
+ "v10:02-today": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1440,
+    "h": 1024,
+    "area": 100.0,
+    "hue": 359.7,
+    "sat": 0.185,
+    "Lspan": 40.0,
+    "Lmed": 92.4
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1440,
+    "h": 1024,
+    "area": 100.0,
+    "hue": 359.7,
+    "sat": 0.185,
+    "Lspan": 40.0,
+    "Lmed": 92.4
+   }
+  ],
+  "n": 2,
+  "areaUnion": 100,
+  "page": "02-today"
+ },
+ "v10:03-settlement": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 1440,
+    "h": 1024,
+    "area": 100.0,
+    "hue": 359.1,
+    "sat": 0.176,
+    "Lspan": 80.3,
+    "Lmed": 54.7
+   }
+  ],
+  "n": 1,
+  "areaUnion": 100.0,
+  "page": "03-settlement"
+ },
+ "v10:04-trend": {
+  "items": [],
+  "n": 0,
+  "areaUnion": 0,
+  "page": "04-trend"
+ },
+ "v10:05-evidence": {
+  "items": [],
+  "n": 0,
+  "areaUnion": 0,
+  "page": "05-evidence"
+ },
+ "v10:06-ai": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 800,
+    "h": 900,
+    "area": 55.56,
+    "hue": 350.9,
+    "sat": 0.161,
+    "Lspan": 137.4,
+    "Lmed": 93.2
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 720,
+    "h": 520,
+    "area": 28.89,
+    "hue": 344.2,
+    "sat": 0.166,
+    "Lspan": 122.4,
+    "Lmed": 72.1
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 576,
+    "h": 820,
+    "area": 36.44,
+    "hue": 264.8,
+    "sat": 0.199,
+    "Lspan": 42.5,
+    "Lmed": 44.9
+   }
+  ],
+  "n": 3,
+  "areaUnion": 100,
+  "page": "06-ai"
+ },
+ "v10:07-mobile": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 390,
+    "h": 272,
+    "area": 8.19,
+    "hue": 359.3,
+    "sat": 0.384,
+    "Lspan": 48.5,
+    "Lmed": 108.0
+   }
+  ],
+  "n": 1,
+  "areaUnion": 8.2,
+  "page": "07-mobile"
+ },
+ "v10:08-share": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 368,
+    "h": 188,
+    "area": 5.34,
+    "hue": 359.3,
+    "sat": 0.238,
+    "Lspan": 146.4,
+    "Lmed": 108.0
+   }
+  ],
+  "n": 1,
+  "areaUnion": 5.3,
+  "page": "08-share"
+ },
+ "v10:09-switch": {
+  "items": [],
+  "n": 0,
+  "areaUnion": 0,
+  "page": "09-switch"
+ },
+ "v10:10-assistant": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 676,
+    "h": 340,
+    "area": 17.73,
+    "hue": 360.0,
+    "sat": 0.12,
+    "Lspan": 33.4,
+    "Lmed": 53.1
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 676,
+    "h": 340,
+    "area": 17.73,
+    "hue": 344.5,
+    "sat": 0.118,
+    "Lspan": 47.7,
+    "Lmed": 88.8
+   }
+  ],
+  "n": 2,
+  "areaUnion": 35.5,
+  "page": "10-assistant"
+ },
+ "v10:11-games": {
+  "items": [],
+  "n": 0,
+  "areaUnion": 0,
+  "page": "11-games"
+ },
+ "v10:12-flanker": {
+  "items": [],
+  "n": 0,
+  "areaUnion": 0,
+  "page": "12-flanker"
+ },
+ "v10:13-nback": {
+  "items": [],
+  "n": 0,
+  "areaUnion": 0,
+  "page": "13-nback"
+ },
+ "v10:14-switch-result": {
+  "items": [],
+  "n": 0,
+  "areaUnion": 0,
+  "page": "14-switch-result"
+ },
+ "v10:15-explain": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 832,
+    "h": 900,
+    "area": 57.78,
+    "hue": 203.6,
+    "sat": 0.153,
+    "Lspan": 30.3,
+    "Lmed": 34.2
+   }
+  ],
+  "n": 1,
+  "areaUnion": 57.8,
+  "page": "15-explain"
+ },
+ "v10:16-coach": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 832,
+    "h": 900,
+    "area": 57.78,
+    "hue": 284.7,
+    "sat": 0.182,
+    "Lspan": 32.6,
+    "Lmed": 41.1
+   },
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 832,
+    "h": 900,
+    "area": 57.78,
+    "hue": 284.7,
+    "sat": 0.182,
+    "Lspan": 32.6,
+    "Lmed": 41.1
+   },
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 744,
+    "h": 228,
+    "area": 13.09,
+    "hue": 360.0,
+    "sat": 0.187,
+    "Lspan": 30.4,
+    "Lmed": 52.1
+   }
+  ],
+  "n": 3,
+  "areaUnion": 100,
+  "page": "16-coach"
+ },
+ "v10:17-refuse": {
+  "items": [
+   {
+    "kind": "linear",
+    "n": 1,
+    "w": 832,
+    "h": 900,
+    "area": 57.78,
+    "hue": 205.6,
+    "sat": 0.162,
+    "Lspan": 30.4,
+    "Lmed": 31.5
+   }
+  ],
+  "n": 1,
+  "areaUnion": 57.8,
+  "page": "17-refuse"
+ },
+ "v10:18-interaction": {
+  "items": [
+   {
+    "kind": "radial",
+    "n": 1,
+    "w": 357,
+    "h": 86,
+    "area": 2.37,
+    "hue": 0.0,
+    "sat": 0.0,
+    "Lspan": 12.7,
+    "Lmed": 235.9
+   }
+  ],
+  "n": 1,
+  "areaUnion": 2.4,
+  "page": "18-interaction"
+ }
+}

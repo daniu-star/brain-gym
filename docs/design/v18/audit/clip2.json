@@ -1,0 +1,362 @@
+[
+ {
+  "clips": [],
+  "straddle": [],
+  "file": "00-cover.html"
+ },
+ {
+  "clips": [],
+  "straddle": [],
+  "file": "01-landing.html"
+ },
+ {
+  "clips": [
+   {
+    "cls": "screen",
+    "tag": "div",
+    "box": [
+     1440,
+     900
+    ],
+    "scroll": [
+     1440,
+     907
+    ],
+    "over": [
+     0,
+     7
+    ],
+    "xy": [
+     0,
+     0
+    ],
+    "n": 0,
+    "victims": []
+   }
+  ],
+  "straddle": [
+   {
+    "txt": "换一个模型解读",
+    "cls": "",
+    "frac": 23,
+    "color": "rgb(87, 79, 66)",
+    "fs": "13px",
+    "x": 841,
+    "y": 201
+   },
+   {
+    "txt": "设备与数据",
+    "cls": "",
+    "frac": 39,
+    "color": "rgb(87, 79, 66)",
+    "fs": "13px",
+    "x": 841,
+    "y": 245
+   },
+   {
+    "txt": "关于测量口径",
+    "cls": "",
+    "frac": 39,
+    "color": "rgb(87, 79, 66)",
+    "fs": "13px",
+    "x": 841,
+    "y": 289
+   },
+   {
+    "txt": "差值不到 4.4 的点，画平。连续 3 次同向，才连成一段。",
+    "cls": "week-note",
+    "frac": 62,
+    "color": "rgb(88, 81, 73)",
+    "fs": "13px",
+    "x": 972,
+    "y": 373
+   },
+   {
+    "txt": "后两项还没有测量任务。",
+    "cls": "dims-note",
+    "frac": 62,
+    "color": "rgb(88, 81, 73)",
+    "fs": "13px",
+    "x": 972,
+    "y": 662
+   }
+  ],
+  "file": "02-today.html"
+ },
+ {
+  "clips": [
+   {
+    "cls": "rim",
+    "tag": "div",
+    "box": [
+     1440,
+     132
+    ],
+    "scroll": [
+     1440,
+     139
+    ],
+    "over": [
+     0,
+     7
+    ],
+    "xy": [
+     0,
+     0
+    ],
+    "n": 0,
+    "victims": []
+   }
+  ],
+  "straddle": [],
+  "file": "03-trend.html"
+ },
+ {
+  "clips": [
+   {
+    "cls": "screen",
+    "tag": "div",
+    "box": [
+     1440,
+     900
+    ],
+    "scroll": [
+     1448,
+     920
+    ],
+    "over": [
+     8,
+     20
+    ],
+    "xy": [
+     0,
+     0
+    ],
+    "n": 3,
+    "victims": [
+     {
+      "cls": "sheet",
+      "tag": "div",
+      "txt": "",
+      "cut": {
+       "L": 8,
+       "R": 8,
+       "T": 0,
+       "B": 20
+      }
+     },
+     {
+      "cls": "tex paper-tex",
+      "tag": "div",
+      "txt": "",
+      "cut": {
+       "L": 8,
+       "R": 8,
+       "T": 0,
+       "B": 20
+      }
+     },
+     {
+      "cls": "tex paper-grain",
+      "tag": "div",
+      "txt": "",
+      "cut": {
+       "L": 8,
+       "R": 8,
+       "T": 0,
+       "B": 20
+      }
+     }
+    ]
+   },
+   {
+    "cls": "ev",
+    "tag": "div",
+    "box": [
+     1440,
+     900
+    ],
+    "scroll": [
+     1440,
+     907
+    ],
+    "over": [
+     0,
+     7
+    ],
+    "xy": [
+     0,
+     0
+    ],
+    "n": 0,
+    "victims": []
+   }
+  ],
+  "straddle": [
+   {
+    "txt": "四周的训练，能改善你正在练的这项任务。",
+    "cls": "c",
+    "frac": 27,
+    "color": "rgb(30, 27, 21)",
+    "fs": "20px",
+    "x": 168,
+    "y": 258
+   },
+   {
+    "txt": "每天四分钟能不能撑住四周，我们还没有留存数据。",
+    "cls": "c",
+    "frac": 27,
+    "color": "rgb(58, 54, 48)",
+    "fs": "20px",
+    "x": 792,
+    "y": 258
+   },
+   {
+    "txt": "4",
+    "cls": "v",
+    "frac": 54,
+    "color": "rgb(30, 27, 21)",
+    "fs": "176px",
+    "x": 664,
+    "y": 112
+   },
+   {
+    "txt": "十一条主张里，四条有据",
+    "cls": "u",
+    "frac": 69,
+    "color": "rgb(87, 79, 66)",
+    "fs": "13px",
+    "x": 664,
+    "y": 266
+   },
+   {
+    "txt": "宁可不标，也不往上凑。",
+    "cls": "l",
+    "frac": 75,
+    "color": "rgba(251, 247, 239, 0.94)",
+    "fs": "20px",
+    "x": 112,
+    "y": 810
+   },
+   {
+    "txt": "标「待证」的，是我们在自己身上还没量出结果的；写「不做」的，",
+    "cls": "r",
+    "frac": 81,
+    "color": "rgba(251, 247, 239, 0.6)",
+    "fs": "13px",
+    "x": 900,
+    "y": 816
+   }
+  ],
+  "file": "04-evidence.html"
+ },
+ {
+  "clips": [],
+  "straddle": [],
+  "file": "05-ai.html"
+ },
+ {
+  "clips": [],
+  "straddle": [],
+  "file": "07-mobile.html"
+ },
+ {
+  "clips": [
+   {
+    "cls": "screen",
+    "tag": "div",
+    "box": [
+     1440,
+     900
+    ],
+    "scroll": [
+     1440,
+     907
+    ],
+    "over": [
+     0,
+     7
+    ],
+    "xy": [
+     0,
+     0
+    ],
+    "n": 0,
+    "victims": []
+   }
+  ],
+  "straddle": [],
+  "file": "08-switch.html"
+ },
+ {
+  "clips": [],
+  "straddle": [
+   {
+    "txt": "Today · Recommended",
+    "cls": "no",
+    "frac": 30,
+    "color": "rgba(246, 242, 233, 0.42)",
+    "fs": "13px",
+    "x": 254,
+    "y": 370
+   },
+   {
+    "txt": "Also available",
+    "cls": "no",
+    "frac": 18,
+    "color": "rgb(88, 81, 73)",
+    "fs": "13px",
+    "x": 706,
+    "y": 412
+   },
+   {
+    "txt": "Also available",
+    "cls": "no",
+    "frac": 8,
+    "color": "rgb(88, 81, 73)",
+    "fs": "13px",
+    "x": 1067,
+    "y": 392
+   }
+  ],
+  "file": "11-train.html"
+ },
+ {
+  "clips": [],
+  "straddle": [],
+  "file": "12-flanker.html"
+ },
+ {
+  "clips": [],
+  "straddle": [],
+  "file": "13-nback.html"
+ },
+ {
+  "clips": [
+   {
+    "cls": "desk",
+    "tag": "div",
+    "box": [
+     1440,
+     900
+    ],
+    "scroll": [
+     1440,
+     907
+    ],
+    "over": [
+     0,
+     7
+    ],
+    "xy": [
+     0,
+     0
+    ],
+    "n": 0,
+    "victims": []
+   }
+  ],
+  "straddle": [],
+  "file": "14-settle.html"
+ }
+]

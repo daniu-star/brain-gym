@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 落地</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   落地页 —— 一条走廊，四段光。
+   第一段是一张照片上的读数；其余三段把「它怎么算、凭什么、多少钱」
+   依次放到越来越平的纸面上，最后交给一个出口。
+   ============================================================ */
+.screen{ background:var(--void); height:auto; min-height:900px; }
+.wrap{ height:auto; }
+
+/* ---------- 一 · 首屏：读数压在照片的亮缝上 ---------- */
+.hero{ position:relative; height:900px; overflow:hidden; }
+.hero .plate, .hero .shaft, .hero .haze{ position:absolute; }
+.hero .plate img{ object-position:50% 50%; filter:saturate(.42) contrast(1.26) brightness(.56); }
+.hero .plate .grade{
+  background:
+    linear-gradient(90deg, rgba(8,7,10,.94) 0%, rgba(8,7,10,.80) 30%, rgba(8,7,10,.34) 56%, rgba(8,7,10,.72) 86%, rgba(8,7,10,.94) 100%),
+    radial-gradient(52% 44% at 58% 48%, rgba(255,206,150,.26) 0%, rgba(255,186,120,.08) 52%, transparent 78%),
+    linear-gradient(180deg, rgba(8,7,10,.80) 0%, transparent 30%, transparent 62%, rgba(8,7,10,.92) 100%);
+}
+.hero .inner{ position:relative; z-index:6; height:100%; padding:0 var(--pad);
+              display:flex; flex-direction:column; }
+
+/* 左：一句话 + 读数 */
+.hero .lead{ margin-top:104px; width:640px; }
+.hero .lead .k{ margin-bottom:26px; }
+.hero .lead h1{
+  font-family:var(--serif); font-weight:600; font-size:var(--f-d2);
+  line-height:1.08; letter-spacing:.01em; color:var(--glow-hi);
+  text-shadow:0 0 2px rgba(255,248,232,.28), 0 0 50px rgba(255,196,140,.24);
+}
+.hero .lead h1 em{ font-style:normal; color:var(--glow-1); }
+.hero .lead p{
+  margin-top:30px; width:520px; font-size:var(--f-b); line-height:1.86;
+  color:var(--t-2); letter-spacing:.01em;
+}
+
+/* 读数条：横跨首屏下半，被光柱穿过 */
+.strip{
+  margin-top:auto; margin-bottom:96px;
+  display:flex; align-items:flex-end; gap:56px;
+}
+.strip .num{ display:flex; align-items:flex-end; gap:26px; }
+.strip .num .n{
+  font-family:var(--mono); font-weight:500; font-size:var(--f-h1); line-height:1;
+  letter-spacing:-.06em; color:var(--glow-hi);
+  text-shadow:0 0 2px rgba(255,248,232,.6), 0 0 34px rgba(255,206,150,.44), 0 0 100px rgba(240,168,104,.30);
+}
+.strip .num .w{ font-family:var(--serif); font-weight:600; font-size:var(--f-h2);
+  color:var(--cinnabar); padding-bottom:16px; text-shadow:0 0 32px rgba(217,96,58,.44); }
+.strip .meta{ padding-bottom:20px; display:flex; flex-direction:column; gap:10px; }
+.strip .meta .w1{ font-size:var(--f-b); color:var(--t-1); letter-spacing:.01em; }
+.strip .meta .w2{ font-size:var(--f-c); color:var(--t-3); letter-spacing:.02em; }
+.strip .go{ margin-left:auto; padding-bottom:12px; display:flex; flex-direction:column; gap:14px; align-items:flex-end; }
+.strip .go .hint{ font-size:var(--f-c); color:var(--t-3); letter-spacing:.02em; }
+
+/* ---------- 二 · 三步：三栏，用竖线分，不用卡片 ---------- */
+.sec{ position:relative; padding:128px var(--pad) 132px; background:var(--n-900); }
+.sec .head{ display:flex; align-items:flex-end; justify-content:space-between; gap:60px; }
+.sec .head h2{ font-family:var(--serif); font-weight:600; font-size:var(--f-h1);
+  line-height:1.16; letter-spacing:.01em; color:var(--t-1); }
+.sec .head .aside{ width:360px; font-size:var(--f-c); line-height:1.78; color:var(--t-3); letter-spacing:.02em; }
+
+.steps{ margin-top:76px; display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line-2); }
+.steps .s{ padding:34px 34px 30px 0; position:relative; }
+.steps .s + .s{ padding-left:34px; border-left:1px solid var(--line-2); }
+.steps .s .no{ font-family:var(--mono); font-size:var(--f-c); letter-spacing:.22em; color:var(--glow-2); }
+.steps .s h3{ margin-top:18px; font-family:var(--serif); font-weight:600;
+  font-size:var(--f-h2); line-height:1.34; color:var(--t-1); letter-spacing:.01em; }
+.steps .s p{ margin-top:16px; font-size:var(--f-b); line-height:1.82; color:var(--t-2); }
+.steps .s .m{ margin-top:24px; display:flex; gap:22px; font-family:var(--mono);
+  font-size:var(--f-c); letter-spacing:.10em; color:var(--t-3); }
+
+/* ---------- 三 · 依据：一张摊开的账页 ---------- */
+.ev{ position:relative; padding:120px var(--pad) 140px; background:var(--n-800); overflow:hidden; }
+.ev .plate{ position:absolute; inset:0; z-index:0; opacity:.5; }
+.ev .plate img{ filter:saturate(.20) contrast(1.16) brightness(.42); }
+.ev .plate .grade{ background:linear-gradient(180deg, rgba(20,16,14,.94), rgba(20,16,14,.74) 40%, rgba(20,16,14,.92)); }
+.ev .inner{ position:relative; z-index:5; }
+.ev .head h2{ max-width:760px; }
+.tbl{ margin-top:64px; border-top:1px solid rgba(255,232,196,.26); }
+.tbl .r{ display:grid; grid-template-columns:56px 1fr 150px 190px; gap:26px;
+  align-items:baseline; padding:22px 0; border-bottom:1px solid rgba(255,232,196,.10); }
+.tbl .r.hd{ padding:14px 0; font-size:var(--f-c);
+  letter-spacing:.04em; color:var(--t-3); border-bottom-color:rgba(255,232,196,.26); }
+.tbl .r .i{ font-family:var(--mono); font-size:var(--f-c); color:var(--t-3); letter-spacing:.10em; }
+.tbl .r .q{ font-size:var(--f-b); line-height:1.66; color:var(--t-1); }
+.tbl .r .t{ font-size:var(--f-c); letter-spacing:.02em; }
+.tbl .r .t.a{ color:var(--glow-1); }
+.tbl .r .t.w{ color:var(--t-2); }
+.tbl .r .t.x{ color:var(--t-3); }
+.tbl .r .s{ font-size:var(--f-c); line-height:1.62; color:var(--t-3); letter-spacing:.01em; }
+.ev .tail{ margin-top:56px; display:flex; align-items:flex-end; justify-content:space-between; gap:60px; }
+.ev .tail .n{ display:flex; align-items:baseline; gap:20px; }
+.ev .tail .n b{ font-family:var(--mono); font-weight:500; font-size:var(--f-d2);
+  line-height:.9; color:var(--glow-hi); letter-spacing:-.03em; }
+.ev .tail .n span{ font-size:var(--f-b); color:var(--t-2); line-height:1.6; max-width:420px; }
+.ev .tail a{ color:var(--glow-1); text-decoration:none; border-bottom:1px solid rgba(255,206,150,.34);
+  padding-bottom:3px; font-size:var(--f-b); }
+.ev .tail a:hover{ color:var(--glow-hi); border-bottom-color:var(--glow-1); }
+
+/* ---------- 四 · 价格：两张纸，一明一暗 ---------- */
+.price{ position:relative; padding:124px var(--pad) 150px; background:var(--n-900); }
+.plans{ margin-top:66px; display:grid; grid-template-columns:1fr 1fr 340px; gap:28px; align-items:start; }
+.plan{ padding:36px 34px 32px; border-radius:var(--r1);
+  border:1px solid rgba(255,232,196,.16); background:rgba(255,246,230,.030);
+  display:flex; flex-direction:column; min-height:376px; }
+.plan.bright{ background:rgba(255,246,230,.075); border-color:rgba(255,232,196,.30); }
+.plan .nm{ font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.plan .pr{ margin-top:16px; display:flex; align-items:baseline; gap:12px; }
+.plan .pr b{ font-family:var(--mono); font-weight:500; font-size:var(--f-d2);
+  line-height:.9; letter-spacing:-.03em; color:var(--glow-hi); }
+.plan .pr i{ font-style:normal; font-size:var(--f-c); color:var(--t-3); }
+.plan ul{ margin:28px 0 0; padding:0; list-style:none; }
+.plan li{ padding:11px 0 11px 22px; position:relative; font-size:var(--f-c);
+  line-height:1.6; color:var(--t-2); border-top:1px solid rgba(255,232,196,.08); }
+.plan li::before{ content:""; position:absolute; left:0; top:19px; width:7px; height:1px;
+  background:var(--glow-2); }
+.plan .bt{ margin-top:auto; padding-top:28px; }
+.plan .bt .btn{ width:100%; justify-content:center; }
+.price .aside{ padding-top:8px; }
+.price .aside h3{ font-family:var(--serif); font-weight:600; font-size:var(--f-h2);
+  line-height:1.34; color:var(--t-1); }
+.price .aside p{ margin-top:18px; font-size:var(--f-b); line-height:1.86; color:var(--t-2); }
+.price .aside .r{ margin-top:26px; padding-top:20px; border-top:1px solid var(--line-2);
+  font-family:var(--mono); font-size:var(--f-c); letter-spacing:.14em; color:var(--t-3); }
+
+/* ---------- 页脚 ---------- */
+.end{ padding:56px var(--pad) 64px; background:var(--void); }
+.end .row{ display:flex; align-items:baseline; justify-content:space-between;
+  padding-top:24px; border-top:1px solid var(--line-2); }
+.end .row .l{ display:flex; gap:30px; font-size:var(--f-c); color:var(--t-3); letter-spacing:.02em; }
+.end .row .r{ font-size:var(--f-c); letter-spacing:.02em; color:var(--t-3); }
+
+/* 顶部导航吸顶 */
+.navbar{ position:absolute; left:0; right:0; top:0; z-index:20; height:74px;
+  display:flex; align-items:center; padding:0 var(--pad); }
+.navbar .hr{ position:absolute; left:var(--pad); right:var(--pad); bottom:0; }
+
+/* rhythm: 四段不同宽度脚 —— 4 / 3 / 2 / 4 */
+.sec{ padding-right:calc(var(--pad) + 250px); padding-left:calc(var(--pad) + 60px); }
+.ev{ padding-right:calc(var(--pad) + 300px); padding-left:calc(var(--pad) + 200px); }
+.price{ padding-right:calc(var(--pad) + 60px); padding-left:calc(var(--pad) + 40px); }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+
+  <!-- ================= 一 · 首屏 ================= -->
+  <section class="hero">
+    <div class="plate">
+      <img src="../assets/plate/plate-01-landing.jpg" alt="">
+      <div class="grade"></div>
+      <div class="vig"></div>
+    </div>
+    <div class="shaft"><div class="bands"></div><div class="core"></div></div>
+    <div class="haze"></div>
+
+    <div class="navbar">
+      <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+      <nav class="nav" style="margin-left:auto">
+        <a href="02-today.html" data-name="今天 · 余额与处方">今天</a>
+        <a href="11-train.html" data-name="训练 · 一次一条">训练</a>
+        <a href="03-trend.html" data-name="趋势 · 三十天">趋势</a>
+        <a href="04-evidence.html" data-name="依据 · 哪些敢说">依据</a>
+        <a href="#m-more" data-menu="m-more" data-name="更多 · 解读与设置">更多</a>
+      </nav>
+      <div class="hr"></div>
+      <div class="dropdown" id="m-more">
+        <a href="05-ai.html">AI 解读</a>
+        <a href="07-mobile.html">手机上用</a>
+        <a href="15-effects.html">交互细节</a>
+      </div>
+    </div>
+
+    <div class="inner">
+      <div class="lead">
+        <div class="eyebrow k"><i></i><span>每天四分钟</span></div>
+        <h1>今天的余额，<br>够不够撑完<span style="white-space:nowrap">下午</span></h1>
+        <p>把今天的注意力量成一个 0–100 的数。四分钟，一次。</p>
+      </div>
+
+      <div class="strip">
+        <div class="num"><span class="n">57</span><span class="w">发闷</span></div>
+        <div class="meta">
+          <span class="w1">14:10 量到，比上次高 1</span>
+          <span class="w2">不到门槛 4.4，算没变</span>
+        </div>
+        <div class="go">
+          <a class="btn btn-lit" href="02-today.html" data-name="先测一次 · 六分钟">先测一次 · 六分钟</a>
+          <span class="hint">不用注册 · 随时退出 · 数据只存这台设备</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 二 · 三步 ================= -->
+  <section class="sec">
+    <div class="head">
+      <h2>四分钟，就是一次测量</h2>
+      <p class="aside">48 个试次是有效剂量。再往后，正确率掉进噪声，数就不能用。</p>
+    </div>
+    <div class="steps">
+      <div class="s">
+        <div class="no">01 / MEASURE</div>
+        <h3>量一次<br>48 个字母</h3>
+        <p>一次一个字母，和前面第二个一样就按空格。三段，段间可以停。</p>
+        <div class="m"><span>6 MIN</span><span>3 BLOCKS</span></div>
+      </div>
+      <div class="s">
+        <div class="no">02 / READ</div>
+        <h3>拿一个数<br>0 到 100</h3>
+        <p>余额 0–100，加一个状态词。差值不到 4.4 不叫变化。</p>
+        <div class="m"><span>INDEX 0–100</span><span>MDC 4.4</span></div>
+      </div>
+      <div class="s">
+        <div class="no">03 / PRACTICE</div>
+        <h3>照着练<br>今天只有一条</h3>
+        <p>按余额给你一条处方：练什么、多久、多难。打到刚好，不是最高。</p>
+        <div class="m"><span>TARGET ACC 80%</span><span>NO TIMER</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 三 · 依据 ================= -->
+  <section class="ev">
+    <div class="plate"><img src="../assets/plate/plate-04-evidence.jpg" alt=""><div class="grade"></div><div class="vig"></div></div>
+    <div class="inner">
+      <div class="head">
+        <div class="eyebrow"><i></i><span>依据 · 11 条说明</span></div>
+        <h2 style="margin-top:24px; font-size:var(--f-h1); line-height:1.16">哪些敢说，哪些不说</h2>
+      </div>
+      <div class="tbl">
+        <div class="r hd"><span>NO</span><span>说法</span><span>可信度</span><span>依据</span></div>
+        <div class="r"><span class="i">01</span><span class="q">训练能帮到没练过的相近任务</span><span class="t a">有据</span><span class="s">相近任务有小幅提升，d≈0.3，n=86</span></div>
+        <div class="r"><span class="i">02</span><span class="q">练一次能提升当天的持续专注</span><span class="t a">有据</span><span class="s">Flanker 一致性效应已被反复验证</span></div>
+        <div class="r"><span class="i">03</span><span class="q">两周训练能提高总体智力</span><span class="t x">不说</span><span class="s">现有研究不支持这个结论</span></div>
+        <div class="r"><span class="i">04</span><span class="q">睡眠不足会拉低当天的工作记忆</span><span class="t w">待证</span><span class="s">已有初步迹象，但观察周期还太短</span></div>
+        <div class="r"><span class="i">05</span><span class="q">这款产品能延缓认知衰退</span><span class="t x">不做</span><span class="s">属于医疗判断，请咨询专业医生</span></div>
+      </div>
+      <div class="tail">
+        <div class="n"><b>4 / 11</b><span>4 条成立。其余标「待证」，或不说。</span></div>
+        <a href="04-evidence.html" data-name="看完整的十一条">看全部 11 条 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 四 · 价格 ================= -->
+  <section class="price">
+    <div class="head">
+      <div class="eyebrow"><i></i><span>价格 · 不卖记忆课</span></div>
+      <h2 style="margin-top:22px; font-family:var(--serif); font-weight:600; font-size:var(--f-h1); line-height:1.16; color:var(--t-1)">先测，再决定</h2>
+    </div>
+    <div class="plans">
+      <div class="plan bright">
+        <span class="nm">自己用</span>
+        <div class="pr"><b>¥0</b><i>永久</i></div>
+        <ul>
+          <li>无限次测量与训练</li>
+          <li>五维明细 · 30 天趋势</li>
+          <li>结果背后的依据可查</li>
+          <li>数据只存本地</li>
+        </ul>
+        <div class="bt"><a class="btn btn-lit" href="02-today.html" data-name="先测一次">先测一次</a></div>
+      </div>
+      <div class="plan">
+        <span class="nm">认真用</span>
+        <div class="pr"><b>¥18</b><i>/ 月</i></div>
+        <ul>
+          <li>包含「自己用」全部功能功能</li>
+          <li>AI 解读：接入你自己的模型分析分数</li>
+          <li>A4 报告导出</li>
+          <li>跨设备同步</li>
+        </ul>
+        <div class="bt"><a class="btn btn-ghost" href="05-ai.html" data-name="了解 AI 解读">了解 AI 解读</a></div>
+      </div>
+      <div class="aside">
+        <h3>不卖记忆课</h3>
+        <p>训练内容来自已发表的范式。没有付费解锁，也没有连续天数。</p>
+        <div class="r">EST. 2026 · WUHAN</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <div class="row">
+      <div class="l"><span>如实记录当天状态</span><span>只和自己对比</span><span>不做医疗诊断</span></div>
+      <div class="r">RESNAP · 每天四分钟</div>
+    </div>
+  </footer>
+
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

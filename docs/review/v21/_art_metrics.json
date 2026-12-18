@@ -1,0 +1,623 @@
+{
+ "00-cover": {
+  "empty_blocks": 3828,
+  "css": [
+   1440,
+   900
+  ],
+  "dev": [
+   2880,
+   1800
+  ],
+  "meanL": 55.4,
+  "bg_median": 51.0,
+  "focus": 86.2,
+  "ratio": 1.689,
+  "focus_css_xy": [
+   1296,
+   272
+  ],
+  "dark_share": 41.2,
+  "bright_share": 1.7,
+  "empty_area_pct": 76.1,
+  "empty_hole_pct": 3.828,
+  "empty_bbox_css": [
+   16,
+   16,
+   1424,
+   880
+  ],
+  "hue_share": {
+   "red": 36.13,
+   "orange": 63.68
+  },
+  "hue_bins_over2pct": 2,
+  "palette": {
+   "void_#08070a": 8.96,
+   "n900_#0d0b0c": 7.82,
+   "n800_#14100e": 7.85,
+   "n700_#1c1713": 7.96,
+   "n600_#272019": 7.37,
+   "n500_#342b22": 26.18,
+   "glow_hi_#fff2dc": 1.33,
+   "glow3_#c97a3e": 0.69,
+   "cool1_#7c9a94": 3.49,
+   "cool2_#46605c": 27.75
+  },
+  "period": [
+   2,
+   0.998
+  ],
+  "grad_x": 0.61,
+  "grad_y": 0.57,
+  "block8_x": 1.042,
+  "block8_y": 0.977,
+  "band_levels": 14,
+  "band_maxstep": 1.0
+ },
+ "01-landing": {
+  "empty_blocks": 8352,
+  "css": [
+   1440,
+   2010
+  ],
+  "dev": [
+   2880,
+   4020
+  ],
+  "meanL": 30.5,
+  "bg_median": 14.3,
+  "focus": 104.6,
+  "ratio": 7.327,
+  "focus_css_xy": [
+   176,
+   1888
+  ],
+  "dark_share": 77.8,
+  "bright_share": 2.3,
+  "empty_area_pct": 81.5,
+  "empty_hole_pct": 8.352,
+  "empty_bbox_css": [
+   16,
+   16,
+   1424,
+   1984
+  ],
+  "hue_share": {
+   "red": 34.28,
+   "orange": 65.13
+  },
+  "hue_bins_over2pct": 2,
+  "palette": {
+   "void_#08070a": 7.65,
+   "n900_#0d0b0c": 45.74,
+   "n800_#14100e": 9.49,
+   "n700_#1c1713": 4.57,
+   "n600_#272019": 9.45,
+   "n500_#342b22": 13.41,
+   "glow_hi_#fff2dc": 0.81,
+   "glow1_#ffddae": 0.63,
+   "cool2_#46605c": 6.99
+  },
+  "period": [
+   2,
+   0.992
+  ],
+  "grad_x": 0.75,
+  "grad_y": 0.9,
+  "block8_x": 1.128,
+  "block8_y": 1.189,
+  "band_levels": 16,
+  "band_maxstep": 1.0
+ },
+ "02-today": {
+  "empty_blocks": 2539,
+  "css": [
+   1440,
+   900
+  ],
+  "dev": [
+   2880,
+   1800
+  ],
+  "meanL": 73.9,
+  "bg_median": 72.2,
+  "focus": 152.4,
+  "ratio": 2.111,
+  "focus_css_xy": [
+   1312,
+   768
+  ],
+  "dark_share": 17.2,
+  "bright_share": 1.1,
+  "empty_area_pct": 67.6,
+  "empty_hole_pct": 2.539,
+  "empty_bbox_css": [
+   16,
+   16,
+   1424,
+   880
+  ],
+  "hue_share": {
+   "red": 13.9,
+   "orange": 35.83,
+   "cyan": 28.79,
+   "azure": 20.34
+  },
+  "hue_bins_over2pct": 4,
+  "palette": {
+   "void_#08070a": 0.63,
+   "n900_#0d0b0c": 3.22,
+   "n800_#14100e": 2.85,
+   "n700_#1c1713": 4.08,
+   "n600_#272019": 5.31,
+   "n500_#342b22": 23.37,
+   "cool1_#7c9a94": 6.66,
+   "cool2_#46605c": 48.54,
+   "t3_#b5a78f": 3.69
+  },
+  "period": [
+   2,
+   0.997
+  ],
+  "grad_x": 0.59,
+  "grad_y": 0.75,
+  "block8_x": 1.03,
+  "block8_y": 1.106,
+  "band_levels": 72,
+  "band_maxstep": 29.0
+ },
+ "03-trend": {
+  "empty_blocks": 4564,
+  "css": [
+   1440,
+   900
+  ],
+  "dev": [
+   2880,
+   1800
+  ],
+  "meanL": 36.8,
+  "bg_median": 35.1,
+  "focus": 70.8,
+  "ratio": 2.02,
+  "focus_css_xy": [
+   128,
+   32
+  ],
+  "dark_share": 57.2,
+  "bright_share": 0.2,
+  "empty_area_pct": 90.6,
+  "empty_hole_pct": 4.564,
+  "empty_bbox_css": [
+   16,
+   16,
+   1424,
+   880
+  ],
+  "hue_share": {
+   "red": 58.9,
+   "orange": 40.97
+  },
+  "hue_bins_over2pct": 2,
+  "palette": {
+   "void_#08070a": 11.54,
+   "n900_#0d0b0c": 10.73,
+   "n800_#14100e": 9.9,
+   "n700_#1c1713": 9.7,
+   "n600_#272019": 12.68,
+   "n500_#342b22": 36.86,
+   "cool2_#46605c": 8.31
+  },
+  "period": [
+   2,
+   0.999
+  ],
+  "grad_x": 0.22,
+  "grad_y": 0.3,
+  "block8_x": 0.927,
+  "block8_y": 1.035,
+  "band_levels": 18,
+  "band_maxstep": 1.0
+ },
+ "05-ai": {
+  "empty_blocks": 2637,
+  "css": [
+   1440,
+   900
+  ],
+  "dev": [
+   2880,
+   1800
+  ],
+  "meanL": 45.0,
+  "bg_median": 39.3,
+  "focus": 122.0,
+  "ratio": 3.102,
+  "focus_css_xy": [
+   304,
+   368
+  ],
+  "dark_share": 51.5,
+  "bright_share": 1.0,
+  "empty_area_pct": 68.8,
+  "empty_hole_pct": 2.637,
+  "empty_bbox_css": [
+   16,
+   16,
+   1424,
+   880
+  ],
+  "hue_share": {
+   "red": 50.43,
+   "orange": 37.09,
+   "cyan": 11.6
+  },
+  "hue_bins_over2pct": 3,
+  "palette": {
+   "void_#08070a": 19.11,
+   "n900_#0d0b0c": 8.66,
+   "n800_#14100e": 6.86,
+   "n700_#1c1713": 8.19,
+   "n600_#272019": 7.4,
+   "n500_#342b22": 27.76,
+   "cool1_#7c9a94": 3.31,
+   "cool2_#46605c": 17.01,
+   "t1_#f6eee0": 0.65,
+   "t3_#b5a78f": 0.73
+  },
+  "period": [
+   2,
+   0.995
+  ],
+  "grad_x": 0.63,
+  "grad_y": 0.79,
+  "block8_x": 1.355,
+  "block8_y": 1.302,
+  "band_levels": 22,
+  "band_maxstep": 1.0
+ },
+ "08-switch": {
+  "empty_blocks": 243,
+  "css": [
+   1440,
+   900
+  ],
+  "dev": [
+   2880,
+   1800
+  ],
+  "meanL": 179.9,
+  "bg_median": 224.9,
+  "focus": 238.1,
+  "ratio": 1.059,
+  "focus_css_xy": [
+   64,
+   96
+  ],
+  "dark_share": 10.8,
+  "bright_share": 72.8,
+  "empty_area_pct": 13.8,
+  "empty_hole_pct": 0.243,
+  "empty_bbox_css": [
+   1152,
+   384,
+   1424,
+   880
+  ],
+  "hue_share": {
+   "red": 40.83,
+   "orange": 47.51,
+   "cyan": 8.73
+  },
+  "hue_bins_over2pct": 3,
+  "palette": {
+   "n900_#0d0b0c": 3.37,
+   "n800_#14100e": 2.74,
+   "n700_#1c1713": 1.73,
+   "n600_#272019": 2.33,
+   "n500_#342b22": 8.9,
+   "cool2_#46605c": 4.84,
+   "paper_#f3ecdd": 42.13,
+   "paper2_#e4dac6": 21.64,
+   "t1_#f6eee0": 7.61,
+   "t2_#c4b9a8": 1.62,
+   "t3_#b5a78f": 0.45,
+   "cinnabar_#d9603a": 1.4,
+   "cinnabar_dim_#a6472a": 0.5
+  },
+  "period": [
+   2,
+   0.986
+  ],
+  "grad_x": 0.72,
+  "grad_y": 0.86,
+  "block8_x": 1.473,
+  "block8_y": 1.27,
+  "band_levels": 5,
+  "band_maxstep": 1.0
+ },
+ "11-train": {
+  "empty_blocks": 1812,
+  "css": [
+   1440,
+   900
+  ],
+  "dev": [
+   2880,
+   1800
+  ],
+  "meanL": 53.5,
+  "bg_median": 51.4,
+  "focus": 154.2,
+  "ratio": 3.003,
+  "focus_css_xy": [
+   192,
+   768
+  ],
+  "dark_share": 39.9,
+  "bright_share": 2.5,
+  "empty_area_pct": 69.3,
+  "empty_hole_pct": 1.812,
+  "empty_bbox_css": [
+   16,
+   16,
+   1424,
+   480
+  ],
+  "hue_share": {
+   "red": 44.16,
+   "orange": 54.53
+  },
+  "hue_bins_over2pct": 2,
+  "palette": {
+   "void_#08070a": 1.78,
+   "n900_#0d0b0c": 1.99,
+   "n800_#14100e": 4.94,
+   "n700_#1c1713": 14.06,
+   "n600_#272019": 15.65,
+   "n500_#342b22": 34.58,
+   "glow1_#ffddae": 0.6,
+   "glow2_#f0a868": 0.48,
+   "cool2_#46605c": 23.89,
+   "t1_#f6eee0": 0.48,
+   "t2_#c4b9a8": 0.41
+  },
+  "period": [
+   2,
+   0.989
+  ],
+  "grad_x": 1.09,
+  "grad_y": 1.3,
+  "block8_x": 1.167,
+  "block8_y": 1.161,
+  "band_levels": 2,
+  "band_maxstep": 1.0
+ },
+ "12-flanker": {
+  "empty_blocks": 1441,
+  "css": [
+   1440,
+   900
+  ],
+  "dev": [
+   2880,
+   1800
+  ],
+  "meanL": 33.8,
+  "bg_median": 25.0,
+  "focus": 91.4,
+  "ratio": 3.661,
+  "focus_css_xy": [
+   464,
+   448
+  ],
+  "dark_share": 71.3,
+  "bright_share": 0.4,
+  "empty_area_pct": 56.8,
+  "empty_hole_pct": 1.441,
+  "empty_bbox_css": [
+   16,
+   16,
+   1424,
+   320
+  ],
+  "hue_share": {
+   "red": 47.05,
+   "orange": 18.76,
+   "violet": 3.04,
+   "magenta": 2.27,
+   "rose": 28.34
+  },
+  "hue_bins_over2pct": 5,
+  "palette": {
+   "n900_#0d0b0c": 25.92,
+   "n800_#14100e": 17.15,
+   "n700_#1c1713": 15.2,
+   "n600_#272019": 11.98,
+   "n500_#342b22": 16.26,
+   "cool1_#7c9a94": 0.43,
+   "cool2_#46605c": 12.47
+  },
+  "period": [
+   2,
+   0.982
+  ],
+  "grad_x": 1.06,
+  "grad_y": 1.98,
+  "block8_x": 1.201,
+  "block8_y": 1.543,
+  "band_levels": 50,
+  "band_maxstep": 3.0
+ },
+ "13-nback": {
+  "empty_blocks": 3653,
+  "css": [
+   1440,
+   900
+  ],
+  "dev": [
+   2880,
+   1800
+  ],
+  "meanL": 39.5,
+  "bg_median": 37.6,
+  "focus": 111.9,
+  "ratio": 2.979,
+  "focus_css_xy": [
+   688,
+   400
+  ],
+  "dark_share": 55.5,
+  "bright_share": 0.9,
+  "empty_area_pct": 79.0,
+  "empty_hole_pct": 3.653,
+  "empty_bbox_css": [
+   16,
+   16,
+   1424,
+   880
+  ],
+  "hue_share": {
+   "red": 69.03,
+   "orange": 4.02,
+   "blue": 10.18,
+   "violet": 7.06,
+   "magenta": 3.86,
+   "rose": 5.45
+  },
+  "hue_bins_over2pct": 6,
+  "palette": {
+   "n900_#0d0b0c": 2.35,
+   "n800_#14100e": 16.15,
+   "n700_#1c1713": 12.1,
+   "n600_#272019": 21.28,
+   "n500_#342b22": 44.51,
+   "cool2_#46605c": 2.46
+  },
+  "period": [
+   2,
+   0.993
+  ],
+  "grad_x": 0.44,
+  "grad_y": 0.48,
+  "block8_x": 1.165,
+  "block8_y": 1.771,
+  "band_levels": 10,
+  "band_maxstep": 89.0
+ },
+ "14-settle": {
+  "empty_blocks": 1965,
+  "css": [
+   1440,
+   900
+  ],
+  "dev": [
+   2880,
+   1800
+  ],
+  "meanL": 98.3,
+  "bg_median": 34.3,
+  "focus": 232.7,
+  "ratio": 6.778,
+  "focus_css_xy": [
+   288,
+   160
+  ],
+  "dark_share": 56.2,
+  "bright_share": 37.2,
+  "empty_area_pct": 46.1,
+  "empty_hole_pct": 1.965,
+  "empty_bbox_css": [
+   432,
+   16,
+   1424,
+   880
+  ],
+  "hue_share": {
+   "red": 48.66,
+   "orange": 46.81
+  },
+  "hue_bins_over2pct": 2,
+  "palette": {
+   "void_#08070a": 18.14,
+   "n900_#0d0b0c": 7.6,
+   "n800_#14100e": 9.54,
+   "n700_#1c1713": 11.69,
+   "n600_#272019": 8.15,
+   "n500_#342b22": 6.62,
+   "glow1_#ffddae": 0.58,
+   "cool2_#46605c": 0.44,
+   "paper_#f3ecdd": 20.32,
+   "paper2_#e4dac6": 12.9,
+   "t1_#f6eee0": 2.58,
+   "t2_#c4b9a8": 0.82
+  },
+  "period": [
+   2,
+   0.992
+  ],
+  "grad_x": 1.01,
+  "grad_y": 1.24,
+  "block8_x": 1.307,
+  "block8_y": 0.944,
+  "band_levels": 14,
+  "band_maxstep": 52.0
+ },
+ "07-mobile": {
+  "empty_blocks": 3768,
+  "css": [
+   1440,
+   844
+  ],
+  "dev": [
+   2880,
+   1688
+  ],
+  "meanL": 33.2,
+  "bg_median": 9.1,
+  "focus": 134.2,
+  "ratio": 14.681,
+  "focus_css_xy": [
+   512,
+   352
+  ],
+  "dark_share": 70.2,
+  "bright_share": 1.0,
+  "empty_area_pct": 81.9,
+  "empty_hole_pct": 3.768,
+  "empty_bbox_css": [
+   16,
+   16,
+   1424,
+   816
+  ],
+  "hue_share": {
+   "red": 55.68,
+   "orange": 16.34,
+   "azure": 23.53,
+   "blue": 2.7
+  },
+  "hue_bins_over2pct": 4,
+  "palette": {
+   "void_#08070a": 56.67,
+   "n800_#14100e": 1.0,
+   "n700_#1c1713": 3.42,
+   "n600_#272019": 7.93,
+   "n500_#342b22": 14.61,
+   "cool1_#7c9a94": 2.64,
+   "cool2_#46605c": 12.3,
+   "t2_#c4b9a8": 0.65
+  },
+  "period": [
+   2,
+   0.98
+  ],
+  "grad_x": 0.31,
+  "grad_y": 0.35,
+  "block8_x": 1.691,
+  "block8_y": 1.227,
+  "band_levels": 14,
+  "band_maxstep": 1.0
+ }
+}

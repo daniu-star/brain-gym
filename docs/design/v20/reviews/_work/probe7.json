@@ -1,0 +1,249 @@
+{
+ "vertical": [
+  {
+   "cls": "",
+   "wm": "vertical-rl",
+   "fs": "13px",
+   "rect": [
+    43,
+    365,
+    23,
+    170
+   ],
+   "n": 13,
+   "txt": "10 DEC 2026 · THU"
+  }
+ ],
+ "inventory": {
+  "a": 10,
+  "btn": 0,
+  "bareA": 10,
+  "bareList": [
+   {
+    "cls": "on",
+    "href": "#/today",
+    "txt": "今天",
+    "cls2": false
+   },
+   {
+    "cls": "",
+    "href": "#/train",
+    "txt": "训练",
+    "cls2": false
+   },
+   {
+    "cls": "",
+    "href": "#/trend",
+    "txt": "趋势",
+    "cls2": false
+   },
+   {
+    "cls": "",
+    "href": "#/evidence",
+    "txt": "依据",
+    "cls2": false
+   },
+   {
+    "cls": "",
+    "href": "#/more",
+    "txt": "更多",
+    "cls2": false
+   },
+   {
+    "cls": "",
+    "href": "#/report",
+    "txt": "",
+    "cls2": false
+   }
+  ],
+  "btns": []
+ },
+ "tabs": [
+  {
+   "tag": "A",
+   "cls": "on",
+   "txt": "今天",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    624,
+    15,
+    27,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "训练",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    684,
+    15,
+    27,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "趋势",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    745,
+    15,
+    27,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "依据",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    805,
+    15,
+    27,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "更多",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    866,
+    15,
+    27,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "导出这一季的记录",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    1076,
+    80,
+    214,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "换一个模型解读",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    1076,
+    124,
+    214,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "设备与数据",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    1076,
+    168,
+    214,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "测量口径说明",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    1077,
+    203,
+    211,
+    43
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "orb magnet",
+   "txt": "开始 4:00",
+   "outline": "rgb(255, 242, 220) solid 2px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    1294,
+    688,
+    104,
+    104
+   ]
+  },
+  {
+   "end": true,
+   "tag": "BODY"
+  },
+  {
+   "tag": "A",
+   "cls": "on",
+   "txt": "今天",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    624,
+    15,
+    27,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "训练",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    684,
+    15,
+    27,
+    44
+   ]
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "txt": "趋势",
+   "outline": "rgb(16, 16, 16) auto 1px",
+   "ring": true,
+   "box": "none",
+   "rect": [
+    745,
+    15,
+    27,
+    44
+   ]
+  }
+ ]
+}

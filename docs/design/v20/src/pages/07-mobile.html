@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 手机</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   手机 —— 同一间屋子，竖过来。
+   不是把桌面缩一缩：读数从「横着躺在桌上」变成「竖着立在手里」，
+   处方变成一只手能够到的那颗纽。
+   ============================================================ */
+.screen{ width:390px; height:844px; background:var(--void); }
+.plate img{ object-position:56% 42%; filter:saturate(.42) contrast(1.10) brightness(.58); }
+.plate .grade{
+  background:
+    linear-gradient(180deg, rgba(8,7,10,.86) 0%, rgba(8,7,10,.30) 26%, rgba(8,7,10,.44) 62%, rgba(8,7,10,.96) 100%),
+    radial-gradient(70% 44% at 62% 34%, rgba(255,206,150,.17), transparent 78%),
+    radial-gradient(90% 60% at 50% 100%, rgba(20,30,38,.42), transparent 72%);
+}
+.vig{ background:radial-gradient(110% 80% at 50% 44%, transparent 24%, rgba(5,4,7,.84) 100%); }
+
+/* 安全区：顶部 62，底部 34（含 Home 指示条） */
+.safe-top{ position:absolute; left:0; right:0; top:0; height:62px; z-index:9;
+  display:flex; align-items:flex-end; justify-content:space-between; padding:0 22px 8px;
+  font-family:var(--mono); font-size:var(--f-c); color:rgba(243,236,221,.72); letter-spacing:.06em; }
+.safe-bot{ position:absolute; left:0; right:0; bottom:0; height:34px; z-index:9;
+  display:flex; align-items:center; justify-content:center; }
+.safe-bot i{ width:126px; height:4px; border-radius:2px; background:rgba(243,236,221,.42); }
+
+/* 头部：标记 + 日期 */
+.hd{ position:absolute; left:0; right:0; top:62px; padding:16px 22px 0; z-index:8;
+  display:flex; align-items:center; justify-content:space-between; }
+.hd .mark{ display:flex; align-items:baseline; gap:8px; }
+.hd .mark .zh{ font-family:var(--serif); font-weight:600; font-size:var(--f-h2); color:var(--t-1); letter-spacing:.04em; }
+.hd .mark .en{ font-family:var(--mono); font-size:var(--f-c); letter-spacing:.24em; color:var(--glow-2); }
+.hd .d{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+
+/* 读数：竖着立在中上，是唯一的大东西 */
+.read{ position:absolute; left:22px; right:22px; top:150px; z-index:8; }
+.read .k{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.read .n{
+  margin-top:10px; font-family:var(--mono); font-weight:500; font-size:var(--f-d2);
+  line-height:.84; letter-spacing:-.05em; color:var(--glow-hi);
+  text-shadow:0 0 2px rgba(255,248,232,.55), 0 0 30px rgba(255,206,150,.44), 0 0 90px rgba(240,168,104,.28);
+}
+.read .st{ margin-top:16px; display:flex; align-items:baseline; gap:12px; }
+.read .st .w{ font-family:var(--serif); font-weight:600; font-size:var(--f-h1);
+  color:var(--cinnabar); text-shadow:0 0 26px rgba(217,96,58,.42); }
+.read .st .u{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.read .say{ margin-top:20px; font-size:var(--f-b); line-height:1.76; color:var(--t-2); letter-spacing:.01em; }
+
+/* 玻璃卡：一只手那么宽，压在下方 */
+.card{
+  position:absolute; left:16px; right:16px; bottom:118px; z-index:8;
+  border-radius:var(--r2); padding:22px 20px 20px;
+  --bake:url("../assets/glass/plate-07-mobile-glass.jpg");
+  display:flex; flex-direction:column; gap:16px;
+}
+.card .ph{ display:flex; align-items:baseline; justify-content:space-between; }
+.card .ph .t{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.card .ph .k{ font-family:var(--mono); font-size:var(--f-c); color:var(--t-2); letter-spacing:.10em; }
+
+.week{ display:flex; align-items:flex-end; gap:10px; height:64px; }
+.week .d{ flex:1 1 0; height:100%; display:flex; flex-direction:column;
+  justify-content:flex-end; align-items:center; gap:7px; }
+.week .d .bar{ width:100%; border-radius:1px 1px 0 0;
+  background:linear-gradient(180deg, rgba(255,238,212,.52), rgba(255,226,186,.14)); }
+.week .d.flat .bar{ height:1px !important; background:rgba(255,238,212,.30); border-radius:0; }
+.week .d.today .bar{ background:linear-gradient(180deg, var(--cinnabar), var(--cinnabar-dim));
+  box-shadow:0 0 20px rgba(217,96,58,.6); }
+
+.go-full{
+  display:flex; align-items:center; justify-content:center;
+  margin:auto 0 0; height:56px; border-radius:var(--r1); flex:0 0 auto;
+  font-size:var(--f-b); letter-spacing:.02em; text-decoration:none;
+  color:#1A1410; background:linear-gradient(180deg,#FFEFD6,#FFD9A8);
+  box-shadow:0 10px 26px -12px rgba(255,201,140,.72);
+}
+.go{ display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding-top:14px; border-top:1px solid rgba(255,232,196,.14); }
+.card .go .tx{ display:flex; flex-direction:column; gap:4px; }
+.card .go .tx b{ font-size:var(--f-b); font-weight:500; color:var(--t-1); letter-spacing:.01em; }
+.card .go .tx span{ font-size:var(--f-c); color:var(--t-1); letter-spacing:.02em; }
+.card .go .orb{
+  flex:0 0 auto; width:96px; height:96px; border-radius:50%; display:flex;
+  align-items:center; justify-content:center; text-decoration:none; color:#25180A;
+  background:radial-gradient(120% 120% at 30% 18%, var(--glow-hi) 0%, var(--glow-1) 36%, var(--glow-2) 76%, var(--glow-3) 100%);
+  box-shadow:0 0 0 1px rgba(255,240,214,.5), 0 0 34px rgba(240,168,104,.5),
+             inset 0 2px 3px rgba(255,255,255,.6), inset 0 -5px 12px rgba(140,70,24,.32);
+  font-family:var(--serif); font-weight:600; font-size:var(--f-b); letter-spacing:.02em;
+  transition:transform .36s cubic-bezier(.34,1.5,.64,1);
+}
+.card .go .orb:hover{ transform:scale(1.05); }
+
+/* 底部四格导航：这是手机上唯一的出口 */
+.tabs{ position:absolute; left:0; right:0; bottom:34px; z-index:9; height:64px;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,232,196,.16);
+  background:linear-gradient(180deg, rgba(10,8,10,.30), rgba(10,8,10,.86)); }
+.tabs a{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  min-height:64px; text-decoration:none; font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.tabs a.on{ color:var(--glow-1); }
+.tabs a.on i{ background:var(--cinnabar); box-shadow:0 0 12px rgba(217,96,58,.8); }
+.tabs a i{ width:3px; height:3px; border-radius:50%; background:transparent; }
+
+.grain{ opacity:.28; }
+</style>
+</head>
+<body>
+<div class="screen" data-frame="390x844">
+
+  <div class="plate">
+    <img src="../assets/plate/plate-07-mobile.jpg" alt="">
+    <div class="grade"></div><div class="vig"></div>
+  </div>
+  <div class="shaft"><div class="bands"></div><div class="core"></div></div>
+  <div class="haze"></div>
+
+  <div class="safe-top"><span>14:10</span><span>5G · 82%</span></div>
+
+  <div class="hd">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <div class="d">12.10 周四</div>
+  </div>
+
+  <div class="read">
+    <div class="k">今天的余额</div>
+    <div class="n">57</div>
+    <div class="st"><span class="w">发闷</span><span class="u">0–100 · 比上次高 1</span></div>
+    <div class="say">切活慢半拍。先做短的。</div>
+  </div>
+
+  <section class="card glass cropable">
+    <div class="ph"><span class="t">近七天</span><span class="k">W42</span></div>
+    <div class="week">
+      <div class="d"><div class="bar" style="height:38%"></div></div>
+      <div class="d flat"><div class="bar"></div></div>
+      <div class="d"><div class="bar" style="height:54%"></div></div>
+      <div class="d"><div class="bar" style="height:62%"></div></div>
+      <div class="d flat"><div class="bar"></div></div>
+      <div class="d"><div class="bar" style="height:70%"></div></div>
+      <div class="d today"><div class="bar" style="height:57%"></div></div>
+    </div>
+    <div class="go">
+      <div class="tx">
+        <b>今天练这个</b>
+        <span>工作记忆 · 四分钟</span>
+      </div>
+      <a class="orb" href="13-nback.html" data-name="开始 · 四分钟">开始</a>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <a href="02-today.html" class="on" data-name="今天"><i></i>今天</a>
+    <a href="11-train.html" data-name="训练"><i></i>训练</a>
+    <a href="03-trend.html" data-name="趋势"><i></i>趋势</a>
+    <a href="04-evidence.html" data-name="依据"><i></i>依据</a>
+  </nav>
+
+  <div class="safe-bot"><i></i></div>
+
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

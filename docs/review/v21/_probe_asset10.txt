@@ -1,0 +1,18 @@
+mono texts total 84, distinct 56
+--- ALL MONO STRINGS ---
++6.4 | 01 | 01 / MEASURE | 01 / WORKING MEMORY | 02 | 02 / INHIBITION | 02 / READ | 03 | 03 / PRACTICE | 03 / SPEED | 04 | 05 | 06 | 07 | 08 | 09 | 1 | 1.6 杯 | 10 DEC 2026 · THU | 12 | 14:10 | 2 | 2.5 | 24 | 4 | 48 | 4:00 | 5 次 | 54 | 57 | 58 | 5G · 82% | 6 天 | 6.4 | 61 | 64 | 7 | 7.2 h | F | Index | J | K | MDC 4.4 | NO.012 | NOT CLAIMED | P.01 | P.02 | RESNAP | VERIFIED | W42 | ¥0 | ¥18 | — | ← | → | ⌄
+--- FALLBACK (glyph absent from 64-char subset) 14 ---
+→ || missing: →
+→ || missing: →
+→ || missing: →
+1.6 杯 || missing: 杯
+→ || missing: →
+5 次 || missing: 次
+→ || missing: →
+6 天 || missing: 天
+⌄ || missing: ⌄
+→ || missing: →
+→ || missing: →
+← || missing: ←
+→ || missing: →
+→ || missing: →

@@ -1,0 +1,255 @@
+{
+ "00-cover": {
+  "cands": 19,
+  "trueFails": 0,
+  "worst": []
+ },
+ "01-landing": {
+  "cands": 10,
+  "trueFails": 0,
+  "worst": []
+ },
+ "02-today": {
+  "cands": 20,
+  "trueFails": 0,
+  "worst": []
+ },
+ "03-trend": {
+  "cands": 17,
+  "trueFails": 1,
+  "worst": [
+   {
+    "txt": "+6.4",
+    "cls": "v",
+    "fs": 176,
+    "fg": "rgb(30, 27, 21)",
+    "bgpx": [
+     30,
+     27,
+     21
+    ],
+    "share": 0.31,
+    "ratio": 1.0,
+    "need": 3,
+    "rect": [
+     120,
+     452,
+     344,
+     144
+    ]
+   }
+  ]
+ },
+ "04-evidence": {
+  "cands": 30,
+  "trueFails": 0,
+  "worst": []
+ },
+ "05-ai": {
+  "cands": 8,
+  "trueFails": 0,
+  "worst": []
+ },
+ "07-mobile": {
+  "cands": 8,
+  "trueFails": 0,
+  "worst": []
+ },
+ "08-switch": {
+  "cands": 3,
+  "trueFails": 0,
+  "worst": []
+ },
+ "11-train": {
+  "cands": 19,
+  "trueFails": 1,
+  "worst": [
+   {
+    "txt": "Today·Recommended",
+    "cls": "no",
+    "fs": 13,
+    "fg": "rgba(246, 242, 233, 0.42)",
+    "bgpx": [
+     30,
+     27,
+     21
+    ],
+    "share": 0.82,
+    "ratio": 3.76,
+    "need": 4.5,
+    "rect": [
+     254,
+     370,
+     398,
+     33
+    ]
+   }
+  ]
+ },
+ "12-flanker": {
+  "cands": 7,
+  "trueFails": 0,
+  "worst": []
+ },
+ "13-nback": {
+  "cands": 6,
+  "trueFails": 2,
+  "worst": [
+   {
+    "txt": "Space",
+    "cls": "k",
+    "fs": 13,
+    "fg": "rgba(246, 242, 233, 0.38)",
+    "bgpx": [
+     240,
+     240,
+     240
+    ],
+    "share": 0.81,
+    "ratio": 1.01,
+    "need": 4.5,
+    "rect": [
+     1276,
+     736,
+     44,
+     15
+    ]
+   },
+   {
+    "txt": "别的都不用按",
+    "cls": "cap",
+    "fs": 13,
+    "fg": "rgba(246, 242, 233, 0.4)",
+    "bgpx": [
+     240,
+     240,
+     240
+    ],
+    "share": 0.57,
+    "ratio": 1.01,
+    "need": 4.5,
+    "rect": [
+     1276,
+     800,
+     78,
+     20
+    ]
+   }
+  ]
+ },
+ "14-settle": {
+  "cands": 11,
+  "trueFails": 0,
+  "worst": []
+ },
+ "15-effects": {
+  "cands": 31,
+  "trueFails": 0,
+  "worst": []
+ },
+ "_dropdown": {
+  "open": true,
+  "slowPathStillOpen": true,
+  "slowPathOpacity": "1",
+  "medPathStillOpen": true,
+  "reenterCancels": true,
+  "gapPx": 47.4,
+  "trigger": [
+   745,
+   76,
+   44,
+   44
+  ],
+  "panel": [
+   829,
+   145,
+   193,
+   191
+  ]
+ },
+ "_magnet": {
+  "rect": [
+   600,
+   658,
+   112,
+   112
+  ],
+  "near": {
+   "innerTf": "matrix(1, 0, 0, 1, 2.62809, 0)",
+   "hit": [
+    600,
+    658,
+    112,
+    112
+   ],
+   "pulling": true
+  },
+  "inside": {
+   "innerTf": "matrix(1, 0, 0, 1, 0.0599088, 0)",
+   "hit": [
+    600,
+    658,
+    112,
+    112
+   ]
+  }
+ },
+ "_tilt": {
+  "count": 3,
+  "items": [
+   {
+    "i": 0,
+    "tf": "matrix(0.99961, -0.0279216, 0.0279216, 0.99961, 0, 0)",
+    "rect": [
+     225,
+     304,
+     466,
+     508
+    ],
+    "txt": "TODAY · RECOMMENDED 工作记忆 记住上一个，和现在比。 时长 四分钟 试次 48 难度 跟着你走 开始"
+   },
+   {
+    "i": 1,
+    "tf": "matrix(0.999799, 0.0200699, -0.0200699, 0.999799, 0, 0)",
+    "rect": [
+     672,
+     347,
+     401,
+     444
+    ],
+    "txt": "ALSO AVAILABLE 注意控制 只看方向，别管颜色。 时长 90 秒 试次 24 难度 跟着你走 开始"
+   },
+   {
+    "i": 2,
+    "tf": "matrix(0.999936, -0.0113444, 0.0113444, 0.999936, 0, 0)",
+    "rect": [
+     1039,
+     326,
+     397,
+     456
+    ],
+    "txt": "ALSO AVAILABLE 加工速度 同样的试次，节奏更紧。 时长 四分钟 试次 64 难度 跟着你走 开始"
+   }
+  ]
+ },
+ "_hint": {
+  "02-today": {
+   "hostHint": 0,
+   "hoverHint": 0,
+   "texts": [],
+   "tabbable": 0
+  },
+  "11-train": {
+   "hostHint": 0,
+   "hoverHint": 0,
+   "texts": [],
+   "tabbable": 0
+  },
+  "01-landing": {
+   "hostHint": 0,
+   "hoverHint": 0,
+   "texts": [],
+   "tabbable": 0
+  }
+ }
+}

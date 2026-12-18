@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 结算</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   结算 —— 一张撕下来的收据，压在暗桌上。
+   它不庆祝。它只是把刚刚发生的事，按时间顺序印了一遍。
+   ============================================================ */
+.screen{ background:var(--void); }
+.plate img{ object-position:50% 50%; filter:saturate(.22) contrast(1.10) brightness(.26) blur(1px); }
+.plate .grade{ background:radial-gradient(56% 50% at 34% 46%, rgba(255,196,140,.16), transparent 74%); }
+
+/* 纸：右侧撕边，左侧压平，落一点影子 */
+.slip{
+  position:absolute; left:96px; top:74px; width:640px; height:752px; z-index:6;
+background:
+    radial-gradient(92% 66% at 8% -10%, rgba(255,248,232,.40), rgba(255,248,232,0) 64%),
+    radial-gradient(74% 62% at 100% 108%, rgba(88,106,100,.13), rgba(148,122,86,0) 58%),
+    linear-gradient(164deg, #FDF9F1 0%, #F8F4EB 26%, #F2EDE3 54%, #E9E5DC 80%, #DFDBD2 100%);
+  padding:44px 52px 38px;
+  box-shadow:inset 0 1px 0 rgba(255,252,244,.58), inset 0 0 84px rgba(132,106,68,.10),
+    0 0 0 1px rgba(120,96,58,.18), 0 60px 140px -40px rgba(0,0,0,.92),
+    0 0 90px -18px rgba(255,206,150,.16);
+  clip-path:polygon(0 0, 100% 0, 100% 6%, 99.4% 10%, 100% 15%, 99.2% 21%, 100% 27%, 99.5% 33%, 100% 39%, 99.3% 46%, 100% 53%, 99.6% 60%, 100% 67%, 99.2% 74%, 100% 81%, 99.5% 88%, 100% 94%, 100% 100%, 0 100%);
+}
+.slip::before{ content:""; position:absolute; inset:0; z-index:0;
+  background-image:
+    var(--tex-paper),
+    radial-gradient(86% 60% at 10% -8%, rgba(255,246,228,.34), rgba(255,246,228,0) 60%),
+    radial-gradient(70% 58% at 98% 106%, rgba(88,106,100,.13), rgba(146,120,84,0) 56%),
+    repeating-linear-gradient(90deg, rgba(146,120,84,.030) 0 .5px, transparent .5px 3.4px),
+    repeating-linear-gradient(0deg, rgba(146,120,84,.016) 0 .5px, transparent .5px 7px);
+  background-size:auto, 100% 100%, 100% 100%, auto, auto;
+  mix-blend-mode:multiply; opacity:.22; }
+
+.slip .ph{ position:relative; z-index:2; display:flex; align-items:baseline; justify-content:space-between;
+  padding-bottom:14px; border-bottom:1px solid rgba(58,54,48,.22); }
+.slip .ph .k{ font-size:var(--f-c); letter-spacing:.02em; color:#6B655A; }
+.slip .ph .n{ font-family:var(--mono); font-size:var(--f-c); letter-spacing:.10em; color:#8A8478; }
+
+/* 主结论：一个数 + 一句话 */
+.verdict{ position:relative; z-index:2; margin-top:34px; display:flex; align-items:flex-end; gap:26px; }
+.verdict .n{ font-family:var(--mono); font-weight:500; font-size:var(--f-d2); line-height:.80;
+  letter-spacing:-.05em; color:#1C1916; }
+.verdict .side{ padding-bottom:12px; display:flex; flex-direction:column; gap:8px; }
+.verdict .side .w{ font-family:var(--serif); font-weight:600; font-size:var(--f-h2);
+  color:#8E3A16; letter-spacing:.01em; }
+.verdict .side .u{ font-size:var(--f-c); color:#6B655A; letter-spacing:.02em; }
+
+.sentence{ position:relative; z-index:2; margin-top:28px; font-family:var(--serif); font-weight:500;
+  font-size:var(--f-h2); line-height:1.52; color:#221F1B; letter-spacing:.01em; }
+.sentence em{ font-style:normal; color:#8E3A16; }
+
+/* 三个脚注：一行一行，像收据的明细 */
+.facts{ position:relative; z-index:2; margin-top:34px; }
+.facts .r{ display:flex; align-items:baseline; gap:16px; padding:11px 0;
+  border-top:1px solid rgba(58,54,48,.14); }
+.facts .r .i{ flex:0 0 20px; font-family:var(--mono); font-size:var(--f-c); color:#C4B9A8; }
+.facts .r .t{ flex:1 1 auto; font-size:var(--f-c); line-height:1.62; color:#332F29; letter-spacing:.01em; }
+
+/* 撕口右边：两条对比条，同轴 */
+.bars{ position:absolute; right:var(--pad); top:150px; width:520px; z-index:6; }
+.bars .h{ display:flex; align-items:baseline; justify-content:space-between;
+  padding-bottom:14px; border-bottom:1px solid rgba(255,232,196,.22); }
+.bars .h .k{ font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.bars .h .v{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.bars .b{ margin-top:34px; }
+.bars .b .row{ margin-bottom:34px; }
+.bars .b .row .lab{ display:flex; align-items:baseline; justify-content:space-between;
+  font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; margin-bottom:10px; }
+.bars .b .row .lab b{ color:var(--t-1); font-weight:500; }
+.bars .b .row .tr{ height:2px; background:rgba(255,232,196,.10); position:relative; }
+.bars .b .row .tr i{ position:absolute; left:0; top:0; height:2px; display:block;
+  background:linear-gradient(90deg, rgba(255,232,196,.30), rgba(255,242,220,.86));
+  box-shadow:0 0 18px rgba(255,206,150,.5); }
+.bars .b .row.now .tr i{ background:linear-gradient(90deg, rgba(217,96,58,.6), var(--cinnabar));
+  box-shadow:0 0 20px rgba(217,96,58,.6); }
+.bars .note{ margin-top:6px; font-size:var(--f-c); line-height:1.78; color:var(--t-2);
+  max-width:470px; letter-spacing:.02em; }
+
+/* 两个按钮，摆在右下 */
+.acts{ position:absolute; right:var(--pad); bottom:118px; z-index:7;
+  display:flex; align-items:center; gap:18px; }
+.foot{ position:absolute; left:var(--pad); right:var(--pad); bottom:34px; z-index:8;
+  display:flex; align-items:baseline; justify-content:space-between;
+  font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.rail-act .btn, .act .btn, a.btn{ min-width:198px; height:52px; }
+
+/* contrast fix */
+.slip .pn,.pn{ color:#4F4638 !important; }
+
+/* contrast fix 2 */
+.slip .r .i{ color:#4F4638 !important; }
+.slip .r .t{ color:#3E3629 !important; }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+
+  <div class="plate">
+    <img src="../assets/plate/plate-14-settle.jpg" alt="">
+    <div class="grade"></div><div class="vig"></div>
+  </div>
+  <div class="haze"></div>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+      <nav class="nav" style="margin-left:auto">
+        <a href="02-today.html" data-name="今天 · 余额与处方">今天</a>
+        <a href="11-train.html" data-name="训练 · 一次一条">训练</a>
+        <a href="03-trend.html" data-name="趋势 · 三十天">趋势</a>
+        <a href="04-evidence.html" data-name="依据 · 哪些敢说">依据</a>
+        <a href="#m-more" data-menu="m-more" data-name="更多">更多</a>
+      </nav>
+      <div class="hr"></div>
+      <div class="dropdown" id="m-more">
+        <a href="05-ai.html">AI 解读</a>
+        <a href="07-mobile.html">手机上用</a>
+        <a href="15-effects.html">操作细节</a>
+      </div>
+    </header>
+  </div>
+
+  <article class="slip">
+    <div class="ph">
+      <span class="k">测量完成 · 12 月 10 日 14:16</span>
+      <span class="n">NO.012</span>
+    </div>
+
+    <div class="verdict">
+      <span class="n">57</span>
+      <div class="side">
+        <span class="w">发闷</span>
+        <span class="u">余额 0–100 · 上次 56</span>
+      </div>
+    </div>
+
+    <p class="sentence">比上次高 <em>1</em> 分<br>门槛 4.4，这次<b>不算变化</b></p>
+
+    <div class="facts">
+      <div class="r"><span class="i">01</span><span class="t">余额 0–100 只由测量给出，训练不加分</span></div>
+      <div class="r"><span class="i">02</span><span class="t">连着三次往同一个方向变，才算趋势。</span></div>
+      <div class="r"><span class="i">03</span><span class="t">认知灵活性和情景记忆还没测，暂时显示「—」。</span></div>
+    </div>
+  </article>
+
+  <div class="bars">
+    <div class="h"><span class="k">这次和上次比</span><span class="v">同一根轴，同一次任务</span></div>
+    <div class="b">
+      <div class="row">
+        <div class="lab"><span>上次 · 11 月 29 日</span><b>56</b></div>
+        <div class="tr"><i style="width:56%"></i></div>
+      </div>
+      <div class="row now">
+        <div class="lab"><span>这一次 · 今天 14:16</span><b>57</b></div>
+        <div class="tr"><i style="width:57%"></i></div>
+      </div>
+    </div>
+    <p class="note">只差 1 分。门槛那格是 4.4，两条几乎一样高。</p>
+  </div>
+
+  <div class="acts">
+    <a class="btn btn-ghost" href="03-trend.html" data-name="看三十天趋势">看趋势</a>
+    <a class="btn btn-lit" href="02-today.html" data-name="回今天">回今天</a>
+  </div>
+
+  <div class="foot">
+    <span>不承诺变聪明 · 不排名 · 不做医疗诊断</span>
+    <span>波动参考 MDC 4.4 · 记录 No.012</span>
+  </div>
+
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<body>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a>今天</a><a>训练</a><a>趋势</a><a class="on">依据</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hr"></div>
+  <div class="icons" style="position:absolute;left:120px;top:796px;z-index:4"><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2.6 12.2c3-4.6 6.1-6.8 9.4-6.8s6.4 2.2 9.4 6.8c-3 4.4-6.1 6.6-9.4 6.6S5.6 16.6 2.6 12.2z"/><circle cx="12" cy="12.2" r="2.5"/></svg></span>只解释</span><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5.4 4.8h13.2v14.4H5.4z"/><path d="M8.6 9.4h6.8M8.6 12.6h6.8M9.9 15.8h4.2"/></svg></span>不算数</span><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.6 8.4h16.8v7.2H3.6z"/><path d="M7 12h.01M10.3 12h.01M13.6 12h.01M16.9 12h.01"/></svg></span>换模型</span></div><div class="cols">
+    <div class="claim">
+      <div class="k">看完这一页，你会知道这个数是怎么来的</div>
+      <div class="big">它只解释，<br><em>不算数</em>。</div>
+      <p class="note">解读由你自己的模型生成，用的是这一局的原始记录。它不会改分，也不会编造你没做过的测量。</p>
+      <div class="facts">
+        <div class="r"><span class="k2">模型</span><span class="v">DeepSeek V4</span></div>
+        <div class="r"><span class="k2">密钥</span><span class="v">只存在这台设备上</span></div>
+        <div class="r"><span class="k2">这次用的数据</span><span class="v">1 次测量 · 48 试次</span></div>
+        <div class="r"><span class="k2">能不能改分</span><span class="v">不能</span></div>
+      </div>
+    </div>
+    <div class="panel"><div class="tex-glass" style="z-index:1"></div>
+      <div class="panel-plate"></div>
+      <div class="head">
+        <span class="t">这一局的解读 · 12 月 10 日 14:10</span>
+        <span class="m">Read only</span>
+      </div>
+      <div class="mrow">
+        <span class="dot"></span>
+        <span class="n">DeepSeek V4 Flash</span>
+        <span class="s">已连接</span>
+        <span class="sp"></span>
+        <span class="key">local only</span>
+      </div>
+      <p class="say">
+        这次比上次高 <b>1 分</b>，没到误差门槛 4.4，按规则<b>不算变化</b><span class="ref">1</span>。
+        工作记忆那项：正确率 92%，中位反应 608 毫秒<span class="ref">2</span>。
+        注意控制那项基本没动，误报两次，和上次一样<span class="ref">3</span>。
+        要连着三次同向，才谈得上「在变好」<span class="ref">4</span>。
+      </p>
+      <div class="cite">
+        <span class="it"><b>1</b> 测量误差 MDC 4.4</span>
+        <span class="it"><b>2</b> 本局原始记录</span>
+        <span class="it"><b>3</b> 本局原始记录</span>
+        <span class="it"><b>4</b> 变化判定规则</span>
+      </div>
+      <div class="acts">
+        <a class="cropable btn btn-ghost"><span class="crop" aria-hidden="true"></span>换一个模型</a>
+        <span class="hint">换模型只改这页的文字，不改任何分数。</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

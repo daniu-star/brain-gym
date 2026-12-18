@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-route="today" data-lv="2" data-quality="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回神 Resnap · 一局（仪器版 v14）</title>
+<style>
+/* ============================================================
+   token —— 与 v13 同源；仪器层新增极少量中性灰阶
+   ============================================================ */
+:root{
+  --bg:#0B0A0D; --paper:#F6F2E9; --ink-d:#171512;
+  --ink:#F2ECDE; --ink-2:#D5CFC2; --ink-3:#B3AA99; --ink-4:#A79E8C;
+  --orange:#FF8F5A; --warm:#FFC79E; --teal:#7FD4C6; --lime:#D6F25F; --moss:#8FB086;
+  --line:rgba(242,236,222,.14); --line-2:rgba(242,236,222,.07);
+  --fast:140ms; --base:220ms; --nar:760ms;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --light:.34;
+}
+[data-lv="1"]{--light:.18} [data-lv="2"]{--light:.34} [data-lv="3"]{--light:.52}
+[data-lv="4"]{--light:.68} [data-lv="5"]{--light:.84}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{
+  color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.7;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.18em;color:rgba(242,236,222,.82);
+  text-transform:uppercase;font-weight:500}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+
+.app{position:relative;height:100%;isolation:isolate}
+.scr{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden;
+  transition:opacity var(--nar) var(--ease)}
+#selftest{position:fixed;left:12px;top:12px;z-index:999;margin:0;padding:10px 14px;max-width:520px;
+  background:rgba(12,11,14,.92);color:#D8E9C8;font:11px/1.65 ui-monospace,Menlo,monospace;
+  border:1px solid rgba(242,236,222,.16);white-space:pre-wrap;pointer-events:none}
+.scr.on{opacity:1;pointer-events:auto}
+
+/* 仪器网格：四条竖线 + 角标，只做定位参照，不参与内容 */
+.grid-lines{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background-image:linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+  background-size:calc(100%/12) 100%;opacity:.55}
+.tick{position:absolute;width:9px;height:9px;border:1px solid rgba(242,236,222,.22);z-index:2}
+.tick.tl{left:28px;top:28px;border-right:0;border-bottom:0}
+.tick.tr{right:28px;top:28px;border-left:0;border-bottom:0}
+.tick.bl{left:28px;bottom:28px;border-right:0;border-top:0}
+.tick.br{right:28px;bottom:28px;border-left:0;border-top:0}
+
+/* ============================================================
+   A · 今天
+   ============================================================ */
+.room{position:absolute;inset:0;overflow:hidden;z-index:0}
+.photo{position:absolute;inset:0;background:url("app-room.jpg") center 42%/cover no-repeat;
+  opacity:calc(.64 + var(--light)*.36); filter:brightness(calc(1.06 + var(--light)*.44)) saturate(1.04);
+  transition:opacity 1200ms var(--ease), filter 1200ms var(--ease)}
+.pool{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(52% 42% at 22% 18%, rgba(255,199,158,.22) 0%, rgba(255,143,90,.08) 48%, transparent 74%),
+             radial-gradient(44% 38% at 84% 72%, rgba(127,212,198,.09) 0%, transparent 70%)}
+.shade{position:absolute;inset:0;background:
+  radial-gradient(66% 58% at 80% 14%, rgba(8,7,11,.74) 0%, rgba(8,7,11,.50) 52%, rgba(8,7,11,.10) 78%, transparent 88%),
+  linear-gradient(180deg, rgba(8,7,11,.34) 0%, rgba(8,7,11,.02) 26%, rgba(8,7,11,.06) 62%, rgba(8,7,11,.42) 100%),
+  radial-gradient(120% 110% at 50% 50%, transparent 42%, rgba(8,7,11,.42) 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.026;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.30'/%3E%3C/svg%3E")}
+
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;
+  padding:30px 44px;z-index:30}
+.brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px;letter-spacing:.04em;line-height:1}
+.brand i{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.26em;
+  color:rgba(242,236,222,.62);font-style:normal;margin-top:7px}
+.meta-r{display:flex;align-items:center;gap:22px}
+.ladder{display:flex;align-items:flex-end;gap:4px;height:16px}
+.ladder i{width:10px;background:rgba(242,236,222,.16)}
+.ladder i:nth-child(1){height:4px} .ladder i:nth-child(2){height:7px}
+.ladder i:nth-child(3){height:10px} .ladder i:nth-child(4){height:13px} .ladder i:nth-child(5){height:16px}
+.ladder i.on{background:var(--warm)}
+.clock{color:rgba(242,236,222,.72);font-size:11px;letter-spacing:.05em}
+
+.today{position:absolute;inset:0;z-index:20}
+
+/* 房间：满幅照片，不加卡片框，避免「画框里再放一张照片」的双层感 */
+.roomcard{position:absolute;inset:0;background:#0D0B10;overflow:hidden}
+.roomcard .photo{position:absolute;inset:0;background:url("app-room.jpg") 46% 44%/cover;
+  opacity:calc(.74 + var(--light)*.26);filter:brightness(calc(1.04 + var(--light)*.30)) saturate(1.03);
+  transform:scale(1.16);transition:opacity 1200ms var(--ease),filter 1200ms var(--ease)}
+.roomcard .veil{position:absolute;inset:0;background:
+  linear-gradient(270deg,rgba(9,8,12,.95) 0%,rgba(9,8,12,.86) 22%,rgba(9,8,12,.34) 52%,rgba(9,8,12,.02) 74%),
+  linear-gradient(180deg,rgba(9,8,12,.46) 0%,rgba(9,8,12,.04) 26%,rgba(9,8,12,.02) 62%,rgba(9,8,12,.62) 100%)}
+.roomcard .grain{position:absolute;inset:0;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.30'/%3E%3C/svg%3E")}
+.rc-top{position:absolute;left:88px;right:88px;top:92px;display:flex;justify-content:space-between;
+  font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.20em;text-transform:uppercase;
+  color:rgba(242,236,222,.74);z-index:22}
+.leftcol{position:absolute;left:88px;bottom:78px;width:min(560px,38vw);z-index:22;
+  display:flex;flex-direction:column;gap:24px}
+.rc-state{position:static;max-width:none}
+.rc-state h1{margin:0;font-family:"Noto Serif SC",serif;font-weight:900;
+  font-size:clamp(40px,3.9vw,58px);line-height:1;letter-spacing:-.01em;color:#F8F2E6;
+  text-shadow:0 10px 34px rgba(0,0,0,.55)}
+.rc-state p{margin:14px 0 0;font-size:13.5px;line-height:1.74;color:rgba(242,236,222,.86)}
+.band{position:static;display:flex;flex-direction:column;align-items:flex-start;gap:13px;
+  border-top:1px solid rgba(242,236,222,.26);padding-top:14px}
+.band .k{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.19em;
+  text-transform:uppercase;color:rgba(242,236,222,.84);display:block;margin-bottom:10px}
+.band svg{display:block;overflow:visible}
+.band .facts{display:flex;gap:24px;margin:0}
+.band .facts span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.03em;
+  color:rgba(242,236,222,.80);white-space:nowrap}
+.band .facts b{color:#F8F2E6;font-weight:500}
+.rc-num{position:static;display:flex;align-items:baseline;gap:10px}
+.rc-num b{font-family:"IBM Plex Mono",monospace;font-size:34px;line-height:1;font-weight:500;
+  letter-spacing:-.03em;color:#F8F2E6}
+.rc-num span{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:rgba(242,236,222,.54)}
+
+/* 右栏：因果，不是参数表 */
+.rail{position:absolute;right:88px;top:50%;transform:translateY(-50%);width:404px;z-index:25}
+.rail .why{margin:10px 0 0;font-size:16.5px;line-height:1.86;color:rgba(242,236,222,.86);max-width:28ch}
+.rail hr{border:0;border-top:1px solid rgba(242,236,222,.16);margin:26px 0}
+.rail .one{margin:12px 0 0;font-family:"Noto Serif SC",serif;font-weight:900;
+  font-size:clamp(32px,3.2vw,44px);line-height:1.26;letter-spacing:-.01em;color:#F8F2E6}
+.rail .one small{display:block;margin-top:10px;line-height:1.6;font-family:"IBM Plex Mono",monospace;
+  font-size:11.5px;font-weight:400;letter-spacing:.08em;color:rgba(242,236,222,.74)}
+.steps{display:flex;gap:5px;margin-top:20px}
+.steps .step{width:38px;height:3px;background:rgba(242,236,222,.18)}
+.steps .step.on{background:var(--orange)}
+.act{margin-top:22px}
+.cta{height:54px;width:100%;padding:0 26px;border-radius:2px;background:var(--ink);color:#121114;
+  font-weight:600;font-size:15px;letter-spacing:.03em;transition:transform var(--base) var(--ease)}
+.cta:hover{transform:translateY(-1px)}
+.after{margin:14px 0 0;font-size:12.5px;line-height:1.75;color:rgba(242,236,222,.86)}
+.deep{margin:0;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.10em;
+  line-height:2;color:rgba(242,236,222,.76);text-transform:uppercase}
+
+/* ============================================================
+   B · 训练：零材质，只留仪器
+   ============================================================ */
+.train{background:var(--paper);color:var(--ink-d)}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 34px;font-size:11px;letter-spacing:.14em;color:#6F6A5F;text-transform:uppercase}
+.hud b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:#171512;letter-spacing:.02em;font-size:13px}
+.hud .mid{display:flex;align-items:baseline;gap:10px}
+.hud .mid s{text-decoration:none;font-family:"Noto Serif SC",serif;font-weight:900;font-size:26px;letter-spacing:-.01em}
+.hud .q{display:flex;align-items:center;gap:7px}
+.hud .q i{width:6px;height:6px;border-radius:50%;background:#171512;opacity:.30}
+.hud .q[data-q="A"] i:first-child,.hud .q[data-q="B"] i:nth-child(-n+2){opacity:1}
+
+.trail{position:absolute;left:0;right:0;top:64px;height:1px;background:#E0D9CA}
+.trail i{display:block;height:1px;width:0;background:#171512}
+.t-stage{position:absolute;inset:0;display:grid;place-items:center}
+.fix{position:absolute;width:5px;height:5px;background:#171512;opacity:.5}
+.grid9{display:grid;grid-template-columns:repeat(3,88px);grid-template-rows:repeat(3,88px);gap:26px}
+.cell{display:grid;place-items:center}
+.dot{width:15px;height:15px;background:#171512;opacity:0;transform:scale(.86)}
+.dot.on{opacity:1;transform:scale(1)}
+.t-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 34px 26px;font-size:11.5px;letter-spacing:.05em;color:#7A7468}
+.t-foot .rule{line-height:1.9}
+.t-foot .rule b{font-weight:600;color:#171512}
+.t-foot .right{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em}
+.t-foot .right em{font-style:normal;display:block;color:#9A9384;margin-top:6px}
+
+/* ============================================================
+   C · 结算
+   ============================================================ */
+.settle{background:var(--bg)}
+.settle .veil{position:absolute;inset:0;background:url("app-room.jpg") center 40%/cover;opacity:.66;
+  filter:saturate(.95) brightness(1.0)}
+.settle .shade2{position:absolute;inset:0;background:
+  radial-gradient(112% 92% at 46% 42%,rgba(8,7,11,.06) 0%,rgba(8,7,11,.52) 70%,rgba(8,7,11,.92) 100%)}
+.s-wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:0 88px;z-index:10}
+.s-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;border-bottom:1px solid var(--line);padding-bottom:26px}
+.s-line{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(40px,4.4vw,60px);
+  line-height:1.06;letter-spacing:-.02em;margin:10px 0 0}
+.s-sub{margin:14px 0 0;font-size:14px;color:var(--ink-2);letter-spacing:.02em}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border:1px solid rgba(255,199,158,.42);
+  background:rgba(255,143,90,.10);color:var(--warm);font-size:12px;letter-spacing:.06em;white-space:nowrap}
+.badge.dim{border-color:rgba(242,236,222,.26);background:rgba(242,236,222,.04);color:var(--ink-2)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line-2)}
+.stat{padding:22px 26px 20px 0;border-right:1px solid var(--line-2)}
+.stat:last-child{border-right:0}
+.stat .k{display:block;margin-bottom:12px}
+.stat .v{font-family:"IBM Plex Mono",monospace;font-size:40px;line-height:1;font-weight:500;letter-spacing:-.03em}
+.stat .v small{font-size:13px;letter-spacing:0;color:var(--ink-3);margin-left:6px;font-weight:400}
+.stat .n{margin-top:9px;font-size:11.5px;color:var(--ink-4);letter-spacing:.03em}
+
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;margin-top:36px;align-items:start}
+.panel h3{margin:0 0 14px;display:flex;justify-content:space-between;align-items:baseline}
+.hist{display:flex;align-items:flex-end;gap:5px;height:96px;border-bottom:1px solid var(--line)}
+.hist i{flex:1;background:rgba(242,236,222,.34);min-height:2px}
+.hist i.hot{background:var(--warm)}
+.hist-x{display:flex;justify-content:space-between;margin-top:9px;font-family:"IBM Plex Mono",monospace;
+  font-size:10px;color:var(--ink-4);letter-spacing:.04em}
+.comp{display:flex;height:6px;margin:4px 0 14px;overflow:hidden}
+.comp i{display:block;height:6px}
+.comp i.h{background:var(--ink)} .comp i.m{background:rgba(242,236,222,.30)}
+.comp i.f{background:var(--orange)} .comp i.r{background:rgba(242,236,222,.12)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+.legend div{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);
+  border-bottom:1px solid var(--line-2);padding-bottom:7px}
+.legend b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--ink)}
+.legend s{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.legend em{width:7px;height:7px;font-style:normal;display:inline-block}
+
+.method{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:40px}
+.method p{margin:0;font-size:11.5px;line-height:1.85;color:var(--ink-4);max-width:74ch;letter-spacing:.02em}
+.method p b{color:var(--ink-3);font-weight:500}
+.s-back{height:44px;padding:0 22px;border-radius:2px;border:1px solid var(--line);font-size:13px;
+  letter-spacing:.06em;white-space:nowrap;transition:background var(--base) var(--ease)}
+.s-back:hover{background:rgba(242,236,222,.06)}
+
+.lamp{position:absolute;inset:0;background:#0B0A0D;z-index:60;pointer-events:none;opacity:0}
+.lamp.play{animation:lamp 620ms var(--ease) 1 forwards}
+@keyframes lamp{0%{opacity:.94}62%{opacity:.40}100%{opacity:0}}
+.bloom{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,199,158,.42) 0%,rgba(255,199,158,.10) 46%,transparent 70%);
+  opacity:0;pointer-events:none;z-index:5}
+.bloom.play{animation:bloom 1200ms var(--ease) 1}
+@keyframes bloom{0%{opacity:0;transform:scale(.2)}28%{opacity:1}100%{opacity:0;transform:scale(30)}}
+
+@media (prefers-reduced-motion:reduce){
+  .scr,.photo,.bloom,.lamp{transition:none!important;animation:none!important}
+  .cta:hover{transform:none}
+}
+@media (max-width:900px){
+  .roomcard .veil{background:
+    linear-gradient(180deg,rgba(9,8,12,.52) 0%,rgba(9,8,12,.10) 30%,rgba(9,8,12,.62) 56%,rgba(9,8,12,.95) 100%)}
+  .rc-top{left:20px;right:20px;top:62px;font-size:9px;letter-spacing:.16em}
+  .today{display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 20px;gap:14px}
+  .rc-state{position:static;max-width:none}
+  .rc-state h1{font-size:46px} .rc-state p{margin-top:8px;font-size:12px}
+  .leftcol{position:static;width:auto;left:auto;right:auto;bottom:auto;gap:12px}
+  .band{padding-top:12px;gap:16px;display:block;margin:0}
+  .band .facts{display:none} .band svg{width:100%;height:36px}
+  .rc-num{gap:10px} .rc-num b{font-size:38px}
+  .rail{position:static;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto}
+  .rail .why{font-size:13px;line-height:1.72;max-width:none}
+  .rail hr{margin:14px 0} .rail .one{font-size:27px} .rail .one small{margin-top:8px;font-size:10px}
+  .steps{margin-top:12px} .steps .step{width:28px} .act{margin-top:14px} .cta{height:48px;font-size:14px}
+  .after{margin-top:10px;font-size:11.5px} .deep{display:none}
+  .top{padding:18px 22px}
+  .prow{grid-template-columns:20px 1fr auto;row-gap:3px;padding:10px 0}
+  .protocol{padding-top:12px} .protocol h2{margin-bottom:10px}
+  .state-w{font-size:44px} .state-n{margin-top:12px} .state-n b{font-size:48px}
+  .state-say{margin-top:10px;font-size:13px;line-height:1.7}
+  .spark{margin-top:16px;padding-top:12px}
+  .act{margin-top:18px} .cta{height:50px}
+  .prow .pm:nth-of-type(1){display:none}
+  .prow .bar{display:none}
+  .act{flex-direction:column;align-items:stretch;gap:10px}
+  .cta{width:100%}
+  .act .note{text-align:center}
+  .s-wrap{padding:0 24px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .cols{grid-template-columns:1fr;gap:28px}
+  .method{flex-direction:column;gap:14px}
+  .s-head{flex-direction:column;align-items:flex-start;gap:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= A · 今天 ================= -->
+  <section class="scr on" id="scr-today" data-scr="today">
+    <div class="room"><div class="photo"></div><div class="pool"></div><div class="shade"></div><div class="grain"></div></div>
+    <div class="grid-lines"></div>
+    <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+
+    <header class="top">
+      <div class="brand">回神<i>RESNAP · COGNITIVE PROTOCOL</i></div>
+      <div class="meta-r">
+        <span class="clock mono" id="clock">—</span>
+        <div class="ladder" id="ladder" aria-label="房间光档">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="today">
+      <div class="roomcard">
+        <div class="photo"></div><div class="veil"></div><div class="grain"></div>
+        <div class="rc-top"><span>第 14 天 · 房间三档</span><span id="clock">14:10</span></div>
+      </div>
+
+      <div class="leftcol">
+        <div class="band">
+          <div>
+            <span class="k">近 7 天 · Index</span>
+            <svg width="400" height="58" viewBox="0 0 400 58" aria-hidden="true">
+              <defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F2ECDE" stop-opacity=".16"/>
+                <stop offset="1" stop-color="#F2ECDE" stop-opacity="0"/>
+              </linearGradient></defs>
+              <path d="M2,38 64,30 126,42 188,20 250,27 312,13 372,28 372,58 2,58Z" fill="url(#fa)"/>
+              <polyline points="2,38 64,30 126,42 188,20 250,27 312,13 372,28" fill="none"
+                        stroke="rgba(242,236,222,.78)" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="372" cy="28" r="2.8" fill="#FF8F5A"/>
+            </svg>
+          </div>
+          <div class="facts">
+            <span>睡眠 <b>5.2h</b></span>
+            <span>昨天 <b>12 分钟</b></span>
+            <span>区间 <b>±0.9</b></span>
+          </div>
+        </div>
+
+        <div class="rc-state">
+          <p class="lab" style="margin:0 0 10px">为什么是偏涩</p>
+          <h1>偏涩</h1>
+          <p>昨晚睡了 5 小时 12 分——这是今天的输入，不是对能力的判断。<br>
+             比平时低 4 分，在测量误差（MDC 4.4）之内，不当作变化。</p>
+        </div>
+        <div class="rc-num"><b>68</b><span>Index</span></div>
+      </div>
+
+      <aside class="rail">
+        <p class="lab">今天只做一件</p>
+        <h2 class="one">抗打断 60 秒
+          <small>36 试次 · 目标正确率 80% · 难度自适应</small>
+        </h2>
+        <div class="steps"><span class="step on"></span><span class="step"></span><span class="step"></span></div>
+
+        <div class="act">
+          <button class="cta" id="start" data-open>开始这一局 · 约 3 分钟</button>
+        </div>
+        <p class="after">练完房间亮一档。不到 3 分钟不入账，也不掉光。</p>
+
+        <hr>
+
+        <p class="deep">记位 · 切活 · 看依据 —— 今天都不做</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= B · 训练 ================= -->
+  <section class="scr train" id="scr-train" data-scr="train" aria-label="训练中">
+    <div class="hud">
+      <div>SPATIAL N-BACK · 空间位置</div>
+      <div class="mid"><span class="lab" style="color:#8A8377">N =</span><s id="hudN">2</s></div>
+      <div class="q" data-q="A"><i></i><i></i><i></i><span>质量 A</span></div>
+    </div>
+    <div class="trail"><i id="trailBar"></i></div>
+    <div class="t-stage">
+      <div class="fix" aria-hidden="true"></div>
+      <div class="grid9" id="grid9" aria-hidden="true"></div>
+    </div>
+    <div class="t-foot">
+      <div class="rule">
+        <b>规则</b>　当前位置与 <span class="mono" id="ruleN">2</span> 步前相同就按空格<br>
+        不同就不按　·　按错与控制一样，都会被记录
+      </div>
+      <div class="right">
+        <span id="tCount">01 / 30</span>
+        <em>ESC 退出 · 本次不计</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C · 结算 ================= -->
+  <section class="scr settle" id="scr-settle" data-scr="settle">
+    <div class="veil"></div><div class="shade2"></div><div class="grain"></div>
+    <div class="bloom" id="bloom"></div>
+
+    <div class="s-wrap">
+      <div class="s-head">
+        <div>
+          <span class="lab">SESSION REPORT · <span id="dateLab">—</span></span>
+          <h2 class="s-line" id="sLine">稳定，但没抬高</h2>
+          <p class="s-sub" id="sSub">n 停在 2。正确率 80% 是目标，不是成绩。</p>
+        </div>
+        <span class="badge" id="sBadge">房间亮了第 3 档</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="k lab">ACCURACY</span>
+          <span class="v" id="sAcc">80<small>%</small></span>
+          <span class="n">30 试次 · 目标 80%</span></div>
+        <div class="stat"><span class="k lab">D′</span>
+          <span class="v" id="sD">2.10</span>
+          <span class="n">辨别力 · z(命中) − z(虚报)</span></div>
+        <div class="stat"><span class="k lab">RT · MEDIAN</span>
+          <span class="v" id="sRt">412<small>ms</small></span>
+          <span class="n">反应时 · 变异 <span id="sRtSd">86</span> ms</span></div>
+        <div class="stat"><span class="k lab">MAX N</span>
+          <span class="v" id="sN">2</span>
+          <span class="n">本局最高难度</span></div>
+      </div>
+
+      <div class="cols">
+        <div class="panel">
+          <h3><span class="lab">REACTION TIME DISTRIBUTION</span><span class="lab" id="histMeta">n=24</span></h3>
+          <div class="hist" id="hist"></div>
+          <div class="hist-x"><span id="hx0">200</span><span id="hx1">400</span><span id="hx2">600</span><span id="hx3">800+</span></div>
+        </div>
+
+        <div class="panel">
+          <h3><span class="lab">TRIAL COMPOSITION</span><span class="lab">30</span></h3>
+          <div class="comp" id="comp">
+            <i class="h" style="width:40%"></i><i class="m" style="width:20%"></i>
+            <i class="f" style="width:10%"></i><i class="r" style="width:30%"></i>
+          </div>
+          <div class="legend">
+            <div><s><em style="background:#F2ECDE"></em>命中</s><b id="cHit">12</b></div>
+            <div><s><em style="background:rgba(242,236,222,.30)"></em>漏报</s><b id="cMiss">6</b></div>
+            <div><s><em style="background:#FF8F5A"></em>虚报</s><b id="cFa">3</b></div>
+            <div><s><em style="background:rgba(242,236,222,.12)"></em>正确拒绝</s><b id="cCr">9</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method">
+        <p>本次参数：每试次 <b>刺激 480ms + 间隔 720ms</b>，重复率 30%，<b>n±1 诱饵 15%</b>；
+          每 10 试次按 <b>≥85% 升 / &lt;65% 降</b> 调整 n。反应时只计首次按键，负值不计。
+          D′ 用 <b>z(命中率) − z(虚报率)</b> 近似，极端比例按 0.01 截断。</p>
+        <button class="s-back" id="back">回到房间</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="lamp" id="lamp"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const Q = new URLSearchParams(location.search);
+
+  /* ---------- 光档：唯一进度货币 ---------- */
+  const LS = 'resnap.light.v2';
+  let lv = Number(localStorage.getItem(LS) || 2);
+  const paintLv = () => {
+    document.documentElement.dataset.lv = String(lv);
+    $$('#ladder i').forEach((el, i) => el.classList.toggle('on', i < lv));
+  };
+  paintLv();
+
+  const tick = () => {
+    const d = new Date();
+    $('#clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')
+      + ' · ' + ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+    $('#dateLab').textContent = d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0')
+      + '.' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0')
+      + ':' + String(d.getMinutes()).padStart(2,'0');
+  };
+  tick();
+
+  const go = n => {
+    document.documentElement.dataset.route = n;
+    $$('.scr').forEach(s => s.classList.toggle('on', s.dataset.scr === n));
+  };
+
+  /* ============================================================
+     n-back 引擎
+     - 每 10 试次一个 block，block 内 n 固定；换 n 后前 n 试次不入目标
+     - 命中率 30%、n±1 诱饵 15%，其余随机；诱饵不计分但会被记为虚报
+     - 分块调整：命中率 ≥85% 升，<65% 降（1..4）
+     ============================================================ */
+  const N_TRIALS = 30, BLOCK = 10, HIT_RATE = .30, LURE_RATE = .15;
+  const STIM = 480, ISI = 720;
+
+  const cells9 = [];
+  (() => {
+    const g = $('#grid9');
+    for (let k = 0; k < 9; k++) {
+      const c = document.createElement('div'); c.className = 'cell';
+      const d = document.createElement('i'); d.className = 'dot';
+      c.appendChild(d); g.appendChild(c); cells9.push(d);
+    }
+  })();
+
+  let n = 2, hist = [], trials = [], bi = 0, blockNo = 0;
+  let startedAt = 0, stimAt = 0, answered = false, timer = 0;
+  let hit = 0, miss = 0, fa = 0, cr = 0, rt = [], maxN = 2, blockHit = 0, blockTgt = 0;
+
+  const makeBlock = (diff, len) => {
+    const local = hist.slice();   // 本地追加，保证块内 0..len-1 的 n 步回溯都有效
+    const out = [];
+    for (let k = 0; k < len; k++) {
+      const gi = local.length;
+      const canBeTarget = gi >= diff;
+      let pos, target = false;
+      const r = Math.random();
+      if (canBeTarget && r < HIT_RATE) { pos = local[gi - diff]; target = true; }
+      else if (canBeTarget && r < HIT_RATE + LURE_RATE) { pos = local[gi - 1]; }
+      else {
+        do { pos = Math.floor(Math.random() * 9); } while (canBeTarget && pos === local[gi - diff]);
+      }
+      local.push(pos);
+      out.push({ pos, target });
+    }
+    return out;
+  };
+
+  const zInv = p => {
+    const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+    const b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+    const c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+    const d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+    const pl=.02425, ph=.97575; let q, r;
+    if (p < pl) { q = Math.sqrt(-2*Math.log(p));
+      return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    if (p > ph) { q = Math.sqrt(-2*Math.log(1-p));
+      return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    q = p-.5; r = q*q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+  };
+  const c01 = p => Math.min(.99, Math.max(.01, p));
+
+  const clearDots = () => cells9.forEach(c => c.classList.remove('on'));
+
+  const finish = () => {
+    clearTimeout(timer); clearDots();
+    const secs = Math.max(1, Math.round((performance.now() - startedAt) / 1000));
+    const total = hit + miss + fa + cr;
+    const acc = Math.round(((hit + cr) / Math.max(1, total)) * 100);
+    const dP = Math.max(0, zInv(c01(hit / Math.max(1, hit + miss))) - zInv(c01(fa / Math.max(1, fa + cr))));
+    const sorted = rt.slice().sort((x, y) => x - y);
+    const med = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+    const mean = rt.reduce((x, y) => x + y, 0) / Math.max(1, rt.length);
+    const sd = Math.sqrt(rt.reduce((x, y) => x + (y - mean) ** 2, 0) / Math.max(1, rt.length));
+
+    $('#sAcc').innerHTML = acc + '<small>%</small>';
+    $('#sD').textContent = dP.toFixed(2);
+    $('#sRt').innerHTML = Math.round(med) + '<small>ms</small>';
+    $('#sRtSd').textContent = Math.round(sd);
+    $('#sN').textContent = maxN;
+    $('#cHit').textContent = hit; $('#cMiss').textContent = miss;
+    $('#cFa').textContent = fa;   $('#cCr').textContent = cr;
+
+    const t = Math.max(1, total);
+    $('#comp').innerHTML =
+      `<i class="h" style="width:${hit / t * 100}%"></i><i class="m" style="width:${miss / t * 100}%"></i>` +
+      `<i class="f" style="width:${fa / t * 100}%"></i><i class="r" style="width:${cr / t * 100}%"></i>`;
+
+    const bins = new Array(8).fill(0);
+    rt.forEach(v => { bins[Math.min(7, Math.max(0, Math.floor((v - 200) / 75)))]++; });
+    const peak = Math.max(1, ...bins);
+    $('#hist').innerHTML = bins.map((v, k) =>
+      `<i class="${v === peak && v > 0 ? 'hot' : ''}" style="height:${Math.max(2, v / peak * 96)}px"></i>`).join('');
+    $('#histMeta').textContent = 'n=' + rt.length;
+
+    const valid = secs >= 30 && total >= 20;
+    const up = valid && acc >= 75 && dP >= 1;
+    const before = lv;
+    if (up && lv < 5) { lv += 1; localStorage.setItem(LS, String(lv)); paintLv(); }
+
+    $('#sLine').textContent = up ? '这一局清了层雾' : (acc >= 75 ? '稳，但没抬高' : '今天偏散');
+    $('#sSub').textContent = up
+      ? `n 推到 ${maxN}，D′ ${dP.toFixed(2)}。房间亮了一档。`
+      : (acc >= 75 ? `n 停在 ${maxN}。80% 是目标，不是成绩。` : '不加量，明天同一时间再来。');
+
+    const badge = $('#sBadge');
+    if (lv > before) { badge.className = 'badge'; badge.textContent = `房间亮了第 ${lv} 档`; }
+    else if (!valid) { badge.className = 'badge dim'; badge.textContent = '不计入有效日 · 不作废也不补偿'; }
+    else { badge.className = 'badge dim'; badge.textContent = '光档不动 · 未达阈值或已到顶'; }
+
+    go('settle');
+    if (lv > before) requestAnimationFrame(() => $('#bloom').classList.add('play'));
+  };
+
+  const reveal = (tr) => {
+    clearDots();
+    cells9[tr.pos].classList.add('on');
+    stimAt = performance.now(); answered = false;
+    if (tr.target) blockTgt++;
+    window.__t = tr.target;               // 仅用于自动化验收，不影响任何计分
+    window.__tid = (window.__tid || 0) + 1;
+    timer = setTimeout(() => {
+      if (!answered) { if (tr.target) miss++; else cr++; }
+      clearDots();
+      timer = setTimeout(next, ISI);
+    }, STIM);
+  };
+
+  const next = () => {
+    if (blockNo * BLOCK + bi >= N_TRIALS) { finish(); return; }
+    if (bi >= trials.length) {
+      // block 结束：按命中率调 n，换 block 重算序列
+      const rate = blockTgt ? blockHit / blockTgt : 0;
+      if (blockTgt) {
+        if (rate >= .85 && n < 4) n++;
+        else if (rate < .65 && n > 1) n--;
+        maxN = Math.max(maxN, n);
+        $('#hudN').textContent = n; $('#ruleN').textContent = n;
+      }
+      blockHit = 0; blockTgt = 0; blockNo++; bi = 0;
+      trials = makeBlock(n, BLOCK);
+    }
+    const tr = trials[bi++];
+    hist.push(tr.pos);
+    const shown = blockNo * BLOCK + bi;
+    $('#tCount').textContent = String(shown).padStart(2, '0') + ' / ' + N_TRIALS;
+    $('#trailBar').style.width = (shown / N_TRIALS * 100) + '%';
+    reveal(tr);
+  };
+
+  const respond = () => {
+    if (!document.querySelector('#scr-train.on')) return;
+    if (!cells9.some(c => c.classList.contains('on')) || answered) return;
+    answered = true;
+    const tr = trials[bi - 1];
+    if (!tr) return;
+    if (tr.target) { hit++; blockHit++; rt.push(performance.now() - stimAt); }
+    else { fa++; }
+  };
+
+  const start = () => {
+    n = 2; hist = []; bi = 0; blockNo = 0; hit = miss = fa = cr = 0; rt = [];
+    maxN = 2; blockHit = blockTgt = 0; startedAt = performance.now();
+    trials = makeBlock(n, BLOCK);
+    $('#hudN').textContent = n; $('#ruleN').textContent = n;
+    $('#trailBar').style.width = '0%'; $('#tCount').textContent = '01 / ' + N_TRIALS;
+    clearDots();
+    go('train');
+    $('#lamp').classList.remove('play'); void $('#lamp').offsetWidth; $('#lamp').classList.add('play');
+    setTimeout(next, 700);
+  };
+
+  $('#start').addEventListener('click', start);
+  $$('[data-open]').forEach(b => b.addEventListener('click', start));
+  $('#back').addEventListener('click', () => { $('#bloom').classList.remove('play'); go('today'); });
+  addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); respond(); }
+    if (e.key === 'Escape' && document.querySelector('#scr-train.on')) {
+      clearTimeout(timer); cells9.forEach(c => c.classList.remove('on')); go('today');
+    }
+  });
+  $('.t-stage').addEventListener('pointerdown', respond);
+
+  /* ---------- 自测 ---------- */
+  if (Q.get('selftest') === '1') {
+    setTimeout(() => {
+      const r = [];
+      const t = (name, ok, d = '') => r.push({ name, ok, detail: String(d) });
+      t('route.today', document.documentElement.dataset.route === 'today');
+      t('light.persisted', lv >= 1 && lv <= 5, 'L' + lv);
+      t('today.room', !!document.querySelector('.roomcard .photo'));
+      t('today.steps', $$('.step').length === 3, $$('.step').length);
+      t('stats.four', $$('.stats .stat').length === 4);
+      go('train');
+      const s = getComputedStyle($('#scr-train'));
+      t('train.zeroMaterial', s.backgroundImage === 'none' && (s.backdropFilter === 'none' || !s.backdropFilter));
+      t('train.noAnimation', [...$('#scr-train').querySelectorAll('*')].every(e => getComputedStyle(e).animationName === 'none'));
+      t('train.noCountdown', !/\b\d+\s*s\b/.test($('#scr-train').innerText));
+      t('grid.nine', cells9.length === 9);
+      t('z.inv', Math.abs(zInv(0.5)) < 0.001, zInv(0.5));
+      go('today');
+      const pre = document.createElement('pre'); pre.id = 'selftest';
+      pre.textContent = 'SELFTEST ' + r.filter(x => x.ok).length + '/' + r.length + '\n' + JSON.stringify(r, null, 1);
+      document.body.appendChild(pre);
+    }, 260);
+  }
+})();
+</script>
+</body>
+</html>

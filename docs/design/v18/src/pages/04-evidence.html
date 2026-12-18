@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 依据</title>
+<style>
+/*__BASE__*/
+
+/* ===== 依据页：一本摊开的账本，跨页 ===== */
+.ev{ position:relative; width:1440px; height:900px; overflow:hidden; background:#0C0B09; }
+
+.ev .ground{ position:absolute; inset:0; }
+.ev .ground img{ width:100%; height:100%; object-fit:cover; object-position:50% 46%;
+  filter:saturate(.36) contrast(1.16) brightness(.30); }
+.ev .wash{ position:absolute; inset:0;
+  background:
+    radial-gradient(52% 44% at 50% 44%, rgba(255,214,170,.16), transparent 66%),
+    linear-gradient(180deg, rgba(10,9,7,.72), rgba(10,9,7,.44) 26%, rgba(10,9,7,.52) 100%); }
+
+/* 两页纸 */
+.page{ position:absolute; top:96px; height:756px; z-index:3;
+  background:linear-gradient(172deg,#FDFBF5,#F9F5EC 44%,#F1EADA 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.72),
+    0 2px 3px rgba(8,7,5,.30),
+    0 26px 46px -20px rgba(8,7,5,.58),
+    0 70px 110px -52px rgba(8,7,5,.66);
+}
+.page.l{ left:112px; width:604px; }
+.page.r{ left:736px; width:604px; }
+.page .fib, .page .grain{ position:absolute; inset:0; pointer-events:none; }
+.page .fib{ background-image:
+  repeating-linear-gradient(90deg, rgba(120,100,64,.05) 0 .5px, transparent .5px 3.6px); }
+.page .grain{ opacity:.44; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.30'/></svg>"); }
+/* 中缝：两页向内的压痕 */
+.ev .fold{ position:absolute; left:712px; top:96px; width:24px; height:756px; z-index:4;
+  background:linear-gradient(90deg,
+    rgba(40,32,22,0) 0%, rgba(40,32,22,.20) 34%, rgba(40,32,22,.34) 50%,
+    rgba(40,32,22,.20) 66%, rgba(40,32,22,0) 100%); }
+.ev .fold::after{ content:""; position:absolute; left:11px; top:0; bottom:0; width:1px;
+  background:rgba(255,255,255,.5); }
+
+/* 页眉落在暗处 */
+.ev .top{ position:absolute; left:112px; right:112px; top:0; height:76px; z-index:9;
+  display:flex; align-items:center; justify-content:space-between; }
+.ev .top .mark .zh{ font-family:var(--serif); font-weight:600; font-size:var(--fs-h3);
+  letter-spacing:.04em; color:#FBF7EF; }
+.ev .top .mark .en{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.14em;
+  color:rgba(251,247,239,.58); margin-left:12px; }
+.ev .top .nav a{ color:rgba(251,247,239,.74); }
+.ev .top .nav a.on{ color:#FBF7EF; box-shadow:0 1px 0 rgba(251,247,239,.5); }
+.ev .top .micro{ color:rgba(251,247,239,.52); }
+
+/* 大数：跨在中缝上 */
+.ev .stat{ position:absolute; left:712px; top:112px; transform:translateX(-50%); z-index:8;
+  text-align:center; }
+.ev .stat .v{ font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-d2); font-weight:600; line-height:.82; letter-spacing:-.04em;
+  color:var(--ink); }
+.ev .stat .u{ margin-top:10px; font-size:var(--fs-c); color:var(--ink-3); letter-spacing:.01em;
+  width:236px; margin-left:-176px; text-align:left; }   /* 说明留在左页纯纸面上，不跨中缝 */
+
+/* 页内 */
+.page .lab{ position:absolute; left:56px; top:44px;
+  font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-4); }
+.page .h{ position:absolute; left:56px; top:72px;
+  font-family:var(--serif); font-size:var(--fs-h2); font-weight:600; letter-spacing:.01em;
+  color:var(--ink); }
+
+.ent{ position:absolute; left:56px; right:64px; }
+.ent .n{ font-family:var(--sans); font-size:var(--fs-m); letter-spacing:.04em; color:var(--ink-4); }
+.ent .c{ margin-top:8px; font-family:var(--serif); font-size:var(--fs-h3); font-weight:600;
+  line-height:1.5; letter-spacing:.01em; color:var(--ink); }
+.ent .e{ margin-top:10px; font-size:var(--fs-c); line-height:1.7; color:var(--ink-3); }
+.ent .e b{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.08em;
+  color:var(--ink-4); font-weight:400; margin-right:8px; }
+.ent .e b.j{ font-family:var(--sans); letter-spacing:.04em; }
+.ent + .ent{ }
+
+/* 右页：不说的三条更轻 */
+.ent.q .c{ color:var(--ink-2); font-weight:500; }
+.ent.q .e{ color:var(--ink-4); }
+.ent.q .n{ color:var(--ink-4); }
+
+/* 页脚声明 */
+.ev .skirt{ position:absolute; left:0; right:0; bottom:0; height:132px; z-index:7;
+  background:linear-gradient(0deg, rgba(8,7,5,.90), rgba(8,7,5,.46) 56%, transparent); }
+.ev .decl{ position:absolute; left:112px; bottom:34px; z-index:9;
+  display:flex; align-items:baseline; gap:28px; }
+.ev .decl .l{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600;
+  color:rgba(251,247,239,.94); letter-spacing:.01em; }
+.ev .decl .r{ font-size:var(--fs-c); color:rgba(251,247,239,.60); letter-spacing:.01em; }
+
+</style>
+<style>
+html,body{ background:#0E0C0A; }
+.screen{ position:relative; width:1440px; height:900px; overflow:hidden; }
+/* 纸面：照片带下面整块落在纸上 */
+.sheet{
+  position:absolute; left:0; right:0; top:300px; bottom:0; z-index:2;
+  background:
+    linear-gradient(180deg, rgba(247,243,233,.96) 0%, rgba(247,243,233,.99) 8%, #F6F2E9 26%, #F2ECDF 100%);
+}
+.sheet .tex{ position:absolute; inset:0; opacity:.5; pointer-events:none; }
+
+/* 顶部：一条压暗的实景，标题直接坐在照片上 */
+.band{ position:absolute; left:0; right:0; top:0; height:344px; overflow:hidden; }
+.band::after{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(96deg, rgba(10,9,7,.72) 0%, rgba(10,9,7,.52) 34%, rgba(10,9,7,.20) 58%, transparent 76%),
+    linear-gradient(0deg, rgba(10,9,7,.34) 0%, transparent 40%); }
+.band img{ width:100%; height:100%; object-fit:cover; object-position:50% 44%;
+  filter:saturate(.40) contrast(1.16) brightness(.44); }
+.band .fade{ position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(12,11,9,.34) 0%, rgba(12,11,9,.08) 30%, rgba(246,242,233,.10) 62%, rgba(246,242,233,.86) 90%, #F6F2E9 100%),
+    linear-gradient(94deg, rgba(12,10,8,.66) 0%, rgba(12,10,8,.30) 42%, rgba(12,10,8,0) 66%); }
+
+.top{ position:absolute; left:120px; right:120px; top:0; height:72px;
+  display:flex; align-items:center; gap:36px; z-index:9; }
+.top .mark .zh{ color:#FBF7EF; }
+.top .mark .en{ color:rgba(251,247,239,.58); }
+.top .nav{ margin-left:auto; display:flex; gap:32px; }
+.top .nav a{ font-size:var(--fs-c); color:rgba(251,247,239,.70); }
+.top .nav a.on{ color:#FBF7EF; }
+.top .micro{ color:rgba(251,247,239,.48); }
+
+.say{ position:absolute; left:120px; top:150px; width:720px; z-index:6; }
+.say .k{ font-size:var(--fs-c); color:rgba(251,247,239,.62); }
+.say h1{ margin-top:14px; font-family:var(--serif); font-weight:600;
+  font-size:var(--fs-h1); line-height:1.16; letter-spacing:.01em; color:#FCF9F1; }
+.say h1 em{ font-style:normal; color:#F3B08A; }
+
+/* 4/11 跨在照片下沿与纸之间 */
+.count{ position:absolute; right:112px; top:196px; padding:14px 22px 16px; border-radius:3px; background:linear-gradient(158deg, rgba(10,9,7,.78) 0%, rgba(10,9,7,.60) 58%, rgba(10,9,7,.46) 100%); z-index:8; text-align:right; }
+.count .v{ display:block; font-family:var(--sans); font-weight:600; font-size:var(--fs-d1);
+  line-height:.80; letter-spacing:-.04em; font-variant-numeric:tabular-nums;
+  color:#FCF9F1; text-shadow:0 2px 18px rgba(10,8,6,.55); }
+.count .v .d{ color:rgba(252,249,241,.44); font-size:var(--fs-h2); letter-spacing:0; }
+.count .u{ margin-top:16px; font-size:var(--fs-c); color:rgba(251,247,239,.86); }
+
+/* 表格：不用卡片，直接落在纸上 */
+.tblwrap{ position:absolute; left:120px; right:120px; top:392px; z-index:5; }
+.tbl{ width:100%; border-collapse:collapse; }
+.tbl th{ text-align:left; font-weight:500; font-size:var(--fs-c); color:var(--ink-4);
+  padding:0 0 12px; border-bottom:.5px solid var(--rule-hard); }
+.tbl th.c{ text-align:center; }
+.tbl td{ padding:14px 0; border-bottom:.5px solid var(--rule);
+  vertical-align:top; font-size:var(--fs-c); color:var(--ink-2); line-height:1.5; }
+.tbl td.claim{ font-size:var(--fs-b); color:var(--ink); padding-right:44px; }
+.tbl td.lv{ width:126px; }
+.tbl td.n{ width:92px; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink-3); }
+
+/* 四档：一个 2px 底线，长到短，同一色 */
+.lv .m{ display:flex; align-items:center; column-gap:10px; }
+.lv .m i{ height:2px; background:var(--ink); display:inline-block; }
+.lv.a .m i{ width:20px; }
+.lv.b .m i{ width:15px; }
+.lv.c .m i{ width:9px; }
+.lv.d .m i{ width:4px; background:var(--ink-5); }
+.lv .m span{ font-size:var(--fs-c); color:var(--ink-2); }
+.lv.d .m span{ color:var(--ink-4); }
+
+.decl{ position:absolute; left:120px; right:120px; bottom:54px; z-index:5;
+  padding-top:18px; border-top:.5px solid var(--rule-hard);
+  display:flex; align-items:flex-start; gap:64px; }
+.decl .l{ font-family:var(--serif); font-size:var(--fs-h2); font-weight:600;
+  line-height:1.4; letter-spacing:.01em; flex:0 0 auto; }
+.decl .r{ width:420px; margin-left:auto; font-size:var(--fs-c);
+  color:var(--ink-3); line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+  <div class="sheet"><div class="tex paper-tex"></div><div class="tex paper-grain"></div></div>
+  <div class="ev" data-spot>
+  <div class="ground"><img src="../assets/plate/plate-band-3.jpg" alt=""><div class="wash"></div></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a href="#/today" data-name="今天 · 余额与处方">今天</a><a href="#/train" data-name="训练 · 一次一条">训练</a><a href="#/trend" data-name="趋势 · 三十天">趋势</a><a href="#/evidence" class="on" data-name="依据 · 哪些敢说">依据</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+
+  <div class="page l"><div class="fib"></div><div class="grain"></div>
+    <div class="lab">What we claim</div>
+    <div class="h">敢说的四条。</div>
+
+    <div class="ent" style="top:132px">
+      <div class="n">01 · 近迁移</div>
+      <div class="c">四周的训练，能改善你正在练的这项任务。</div>
+      <div class="e"><b>n=173</b>近迁移元分析 · 已核验</div>
+    </div>
+    <div class="ent" style="top:262px">
+      <div class="n">02 · 远迁移</div>
+      <div class="c">训练效果不会自动迁移到你没练的事。</div>
+      <div class="e"><b>n=112</b>远迁移证据一致为空 · 已核验</div>
+    </div>
+    <div class="ent" style="top:392px">
+      <div class="n">03 · 测量误差</div>
+      <div class="c">单次变化小于 4.4 分时，读数还在误差里。</div>
+      <div class="e"><b>n=86</b>测量误差 · 已核验</div>
+    </div>
+    <div class="ent" style="top:522px">
+      <div class="n">04 · 用量</div>
+      <div class="c">四分钟是一个能坚持的量。</div>
+      <div class="e"><b class="j">自证</b>只在你自己的记录里成立</div>
+    </div>
+  </div>
+
+  <div class="fold" aria-hidden="true"></div>
+
+  <div class="page r"><div class="fib"></div><div class="grain"></div>
+    <div class="lab">What we don't</div>
+    <div class="h">不说的三条。</div>
+
+    <div class="ent q" style="top:132px">
+      <div class="n">05 · 待证</div>
+      <div class="c">每天四分钟能不能撑住四周，我们还没有留存数据。</div>
+      <div class="e">所以不写「坚持就会有效」，只写「今天先做完这一条」。</div>
+    </div>
+    <div class="ent q" style="top:262px">
+      <div class="n">06 · 待证</div>
+      <div class="c">睡得够的那几天，余额通常更高——但目前只在你一个人的记录里看到过。</div>
+      <div class="e">样本是你自己，不算证据。图上不画结论线。</div>
+    </div>
+    <div class="ent q" style="top:392px">
+      <div class="n">07 · 不做</div>
+      <div class="c">「这项训练能让你在别的事情上也更清醒」——没有证据，也不打算这么说。</div>
+      <div class="e">凡是这类话，一律改写成「你练的那件事，练得动了一点」。</div>
+    </div>
+
+    <div class="ent" style="top:560px">
+      <div class="n">— · 口径</div>
+      <div class="c">其余四条，是这十一条里已经被核验的部分；剩下七条都在这两页上。</div>
+      <div class="e">每条都能查到出处：主张 / 等级 / 依据 / 样本量。</div>
+    </div>
+  </div>
+
+  <div class="stat">
+    <div class="v">4</div>
+    <div class="u">十一条主张里，<br>四条有据</div>
+  </div>
+
+  <div class="skirt" aria-hidden="true"></div>
+  <div class="decl">
+    <div class="l">宁可不标，<br>也不往上凑。</div>
+    <div class="r">标「待证」的，是我们在自己身上还没量出结果的；写「不做」的，是我们不打算说的。</div>
+  </div>
+</div>
+</body>
+</html>

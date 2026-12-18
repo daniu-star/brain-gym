@@ -1,0 +1,123 @@
+== TOKEN DECL USAGE (13 pages, page-level CSS only) ==
+font-size      var=196 hard= 37 rate= 84.1%  distinct_px=0
+gap            var=  0 hard= 56 rate=  0.0%  distinct_px=24
+margin         var=  0 hard=  7 rate=  0.0%  distinct_px=2
+padding        var=  5 hard= 47 rate=  9.6%  distinct_px=34
+border-radius  var= 13 hard= 20 rate= 39.4%  distinct_px=8
+
+== font-size distinct raw px (all pages) ==
+  13px     x21
+  16px     x5
+  20px     x3
+  48px     x3
+  176px    x3
+  30px     x2
+
+== fs VARS referenced per page ==
+  00-cover      2/8  d2,h2
+  01-landing    7/8  d2,h1,h2,h3,b,c,m
+  02-today      5/8  h1,h3,b,c,m
+  03-trend      6/8  d1,h1,h2,b,c,m
+  04-evidence   8/8  d1,d2,h1,h2,h3,b,c,m
+  05-ai         5/8  h1,h2,b,c,m
+  07-mobile     0/8  
+  08-switch     6/8  h1,h2,h3,b,c,m
+  11-train      5/8  h1,h2,b,c,m
+  12-flanker    7/8  d1,h1,h2,h3,b,c,m
+  13-nback      4/8  d1,h3,c,m
+  14-settle     6/8  d1,h1,h3,b,c,m
+  15-effects    4/8  h1,h3,b,c
+  GLOBAL use: d1:5/13 d2:3/13 h1:10/13 h2:8/13 h3:8/13 b:10/13 c:11/13 m:10/13
+
+== spacing VAR per page (s1 8 / s2 24 / s3 64 / s4 128) ==
+  00-cover     s1= 0 s2= 0 s3= 0 s4= 0
+  01-landing   s1= 0 s2= 0 s3= 0 s4= 0
+  02-today     s1= 0 s2= 0 s3= 0 s4= 0
+  03-trend     s1= 0 s2= 0 s3= 0 s4= 0
+  04-evidence  s1= 0 s2= 0 s3= 0 s4= 0
+  05-ai        s1= 0 s2= 0 s3= 0 s4= 0
+  07-mobile    s1= 0 s2= 0 s3= 0 s4= 0
+  08-switch    s1= 0 s2= 0 s3= 0 s4= 0
+  11-train     s1= 0 s2= 0 s3= 0 s4= 0
+  12-flanker   s1= 0 s2= 0 s3= 0 s4= 0
+  13-nback     s1= 0 s2= 0 s3= 0 s4= 0
+  14-settle    s1= 0 s2= 0 s3= 0 s4= 0
+  15-effects   s1= 0 s2= 0 s3= 0 s4= 0
+
+== radius VAR per page ==
+  00-cover     r1= 0 r2= 0 r3= 0 pill= 0 raw21= 0
+  01-landing   r1= 0 r2= 0 r3= 0 pill= 0 raw21= 0
+  02-today     r1= 0 r2= 0 r3= 0 pill= 0 raw21= 0
+  03-trend     r1= 0 r2= 0 r3= 0 pill= 0 raw21= 0
+  04-evidence  r1= 0 r2= 0 r3= 0 pill= 0 raw21= 0
+  05-ai        r1= 0 r2= 0 r3= 0 pill= 0 raw21= 0
+  07-mobile    r1= 1 r2= 0 r3= 0 pill= 0 raw21= 0
+  08-switch    r1= 1 r2= 0 r3= 0 pill= 0 raw21= 0
+  11-train     r1= 0 r2= 2 r3= 0 pill= 0 raw21= 0
+  12-flanker   r1= 1 r2= 0 r3= 0 pill= 0 raw21= 0
+  13-nback     r1= 0 r2= 0 r3= 0 pill= 0 raw21= 0
+  14-settle    r1= 1 r2= 0 r3= 0 pill= 0 raw21= 0
+  15-effects   r1= 0 r2= 0 r3= 0 pill= 0 raw21= 0
+
+== TOP20 spacing/radius raw values outside scale ==
+  14px     x11
+  20px     x11
+  10px     x10
+  30px     x6
+  18px     x6
+  22px     x6
+  12px     x6
+  6px      x5
+  16px     x5
+  28px     x5
+  26px     x4
+  8px      x4
+  24px     x4
+  64px     x3
+  56px     x3
+  44px     x3
+  3px      x3
+  32px     x3
+  36px     x3
+  4px      x3
+  radius raw: 2px x5 14px x3 3px x2 6px x2 0 x2 12px x2 32px x1 4px x1 8px x1
+
+== font-size hardcoded offenders (page:line value), first 40 ==
+  00-cover:15  font-size:20px
+  00-cover:16  font-size:13px
+  00-cover:19  font-size:48px
+  00-cover:20  font-size:16px
+  00-cover:29  font-size:13px
+  00-cover:30  font-size:13px
+  00-cover:33  font-size:48px
+  00-cover:35  font-size:16px
+  00-cover:42  font-size:13px
+  00-cover:47  font-size:13px
+  00-cover:50  font-size:13px
+  00-cover:56  font-size:13px
+  00-cover:57  font-size:13px
+  00-cover:65  font-size:13px
+  00-cover:66  font-size:16px
+  01-landing:276  font-size:13px
+  02-today:98  font-size:176px
+  02-today:108  font-size:30px
+  05-ai:99  font-size:13px
+  05-ai:115  font-size:13px
+  05-ai:144  font-size:48px
+  07-mobile:19  font-size:20px
+  07-mobile:20  font-size:13px
+  07-mobile:25  font-size:13px
+  07-mobile:30  font-size:176px
+  07-mobile:35  font-size:30px
+  07-mobile:38  font-size:13px
+  07-mobile:41  font-size:20px
+  07-mobile:43  font-size:13px
+  07-mobile:52  font-size:16px
+  07-mobile:53  font-size:13px
+  07-mobile:61  font-size:13px
+  07-mobile:62  font-size:16px
+  07-mobile:63  font-size:13px
+  07-mobile:66  font-size:13px
+  07-mobile:76  font-size:13px
+  12-flanker:49  font-size:176px
+  total font-size offenders: 37

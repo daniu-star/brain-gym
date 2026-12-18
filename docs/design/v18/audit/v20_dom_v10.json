@@ -1,0 +1,937 @@
+{
+ "01-landing": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "22px": 1,
+   "11px": 5,
+   "15px": 3,
+   "14px": 6,
+   "200px": 1,
+   "28px": 1,
+   "19px": 1,
+   "12px": 6,
+   "86px": 1,
+   "300px": 1,
+   "16px": 2,
+   "17px": 5,
+   "50px": 1,
+   "60px": 2,
+   "13px": 2
+  },
+  "radAll": {
+   "6.5px": 1,
+   "999px": 3,
+   "26px": 1,
+   "2px": 10
+  },
+  "gradEl": 3,
+  "gradLin": 3,
+  "gradRad": 0,
+  "gradUniq": 3,
+  "backdrop": 0,
+  "radEl": 15,
+  "vertical": 0,
+  "textCount": 38,
+  "eyebrows": [
+   {
+    "t": "RESNAP",
+    "fs": "11px",
+    "ls": "3.96px",
+    "col": "rgb(194, 186, 172)"
+   },
+   {
+    "t": "EVIDENCE",
+    "fs": "11px",
+    "ls": "3.74px",
+    "col": "rgb(194, 186, 172)"
+   }
+  ],
+  "shortTitles": [
+   "雾会散。",
+   "每天四分钟，把脑子还给自己。",
+   "测一次，开处方。",
+   "哪些敢说，哪些不说。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "02-today": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "22px": 1,
+   "10px": 4,
+   "250px": 1,
+   "17px": 1,
+   "16px": 4,
+   "13px": 3,
+   "19px": 3,
+   "12px": 3,
+   "20px": 3
+  },
+  "radAll": {
+   "6.5px": 1,
+   "999px": 1,
+   "34px": 1
+  },
+  "gradEl": 2,
+  "gradLin": 2,
+  "gradRad": 0,
+  "gradUniq": 2,
+  "backdrop": 0,
+  "radEl": 3,
+  "vertical": 0,
+  "textCount": 23,
+  "eyebrows": [
+   {
+    "t": "RESNAP · THU 14:10",
+    "fs": "10px",
+    "ls": "3.6px",
+    "col": "rgb(167, 159, 145)"
+   }
+  ],
+  "shortTitles": [],
+  "gridGroups": 2,
+  "gridCards": 6,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "03-settlement": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "11px": 2,
+   "82px": 1,
+   "44px": 1,
+   "17px": 1,
+   "14px": 6,
+   "15px": 6,
+   "19px": 5,
+   "13px": 1,
+   "11.5px": 1
+  },
+  "radAll": {
+   "34px": 1,
+   "4.9px": 1,
+   "999px": 1
+  },
+  "gradEl": 1,
+  "gradLin": 1,
+  "gradRad": 0,
+  "gradUniq": 1,
+  "backdrop": 0,
+  "radEl": 3,
+  "vertical": 0,
+  "textCount": 24,
+  "eyebrows": [
+   {
+    "t": "本次 vs 上次",
+    "fs": "11px",
+    "ls": "3.08px",
+    "col": "rgb(167, 159, 145)"
+   }
+  ],
+  "shortTitles": [],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 1,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "04-trend": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "11px": 6,
+   "82px": 1,
+   "104px": 1,
+   "14px": 9,
+   "13px": 1
+  },
+  "radAll": {
+   "5.4px": 1,
+   "26px": 2
+  },
+  "gradEl": 0,
+  "gradLin": 0,
+  "gradRad": 0,
+  "gradUniq": 0,
+  "backdrop": 0,
+  "radEl": 3,
+  "vertical": 0,
+  "textCount": 18,
+  "eyebrows": [],
+  "shortTitles": [
+   "在慢慢抬。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 1,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "05-evidence": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "11px": 11,
+   "82px": 1,
+   "16px": 1,
+   "23px": 5,
+   "12px": 1
+  },
+  "radAll": {
+   "34px": 1,
+   "4.9px": 1
+  },
+  "gradEl": 0,
+  "gradLin": 0,
+  "gradRad": 0,
+  "gradUniq": 0,
+  "backdrop": 0,
+  "radEl": 2,
+  "vertical": 0,
+  "textCount": 19,
+  "eyebrows": [
+   {
+    "t": "EVIDENCE",
+    "fs": "11px",
+    "ls": "3.52px",
+    "col": "rgb(181, 174, 160)"
+   },
+   {
+    "t": "n=1240 · 2023",
+    "fs": "11px",
+    "ls": "1.32px",
+    "col": "rgb(167, 159, 145)"
+   },
+   {
+    "t": "n=86 · 进行中",
+    "fs": "11px",
+    "ls": "1.32px",
+    "col": "rgb(167, 159, 145)"
+   }
+  ],
+  "shortTitles": [
+   "哪些敢说。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "06-ai": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 1,
+   "10.5px": 1,
+   "11.5px": 3,
+   "70px": 1,
+   "15px": 2,
+   "13px": 5,
+   "11px": 3,
+   "12px": 1,
+   "15.5px": 1
+  },
+  "radAll": {
+   "5.9px": 1,
+   "999px": 7,
+   "32px": 2,
+   "13px": 1
+  },
+  "gradEl": 3,
+  "gradLin": 2,
+  "gradRad": 1,
+  "gradUniq": 3,
+  "backdrop": 0,
+  "radEl": 11,
+  "vertical": 0,
+  "textCount": 18,
+  "eyebrows": [
+   {
+    "t": "RESNAP · AI",
+    "fs": "10.5px",
+    "ls": "3.15px",
+    "col": "rgb(181, 174, 160)"
+   },
+   {
+    "t": "AI 解读",
+    "fs": "11.5px",
+    "ls": "3.22px",
+    "col": "rgb(207, 200, 186)"
+   },
+   {
+    "t": "BYOK · 用你自己的模型",
+    "fs": "11px",
+    "ls": "3.3px",
+    "col": "rgb(181, 174, 160)"
+   }
+  ],
+  "shortTitles": [
+   "它只解释，不算数。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "07-mobile": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "17px": 1,
+   "11px": 2,
+   "124px": 1,
+   "12px": 5,
+   "40px": 1,
+   "16px": 1,
+   "15px": 1,
+   "10px": 1
+  },
+  "radAll": {
+   "5.1px": 1,
+   "26px": 1,
+   "999px": 1,
+   "3px": 1
+  },
+  "gradEl": 1,
+  "gradLin": 1,
+  "gradRad": 0,
+  "gradUniq": 1,
+  "backdrop": 1,
+  "radEl": 4,
+  "vertical": 0,
+  "textCount": 13,
+  "eyebrows": [],
+  "shortTitles": [],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "08-share": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "10px": 3,
+   "132px": 1,
+   "40px": 1,
+   "12.5px": 1,
+   "9.5px": 1,
+   "26px": 1,
+   "15px": 1
+  },
+  "radAll": {
+   "4.3px": 1,
+   "22px": 1
+  },
+  "gradEl": 1,
+  "gradLin": 1,
+  "gradRad": 0,
+  "gradUniq": 1,
+  "backdrop": 1,
+  "radEl": 2,
+  "vertical": 0,
+  "textCount": 9,
+  "eyebrows": [
+   {
+    "t": "RESNAP · 第 12 天",
+    "fs": "10px",
+    "ls": "3px",
+    "col": "rgb(194, 186, 172)"
+   }
+  ],
+  "shortTitles": [
+   "不承诺变聪明，只承诺今天清醒一点。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "09-switch": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "19px": 2,
+   "10px": 1,
+   "12.5px": 1,
+   "15px": 1,
+   "14px": 1,
+   "22px": 2,
+   "13px": 3
+  },
+  "radAll": {
+   "6px": 1,
+   "999px": 4,
+   "26px": 1,
+   "16px": 2
+  },
+  "gradEl": 0,
+  "gradLin": 0,
+  "gradRad": 0,
+  "gradUniq": 0,
+  "backdrop": 0,
+  "radEl": 8,
+  "vertical": 0,
+  "textCount": 11,
+  "eyebrows": [
+   {
+    "t": "SWITCH TASK",
+    "fs": "10px",
+    "ls": "2.8px",
+    "col": "rgb(107, 100, 85)"
+   }
+  ],
+  "shortTitles": [],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "10-assistant": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 1,
+   "10.5px": 3,
+   "11.5px": 3,
+   "72px": 1,
+   "15px": 3,
+   "13px": 2,
+   "30px": 2,
+   "11px": 4,
+   "12px": 2
+  },
+  "radAll": {
+   "5.9px": 1,
+   "999px": 7,
+   "28px": 2
+  },
+  "gradEl": 2,
+  "gradLin": 2,
+  "gradRad": 0,
+  "gradUniq": 2,
+  "backdrop": 0,
+  "radEl": 10,
+  "vertical": 0,
+  "textCount": 21,
+  "eyebrows": [
+   {
+    "t": "ASSISTANT",
+    "fs": "10.5px",
+    "ls": "3.15px",
+    "col": "rgb(181, 174, 160)"
+   },
+   {
+    "t": "A · 解释员",
+    "fs": "10.5px",
+    "ls": "3.15px",
+    "col": "rgb(181, 174, 160)"
+   },
+   {
+    "t": "B · 教练",
+    "fs": "10.5px",
+    "ls": "3.15px",
+    "col": "rgb(211, 169, 143)"
+   }
+  ],
+  "shortTitles": [
+   "一个助理，两张嘴。",
+   "解释员只翻译已有的结论，教练只从处方库里挑一条。",
+   "任何弹窗都会改反应时，所以训练时把嘴闭上。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "11-games": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "19px": 1,
+   "10px": 3,
+   "12.5px": 4,
+   "11px": 1,
+   "52px": 1,
+   "15px": 1,
+   "11.5px": 1,
+   "30px": 3,
+   "14px": 3,
+   "13.5px": 3,
+   "13px": 1,
+   "12px": 2
+  },
+  "radAll": {
+   "6px": 1,
+   "26px": 3,
+   "999px": 4
+  },
+  "gradEl": 0,
+  "gradLin": 0,
+  "gradRad": 0,
+  "gradUniq": 0,
+  "backdrop": 0,
+  "radEl": 8,
+  "vertical": 0,
+  "textCount": 24,
+  "eyebrows": [
+   {
+    "t": "RESNAP",
+    "fs": "10px",
+    "ls": "2.8px",
+    "col": "rgb(107, 100, 85)"
+   },
+   {
+    "t": "INHIBITION",
+    "fs": "10px",
+    "ls": "2.6px",
+    "col": "rgb(140, 133, 119)"
+   },
+   {
+    "t": "SHIFTING",
+    "fs": "10px",
+    "ls": "2.6px",
+    "col": "rgb(140, 133, 119)"
+   }
+  ],
+  "shortTitles": [
+   "今天只做一件。",
+   "挑一项，2–6 分钟。做完才给结果，段内没有分数。",
+   "训练不进余额 — 余额只认测量。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "12-flanker": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "19px": 1,
+   "10px": 1,
+   "12.5px": 1,
+   "11px": 1,
+   "16px": 1,
+   "104px": 5,
+   "22px": 2,
+   "13px": 3
+  },
+  "radAll": {
+   "6px": 1,
+   "26px": 1,
+   "16px": 2
+  },
+  "gradEl": 0,
+  "gradLin": 0,
+  "gradRad": 0,
+  "gradUniq": 0,
+  "backdrop": 0,
+  "radEl": 4,
+  "vertical": 0,
+  "textCount": 15,
+  "eyebrows": [
+   {
+    "t": "RESNAP",
+    "fs": "10px",
+    "ls": "2.8px",
+    "col": "rgb(107, 100, 85)"
+   },
+   {
+    "t": "抑制 · FLANKER",
+    "fs": "11px",
+    "ls": "3.3px",
+    "col": "rgb(107, 100, 85)"
+   }
+  ],
+  "shortTitles": [],
+  "gridGroups": 1,
+  "gridCards": 5,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "13-nback": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "19px": 1,
+   "10px": 1,
+   "12.5px": 1,
+   "11px": 1,
+   "16px": 1,
+   "148px": 1,
+   "20px": 1,
+   "13px": 2
+  },
+  "radAll": {
+   "6px": 1,
+   "26px": 1,
+   "16px": 1,
+   "999px": 48
+  },
+  "gradEl": 0,
+  "gradLin": 0,
+  "gradRad": 0,
+  "gradUniq": 0,
+  "backdrop": 0,
+  "radEl": 51,
+  "vertical": 0,
+  "textCount": 9,
+  "eyebrows": [
+   {
+    "t": "RESNAP",
+    "fs": "10px",
+    "ls": "2.8px",
+    "col": "rgb(107, 100, 85)"
+   },
+   {
+    "t": "工作记忆 · N-BACK",
+    "fs": "11px",
+    "ls": "3.3px",
+    "col": "rgb(107, 100, 85)"
+   }
+  ],
+  "shortTitles": [],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "14-switch-result": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "19px": 1,
+   "10px": 1,
+   "12.5px": 1,
+   "11px": 1,
+   "196px": 1,
+   "26px": 1,
+   "16px": 3,
+   "13px": 6,
+   "22px": 3,
+   "15px": 2
+  },
+  "radAll": {
+   "6px": 1,
+   "999px": 4
+  },
+  "gradEl": 0,
+  "gradLin": 0,
+  "gradRad": 0,
+  "gradUniq": 0,
+  "backdrop": 0,
+  "radEl": 5,
+  "vertical": 0,
+  "textCount": 20,
+  "eyebrows": [
+   {
+    "t": "RESNAP",
+    "fs": "10px",
+    "ls": "2.8px",
+    "col": "rgb(107, 100, 85)"
+   }
+  ],
+  "shortTitles": [
+   "规则一换，你慢了 96 毫秒。比上一局顺。",
+   "这是训练记录，不改余额。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 1,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "15-explain": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 1,
+   "10.5px": 2,
+   "62px": 1,
+   "14.5px": 1,
+   "13px": 1,
+   "16px": 1,
+   "11px": 1,
+   "15px": 2,
+   "19px": 2,
+   "15.5px": 2,
+   "11.5px": 6,
+   "12px": 1,
+   "13.5px": 1,
+   "18px": 1
+  },
+  "radAll": {
+   "5.9px": 1,
+   "999px": 9,
+   "18px": 2
+  },
+  "gradEl": 1,
+  "gradLin": 1,
+  "gradRad": 0,
+  "gradUniq": 1,
+  "backdrop": 0,
+  "radEl": 12,
+  "vertical": 0,
+  "textCount": 23,
+  "eyebrows": [
+   {
+    "t": "EXPLAINER",
+    "fs": "10.5px",
+    "ls": "3.15px",
+    "col": "rgb(195, 188, 174)"
+   }
+  ],
+  "shortTitles": [
+   "只解释，不诊断。",
+   "数字由服务端算，它只把话说成人话。",
+   "它是今天这一次测量的余额，不是你的智力。",
+   "压在工作记忆上，不在速度上。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "16-coach": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 1,
+   "10.5px": 4,
+   "62px": 1,
+   "14.5px": 2,
+   "13px": 1,
+   "16px": 1,
+   "11px": 1,
+   "15px": 2,
+   "19px": 1,
+   "34px": 1,
+   "12.5px": 1,
+   "11.5px": 4,
+   "13.5px": 1,
+   "18px": 1
+  },
+  "radAll": {
+   "5.9px": 1,
+   "999px": 7,
+   "18px": 1,
+   "22px": 1
+  },
+  "gradEl": 3,
+  "gradLin": 2,
+  "gradRad": 1,
+  "gradUniq": 3,
+  "backdrop": 0,
+  "radEl": 10,
+  "vertical": 0,
+  "textCount": 22,
+  "eyebrows": [
+   {
+    "t": "COACH",
+    "fs": "10.5px",
+    "ls": "3.15px",
+    "col": "rgb(195, 188, 174)"
+   }
+  ],
+  "shortTitles": [
+   "只开一条，不列菜单。",
+   "数字由服务端算，它只把话说成人话。",
+   "今天练什么？我只有十分钟。",
+   "换挡，4 分钟。今天不练 n-back。",
+   "只能从 3 条处方里挑，不能临时加练。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "17-refuse": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 1,
+   "10.5px": 3,
+   "62px": 1,
+   "14.5px": 4,
+   "13px": 1,
+   "16px": 1,
+   "11px": 1,
+   "15px": 1,
+   "30px": 1,
+   "15.5px": 1,
+   "12px": 3,
+   "11.5px": 2,
+   "13.5px": 2,
+   "18px": 1
+  },
+  "radAll": {
+   "5.9px": 1,
+   "999px": 5,
+   "18px": 1
+  },
+  "gradEl": 1,
+  "gradLin": 1,
+  "gradRad": 0,
+  "gradUniq": 1,
+  "backdrop": 0,
+  "radEl": 7,
+  "vertical": 0,
+  "textCount": 23,
+  "eyebrows": [
+   {
+    "t": "EXPLAINER",
+    "fs": "10.5px",
+    "ls": "3.15px",
+    "col": "rgb(195, 188, 174)"
+   }
+  ],
+  "shortTitles": [
+   "答不了，就说答不了。",
+   "数字由服务端算，它只把话说成人话。",
+   "这个我答不了。",
+   "健康、诊断、药物类问题一律不答，只引导。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(14, 13, 17)",
+  "color": "rgb(0, 0, 0)",
+  "ff": "\"Times New Roman\"",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "18-interaction": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "11px": 4,
+   "52px": 1,
+   "15px": 1,
+   "18px": 6,
+   "13px": 6,
+   "12px": 1
+  },
+  "radAll": {
+   "18px": 6,
+   "12px": 7,
+   "50%": 3,
+   "3px": 2,
+   "6px": 1,
+   "10px": 1,
+   "999px": 1
+  },
+  "gradEl": 1,
+  "gradLin": 0,
+  "gradRad": 1,
+  "gradUniq": 1,
+  "backdrop": 0,
+  "radEl": 21,
+  "vertical": 0,
+  "textCount": 19,
+  "eyebrows": [
+   {
+    "t": "11 · 交互态",
+    "fs": "11px",
+    "ls": "1.76px",
+    "col": "rgb(107, 100, 85)"
+   }
+  ],
+  "shortTitles": [
+   "手留在纸上的痕迹。"
+  ],
+  "gridGroups": 1,
+  "gridCards": 6,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(246, 242, 233)",
+  "color": "rgb(23, 21, 18)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 0,
+  "noPhoto": true
+ }
+}

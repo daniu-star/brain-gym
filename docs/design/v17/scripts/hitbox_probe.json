@@ -1,0 +1,108 @@
+{
+ "tilt": {
+  "samples": 13,
+  "hit_target_changed": 1,
+  "edge_shift_left_px": -4.0,
+  "edge_shift_right_px": 1.11,
+  "detail": [
+   [
+    -12,
+    "card0",
+    "card0"
+   ],
+   [
+    -10,
+    "card0",
+    "card0"
+   ],
+   [
+    -8,
+    "card0",
+    "card0"
+   ],
+   [
+    -6,
+    "card0",
+    "card0"
+   ],
+   [
+    -4,
+    "card0",
+    "card0"
+   ],
+   [
+    -2,
+    "card0",
+    "card0"
+   ],
+   [
+    0,
+    "body",
+    "card0"
+   ],
+   [
+    2,
+    "body",
+    "body"
+   ],
+   [
+    4,
+    "body",
+    "body"
+   ],
+   [
+    6,
+    "body",
+    "body"
+   ],
+   [
+    8,
+    "body",
+    "body"
+   ],
+   [
+    10,
+    "body",
+    "body"
+   ],
+   [
+    12,
+    "body",
+    "body"
+   ]
+  ]
+ },
+ "magnet": {
+  "samples": 4,
+  "hit_target_changed": 2,
+  "before": [
+   "btn",
+   "btn",
+   "btn",
+   "btn"
+  ],
+  "after": [
+   "body",
+   "btn",
+   "btn",
+   "body"
+  ],
+  "displacement_px": 5
+ },
+ "magnet_inner_layer_fix": {
+  "samples": 4,
+  "hit_target_changed": 0,
+  "before": [
+   "btn",
+   "btn",
+   "btn",
+   "btn"
+  ],
+  "after": [
+   "btn",
+   "btn",
+   "btn",
+   "btn"
+  ]
+ }
+}

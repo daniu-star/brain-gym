@@ -1,0 +1,93 @@
+[
+ {
+  "file": "00-cover.html",
+  "line": 19,
+  "prop": "height",
+  "val": "1.3",
+  "style": "font-family:var(--serif);font-size:48px;line-height:1.3;color:#FBF7EF"
+ },
+ {
+  "file": "00-cover.html",
+  "line": 20,
+  "prop": "height",
+  "val": "1.75",
+  "style": "margin-top:20px;max-width:430px;font-size:16px;line-height:1.75;color:rgba(251,2"
+ },
+ {
+  "file": "00-cover.html",
+  "line": 24,
+  "prop": "left",
+  "val": "470",
+  "style": "left:470;top:500;z-index:5"
+ },
+ {
+  "file": "00-cover.html",
+  "line": 24,
+  "prop": "top",
+  "val": "500",
+  "style": "left:470;top:500;z-index:5"
+ },
+ {
+  "file": "00-cover.html",
+  "line": 33,
+  "prop": "height",
+  "val": "1.16",
+  "style": "margin-top:36px;font-family:var(--serif);font-weight:600;font-size:48px;line-hei"
+ },
+ {
+  "file": "00-cover.html",
+  "line": 35,
+  "prop": "height",
+  "val": "1.75",
+  "style": "margin-top:20px;font-size:16px;line-height:1.75;color:var(--ink-3);max-width:560"
+ },
+ {
+  "file": "00-cover.html",
+  "line": 57,
+  "prop": "height",
+  "val": "2",
+  "style": "margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 18px;fo"
+ },
+ {
+  "file": "00-cover.html",
+  "line": 69,
+  "prop": "left",
+  "val": "690",
+  "style": "left:690;top:92;z-index:5"
+ },
+ {
+  "file": "00-cover.html",
+  "line": 69,
+  "prop": "top",
+  "val": "92",
+  "style": "left:690;top:92;z-index:5"
+ },
+ {
+  "file": "01-landing.html",
+  "line": 442,
+  "prop": "left",
+  "val": "1100",
+  "style": "left:1100;top:96"
+ },
+ {
+  "file": "01-landing.html",
+  "line": 442,
+  "prop": "left",
+  "val": "1096",
+  "style": "left:1096;top:80"
+ },
+ {
+  "file": "02-today.html",
+  "line": 199,
+  "prop": "left",
+  "val": "676",
+  "style": "left:676;top:232;z-index:6"
+ },
+ {
+  "file": "02-today.html",
+  "line": 199,
+  "prop": "top",
+  "val": "232",
+  "style": "left:676;top:232;z-index:6"
+ }
+]

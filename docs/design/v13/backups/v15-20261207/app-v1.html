@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-fx="on" data-route="today" data-lv="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回神 Resnap · 一局（今天 → 训练 → 结算）v13</title>
+<style>
+/* ============================================================
+   0 · token —— 与 index.html 同源，不新增语义
+   ============================================================ */
+:root{
+  --bg:#0C0B0E; --paper:#F6F2E9; --ink-d:#1F1D18;
+  --ink:#F2ECDE; --ink-2:#D6D0C4; --ink-3:#A79F91;
+  --orange:#FF8F5A; --warm:#FFC79E; --teal:#7FD4C6; --lime:#D6F25F; --moss:#8FB086;
+
+  --fast:160ms; --base:240ms; --move:320ms; --reveal:480ms; --nar:900ms;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in:cubic-bezier(.4,0,1,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+
+  /* 光档：唯一进度货币。1–5，demo 从 2 开始 */
+  --light:.34;
+  --grain:.026;
+}
+[data-lv="1"]{--light:.18} [data-lv="2"]{--light:.34} [data-lv="3"]{--light:.52}
+[data-lv="4"]{--light:.68} [data-lv="5"]{--light:.84}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg); color:var(--ink); overflow:hidden;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+
+/* ============================================================
+   1 · 壳：三条路由共用一个 .app，切换靠 [data-route]
+   ============================================================ */
+.app{position:relative;height:100%;isolation:isolate}
+.scr{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity var(--nar) var(--ease-out)}
+.scr.on{opacity:1;pointer-events:auto}
+
+/* ============================================================
+   2 · A 屏：今天（房间 + 状态 + 处方）
+   ============================================================ */
+.room{position:absolute;inset:0;overflow:hidden}
+.photo{position:absolute;inset:0;background:url("app-room.jpg") center 42%/cover no-repeat;
+  opacity:calc(.64 + var(--light)*.36); filter:brightness(calc(1.06 + var(--light)*.44)) saturate(1.04);
+  transition:opacity 1200ms var(--ease-out), filter 1200ms var(--ease-out)}
+.pool{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(52% 42% at 22% 18%, rgba(255,199,158,.22) 0%, rgba(255,143,90,.08) 48%, transparent 74%),
+             radial-gradient(44% 38% at 84% 72%, rgba(127,212,198,.09) 0%, transparent 70%)}
+/* 文字区压暗与光区分离：标题压暗只压右上，卡片自带底衬，左下不再叠加 */
+.shade{position:absolute;inset:0;background:
+  radial-gradient(66% 58% at 80% 14%, rgba(8,7,11,.74) 0%, rgba(8,7,11,.50) 52%, rgba(8,7,11,.10) 78%, transparent 88%),
+  linear-gradient(180deg, rgba(8,7,11,.34) 0%, rgba(8,7,11,.02) 26%, rgba(8,7,11,.06) 62%, rgba(8,7,11,.42) 100%),
+  radial-gradient(120% 110% at 50% 50%, transparent 42%, rgba(8,7,11,.42) 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:var(--grain);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.30'/%3E%3C/svg%3E")}
+
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 32px;z-index:30}
+.brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;letter-spacing:.02em}
+.brand span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;color:var(--ink-3);margin-left:10px}
+.lv{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3)}
+.lv i{width:16px;height:3px;border-radius:2px;background:rgba(242,236,222,.20)}
+.lv i.on{background:var(--warm)}
+
+.today{position:absolute;left:0;right:0;bottom:0;top:0;display:grid;
+  grid-template-columns:minmax(0,1fr) 480px;align-items:end;gap:40px;padding:0 88px 64px;z-index:20}
+.lead-line{grid-column:2;justify-self:start;align-self:start;margin-top:96px}
+.state-w{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(64px,8vw,116px);line-height:.92;letter-spacing:-.02em;margin:0}
+.state-n{font-family:"IBM Plex Mono",monospace;font-size:clamp(64px,7.2vw,104px);line-height:1;letter-spacing:-.03em;margin:14px 0 0;display:flex;align-items:baseline;gap:10px}
+.state-n b{font-weight:500}
+.state-n span{font-size:15px;letter-spacing:0;color:var(--ink-3);font-family:"Noto Sans SC",sans-serif}
+.state-say{margin:16px 0 0;font-size:15px;line-height:1.75;color:var(--ink-2);max-width:30ch}
+
+.plan{grid-column:1;display:flex;flex-direction:column;gap:14px;max-width:560px}
+.plan h2{margin:0 0 2px;font-size:13px;letter-spacing:.16em;color:var(--ink-3);font-weight:500}
+.mod{display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:16px 20px;border-radius:16px;border:1px solid rgba(242,236,222,.26);
+  background:rgba(12,11,16,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.06);text-align:left;width:100%}
+.mod b{font-size:17px;font-weight:700;letter-spacing:.01em}
+.mod em{font-style:normal;font-size:12px;color:var(--ink-3);margin-left:10px}
+.mod .go{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--warm);letter-spacing:.04em}
+.mod.first{background:linear-gradient(96deg,rgba(176,73,29,.46) 0%,rgba(30,18,16,.90) 58%,rgba(12,11,16,.90) 100%);border-color:rgba(255,143,90,.52)}
+
+.cta-row{display:flex;align-items:center;gap:16px;margin-top:8px}
+.cta{height:56px;padding:0 26px;border-radius:999px;background:var(--orange);color:#121114;
+  font-weight:600;font-size:16px;box-shadow:0 14px 34px rgba(255,143,90,.18)}
+.hint{font-size:12px;color:var(--ink-3)}
+
+/* ============================================================
+   3 · B 屏：训练（零材质，T1–T9）
+   ============================================================ */
+.train{background:var(--paper);color:var(--ink-d)}
+.trail{position:absolute;left:0;right:0;top:0;height:2px;background:#E6DFD0}
+.trail i{display:block;height:2px;width:0;background:#171512;transition:none}
+.t-stage{position:absolute;inset:0;display:grid;place-items:center}
+.fix{position:absolute;width:6px;height:6px;border-radius:50%;background:#171512;opacity:.55}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;place-items:center}
+.cell{width:44px;height:44px;display:grid;place-items:center}
+.stim{width:26px;height:26px;border-radius:50%;background:#1F1D18;opacity:0}
+.stim.sq{border-radius:3px}
+.stim.on{opacity:1}
+.t-foot{position:absolute;left:0;right:0;bottom:36px;display:flex;justify-content:space-between;
+  padding:0 44px;font-size:12px;letter-spacing:.04em;color:#6F6A5F}
+.t-esc{position:absolute;right:20px;bottom:16px;font-size:11px;color:#8A8377}
+
+/* ============================================================
+   4 · C 屏：结算（雾散 → 一句话 → 光档 +1）
+   ============================================================ */
+.settle{background:var(--bg)}
+.settle .veil{position:absolute;inset:0;background:url("app-room.jpg") center 40%/cover;opacity:.48;filter:saturate(.62) brightness(.62)}
+.settle .shade2{position:absolute;inset:0;background:radial-gradient(104% 82% at 50% 42%,rgba(8,7,11,.14) 0%,rgba(8,7,11,.74) 66%,#0C0B0E 100%)}
+.s-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;gap:0;padding:0 40px}
+.s-line{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(44px,5.2vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0}
+.s-sub{margin:20px 0 0;font-size:18px;color:var(--ink-2);letter-spacing:.01em}
+.s-meta{margin:40px 0 0;display:flex;gap:56px;align-items:flex-start;font-size:13px;color:#C9C2B4;letter-spacing:.05em}
+.s-meta span{display:flex;flex-direction:column;gap:8px}
+.s-meta b{font-family:"IBM Plex Mono",monospace;font-size:34px;line-height:1;color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.s-back{margin-top:38px;height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:#121114;font-size:15px;font-weight:600}
+.s-next{margin-top:18px;font-size:13px;color:#B5AEA0;letter-spacing:.04em;min-height:34px;
+  display:inline-flex;align-items:center;padding:0 16px;height:34px;border-radius:999px;
+  border:1px solid rgba(242,236,222,.16);transition:all var(--base) var(--ease-out)}
+.s-next.up{color:#FFC79E;border-color:rgba(255,199,158,.44);background:rgba(255,143,90,.10)}
+
+/* 光档升级：只在结算播一次，1.2s */
+.bloom{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,199,158,.55) 0%,rgba(255,199,158,.16) 45%,transparent 70%);
+  opacity:0;pointer-events:none}
+.bloom.play{animation:bloom 1200ms var(--ease-out) 1}
+@keyframes bloom{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(34)}}
+
+/* 开灯过场：620ms，替代原先的"黑屏闪一下" */
+.lamp{position:absolute;inset:0;background:#0C0B0E;z-index:60;pointer-events:none;opacity:0}
+.lamp.play{animation:lamp 620ms var(--ease-out) 1 forwards}
+@keyframes lamp{0%{opacity:.92}60%{opacity:.42}100%{opacity:0}}
+
+/* ============================================================
+   5 · 降级
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  .scr,.photo,.bloom,.lamp{transition:none!important;animation:none!important}
+}
+@media (max-width:820px){
+  .today{grid-template-columns:1fr;padding:96px 24px 40px;gap:22px;align-items:start;align-content:end}
+  .lead-line{grid-column:1;margin-top:0;order:1}
+  .plan{order:2;max-width:none}
+  .state-n{font-size:64px}
+  .top{padding:16px 20px}
+  .cta-row{flex-direction:column;align-items:stretch;gap:10px}
+  .cta{width:100%;justify-content:center}
+  .hint{text-align:center;font-size:12px;letter-spacing:.01em}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= A · 今天 ================= -->
+  <section class="scr on" id="scr-today" data-scr="today">
+    <div class="room">
+      <div class="photo"></div><div class="pool"></div><div class="shade"></div><div class="grain"></div>
+    </div>
+    <header class="top">
+      <div class="brand">回神<span>RESNAP</span></div>
+      <div class="lv" aria-label="房间光档">
+        <i class="on"></i><i class="on"></i><i></i><i></i><i></i>
+        <span class="mono" id="lvTxt" style="margin-left:6px">L2</span>
+      </div>
+    </header>
+
+    <div class="today">
+      <div class="plan">
+        <h2>今天这一局</h2>
+        <button class="mod first" data-mod="0" data-open>
+          <span><b>抗打断</b><em>60 秒</em></span><span class="go">先做这个 →</span>
+        </button>
+        <div class="mod" role="note"><span><b>记位</b><em>60 秒</em></span><span class="mono" style="color:var(--ink-2)">之后</span></div>
+        <div class="mod" role="note"><span><b>切活</b><em>45 秒</em></span><span class="mono" style="color:var(--ink-2)">之后</span></div>
+        <div class="cta-row">
+          <button class="cta" id="start" data-open>开始这一局 · 约 3 分钟</button>
+          <span class="hint">不想练就不练，光不会掉</span>
+        </div>
+      </div>
+
+      <div class="lead-line">
+        <h1 class="state-w">偏涩</h1>
+        <p class="state-n"><b>68</b><span>比平时低 4 分</span></p>
+        <p class="state-say">单天波动不算掉线。今天这一局只练注意，别加量。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B · 训练 ================= -->
+  <section class="scr train" id="scr-train" data-scr="train" aria-label="训练中">
+    <div class="trail"><i id="trailBar"></i></div>
+    <div class="t-stage">
+      <div class="fix" aria-hidden="true"></div>
+      <div class="grid9" id="grid9" aria-hidden="true">
+        <div class="cell"><div class="stim"></div></div><div class="cell"><div class="stim"></div></div><div class="cell"><div class="stim"></div></div>
+        <div class="cell"><div class="stim"></div></div><div class="cell"><div class="stim"></div></div><div class="cell"><div class="stim"></div></div>
+        <div class="cell"><div class="stim"></div></div><div class="cell"><div class="stim"></div></div><div class="cell"><div class="stim"></div></div>
+      </div>
+    </div>
+    <div class="t-foot">
+      <span>形状是圆就按空格，方就不按</span>
+      <span class="mono" id="tCount">0 / 18</span>
+    </div>
+    <div class="t-esc">Esc 退出 · 这次不计</div>
+  </section>
+
+  <!-- ================= C · 结算 ================= -->
+  <section class="scr settle" id="scr-settle" data-scr="settle">
+    <div class="veil"></div><div class="shade2"></div><div class="grain"></div>
+    <div class="bloom" id="bloom"></div>
+    <div class="s-in">
+      <p class="s-line" id="sLine">今天先清到这</p>
+      <p class="s-sub" id="sSub">比上次高 3 分，还在误差里。</p>
+      <div class="s-meta">
+        <span>正确率 <b id="sAcc">—</b></span>
+        <span>走神 <b id="sMiss">—</b></span>
+        <span>用时 <b id="sTime">—</b></span>
+      </div>
+      <button class="s-back" id="back">回到房间</button>
+      <p class="s-next" id="sNext"></p>
+    </div>
+  </section>
+
+  <div class="lamp" id="lamp"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const q = new URLSearchParams(location.search);
+
+  /* ---------- 游戏状态：光 = 唯一进度货币 ---------- */
+  const LS = 'resnap.light.v1';
+  let lv = Number(localStorage.getItem(LS) || 2);
+  const paintLv = () => {
+    document.documentElement.dataset.lv = String(lv);
+    $('#lvTxt').textContent = 'L' + lv;
+    $$('.lv i').forEach((el, i) => el.classList.toggle('on', i < lv));
+  };
+  paintLv();
+
+  /* ---------- 路由 ---------- */
+  const go = (name) => {
+    document.documentElement.dataset.route = name;
+    $$('.scr').forEach(s => s.classList.toggle('on', s.dataset.scr === name));
+  };
+
+  /* ---------- 训练：18 试次，圆=按 / 方=不按 ----------
+     演示局压缩到 18 试次 × 1.8s ≈ 34 秒（正式版 90 试次 / 3 分钟）
+     正确率只按 GO 试次算；漏按与误按分开记，不合并成一个"错" */
+  const N = 18, GO_RATIO = .72, PACE = 1800;
+  const KIND = Array.from({length: N}, (_, i) => (i < Math.round(N * GO_RATIO) ? 'go' : 'nogo'))
+    .sort(() => Math.random() - .5);
+  const GO_N = KIND.filter(k => k === 'go').length;
+
+  let started = 0, i = 0, hits = 0, misses = 0, missedGo = 0, answered = false, stimAt = 0, timer = 0;
+  let rtSum = 0, rtN = 0;
+  const cells = $$('.cell .stim');
+  const clear = () => cells.forEach(c => c.classList.remove('on', 'sq'));
+
+  const finish = () => {
+    clearTimeout(timer);
+    const secs = Math.max(1, Math.round((performance.now() - started) / 1000));
+    const acc = Math.round((hits / GO_N) * 100);
+    $('#sAcc').textContent = acc + '%';
+    $('#sMiss').textContent = (missedGo + misses) + ' 次';
+    $('#sTime').textContent = secs + ' 秒';
+
+    const up = acc >= 70 && secs >= 30;
+    const next = Math.min(5, lv + (up ? 1 : 0));
+    if (next > lv) {
+      lv = next; localStorage.setItem(LS, String(lv)); paintLv();
+      $('#sNext').textContent = '房间亮了第 ' + lv + ' 档';
+      $('#sNext').classList.add('up');
+    } else {
+      $('#sNext').textContent = up ? '已经到顶，不再变亮' : '这次不够 3 分钟，不作废也不入账';
+      $('#sNext').classList.remove('up');
+    }
+    $('#sLine').textContent = acc >= 70 ? '今天先清到这' : '这一局偏散';
+    $('#sSub').textContent = acc >= 70 ? '比上次高 3 分，还在误差里。' : '先别加量，明天同一时间再来。';
+    go('settle');
+    if (next > lv || up) requestAnimationFrame(() => $('#bloom').classList.add('play'));
+  };
+
+  const next = () => {
+    clear();
+    if (i >= N) { finish(); return; }
+    const kind = KIND[i++];
+    const idx = Math.floor(Math.random() * 9);
+    const el = cells[idx];
+    answered = false;
+    el.classList.toggle('sq', kind === 'nogo');
+    void el.offsetWidth;
+    el.classList.add('on');
+    stimAt = performance.now();
+    $('#tCount').textContent = i + ' / ' + N;
+    $('#trailBar').style.width = (i / N * 100) + '%';
+    timer = setTimeout(() => {
+      if (!answered && kind === 'go') missedGo++;
+      clear(); next();
+    }, PACE);
+  };
+
+  const respond = () => {
+    if (!document.querySelector('#scr-train.on')) return;
+    const cur = KIND[i - 1];
+    const shown = cells.some(c => c.classList.contains('on'));
+    if (!shown || answered) return;
+    answered = true;
+    if (cur === 'nogo') { misses++; }
+    else { hits++; rtSum += performance.now() - stimAt; rtN++; }
+  };
+
+  const start = () => {
+    started = performance.now(); i = 0; hits = 0; misses = 0; missedGo = 0; answered = false;
+    rtSum = 0; rtN = 0;
+    $('#trailBar').style.width = '0%'; $('#tCount').textContent = '0 / ' + N;
+    go('train');
+    $('#lamp').classList.remove('play'); void $('#lamp').offsetWidth; $('#lamp').classList.add('play');
+    setTimeout(next, 720);
+  };
+
+  $('#start').addEventListener('click', start);
+  $$('[data-open]').forEach(b => b.addEventListener('click', start));
+  $('#back').addEventListener('click', () => { $('#bloom').classList.remove('play'); go('today'); });
+  addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); respond(); }
+    if (e.key === 'Escape' && document.querySelector('#scr-train.on')) {
+      clearTimeout(timer); clear(); go('today');
+    }
+  });
+  $('.t-stage').addEventListener('pointerdown', respond);
+
+  /* ---------- 自测：?selftest=1 ---------- */
+  if (q.get('selftest') === '1') {
+    const out = [];
+    const push = (name, ok, detail = '') => out.push({name, ok, detail: String(detail)});
+    setTimeout(() => {
+      push('route.today', document.documentElement.dataset.route === 'today');
+      push('light.persisted', typeof lv === 'number' && lv >= 1 && lv <= 5, 'L' + lv);
+      push('train.zeroMaterial', (() => {
+        go('train');
+        const s = getComputedStyle($('#scr-train'));
+        return s.backgroundImage === 'none' && (s.backdropFilter === 'none' || s.backdropFilter === '');
+      })(), getComputedStyle($('#scr-train')).backgroundImage);
+      push('train.noCountdownText', !/\b\d+\s*s\b/.test($('#scr-train').innerText), '');
+      push('train.noAnimation', [...$('#scr-train').querySelectorAll('*')].every(e => getComputedStyle(e).animationName === 'none'));
+      go('today');
+      const pre = document.createElement('pre'); pre.id = 'selftest';
+      pre.textContent = 'SELFTEST ' + out.filter(o => o.ok).length + '/' + out.length + '\n' + JSON.stringify(out, null, 1);
+      document.body.appendChild(pre);
+    }, 300);
+  }
+})();
+</script>
+</body>
+</html>

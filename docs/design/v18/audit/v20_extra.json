@@ -1,0 +1,145 @@
+[
+ {
+  "page": "00-cover",
+  "fsN": 7,
+  "rdN": 2,
+  "hair": 14,
+  "edgeMin": 0,
+  "vis": 1,
+  "decl": 1,
+  "mh": 33.5,
+  "mL": 207.9
+ },
+ {
+  "page": "01-landing",
+  "fsN": 6,
+  "rdN": 4,
+  "hair": 27,
+  "edgeMin": 0,
+  "vis": 3,
+  "decl": 3,
+  "mh": 7.7,
+  "mL": 203.4
+ },
+ {
+  "page": "02-today",
+  "fsN": 6,
+  "rdN": 4,
+  "hair": 17,
+  "edgeMin": 0,
+  "vis": 3,
+  "decl": 6,
+  "mh": 0.7,
+  "mL": 18.45
+ },
+ {
+  "page": "03-trend",
+  "fsN": 6,
+  "rdN": 1,
+  "hair": 4,
+  "edgeMin": 0,
+  "vis": 1,
+  "decl": 3,
+  "mh": 0.2,
+  "mL": 12.9
+ },
+ {
+  "page": "04-evidence",
+  "fsN": 4,
+  "rdN": 2,
+  "hair": 1,
+  "edgeMin": 0,
+  "vis": 2,
+  "decl": 8,
+  "mh": 2.65,
+  "mL": 6.1
+ },
+ {
+  "page": "05-ai",
+  "fsN": 5,
+  "rdN": 2,
+  "hair": 6,
+  "edgeMin": 0,
+  "vis": 0,
+  "decl": 3,
+  "mh": 0.0,
+  "mL": 5.4
+ },
+ {
+  "page": "07-mobile",
+  "fsN": 5,
+  "rdN": 1,
+  "hair": 5,
+  "edgeMin": 0,
+  "vis": 1,
+  "decl": 1,
+  "mh": 20.7,
+  "mL": 26.1
+ },
+ {
+  "page": "08-switch",
+  "fsN": 4,
+  "rdN": 2,
+  "hair": 5,
+  "edgeMin": 0,
+  "vis": 2,
+  "decl": 3,
+  "mh": 0.8,
+  "mL": 31.5
+ },
+ {
+  "page": "11-train",
+  "fsN": 5,
+  "rdN": 2,
+  "hair": 15,
+  "edgeMin": 0,
+  "vis": 3,
+  "decl": 5,
+  "mh": 3.9,
+  "mL": 26.1
+ },
+ {
+  "page": "12-flanker",
+  "fsN": 5,
+  "rdN": 1,
+  "hair": 5,
+  "edgeMin": 0,
+  "vis": 2,
+  "decl": 3,
+  "mh": 8.8,
+  "mL": 26.1
+ },
+ {
+  "page": "13-nback",
+  "fsN": 3,
+  "rdN": 0,
+  "hair": 1,
+  "edgeMin": 0,
+  "vis": 0,
+  "decl": 1,
+  "mh": 6.9,
+  "mL": 2.5
+ },
+ {
+  "page": "14-settle",
+  "fsN": 5,
+  "rdN": 3,
+  "hair": 11,
+  "edgeMin": 0,
+  "vis": 2,
+  "decl": 6,
+  "mh": 2.6,
+  "mL": 6.65
+ },
+ {
+  "page": "15-effects",
+  "fsN": 4,
+  "rdN": 7,
+  "hair": 16,
+  "edgeMin": 0,
+  "vis": 1,
+  "decl": 10,
+  "mh": 1.9,
+  "mL": 9.1
+ }
+]

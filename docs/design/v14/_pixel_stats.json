@@ -1,0 +1,571 @@
+{
+ "11-games": {
+  "size": [
+   1440,
+   900
+  ],
+  "bg_median_hex": "#F6F2E9",
+  "hue_families": {
+   "橙": 65.87,
+   "黄绿": 10.32,
+   "蓝": 10.0,
+   "黄": 5.35,
+   "青": 3.96,
+   "红": 2.17,
+   "品红": 1.06,
+   "紫": 0.82,
+   "绿": 0.45
+  },
+  "hue_family_count": 9,
+  "chromatic_pct": 1.69,
+  "sat_mean": 0.493,
+  "sat_p90": 0.647,
+  "grad_step_dx_mean": 3.27,
+  "grad_step_dy_mean": 4.295,
+  "plateau_mean_blocks": 22.1,
+  "plateau_max_blocks": 60,
+  "flat_area_pct": 83.1,
+  "ink_centroid": [
+   21.4,
+   54.1
+  ],
+  "ink_thirds_pct": [
+   1.76,
+   25.81,
+   6.47
+  ],
+  "max_blank_bands_px": [
+   117,
+   70,
+   55,
+   38,
+   36,
+   33
+  ],
+  "v_edges": 89,
+  "h_edges": 53,
+  "grid8_x_pct": 40.4,
+  "grid8_y_pct": 39.6,
+  "grid4_x_pct": 75.3,
+  "grid4_y_pct": 83.0,
+  "edge_gaps_x": {
+   "4": 10,
+   "5": 10,
+   "6": 4,
+   "17": 4,
+   "25": 3,
+   "7": 2,
+   "8": 1,
+   "71": 1
+  },
+  "edge_gap_unique_x": 16,
+  "edge_gaps_y": {
+   "4": 9,
+   "5": 6,
+   "24": 2,
+   "6": 2,
+   "142": 1,
+   "7": 1,
+   "13": 1,
+   "22": 1
+  },
+  "edge_gap_unique_y": 19,
+  "unique_colors_5bit": 1937,
+  "samples": {
+   "左上(20,20)": "#F6F2E9",
+   "右上(20,1420)": "#F6F2E9",
+   "中心(450,720)": "#FFFDF8",
+   "左下(880,20)": "#F6F2E9",
+   "右下(880,1420)": "#F6F2E9",
+   "上中(10,720)": "#F6F2E9",
+   "下中(890,720)": "#F6F2E9"
+  },
+  "lum_dark_pct": 8.3,
+  "lum_light_pct": 89.5,
+  "glass_like_pct": 0.0
+ },
+ "12-flanker": {
+  "size": [
+   1440,
+   900
+  ],
+  "bg_median_hex": "#F6F2E9",
+  "hue_families": {
+   "橙": 37.6,
+   "红": 25.47,
+   "蓝": 17.51,
+   "青": 7.91,
+   "黄": 7.55,
+   "紫": 1.84,
+   "品红": 1.65,
+   "黄绿": 0.32,
+   "绿": 0.15
+  },
+  "hue_family_count": 9,
+  "chromatic_pct": 0.36,
+  "sat_mean": 0.417,
+  "sat_p90": 0.71,
+  "grad_step_dx_mean": 1.127,
+  "grad_step_dy_mean": 1.363,
+  "plateau_mean_blocks": 27.4,
+  "plateau_max_blocks": 60,
+  "flat_area_pct": 93.9,
+  "ink_centroid": [
+   47.7,
+   45.7
+  ],
+  "ink_thirds_pct": [
+   0.56,
+   1.25,
+   0.33
+  ],
+  "max_blank_bands_px": [
+   267,
+   165,
+   68,
+   64,
+   55,
+   48
+  ],
+  "v_edges": 7,
+  "h_edges": 15,
+  "grid8_x_pct": 42.9,
+  "grid8_y_pct": 26.7,
+  "grid4_x_pct": 57.1,
+  "grid4_y_pct": 66.7,
+  "edge_gaps_x": {
+   "90": 2,
+   "74": 2,
+   "47": 1,
+   "123": 1
+  },
+  "edge_gap_unique_x": 4,
+  "edge_gaps_y": {
+   "7": 2,
+   "141": 1,
+   "8": 1,
+   "75": 1,
+   "111": 1,
+   "100": 1,
+   "158": 1,
+   "74": 1
+  },
+  "edge_gap_unique_y": 9,
+  "unique_colors_5bit": 756,
+  "samples": {
+   "左上(20,20)": "#F6F2E9",
+   "右上(20,1420)": "#F6F2E9",
+   "中心(450,720)": "#FFFCF4",
+   "左下(880,20)": "#F6F2E9",
+   "右下(880,1420)": "#F6F2E9",
+   "上中(10,720)": "#F6F2E9",
+   "下中(890,720)": "#F6F2E9"
+  },
+  "lum_dark_pct": 0.3,
+  "lum_light_pct": 99.3,
+  "glass_like_pct": 0.0
+ },
+ "13-nback": {
+  "size": [
+   1440,
+   900
+  ],
+  "bg_median_hex": "#F6F2E9",
+  "hue_families": {
+   "橙": 49.2,
+   "蓝": 19.59,
+   "黄": 11.56,
+   "青": 10.27,
+   "红": 4.41,
+   "品红": 2.61,
+   "紫": 1.8,
+   "黄绿": 0.3,
+   "绿": 0.27
+  },
+  "hue_family_count": 9,
+  "chromatic_pct": 0.23,
+  "sat_mean": 0.341,
+  "sat_p90": 0.647,
+  "grad_step_dx_mean": 0.507,
+  "grad_step_dy_mean": 0.544,
+  "plateau_mean_blocks": 28.3,
+  "plateau_max_blocks": 60,
+  "flat_area_pct": 94.6,
+  "ink_centroid": [
+   46.3,
+   46.0
+  ],
+  "ink_thirds_pct": [
+   0.6,
+   0.52,
+   0.47
+  ],
+  "max_blank_bands_px": [
+   219,
+   156,
+   124,
+   68,
+   55,
+   30
+  ],
+  "v_edges": 18,
+  "h_edges": 14,
+  "grid8_x_pct": 38.9,
+  "grid8_y_pct": 42.9,
+  "grid4_x_pct": 77.8,
+  "grid4_y_pct": 64.3,
+  "edge_gaps_x": {
+   "4": 5,
+   "75": 1,
+   "48": 1,
+   "9": 1,
+   "6": 1,
+   "50": 1,
+   "76": 1
+  },
+  "edge_gap_unique_x": 7,
+  "edge_gaps_y": {
+   "109": 1,
+   "36": 1,
+   "4": 1,
+   "56": 1,
+   "101": 1,
+   "99": 1,
+   "98": 1,
+   "94": 1
+  },
+  "edge_gap_unique_y": 11,
+  "unique_colors_5bit": 744,
+  "samples": {
+   "左上(20,20)": "#F6F2E9",
+   "右上(20,1420)": "#F6F2E9",
+   "中心(450,720)": "#FFFCF4",
+   "左下(880,20)": "#F6F2E9",
+   "右下(880,1420)": "#F6F2E9",
+   "上中(10,720)": "#F6F2E9",
+   "下中(890,720)": "#F6F2E9"
+  },
+  "lum_dark_pct": 0.2,
+  "lum_light_pct": 99.5,
+  "glass_like_pct": 0.0
+ },
+ "14-switch-result": {
+  "size": [
+   1440,
+   900
+  ],
+  "bg_median_hex": "#F6F2E9",
+  "hue_families": {
+   "橙": 73.39,
+   "蓝": 12.02,
+   "黄": 5.59,
+   "青": 4.67,
+   "红": 1.6,
+   "品红": 1.29,
+   "紫": 0.89,
+   "黄绿": 0.3,
+   "绿": 0.25
+  },
+  "hue_family_count": 9,
+  "chromatic_pct": 1.1,
+  "sat_mean": 0.26,
+  "sat_p90": 0.48,
+  "grad_step_dx_mean": 1.448,
+  "grad_step_dy_mean": 3.03,
+  "plateau_mean_blocks": 44.2,
+  "plateau_max_blocks": 60,
+  "flat_area_pct": 89.9,
+  "ink_centroid": [
+   20.2,
+   65.6
+  ],
+  "ink_thirds_pct": [
+   1.37,
+   3.07,
+   5.51
+  ],
+  "max_blank_bands_px": [
+   81,
+   70,
+   55,
+   50,
+   48,
+   46
+  ],
+  "v_edges": 41,
+  "h_edges": 26,
+  "grid8_x_pct": 29.3,
+  "grid8_y_pct": 42.3,
+  "grid4_x_pct": 68.3,
+  "grid4_y_pct": 84.6,
+  "edge_gaps_x": {
+   "4": 7,
+   "6": 4,
+   "5": 2,
+   "8": 1,
+   "15": 1,
+   "9": 1,
+   "22": 1,
+   "28": 1
+  },
+  "edge_gap_unique_x": 14,
+  "edge_gaps_y": {
+   "6": 4,
+   "14": 2,
+   "251": 1,
+   "102": 1,
+   "4": 1,
+   "49": 1,
+   "43": 1,
+   "68": 1
+  },
+  "edge_gap_unique_y": 14,
+  "unique_colors_5bit": 1201,
+  "samples": {
+   "左上(20,20)": "#F6F2E9",
+   "右上(20,1420)": "#F6F2E9",
+   "中心(450,720)": "#F6F2E9",
+   "左下(880,20)": "#F6F2E9",
+   "右下(880,1420)": "#F6F2E9",
+   "上中(10,720)": "#F6F2E9",
+   "下中(890,720)": "#F6F2E9"
+  },
+  "lum_dark_pct": 1.5,
+  "lum_light_pct": 97.3,
+  "glass_like_pct": 0.0
+ },
+ "15-explain": {
+  "size": [
+   1440,
+   900
+  ],
+  "bg_median_hex": "#29282B",
+  "hue_families": {
+   "青": 44.45,
+   "蓝": 43.63,
+   "绿": 4.05,
+   "紫": 3.82,
+   "橙": 2.16,
+   "红": 0.9,
+   "黄": 0.75,
+   "黄绿": 0.19,
+   "品红": 0.05
+  },
+  "hue_family_count": 9,
+  "chromatic_pct": 25.89,
+  "sat_mean": 0.187,
+  "sat_p90": 0.238,
+  "grad_step_dx_mean": 4.892,
+  "grad_step_dy_mean": 4.11,
+  "plateau_mean_blocks": 6.2,
+  "plateau_max_blocks": 28,
+  "flat_area_pct": 60.0,
+  "ink_centroid": [
+   35.2,
+   57.0
+  ],
+  "ink_thirds_pct": [
+   45.29,
+   45.8,
+   78.69
+  ],
+  "max_blank_bands_px": [],
+  "v_edges": 135,
+  "h_edges": 83,
+  "grid8_x_pct": 35.6,
+  "grid8_y_pct": 36.1,
+  "grid4_x_pct": 73.3,
+  "grid4_y_pct": 77.1,
+  "edge_gaps_x": {
+   "5": 20,
+   "4": 14,
+   "6": 6,
+   "9": 5,
+   "8": 5,
+   "7": 2,
+   "10": 2,
+   "11": 1
+  },
+  "edge_gap_unique_x": 15,
+  "edge_gaps_y": {
+   "4": 9,
+   "6": 4,
+   "5": 4,
+   "21": 3,
+   "33": 3,
+   "20": 3,
+   "12": 3,
+   "19": 3
+  },
+  "edge_gap_unique_y": 19,
+  "unique_colors_5bit": 3061,
+  "samples": {
+   "左上(20,20)": "#E0DFDB",
+   "右上(20,1420)": "#26262A",
+   "中心(450,720)": "#1C1B4A",
+   "左下(880,20)": "#4D5C55",
+   "右下(880,1420)": "#0E0F13",
+   "上中(10,720)": "#2C2B2E",
+   "下中(890,720)": "#111115"
+  },
+  "lum_dark_pct": 49.2,
+  "lum_light_pct": 5.5,
+  "glass_like_pct": 36.3
+ },
+ "16-coach": {
+  "size": [
+   1440,
+   900
+  ],
+  "bg_median_hex": "#393232",
+  "hue_families": {
+   "青": 35.99,
+   "红": 27.56,
+   "蓝": 18.59,
+   "橙": 12.08,
+   "绿": 3.26,
+   "紫": 1.58,
+   "黄": 0.42,
+   "品红": 0.39,
+   "黄绿": 0.11
+  },
+  "hue_family_count": 9,
+  "chromatic_pct": 31.7,
+  "sat_mean": 0.208,
+  "sat_p90": 0.266,
+  "grad_step_dx_mean": 5.376,
+  "grad_step_dy_mean": 5.58,
+  "plateau_mean_blocks": 4.3,
+  "plateau_max_blocks": 27,
+  "flat_area_pct": 58.2,
+  "ink_centroid": [
+   40.6,
+   57.7
+  ],
+  "ink_thirds_pct": [
+   43.53,
+   70.94,
+   87.68
+  ],
+  "max_blank_bands_px": [],
+  "v_edges": 116,
+  "h_edges": 75,
+  "grid8_x_pct": 39.7,
+  "grid8_y_pct": 40.0,
+  "grid4_x_pct": 72.4,
+  "grid4_y_pct": 81.3,
+  "edge_gaps_x": {
+   "4": 21,
+   "5": 7,
+   "9": 5,
+   "6": 5,
+   "8": 4,
+   "10": 3,
+   "7": 3,
+   "11": 1
+  },
+  "edge_gap_unique_x": 16,
+  "edge_gaps_y": {
+   "4": 8,
+   "5": 7,
+   "21": 4,
+   "29": 2,
+   "6": 2,
+   "11": 2,
+   "12": 2,
+   "19": 2
+  },
+  "edge_gap_unique_y": 23,
+  "unique_colors_5bit": 2980,
+  "samples": {
+   "左上(20,20)": "#E0DFDB",
+   "右上(20,1420)": "#403330",
+   "中心(450,720)": "#342F30",
+   "左下(880,20)": "#4D5C55",
+   "右下(880,1420)": "#0E0F13",
+   "上中(10,720)": "#2C2B2E",
+   "下中(890,720)": "#111115"
+  },
+  "lum_dark_pct": 34.2,
+  "lum_light_pct": 5.4,
+  "glass_like_pct": 19.8
+ },
+ "17-refuse": {
+  "size": [
+   1440,
+   900
+  ],
+  "bg_median_hex": "#28272A",
+  "hue_families": {
+   "蓝": 45.04,
+   "青": 42.74,
+   "紫": 4.1,
+   "绿": 3.88,
+   "橙": 1.92,
+   "红": 1.5,
+   "黄": 0.54,
+   "黄绿": 0.2,
+   "品红": 0.08
+  },
+  "hue_family_count": 9,
+  "chromatic_pct": 26.72,
+  "sat_mean": 0.184,
+  "sat_p90": 0.235,
+  "grad_step_dx_mean": 4.659,
+  "grad_step_dy_mean": 3.673,
+  "plateau_mean_blocks": 6.7,
+  "plateau_max_blocks": 33,
+  "flat_area_pct": 60.4,
+  "ink_centroid": [
+   33.0,
+   56.0
+  ],
+  "ink_thirds_pct": [
+   44.64,
+   44.57,
+   71.33
+  ],
+  "max_blank_bands_px": [],
+  "v_edges": 112,
+  "h_edges": 91,
+  "grid8_x_pct": 47.3,
+  "grid8_y_pct": 36.3,
+  "grid4_x_pct": 81.2,
+  "grid4_y_pct": 80.2,
+  "edge_gaps_x": {
+   "4": 18,
+   "5": 11,
+   "10": 5,
+   "6": 4,
+   "7": 3,
+   "9": 2,
+   "32": 1,
+   "38": 1
+  },
+  "edge_gap_unique_x": 16,
+  "edge_gaps_y": {
+   "4": 15,
+   "5": 5,
+   "6": 4,
+   "21": 4,
+   "8": 2,
+   "24": 2,
+   "19": 2,
+   "9": 1
+  },
+  "edge_gap_unique_y": 24,
+  "unique_colors_5bit": 2998,
+  "samples": {
+   "左上(20,20)": "#E0DFDB",
+   "右上(20,1420)": "#26262A",
+   "中心(450,720)": "#1C1B1F",
+   "左下(880,20)": "#4D5C55",
+   "右下(880,1420)": "#0E0F13",
+   "上中(10,720)": "#2C2B2E",
+   "下中(890,720)": "#111115"
+  },
+  "lum_dark_pct": 50.7,
+  "lum_light_pct": 5.4,
+  "glass_like_pct": 34.9
+ }
+}

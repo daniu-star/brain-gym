@@ -1,0 +1,99 @@
+{
+ "settle": [
+  {
+   "cr": 0.187,
+   "title": "A Letter to Eugène Maus, Decorated with Two Plums MET DP807588.jpg",
+   "lic": "CC0",
+   "artist": "Édouard Manet",
+   "w": 3435,
+   "h": 2793,
+   "page": "https://commons.wikimedia.org/wiki/File:A_Letter_to_Eug%C3%A8ne_Maus,_Decorated_with_Two_Plums_MET_DP807588.jpg",
+   "kw": "letter paper pen filemime:jpeg"
+  },
+  {
+   "cr": 0.189,
+   "title": "A Letter to Eugène Maus, Decorated with Two Plums MET DP807589.jpg",
+   "lic": "CC0",
+   "artist": "Édouard Manet",
+   "w": 3416,
+   "h": 2769,
+   "page": "https://commons.wikimedia.org/wiki/File:A_Letter_to_Eug%C3%A8ne_Maus,_Decorated_with_Two_Plums_MET_DP807589.jpg",
+   "kw": "letter paper pen filemime:jpeg"
+  },
+  {
+   "cr": 0.192,
+   "title": "Rocco Navigato, Letter Box, 1940, NGA 25815.jpg",
+   "lic": "CC0",
+   "artist": "Rocco Navigato",
+   "w": 3483,
+   "h": 4311,
+   "page": "https://commons.wikimedia.org/wiki/File:Rocco_Navigato,_Letter_Box,_1940,_NGA_25815.jpg",
+   "kw": "letter paper pen filemime:jpeg"
+  },
+  {
+   "cr": 0.205,
+   "title": "Hutchinson Letter 4.jpg",
+   "lic": "Public domain",
+   "artist": "Alfred Bergen Hutchinson",
+   "w": 1272,
+   "h": 1600,
+   "page": "https://commons.wikimedia.org/wiki/File:Hutchinson_Letter_4.jpg",
+   "kw": "letter paper pen filemime:jpeg"
+  }
+ ],
+ "band": [
+  {
+   "cr": 0.01,
+   "title": "Ganoga Lake panorama.jpg",
+   "lic": "CC BY-SA 4.0",
+   "artist": "Ruhrfisch ( talk ) 02:46, 19 July 2012 (UTC)",
+   "w": 8585,
+   "h": 1927,
+   "page": "https://commons.wikimedia.org/wiki/File:Ganoga_Lake_panorama.jpg",
+   "kw": "panoramic fog lake filemime:jpeg"
+  },
+  {
+   "cr": 0.011,
+   "title": "A foggy panorama - panoramio.jpg",
+   "lic": "CC BY 3.0",
+   "artist": "Annette Teng",
+   "w": 4912,
+   "h": 1080,
+   "page": "https://commons.wikimedia.org/wiki/File:A_foggy_panorama_-_panoramio.jpg",
+   "kw": "panorama mist field filemime:jpeg"
+  },
+  {
+   "cr": 0.019,
+   "title": "Mist rolling in - Flickr - Edwin van Buuringen.jpg",
+   "lic": "CC BY 2.0",
+   "artist": "Edwin van Buuringen from The Hague, Netherlands",
+   "w": 8192,
+   "h": 1856,
+   "page": "https://commons.wikimedia.org/wiki/File:Mist_rolling_in_-_Flickr_-_Edwin_van_Buuringen.jpg",
+   "kw": "panorama mist field filemime:jpeg"
+  }
+ ],
+ "win": [],
+ "hero": [
+  {
+   "cr": 0.013,
+   "title": "Vertical blinds at noon.jpg",
+   "lic": "CC BY 2.0",
+   "artist": "Anderson Mancini",
+   "w": 3844,
+   "h": 2372,
+   "page": "https://commons.wikimedia.org/wiki/File:Vertical_blinds_at_noon.jpg",
+   "kw": "light through blinds filemime:jpeg"
+  },
+  {
+   "cr": 0.062,
+   "title": "2014-365-104 Light Between the Lines (13865146603).jpg",
+   "lic": "CC0",
+   "artist": "cogdogblog",
+   "w": 5184,
+   "h": 3456,
+   "page": "https://commons.wikimedia.org/wiki/File:2014-365-104_Light_Between_the_Lines_(13865146603).jpg",
+   "kw": "light through blinds filemime:jpeg"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "V6-01",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Treetops seen through a misted apartment window at 6:12 am. Wet foreground leaves sharp, distant branches dissolved by fog. One window light from upper-left 35°, 4300K, no fill. 24mm f/5.6 so fog layers separate. Paper-grey and fog-teal, saturation 12%. 35mm grain in shadows. Subject right 60%, left 38% flat pale fog. no text, no letters, no watermark. Negative: text, logo, watermark, purple/magenta glow, second light source, HDR halo, oversharpened, centred symmetry, cartoon, 3D render.",
+  "size": "1536x656",
+  "w": 2400,
+  "h": 1030,
+  "ratio": "21:9",
+  "note": "01 落地页首屏通栏 | 窗外树冠被雾吃掉一半，主体右 60%，左 38% 平雾"
+ },
+ {
+  "id": "V6-02",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Abstract: one warm band of 6 am light behind drifting condensation on a window, no objects, no figures. Long exposure 1/4 s so the mist smears slowly. 50mm f/4, soft edges, no circular highlights. Amber and fog-teal only, saturation 10%, heavy film grain, one backlit haze from upper-left 35°, 4300K. Left half empty for type. no text, no letters, no watermark. Negative: text, logo, watermark, objects, silhouettes, purple, neon, bokeh balls, banding, plastic sheen.",
+  "size": "1536x656",
+  "w": 2400,
+  "h": 1030,
+  "ratio": "21:9",
+  "note": "06 证据页顶部通栏 | 抽象：窗上水汽里一条暖光带，无物件"
+ },
+ {
+  "id": "V6-03",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Small morning room in vertical: pale wood desk edge, clear glass of water, folded paper, old window frame cutting the top-left corner. Only that window light, upper-left 35°, 4300K, long soft shadow. 35mm f/2.8, focus on the glass rim, room behind keeps edges. Warm grey and fog-teal, saturation 14%, 35mm grain. Composition pushed right, upper-left third flat. no text, no letters, no watermark. Negative: text, watermark, faces, extra fingers, purple cast, clipped HDR, CGI interior, symmetrical staging.",
+  "size": "864x1536",
+  "w": 1080,
+  "h": 1920,
+  "ratio": "9:16",
+  "note": "02 今天页左栏 560×1024 | 桌面 / 玻璃杯 / 窗框切左上角，主体右下"
+ },
+ {
+  "id": "V6-04",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Macro: unbleached paper surface, cellulose fibres, one shallow crease catching light, a speck of dust. Raking light from upper-left 35°, 4300K, no reflector. 100mm macro f/8, only the crease in focus, far edge falling off. Paper beige to warm grey, saturation 12%, fine grain. Fibres run out of frame diagonally. no text, no letters, no watermark. Negative: text, watermark, plastic texture, fake grain, digital noise, oversharpened, pure white.",
+  "size": "1024x1536",
+  "w": 800,
+  "h": 1200,
+  "ratio": "2:3",
+  "note": "02 今天页卡 1（118×184） | 微距：纸纤维 + 一道折痕"
+ },
+ {
+  "id": "V6-05",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Close shot: closed notebook edge on a wooden desk, one pen lying diagonal, its long soft shadow. Single window light, upper-left 35°, 4300K; the shadow is the only dark shape. 50mm f/2.8, notebook edge sharp, desk soft but not mush. Warm brown-grey with fog-teal in shadow, saturation 15%, grain. Cropped at the frame edge, not centred. no text, no letters, no watermark. Negative: text, watermark, deformed hand, purple, harsh flash, HDR, tabletop stock photo.",
+  "size": "1024x1536",
+  "w": 800,
+  "h": 1200,
+  "ratio": "2:3",
+  "note": "02 今天页卡 2 | 本子边缘 + 一支斜放的笔与长影"
+ },
+ {
+  "id": "V6-06",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Abstract: one shaft of morning light crossing bare plaster, slightly tilted, wall texture visible inside the beam. Source off-frame upper-left 35°, 4300K, no second light. 35mm f/4, 1/60 s, beam edge crisp, interior breathing. Warm amber on warm grey, saturation 14%, strong grain. Diagonal framing, one corner left empty. no text, no letters, no watermark. Negative: text, watermark, circus lens flare, purple, neon, second light, gradient banding.",
+  "size": "1024x1536",
+  "w": 800,
+  "h": 1200,
+  "ratio": "2:3",
+  "note": "02 今天页卡 3 | 抽象：墙上一道倾斜光带"
+ },
+ {
+  "id": "V6-07",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Macro: a single leaf vein held against the light, translucent teal tissue, fine hairs on the edge. Backlit by window light from upper-left 35°, 4300K, nothing else lit. 100mm macro f/5.6, one vein sharp, falloff within 8mm. Moss-teal only, saturation 16%, grain in the darks. Leaf enters from the right and is cut by the frame. no text, no letters, no watermark. Negative: text, watermark, neon green, plastic leaf, wire, cartoon, oversaturated.",
+  "size": "1024x1536",
+  "w": 800,
+  "h": 1200,
+  "ratio": "2:3",
+  "note": "02 今天页卡 4 | 逆光叶脉，叶从右边出画"
+ },
+ {
+  "id": "V6-08",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "A hand setting a clear glass on a pale wooden table, sleeve edge only, no face. Window light upper-left 35°, 4300K, single source, one catchlight on the rim. 50mm f/2.0, glass and fingertips in focus, table falling soft. Warm neutral, saturation 12%, grain, slight motion blur in the hand. Cropped at the wrist. no text, no letters, no watermark. Negative: text, watermark, face, extra fingers, manicured AI hand, purple, softbox gloss.",
+  "size": "1536x1152",
+  "w": 1600,
+  "h": 1200,
+  "ratio": "4:3",
+  "note": "01 落地页 demo 单图 840×630 | 一只手把杯子放桌上，不露脸"
+ },
+ {
+  "id": "V6-09",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Abstract: condensation on glass starting to clear, a soft transparent patch opening in the mist, warm 6 am light behind it from upper-left 35°, 4300K. No objects. 50mm f/2.8, clearing edge defined, mist beyond smooth. Amber to fog-teal, saturation 12%, deep grain, one faint caustic. Clearing low-right, upper-left corner flat. no text, no letters, no watermark. Negative: text, watermark, objects, purple, neon, bokeh balls, smoke machine, banding.",
+  "size": "1536x1152",
+  "w": 1600,
+  "h": 1200,
+  "ratio": "4:3",
+  "note": "04 结算页主卡图 | 抽象：水汽开始散开的口子"
+ },
+ {
+  "id": "V6-10",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Four small potted plants on a window sill, shot from just above, leaves overlapping. Cool-soft morning light from upper-left 35°, 4300K, glass behind misted. 50mm f/4, front leaves sharp, sill falls off gently. Fog-teal and dry moss, saturation 15%, grain. Leaf rows run diagonal, one leaf cut by frame. no text, no letters, no watermark. Negative: text, watermark, hydroponic neon, plastic pots, purple, oversharpened, symmetry.",
+  "size": "1536x1152",
+  "w": 1600,
+  "h": 1200,
+  "ratio": "4:3",
+  "note": "05 趋势页主图 | 窗台四盆植物俯拍，叶重叠"
+ },
+ {
+  "id": "V6-11",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Square: a clear glass casting a hard-edged shadow on cartridge paper, the caustic inside the shadow brighter than the paper. One morning light from upper-left 35°, 4300K, nothing else. 50mm f/5.6, glass edge and shadow edge both sharp. Paper beige to ink, saturation 8%, fine grain, dust specks. Glass right of centre, shadow running left. no text, no letters, no watermark. Negative: text, watermark, purple, harsh flash, HDR halo, fake caustic, 3D render.",
+  "size": "1536x1536",
+  "w": 1400,
+  "h": 1400,
+  "ratio": "1:1",
+  "note": "06 证据页 1:1 方图 | 玻璃杯在纸上投硬影，影内焦散更亮"
+ },
+ {
+  "id": "V6-12",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Square abstract: one irregular patch of warm morning light on a matte wall, edge feathered by a curtain, no round bokeh, no lens balls. Single source upper-left 35°, 4300K. 85mm f/2.8, faint plaster texture inside the patch, edges soft over 30mm. Amber on warm grey, saturation 12%, heavy grain. Patch off-centre right, corners empty. no text, no letters, no watermark. Negative: text, watermark, bokeh balls, purple, neon, lens flare, 3D render.",
+  "size": "1536x1536",
+  "w": 1200,
+  "h": 1200,
+  "ratio": "1:1",
+  "note": "08 移动页模块卡 | 抽象：窗帘漏进的一块不规则光，非圆斑"
+ },
+ {
+  "id": "V6-13",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Vertical from inside a window at 6:15: misted glass, one bare branch crossing the lower third, far shapes dissolved. Backlit window light upper-left 35°, 4300K, no fill. 35mm f/5.6, branch sharp, fog in layers. Fog-teal and pale paper, saturation 12%, grain. Upper third nearly empty pale grey for type. no text, no letters, no watermark. Negative: text, watermark, moody purple, fog machine, bokeh, HDR, stock-photo melancholy.",
+  "size": "864x1536",
+  "w": 1080,
+  "h": 1920,
+  "ratio": "9:16",
+  "note": "09 分享卡 368×640 | 窗外雾 + 一根枯枝压下半，上 34% 空"
+ },
+ {
+  "id": "V6-14",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Vertical interior wall at dawn: the shadow of a window frame falling diagonal across plaster, one corner deep, dust in the beam. Single light off-frame upper-left 35°, 4300K, shadows held open. 35mm f/4, plaster texture sharp, corners near-black. Ink-black to warm amber, saturation 10%, strong grain. Shadow lines to lower-right, left edge dark and quiet. no text, no letters, no watermark. Negative: text, watermark, purple, neon, high-contrast HDR, crushed vignette, 3D render.",
+  "size": "864x1536",
+  "w": 1080,
+  "h": 1920,
+  "ratio": "9:16",
+  "note": "07 AI 抽屉 520×900 底图 | 晨光里窗框斜影打在墙上，左边缘留暗"
+ },
+ {
+  "id": "V6-15",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Macro square: one water droplet on unbleached paper, the droplet acting as a lens showing the fibre beneath, backlit. Window light upper-left 35°, 4300K, no second source. 100mm macro f/11, droplet and fibre both sharp. Paper beige, faint amber refraction, saturation 12%, very fine grain, one hair on the paper. Droplet low-right, off-centre. no text, no letters, no watermark. Negative: text, watermark, plastic water, CGI, purple, oversharpened, fake macro blur.",
+  "size": "1536x1536",
+  "w": 1200,
+  "h": 1200,
+  "ratio": "1:1",
+  "note": "徽章 / 空态块 | 微距：纸上水滴当透镜"
+ },
+ {
+  "id": "V6-16",
+  "model": "google/gemini-3-pro-image-preview",
+  "prompt": "Vertical 3:4: the edge of a linen curtain backlit by morning sun, weave visible, half the frame in soft shadow. Source upper-left 35°, 4300K, single. 85mm f/4, weave sharp at the fold, curtain falling soft into the room. Paper beige and warm grey, saturation 10%, grain. Fold runs top-left to bottom-right, lower-left dark and empty. no text, no letters, no watermark. Negative: text, watermark, purple, polyester sheen, HDR, symmetry, stock curtain photo.",
+  "size": "1152x1536",
+  "w": 1500,
+  "h": 2000,
+  "ratio": "3:4",
+  "note": "P12 设置页抽屉底 / 规范页样图 | 逆光亚麻窗帘边，折线从左上到右下"
+ }
+]

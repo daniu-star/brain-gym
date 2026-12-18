@@ -1,0 +1,2139 @@
+[
+ {
+  "file": "00-cover.html",
+  "hits": [
+   {
+    "plate": "deep-plate",
+    "leaf": "",
+    "txt": "回 神",
+    "frac": 100,
+    "x": 64,
+    "y": 54,
+    "color": "rgba(251, 247, 239, 0.74)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "",
+    "txt": "RESNAP PAPER EDITION",
+    "frac": 100,
+    "x": 64,
+    "y": 94,
+    "color": "rgba(251, 247, 239, 0.42)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "",
+    "txt": "每天四分钟，量一次今天的脑力。",
+    "frac": 100,
+    "x": 64,
+    "y": 571,
+    "color": "rgb(251, 247, 239)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "",
+    "txt": "它不做诊断，不承诺变聪明。只把今天量到的那个数，",
+    "frac": 100,
+    "x": 64,
+    "y": 716,
+    "color": "rgba(251, 247, 239, 0.76)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "it",
+    "txt": "四分钟",
+    "frac": 100,
+    "x": 64,
+    "y": 802,
+    "color": "rgba(251, 247, 239, 0.64)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "it",
+    "txt": "n-back",
+    "frac": 100,
+    "x": 165,
+    "y": 802,
+    "color": "rgba(251, 247, 239, 0.64)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "it",
+    "txt": "只读不判断",
+    "frac": 100,
+    "x": 269,
+    "y": 802,
+    "color": "rgba(251, 247, 239, 0.64)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "",
+    "txt": "回 神",
+    "frac": 100,
+    "x": 64,
+    "y": 54,
+    "color": "rgba(251, 247, 239, 0.74)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "",
+    "txt": "RESNAP PAPER EDITION",
+    "frac": 100,
+    "x": 64,
+    "y": 94,
+    "color": "rgba(251, 247, 239, 0.42)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "",
+    "txt": "每天四分钟，量一次今天的脑力。",
+    "frac": 100,
+    "x": 64,
+    "y": 571,
+    "color": "rgb(251, 247, 239)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "",
+    "txt": "它不做诊断，不承诺变聪明。只把今天量到的那个数，",
+    "frac": 100,
+    "x": 64,
+    "y": 716,
+    "color": "rgba(251, 247, 239, 0.76)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "it",
+    "txt": "四分钟",
+    "frac": 100,
+    "x": 64,
+    "y": 802,
+    "color": "rgba(251, 247, 239, 0.64)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "it",
+    "txt": "n-back",
+    "frac": 100,
+    "x": 165,
+    "y": 802,
+    "color": "rgba(251, 247, 239, 0.64)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "it",
+    "txt": "只读不判断",
+    "frac": 100,
+    "x": 269,
+    "y": 802,
+    "color": "rgba(251, 247, 239, 0.64)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "",
+    "txt": "回 神",
+    "frac": 100,
+    "x": 64,
+    "y": 54,
+    "color": "rgba(251, 247, 239, 0.74)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "",
+    "txt": "RESNAP PAPER EDITION",
+    "frac": 100,
+    "x": 64,
+    "y": 94,
+    "color": "rgba(251, 247, 239, 0.42)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "",
+    "txt": "每天四分钟，量一次今天的脑力。",
+    "frac": 100,
+    "x": 64,
+    "y": 571,
+    "color": "rgb(251, 247, 239)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "",
+    "txt": "它不做诊断，不承诺变聪明。只把今天量到的那个数，",
+    "frac": 100,
+    "x": 64,
+    "y": 716,
+    "color": "rgba(251, 247, 239, 0.76)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "it",
+    "txt": "四分钟",
+    "frac": 100,
+    "x": 64,
+    "y": 802,
+    "color": "rgba(251, 247, 239, 0.64)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "it",
+    "txt": "n-back",
+    "frac": 100,
+    "x": 165,
+    "y": 802,
+    "color": "rgba(251, 247, 239, 0.64)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "it",
+    "txt": "只读不判断",
+    "frac": 100,
+    "x": 269,
+    "y": 802,
+    "color": "rgba(251, 247, 239, 0.64)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "",
+    "txt": "神",
+    "frac": 50,
+    "x": 604,
+    "y": 588,
+    "color": "rgb(252, 250, 244)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "",
+    "txt": "神",
+    "frac": 50,
+    "x": 604,
+    "y": 588,
+    "color": "rgb(252, 250, 244)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "",
+    "txt": "神",
+    "frac": 50,
+    "x": 604,
+    "y": 588,
+    "color": "rgb(252, 250, 244)",
+    "inside": false
+   }
+  ]
+ },
+ {
+  "file": "01-landing.html",
+  "hits": [
+   {
+    "plate": "hero-plate",
+    "leaf": "zh",
+    "txt": "回神",
+    "frac": 100,
+    "x": 120,
+    "y": 21,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "en",
+    "txt": "RESNAP",
+    "frac": 100,
+    "x": 172,
+    "y": 31,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "on",
+    "txt": "今天",
+    "frac": 100,
+    "x": 626,
+    "y": 27,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "",
+    "txt": "训练",
+    "frac": 100,
+    "x": 684,
+    "y": 27,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "",
+    "txt": "趋势",
+    "frac": 100,
+    "x": 742,
+    "y": 27,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "",
+    "txt": "依据",
+    "frac": 100,
+    "x": 800,
+    "y": 27,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "cropable btn btn-g",
+    "txt": "开始测量",
+    "frac": 100,
+    "x": 1227,
+    "y": 16,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "vtext",
+    "txt": "量到 57。",
+    "frac": 100,
+    "x": 452,
+    "y": 76,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "vsub",
+    "txt": "今天 14:10四分钟两次按键它只跟你自己比",
+    "frac": 100,
+    "x": 430,
+    "y": 194,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "",
+    "txt": "只跟你自己比",
+    "frac": 100,
+    "x": 435,
+    "y": 208,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "num-big",
+    "txt": "4′00″",
+    "frac": 100,
+    "x": 120,
+    "y": 524,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "",
+    "txt": "一次测量。48 个字母，3 段。做完你得到一个 ",
+    "frac": 100,
+    "x": 120,
+    "y": 585,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "carve",
+    "txt": "神",
+    "frac": 100,
+    "x": 117,
+    "y": 699,
+    "color": "rgb(252, 250, 244)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "micro",
+    "txt": "Last Reading",
+    "frac": 100,
+    "x": 871,
+    "y": 84,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "label",
+    "txt": "12 月 10 日 · 14:10",
+    "frac": 100,
+    "x": 1166,
+    "y": 83,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "val num",
+    "txt": "57",
+    "frac": 100,
+    "x": 871,
+    "y": 152,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "state",
+    "txt": "发闷",
+    "frac": 100,
+    "x": 1084,
+    "y": 252,
+    "color": "rgb(176, 73, 29)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "of",
+    "txt": "/100",
+    "frac": 100,
+    "x": 1162,
+    "y": 258,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "k",
+    "txt": "工作记忆",
+    "frac": 100,
+    "x": 871,
+    "y": 344,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "v num",
+    "txt": "72",
+    "frac": 100,
+    "x": 1160,
+    "y": 345,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "d up",
+    "txt": "+1",
+    "frac": 100,
+    "x": 1237,
+    "y": 349,
+    "color": "rgb(46, 122, 111)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "k",
+    "txt": "注意控制",
+    "frac": 100,
+    "x": 871,
+    "y": 392,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "v num",
+    "txt": "58",
+    "frac": 100,
+    "x": 1160,
+    "y": 393,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "d down",
+    "txt": "−2",
+    "frac": 100,
+    "x": 1237,
+    "y": 397,
+    "color": "rgb(233, 112, 58)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "k",
+    "txt": "加工速度",
+    "frac": 100,
+    "x": 871,
+    "y": 440,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "v num",
+    "txt": "64",
+    "frac": 100,
+    "x": 1160,
+    "y": 441,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "d",
+    "txt": "0",
+    "frac": 100,
+    "x": 1237,
+    "y": 444,
+    "color": "rgb(190, 180, 162)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "note",
+    "txt": "比上次高 1 分。门槛是 4.4，所以这次算没变",
+    "frac": 100,
+    "x": 871,
+    "y": 495,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "cropable btn btn-p",
+    "txt": "开始今天的测量 · 6 分钟",
+    "frac": 100,
+    "x": 871,
+    "y": 716,
+    "color": "rgb(252, 250, 244)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "under",
+    "txt": "不用注册 · 随时退出 · 数据只存在你的浏览器",
+    "frac": 100,
+    "x": 871,
+    "y": 785,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "zh",
+    "txt": "不承诺变聪明 · 不排名 · 不卖记忆课",
+    "frac": 100,
+    "x": 120,
+    "y": 857,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-plate",
+    "leaf": "en",
+    "txt": "EST. 2026 · WUHAN",
+    "frac": 100,
+    "x": 1167,
+    "y": 857,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "zh",
+    "txt": "回神",
+    "frac": 100,
+    "x": 120,
+    "y": 21,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "en",
+    "txt": "RESNAP",
+    "frac": 100,
+    "x": 172,
+    "y": 31,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "on",
+    "txt": "今天",
+    "frac": 100,
+    "x": 626,
+    "y": 27,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "",
+    "txt": "训练",
+    "frac": 100,
+    "x": 684,
+    "y": 27,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "",
+    "txt": "趋势",
+    "frac": 100,
+    "x": 742,
+    "y": 27,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "",
+    "txt": "依据",
+    "frac": 100,
+    "x": 800,
+    "y": 27,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "cropable btn btn-g",
+    "txt": "开始测量",
+    "frac": 100,
+    "x": 1227,
+    "y": 16,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "vtext",
+    "txt": "量到 57。",
+    "frac": 100,
+    "x": 452,
+    "y": 76,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "vsub",
+    "txt": "今天 14:10四分钟两次按键它只跟你自己比",
+    "frac": 100,
+    "x": 430,
+    "y": 194,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "",
+    "txt": "只跟你自己比",
+    "frac": 100,
+    "x": 435,
+    "y": 208,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "num-big",
+    "txt": "4′00″",
+    "frac": 100,
+    "x": 120,
+    "y": 524,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "",
+    "txt": "一次测量。48 个字母，3 段。做完你得到一个 ",
+    "frac": 100,
+    "x": 120,
+    "y": 585,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "carve",
+    "txt": "神",
+    "frac": 100,
+    "x": 117,
+    "y": 699,
+    "color": "rgb(252, 250, 244)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "micro",
+    "txt": "Last Reading",
+    "frac": 100,
+    "x": 871,
+    "y": 84,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "label",
+    "txt": "12 月 10 日 · 14:10",
+    "frac": 100,
+    "x": 1166,
+    "y": 83,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "val num",
+    "txt": "57",
+    "frac": 100,
+    "x": 871,
+    "y": 152,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "state",
+    "txt": "发闷",
+    "frac": 100,
+    "x": 1084,
+    "y": 252,
+    "color": "rgb(176, 73, 29)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "of",
+    "txt": "/100",
+    "frac": 100,
+    "x": 1162,
+    "y": 258,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "k",
+    "txt": "工作记忆",
+    "frac": 100,
+    "x": 871,
+    "y": 344,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "v num",
+    "txt": "72",
+    "frac": 100,
+    "x": 1160,
+    "y": 345,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "d up",
+    "txt": "+1",
+    "frac": 100,
+    "x": 1237,
+    "y": 349,
+    "color": "rgb(46, 122, 111)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "k",
+    "txt": "注意控制",
+    "frac": 100,
+    "x": 871,
+    "y": 392,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "v num",
+    "txt": "58",
+    "frac": 100,
+    "x": 1160,
+    "y": 393,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "d down",
+    "txt": "−2",
+    "frac": 100,
+    "x": 1237,
+    "y": 397,
+    "color": "rgb(233, 112, 58)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "k",
+    "txt": "加工速度",
+    "frac": 100,
+    "x": 871,
+    "y": 440,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "v num",
+    "txt": "64",
+    "frac": 100,
+    "x": 1160,
+    "y": 441,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "d",
+    "txt": "0",
+    "frac": 100,
+    "x": 1237,
+    "y": 444,
+    "color": "rgb(190, 180, 162)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "note",
+    "txt": "比上次高 1 分。门槛是 4.4，所以这次算没变",
+    "frac": 100,
+    "x": 871,
+    "y": 495,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "cropable btn btn-p",
+    "txt": "开始今天的测量 · 6 分钟",
+    "frac": 100,
+    "x": 871,
+    "y": 716,
+    "color": "rgb(252, 250, 244)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "under",
+    "txt": "不用注册 · 随时退出 · 数据只存在你的浏览器",
+    "frac": 100,
+    "x": 871,
+    "y": 785,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "zh",
+    "txt": "不承诺变聪明 · 不排名 · 不卖记忆课",
+    "frac": 100,
+    "x": 120,
+    "y": 857,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "hero-veil",
+    "leaf": "en",
+    "txt": "EST. 2026 · WUHAN",
+    "frac": 100,
+    "x": 1167,
+    "y": 857,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "dk",
+    "txt": "Why four minutes",
+    "frac": 100,
+    "x": 120,
+    "y": 954,
+    "color": "rgba(246, 242, 233, 0.56)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "dh",
+    "txt": "长了就做不完，做不完就明天再测。",
+    "frac": 100,
+    "x": 120,
+    "y": 994,
+    "color": "rgb(251, 247, 239)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "dbody",
+    "txt": "48 试次是 n-back 的有效剂量。再长的后",
+    "frac": 100,
+    "x": 120,
+    "y": 1131,
+    "color": "rgba(246, 242, 233, 0.76)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "it",
+    "txt": "四分钟一条",
+    "frac": 100,
+    "x": 120,
+    "y": 1216,
+    "color": "rgba(246, 242, 233, 0.62)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "it",
+    "txt": "48 试次",
+    "frac": 100,
+    "x": 247,
+    "y": 1216,
+    "color": "rgba(246, 242, 233, 0.62)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "it",
+    "txt": "只认测量",
+    "frac": 100,
+    "x": 353,
+    "y": 1216,
+    "color": "rgba(246, 242, 233, 0.62)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "dk",
+    "txt": "Why four minutes",
+    "frac": 100,
+    "x": 120,
+    "y": 954,
+    "color": "rgba(246, 242, 233, 0.56)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "dh",
+    "txt": "长了就做不完，做不完就明天再测。",
+    "frac": 100,
+    "x": 120,
+    "y": 994,
+    "color": "rgb(251, 247, 239)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "dbody",
+    "txt": "48 试次是 n-back 的有效剂量。再长的后",
+    "frac": 100,
+    "x": 120,
+    "y": 1131,
+    "color": "rgba(246, 242, 233, 0.76)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "it",
+    "txt": "四分钟一条",
+    "frac": 100,
+    "x": 120,
+    "y": 1216,
+    "color": "rgba(246, 242, 233, 0.62)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "it",
+    "txt": "48 试次",
+    "frac": 100,
+    "x": 247,
+    "y": 1216,
+    "color": "rgba(246, 242, 233, 0.62)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "it",
+    "txt": "只认测量",
+    "frac": 100,
+    "x": 353,
+    "y": 1216,
+    "color": "rgba(246, 242, 233, 0.62)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "dk",
+    "txt": "Why four minutes",
+    "frac": 100,
+    "x": 120,
+    "y": 954,
+    "color": "rgba(246, 242, 233, 0.56)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "dh",
+    "txt": "长了就做不完，做不完就明天再测。",
+    "frac": 100,
+    "x": 120,
+    "y": 994,
+    "color": "rgb(251, 247, 239)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "dbody",
+    "txt": "48 试次是 n-back 的有效剂量。再长的后",
+    "frac": 100,
+    "x": 120,
+    "y": 1131,
+    "color": "rgba(246, 242, 233, 0.76)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "it",
+    "txt": "四分钟一条",
+    "frac": 100,
+    "x": 120,
+    "y": 1216,
+    "color": "rgba(246, 242, 233, 0.62)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "it",
+    "txt": "48 试次",
+    "frac": 100,
+    "x": 247,
+    "y": 1216,
+    "color": "rgba(246, 242, 233, 0.62)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "it",
+    "txt": "只认测量",
+    "frac": 100,
+    "x": 353,
+    "y": 1216,
+    "color": "rgba(246, 242, 233, 0.62)",
+    "inside": false
+   }
+  ]
+ },
+ {
+  "file": "02-today.html",
+  "hits": [
+   {
+    "plate": "plate",
+    "leaf": "a-txt",
+    "txt": "一个数就够了",
+    "frac": 100,
+    "x": 780,
+    "y": 55,
+    "color": "rgb(176, 73, 29)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "",
+    "txt": "更多",
+    "frac": 100,
+    "x": 812,
+    "y": 26,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "micro",
+    "txt": "10 DEC · 14:10",
+    "frac": 100,
+    "x": 1193,
+    "y": 26,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "t",
+    "txt": "七天",
+    "frac": 100,
+    "x": 845,
+    "y": 169,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "n",
+    "txt": "7D",
+    "frac": 100,
+    "x": 1270,
+    "y": 170,
+    "color": "rgb(190, 180, 162)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "lb",
+    "txt": "04",
+    "frac": 100,
+    "x": 864,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "lb",
+    "txt": "05",
+    "frac": 100,
+    "x": 929,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "lb",
+    "txt": "06",
+    "frac": 100,
+    "x": 993,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "lb",
+    "txt": "07",
+    "frac": 100,
+    "x": 1058,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "lb",
+    "txt": "08",
+    "frac": 100,
+    "x": 1123,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "lb",
+    "txt": "09",
+    "frac": 100,
+    "x": 1188,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "lb",
+    "txt": "10",
+    "frac": 100,
+    "x": 1252,
+    "y": 273,
+    "color": "rgb(142, 58, 22)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "week-note",
+    "txt": "差值不到 4.4 的点，画平。连续 3 次同向，",
+    "frac": 100,
+    "x": 845,
+    "y": 308,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "t",
+    "txt": "五维",
+    "frac": 100,
+    "x": 845,
+    "y": 405,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "n",
+    "txt": "DIMS",
+    "frac": 100,
+    "x": 1253,
+    "y": 406,
+    "color": "rgb(190, 180, 162)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "k",
+    "txt": "工作记忆",
+    "frac": 100,
+    "x": 845,
+    "y": 461,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "v num",
+    "txt": "61",
+    "frac": 100,
+    "x": 1162,
+    "y": 462,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "s",
+    "txt": "中",
+    "frac": 100,
+    "x": 1227,
+    "y": 461,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "k",
+    "txt": "注意控制",
+    "frac": 100,
+    "x": 845,
+    "y": 497,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "v num",
+    "txt": "54",
+    "frac": 100,
+    "x": 1162,
+    "y": 498,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "s",
+    "txt": "低",
+    "frac": 100,
+    "x": 1227,
+    "y": 497,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "k",
+    "txt": "加工速度",
+    "frac": 100,
+    "x": 845,
+    "y": 534,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "v num",
+    "txt": "58",
+    "frac": 100,
+    "x": 1162,
+    "y": 535,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "k",
+    "txt": "认知灵活性",
+    "frac": 100,
+    "x": 845,
+    "y": 571,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "v",
+    "txt": "—",
+    "frac": 100,
+    "x": 1162,
+    "y": 572,
+    "color": "rgb(190, 180, 162)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "s",
+    "txt": "未测",
+    "frac": 100,
+    "x": 1227,
+    "y": 571,
+    "color": "rgb(190, 180, 162)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "k",
+    "txt": "情景记忆",
+    "frac": 100,
+    "x": 845,
+    "y": 608,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "dims-note",
+    "txt": "后两项还没有测量任务。",
+    "frac": 100,
+    "x": 845,
+    "y": 651,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "t",
+    "txt": "昨夜",
+    "frac": 100,
+    "x": 845,
+    "y": 689,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "n",
+    "txt": "LAST NIGHT",
+    "frac": 100,
+    "x": 1201,
+    "y": 690,
+    "color": "rgb(190, 180, 162)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "k",
+    "txt": "睡眠",
+    "frac": 100,
+    "x": 845,
+    "y": 744,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "v",
+    "txt": "6.4 小时",
+    "frac": 100,
+    "x": 1240,
+    "y": 744,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "k",
+    "txt": "咖啡",
+    "frac": 100,
+    "x": 845,
+    "y": 781,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "v",
+    "txt": "2 杯",
+    "frac": 100,
+    "x": 1264,
+    "y": 781,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   },
+   {
+    "plate": "plate",
+    "leaf": "r",
+    "txt": "INDEX 0–100 · MDC 4.4",
+    "frac": 100,
+    "x": 1132,
+    "y": 861,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "t",
+    "txt": "七天",
+    "frac": 100,
+    "x": 845,
+    "y": 169,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "n",
+    "txt": "7D",
+    "frac": 100,
+    "x": 1270,
+    "y": 170,
+    "color": "rgb(190, 180, 162)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "lb",
+    "txt": "04",
+    "frac": 100,
+    "x": 864,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "lb",
+    "txt": "05",
+    "frac": 100,
+    "x": 929,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "lb",
+    "txt": "06",
+    "frac": 100,
+    "x": 993,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "lb",
+    "txt": "07",
+    "frac": 100,
+    "x": 1058,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "lb",
+    "txt": "08",
+    "frac": 100,
+    "x": 1123,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "lb",
+    "txt": "09",
+    "frac": 100,
+    "x": 1188,
+    "y": 273,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "lb",
+    "txt": "10",
+    "frac": 100,
+    "x": 1252,
+    "y": 273,
+    "color": "rgb(142, 58, 22)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "week-note",
+    "txt": "差值不到 4.4 的点，画平。连续 3 次同向，",
+    "frac": 100,
+    "x": 845,
+    "y": 308,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "t",
+    "txt": "五维",
+    "frac": 100,
+    "x": 845,
+    "y": 405,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "n",
+    "txt": "DIMS",
+    "frac": 100,
+    "x": 1253,
+    "y": 406,
+    "color": "rgb(190, 180, 162)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "k",
+    "txt": "工作记忆",
+    "frac": 100,
+    "x": 845,
+    "y": 461,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "v num",
+    "txt": "61",
+    "frac": 100,
+    "x": 1162,
+    "y": 462,
+    "color": "rgb(30, 27, 21)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "s",
+    "txt": "中",
+    "frac": 100,
+    "x": 1227,
+    "y": 461,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "k",
+    "txt": "注意控制",
+    "frac": 100,
+    "x": 845,
+    "y": 497,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "v num",
+    "txt": "54",
+    "frac": 100,
+    "x": 1162,
+    "y": 498,
+    "color": "rgb(30, 27, 21)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "s",
+    "txt": "低",
+    "frac": 100,
+    "x": 1227,
+    "y": 497,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "k",
+    "txt": "加工速度",
+    "frac": 100,
+    "x": 845,
+    "y": 534,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "v num",
+    "txt": "58",
+    "frac": 100,
+    "x": 1162,
+    "y": 535,
+    "color": "rgb(30, 27, 21)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "k",
+    "txt": "认知灵活性",
+    "frac": 100,
+    "x": 845,
+    "y": 571,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "v",
+    "txt": "—",
+    "frac": 100,
+    "x": 1162,
+    "y": 572,
+    "color": "rgb(190, 180, 162)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "s",
+    "txt": "未测",
+    "frac": 100,
+    "x": 1227,
+    "y": 571,
+    "color": "rgb(190, 180, 162)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "k",
+    "txt": "情景记忆",
+    "frac": 100,
+    "x": 845,
+    "y": 608,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "dims-note",
+    "txt": "后两项还没有测量任务。",
+    "frac": 100,
+    "x": 845,
+    "y": 651,
+    "color": "rgb(88, 81, 73)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "t",
+    "txt": "昨夜",
+    "frac": 100,
+    "x": 845,
+    "y": 689,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "n",
+    "txt": "LAST NIGHT",
+    "frac": 100,
+    "x": 1201,
+    "y": 690,
+    "color": "rgb(190, 180, 162)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "k",
+    "txt": "睡眠",
+    "frac": 100,
+    "x": 845,
+    "y": 744,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "v",
+    "txt": "6.4 小时",
+    "frac": 100,
+    "x": 1240,
+    "y": 744,
+    "color": "rgb(101, 92, 77)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "k",
+    "txt": "咖啡",
+    "frac": 100,
+    "x": 845,
+    "y": 781,
+    "color": "rgb(58, 54, 48)",
+    "inside": true
+   },
+   {
+    "plate": "side is-in",
+    "leaf": "v",
+    "txt": "2 杯",
+    "frac": 100,
+    "x": 1264,
+    "y": 781,
+    "color": "rgb(101, 92, 77)",
+    "inside": true
+   },
+   {
+    "plate": "plate",
+    "leaf": "",
+    "txt": "依据",
+    "frac": 76,
+    "x": 754,
+    "y": 26,
+    "color": "rgb(101, 92, 77)",
+    "inside": false
+   }
+  ]
+ },
+ {
+  "file": "03-trend.html",
+  "hits": [
+   {
+    "plate": "chart-panel photo",
+    "leaf": "cp-k",
+    "txt": "BALANCE · 30 DAYS",
+    "frac": 100,
+    "x": 154,
+    "y": 348,
+    "color": "rgb(101, 92, 77)",
+    "inside": true
+   },
+   {
+    "plate": "chart-panel photo",
+    "leaf": "cp-v",
+    "txt": "+6.4",
+    "frac": 100,
+    "x": 1116,
+    "y": 327,
+    "color": "rgb(30, 27, 21)",
+    "inside": true
+   },
+   {
+    "plate": "chart-panel photo",
+    "leaf": "",
+    "txt": "门槛 4.4 · 只有 4 次算真变化",
+    "frac": 100,
+    "x": 1116,
+    "y": 382,
+    "color": "rgb(101, 92, 77)",
+    "inside": true
+   }
+  ]
+ },
+ {
+  "file": "04-evidence.html",
+  "hits": [
+   {
+    "plate": "",
+    "leaf": "k",
+    "txt": "这个产品说过的每一句话，都在这里",
+    "frac": 100,
+    "x": 120,
+    "y": 163,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "",
+    "leaf": "h",
+    "txt": "哪些敢说，哪些不说。",
+    "frac": 100,
+    "x": 120,
+    "y": 203,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "",
+    "leaf": "n num",
+    "txt": "4 / 11",
+    "frac": 100,
+    "x": 1111,
+    "y": 145,
+    "color": "rgb(251, 247, 239)",
+    "inside": false
+   },
+   {
+    "plate": "",
+    "leaf": "t",
+    "txt": "11 条主张里，4 条有据",
+    "frac": 100,
+    "x": 1111,
+    "y": 271,
+    "color": "rgba(251, 247, 239, 0.74)",
+    "inside": false
+   }
+  ]
+ },
+ {
+  "file": "05-ai.html",
+  "hits": [
+   {
+    "plate": "panel-plate",
+    "leaf": "t",
+    "txt": "这一局的解读 · 12 月 10 日 14:10",
+    "frac": 100,
+    "x": 633,
+    "y": 121,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "m",
+    "txt": "Read only",
+    "frac": 100,
+    "x": 1243,
+    "y": 122,
+    "color": "rgb(190, 180, 162)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "n",
+    "txt": "DeepSeek V4 Flash",
+    "frac": 100,
+    "x": 653,
+    "y": 179,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "s",
+    "txt": "已连接",
+    "frac": 100,
+    "x": 780,
+    "y": 179,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "key",
+    "txt": "sk-••••3f2a",
+    "frac": 100,
+    "x": 1234,
+    "y": 179,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "say",
+    "txt": "这次比上次高 6.1 分，超过误差 4.4，按规",
+    "frac": 100,
+    "x": 633,
+    "y": 245,
+    "color": "rgb(58, 54, 48)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "",
+    "txt": "6.1 分",
+    "frac": 100,
+    "x": 733,
+    "y": 247,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "ref",
+    "txt": "1",
+    "frac": 100,
+    "x": 1027,
+    "y": 248,
+    "color": "rgb(176, 73, 29)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "ref",
+    "txt": "2",
+    "frac": 100,
+    "x": 983,
+    "y": 278,
+    "color": "rgb(176, 73, 29)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "ref",
+    "txt": "3",
+    "frac": 100,
+    "x": 747,
+    "y": 308,
+    "color": "rgb(176, 73, 29)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "ref",
+    "txt": "4",
+    "frac": 100,
+    "x": 1176,
+    "y": 308,
+    "color": "rgb(176, 73, 29)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "it",
+    "txt": "1 测量误差 MDC 4.4",
+    "frac": 100,
+    "x": 633,
+    "y": 381,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "it",
+    "txt": "2 本局原始记录",
+    "frac": 100,
+    "x": 783,
+    "y": 381,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "it",
+    "txt": "3 本局原始记录",
+    "frac": 100,
+    "x": 907,
+    "y": 381,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "it",
+    "txt": "4 变化判定规则",
+    "frac": 100,
+    "x": 1032,
+    "y": 381,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "cropable btn btn-g",
+    "txt": "换一个模型",
+    "frac": 100,
+    "x": 633,
+    "y": 800,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "panel-plate",
+    "leaf": "hint",
+    "txt": "换模型只改这页的文字，不改任何分数。",
+    "frac": 100,
+    "x": 791,
+    "y": 815,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   }
+  ]
+ },
+ {
+  "file": "07-mobile.html",
+  "hits": []
+ },
+ {
+  "file": "08-switch.html",
+  "hits": []
+ },
+ {
+  "file": "11-train.html",
+  "hits": []
+ },
+ {
+  "file": "12-flanker.html",
+  "hits": [
+   {
+    "plate": "deep-plate",
+    "leaf": "",
+    "txt": "←",
+    "frac": 100,
+    "x": 220,
+    "y": 339,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "deep-plate",
+    "leaf": "mid",
+    "txt": "→",
+    "frac": 100,
+    "x": 632,
+    "y": 339,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "",
+    "txt": "←",
+    "frac": 100,
+    "x": 220,
+    "y": 339,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "mid",
+    "txt": "→",
+    "frac": 100,
+    "x": 632,
+    "y": 339,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "",
+    "txt": "←",
+    "frac": 100,
+    "x": 220,
+    "y": 339,
+    "color": "rgb(88, 81, 73)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "mid",
+    "txt": "→",
+    "frac": 100,
+    "x": 632,
+    "y": 339,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   }
+  ]
+ },
+ {
+  "file": "13-nback.html",
+  "hits": [
+   {
+    "plate": "deep-plate",
+    "leaf": "stim",
+    "txt": "K",
+    "frac": 100,
+    "x": 654,
+    "y": 339,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "deep-wash",
+    "leaf": "stim",
+    "txt": "K",
+    "frac": 100,
+    "x": 654,
+    "y": 339,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   },
+   {
+    "plate": "deep-grain",
+    "leaf": "stim",
+    "txt": "K",
+    "frac": 100,
+    "x": 654,
+    "y": 339,
+    "color": "rgb(30, 27, 21)",
+    "inside": false
+   }
+  ]
+ },
+ {
+  "file": "14-settle.html",
+  "hits": [
+   {
+    "plate": "fig-panel chart-panel",
+    "leaf": "cp-k",
+    "txt": "SAME RULER",
+    "frac": 100,
+    "x": 148,
+    "y": 613,
+    "color": "rgb(101, 92, 77)",
+    "inside": true
+   },
+   {
+    "plate": "fig-panel chart-panel",
+    "leaf": "",
+    "txt": "两次都落在 ±2.2 里",
+    "frac": 100,
+    "x": 1177,
+    "y": 612,
+    "color": "rgb(101, 92, 77)",
+    "inside": true
+   }
+  ]
+ }
+]

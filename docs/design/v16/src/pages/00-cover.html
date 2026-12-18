@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 封面</title>
+<style>
+/*__BASE__*/
+
+.cover{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.cover .top{ height:76px; }
+
+/* 中段：竖排大字与右侧落款，构成书页题跋的对角 */
+.mid{
+  flex:1 1 auto; min-height:0;
+  display:grid; grid-template-columns:1fr 320px;
+  column-gap:24px;
+}
+
+.left{ position:relative; }
+.left .vtext{
+  position:absolute; right:34px; top:6px;
+  font-size:var(--fs-d1); line-height:1.0;
+}
+.left .vsub{
+  position:absolute; right:248px; top:150px;
+  font-size:13px; color:var(--ink-3); line-height:1.9;
+}
+
+.right{
+  border-left:.5px solid var(--rule-hard);
+  padding-left:34px;
+  display:flex; flex-direction:column;
+  justify-content:flex-end;
+  padding-bottom:8px;
+}
+.right .en{
+  font-family:var(--mono); font-size:var(--fs-m); font-weight:500;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--ink-4);
+}
+.right .zh{
+  margin-top:14px;
+  font-family:var(--serif); font-size:var(--fs-h1); font-weight:600;
+  letter-spacing:.02em;
+}
+.right .meta{
+  margin-top:20px;
+  font-size:var(--fs-c); color:var(--ink-3); line-height:1.8;
+}
+.right .ver{
+  margin-top:26px; padding-top:16px;
+  border-top:.5px solid var(--rule);
+  font-family:var(--mono); font-size:var(--fs-c);
+  letter-spacing:.06em; color:var(--ink-4);
+}
+.right .ver b{ font-weight:500; color:var(--ink-2); }
+
+.cover .rail{
+  height:64px; flex:0 0 auto; border-top:.5px solid var(--rule);
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+.cover .rail .r{ font-family:var(--mono); letter-spacing:.12em; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <span class="micro">Paper Edition · 2026.12</span>
+  </header>
+  <div class="hr"></div>
+
+  <div class="mid">
+    <div class="left">
+      <div class="vtext v num">纸上一页</div>
+      <div class="vsub">每天四分钟<br>量一次今天的脑力<br>只跟昨天的你比</div>
+    </div>
+
+    <div class="right">
+      <div class="en">Resnap</div>
+      <div class="zh">回神</div>
+      <div class="meta">
+        一个只做测量的产品。<br>
+        不排名、不承诺变聪明、不做医疗诊断。<br>
+        所有数字都能追到一次具体的测量。
+      </div>
+      <div class="ver">
+        <b>v16</b> · 纸本<br>
+        12 屏 · 1440 × 900 · 8 档字阶
+      </div>
+    </div>
+  </div>
+
+  <div class="rail">
+    <span>这一稿替换 v10.2 的全部 18 帧</span>
+    <span class="r">DRAFT · NOT FOR RELEASE</span>
+  </div>
+</div>
+</body>
+</html>

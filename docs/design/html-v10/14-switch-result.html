@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{overflow:hidden;position:relative;background:#0E0D11;-webkit-font-smoothing:antialiased;}
+.serif{font-family:"Noto Serif SC",serif;font-weight:900;}
+.sans{font-family:"Noto Sans SC",sans-serif;}
+.mono{font-family:"IBM Plex Mono",monospace;font-weight:500;font-variant-numeric:tabular-nums;}
+.abs{position:absolute;}
+.ph{position:absolute;background-size:cover;background-position:center;}
+/* 真玻璃：底下一层压暗渐变，保证文字对比；blur 让照片在玻璃后继续可读 */
+.G{backdrop-filter:none;-webkit-backdrop-filter:none;position:absolute;-webkit-backdrop-filter:blur(40px) saturate(1.12);backdrop-filter:blur(40px) saturate(1.12);
+  box-shadow:inset 0 1px 0 rgba(255,246,236,.16),inset 0 0 0 1px rgba(255,246,236,.07),
+             0 40px 90px rgba(0,0,0,.55);}
+.Ga{background:linear-gradient(180deg,rgba(255,246,236,.045) 0%,rgba(255,246,236,.015) 46%,rgba(12,11,14,.22) 100%);}
+.Gb{background:linear-gradient(180deg,rgba(255,246,236,.07) 0%,rgba(14,13,17,.30) 100%);}
+.pill{border-radius:999px;}
+.hair{position:absolute;height:1px;background:linear-gradient(90deg,rgba(246,240,228,.14) 0%,rgba(246,240,228,.03) 100%);}
+.vhair{position:absolute;width:1px;background:rgba(246,240,228,.14);}
+.dot{position:absolute;border-radius:999px;}
+.row{display:flex;align-items:baseline;height:58px;}
+.row .n{font-size:19px;color:#F6F0E4;}
+.row .t{margin-left:auto;font-size:12px;color:#A79F91;letter-spacing:.10em;}
+.dim{display:flex;align-items:baseline;height:58px;}
+.dim .d1{font-size:16px;color:#CFC7B8;}
+.dim .d2{margin-left:auto;font-size:20px;color:#F6F0E4;font-variant-numeric:tabular-nums;}
+</style></head>
+<body style="width:1440px;height:900px">
+<div class="abs" style="left:0;top:0;width:1440px;height:900px;background:#F6F2E9"></div>
+<div class="abs" style="left:88px;top:60px;width:22px;height:22px;border:1.6px solid #171512;border-radius:6px"></div><div class="abs" style="left:99px;top:55px;width:8px;height:8px;background:#FF8F5A"></div><div class="abs sans" style="left:122px;top:62px;font-size:19px;font-weight:700;color:#171512;letter-spacing:.14em">回神</div><div class="abs mono" style="left:122px;top:94px;font-size:10px;color:#6B6455;letter-spacing:.28em">RESNAP</div><div class="abs mono" style="right:88px;top:66px;font-size:12.5px;color:#6B6455;letter-spacing:.16em">换挡 · 第 1 局</div>
+<div class="abs mono" style="left:88px;top:172px;font-size:11px;color:#6B6455;letter-spacing:.28em">换挡 · 这一局</div>
+<div class="abs" style="left:84px;top:208px;display:flex;align-items:flex-end;gap:16px">
+  <span class="mono" style="font-size:196px;line-height:.82;color:#171512;letter-spacing:-.04em">96</span>
+  <span class="sans" style="font-size:26px;color:#6B6455;margin-bottom:26px">ms 切换代价</span>
+</div>
+<div class="abs sans" style="left:88px;top:432px;font-size:16px;color:#6B6455">规则一换，你慢了 96 毫秒。比上一局顺。</div>
+
+<div class="abs" style="left:88px;top:512px;width:600px">
+  <div class="abs sans" style="left:0;top:0;font-size:13px;color:#6B6455">重复规则</div>
+  <div class="abs" style="left:0;top:32px;width:412px;height:14px;border-radius:999px;background:#E6DFCF"></div>
+  <div class="abs mono" style="left:436px;top:24px;font-size:16px;color:#171512">512</div>
+  <div class="abs sans" style="left:0;top:82px;font-size:13px;color:#6B6455">切换规则</div>
+  <div class="abs" style="left:0;top:114px;width:489px;height:14px;border-radius:999px;background:#D8CDB4"></div>
+  <div class="abs mono" style="left:513px;top:106px;font-size:16px;color:#171512">608</div>
+</div>
+
+<div class="abs" style="left:820px;top:500px;width:532px;height:1px;background:rgba(23,21,18,.10)"></div>
+<div class="abs" style="left:820px;top:528px">
+  <div class="abs sans" style="left:0;top:0;font-size:13px;color:#6B6455">正确率</div>
+  <div class="abs mono" style="left:200px;top:-4px;font-size:22px;color:#171512">92%</div>
+  <div class="abs sans" style="left:0;top:52px;font-size:13px;color:#6B6455">试次</div>
+  <div class="abs mono" style="left:200px;top:48px;font-size:22px;color:#171512">64</div>
+  <div class="abs sans" style="left:0;top:104px;font-size:13px;color:#6B6455">其中切换</div>
+  <div class="abs mono" style="left:200px;top:100px;font-size:22px;color:#171512">31</div>
+</div>
+
+<div class="abs" style="left:88px;top:700px;width:1264px;height:1px;background:rgba(23,21,18,.10)"></div>
+<div class="abs sans" style="left:88px;top:728px;font-size:13px;color:#6B6455">这是训练记录，不改余额。</div>
+<div class="abs pill" style="left:88px;top:790px;width:232px;height:60px;background:#171512;display:flex;align-items:center;justify-content:center">
+  <span class="sans" style="font-size:15px;color:#F6F0E4">再来一局</span></div>
+<div class="abs pill" style="left:340px;top:790px;width:232px;height:60px;background:transparent;
+  box-shadow:inset 0 0 0 1px rgba(23,21,18,.22);display:flex;align-items:center;justify-content:center">
+  <span class="sans" style="font-size:15px;color:#171512">回到今天</span></div>
+</body></html>

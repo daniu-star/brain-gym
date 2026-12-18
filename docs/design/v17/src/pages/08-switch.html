@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 换挡</title>
+<style>
+/*__BASE__*/
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.bar{
+  height:74px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.bar .l{ display:flex; align-items:baseline; column-gap:20px; }
+.bar .l .t{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; letter-spacing:.02em; }
+.bar .l .s{ font-size:var(--fs-c); color:var(--ink-4); }
+.bar .r{ font-size:var(--fs-c); color:var(--ink-4); font-variant-numeric:tabular-nums; }
+
+.prog{ height:2px; background:rgba(31,29,24,.10); flex:0 0 auto; }
+.prog i{ display:block; height:2px; width:18%; background:var(--ink); }
+
+/* 规则条：换挡任务的核心是"这一段的规则"，它必须是屏幕上第二重要的东西 */
+.rulebar{
+  height:92px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; column-gap:20px;
+  border-bottom:.5px solid var(--rule);
+}
+.rulebar .lb{ font-size:var(--fs-c); color:var(--ink-4); }
+.rulebar .sw{ width:11px; height:11px; background:var(--cinnabar); }
+.rulebar .now{
+  font-family:var(--serif); font-size:var(--fs-h3); font-weight:600;
+  letter-spacing:.02em;
+}
+.rulebar .next{ font-size:var(--fs-c); color:var(--ink-4); }
+
+.arena{
+  position:relative;
+  flex:1 1 auto; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.grid{ position:absolute; inset:0; }
+.grid .v{ position:absolute; top:0; bottom:0; width:.5px; background:rgba(31,29,24,.055); }
+.grid .h{ position:absolute; left:0; right:0; height:.5px; background:rgba(31,29,24,.055); }
+.grid .axis{ position:absolute; left:50%; top:0; bottom:0; width:.5px; background:var(--rule-hard); }
+
+/* 刺激：一个色块。不放字、不放图标 —— 任务只考一件事 */
+.swatch{
+  width:132px; height:132px;
+  background:var(--cinnabar);
+}
+.swatch.sq{ border-radius:0; }
+
+.keys{
+  height:150px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; column-gap:24px;
+}
+.key{
+  width:240px; height:88px;
+  border:.5px solid var(--rule-hard);
+  border-radius:var(--r1);
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  background:rgba(255,253,247,.42);
+}
+.key .k{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-4); text-transform:uppercase; }
+.key .a{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; }
+.key .pipe{ width:.5px; height:24px; background:var(--rule-hard); }
+
+.foot{
+  height:64px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:.5px solid var(--rule);
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+.foot .r{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-5); }
+</style>
+</head>
+<body data-measure>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="bar">
+    <div class="l"><span class="t">换挡</span><span class="s">第 1 段，共 2 段</span></div>
+    <div class="r">11 / 64</div>
+  </header>
+
+  <div class="prog"><i></i></div>
+
+  <div class="rulebar">
+    <span class="lb">这一段</span>
+    <span class="sw"></span>
+    <span class="now">按颜色</span>
+    <span class="next">下一张可能换成按形状</span>
+  </div>
+
+  <div class="arena">
+    <div class="grid">
+      <div class="v" style="left:25%"></div>
+      <div class="v" style="left:50%"></div>
+      <div class="axis"></div>
+      <div class="v" style="left:75%"></div>
+      <div class="h" style="top:33.33%"></div>
+      <div class="h" style="top:66.66%"></div>
+    </div>
+    <div class="swatch"></div>
+  </div>
+
+  <div class="keys">
+    <div class="key"><span class="k">F</span><span class="pipe"></span><span class="a">也是朱砂</span></div>
+    <div class="key"><span class="k">J</span><span class="pipe"></span><span class="a">不是朱砂</span></div>
+  </div>
+
+  <div class="foot">
+    <span>段内没有分数，也没有倒计时。</span>
+    <span class="r">SWITCHING · 64 TRIALS</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,507 @@
+/* ============================================================
+   回神 Resnap · v16 设计系统
+   单一纸世界 · 12 列栅格 · 8 档字阶 · 一个光源 · 账本语法
+   ============================================================ */
+
+:root{
+  /* ---- 纸：唯一的世界 ---- */
+  --paper:      #F6F2E9;
+  --paper-hi:   #FCFAF4;   /* 光合处 / 抬起面 */
+  --paper-lo:   #EDE7D9;   /* 背光处 / 凹陷带 */
+  --paper-deep: #E3DCCB;   /* 天地头装裱 */
+
+  /* ---- 墨：分五色，不用纯黑 ---- */
+  --ink:    #171512;
+  --ink-2:  #3A3630;
+  --ink-3:  #6B655A;
+  --ink-4:  #9A9387;
+  --ink-5:  #C4BCAC;
+
+  /* ---- 界格发丝线 ---- */
+  --rule:      rgba(31,29,24,.10);
+  --rule-hard: rgba(31,29,24,.20);
+  --rule-soft: rgba(31,29,24,.055);
+
+  /* ---- 朱砂：唯一饱和色，面积受控 ---- */
+  --cinnabar:      #B0491D;
+  --cinnabar-deep: #8E3A16;
+  --cinnabar-wash: rgba(176,73,29,.10);
+
+  /* ---- 辅色：只在指定语义出现 ---- */
+  --ember: #E9703A;   /* 变化为负 / 警示 */
+  --lime:  #D6F25F;   /* 每屏 ≤1 处，仅"今天推荐" */
+  --mist:  #2E7A6F;   /* 恢复 / 睡眠 */
+
+  /* ---- 字阶：7 个阅读级 + 1 个角色级 ----
+     相邻比 ≥1.23（132→176 为 1.33），不存在只差 1px 的两级。
+     12px 是「角色档」不是「阅读档」：只给纯拉丁微标/单位，
+     含中文一律 ≥13px。 */
+  --fs-d1: 176px;  /* 竖排陈述句：一屏至多一个 */
+  --fs-d2: 176px;  /* 主数值 / 印心 */
+  --fs-h1: 48px;   /* 段落标题 */
+  --fs-h2: 30px;   /* 卡片标题 / 状态词 */
+  --fs-h3: 20px;   /* 强调正文 / 数字列 */
+  --fs-b:  16px;   /* 正文 —— CJK 阅读下限之上，16/13=1.23 */
+  --fs-c:  13px;   /* 说明 / 中文最小级 */
+  --fs-m:  13px;   /* 纯拉丁微标、单位、序号（禁中文） */
+
+  --lh-d: .95; --lh-h1: 1.08; --lh-h2: 1.25; --lh-h3: 1.4;
+  --lh-b: 1.7; --lh-c: 1.55;  --lh-m: 1.4;
+
+  /* ---- 栅格 ---- */
+  --col: 78px;  --gutter: 24px;  --content: 1200px;  --pad: 120px;
+
+  /* ---- 间距 4 档 ---- */
+  --s1: 8px;  --s2: 24px;  --s3: 64px;  --s4: 128px;
+
+  /* ---- 圆角 4 档 ---- */
+  --r0: 0;  --r1: 8px;  --r2: 16px;  --r3: 32px;
+
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html,body{ background:var(--paper); }
+
+body{
+  font-family:var(--sans);
+  font-size:var(--fs-b);
+  line-height:var(--lh-b);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"tnum" 1;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ============================================================
+   纸的质地：三层叠起来
+   1) 帘纹  —— 竖向抄纸留下的细密纹
+   2) 界格  —— 横向账本行线，96px 一拍
+   3) 光池  —— 左上 35° 一个暖光源
+   4) 颗粒  —— feTurbulence 双极性
+   四层都极淡，叠起来才像纸，单看任何一层都察觉不到
+   ============================================================ */
+.paper-tex{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    /* 帘纹 */
+    repeating-linear-gradient(90deg,
+      rgba(120,100,64,.055) 0 .5px, transparent .5px 3.5px),
+    /* 界格（更淡，只做暗示） */
+    repeating-linear-gradient(0deg,
+      rgba(31,29,24,.030) 0 .5px, transparent .5px 96px);
+}
+.paper-light{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(78% 66% at 6% -14%,
+      rgba(255,210,164,.52) 0%,
+      rgba(255,224,190,.24) 34%,
+      rgba(255,236,214,.07) 58%,
+      transparent 74%),
+    radial-gradient(52% 44% at 104% 108%,
+      rgba(96,118,104,.10) 0%,
+      transparent 68%);
+}
+.paper-grain{
+  position:absolute; inset:0; pointer-events:none; z-index:1;
+  opacity:.5; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.30'/></svg>");
+}
+
+/* 装裱天地头：页面上下两条略深的纸 */
+.mount-top,.mount-bottom{
+  position:absolute; left:0; right:0; height:40px; z-index:0;
+  background:linear-gradient(180deg, var(--paper-deep), transparent);
+  opacity:.55;
+}
+.mount-top{ top:0; }
+.mount-bottom{ bottom:0; transform:scaleY(-1); }
+
+/* ============================================================
+   骨架
+   ============================================================ */
+.stage{
+  position:relative; z-index:2;
+  width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+
+/* ---- 顶栏 ---- */
+.top{
+  height:72px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.mark{ display:flex; align-items:baseline; gap:10px; }
+.mark .zh{
+  font-family:var(--serif); font-size:var(--fs-h3); font-weight:600;
+  letter-spacing:.04em; color:var(--ink);
+}
+.mark .en{
+  font-family:var(--mono); font-size:var(--fs-m); font-weight:500;
+  letter-spacing:.14em; color:var(--ink-4);
+}
+.nav{ display:flex; gap:32px; align-items:baseline; }
+.nav a{
+  font-size:var(--fs-c); color:var(--ink-3); text-decoration:none;
+}
+.nav a.on{ color:var(--ink); font-weight:500; }
+
+/* ---- 发丝线 ---- */
+.hr{ height:.5px; background:var(--rule); flex:0 0 auto; }
+.hr-hard{ background:var(--rule-hard); }
+.hr-inset{ margin:0; }
+
+/* ---- 竖排大陈述 ---- */
+.vtext{
+  writing-mode:vertical-rl;
+  font-family:var(--serif);
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:.02em;
+  line-height:1.02;
+}
+.vcol{ display:flex; flex-direction:row-reverse; gap:20px; }
+
+/* ---- 朱砂印 ---- */
+.seal{
+  position:relative;
+  width:216px; height:216px;
+  transform:rotate(-3.2deg);
+  filter:drop-shadow(0 2px 0 rgba(176,73,29,.18))
+         drop-shadow(0 14px 28px rgba(120,44,16,.16));
+}
+.seal .plate{
+  position:absolute; inset:0;
+  background:var(--cinnabar);
+  border-radius:10px;
+}
+/* 印泥不匀：靠叠层模拟，不能用位图 */
+.seal .plate::after{
+  content:""; position:absolute; inset:0; border-radius:10px;
+  background:
+    radial-gradient(38% 30% at 24% 18%, rgba(255,255,255,.16), transparent 70%),
+    radial-gradient(46% 38% at 82% 88%, rgba(120,40,10,.34), transparent 72%),
+    repeating-linear-gradient(11deg,
+      rgba(120,40,10,.14) 0 .6px, transparent .6px 5px);
+  mix-blend-mode:multiply;
+}
+.seal .carve{
+  position:absolute; inset:0; display:flex;
+  align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:700;
+  color:var(--paper-hi);
+  letter-spacing:-.01em;
+}
+.seal .grain{
+  position:absolute; inset:0; border-radius:10px;
+  opacity:.55; mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.16'/></svg>");
+}
+
+/* ============================================================
+   文字角色
+   ============================================================ */
+/* 拉丁微标 —— 只给英文/数字，中文永不用 */
+.micro{
+  font-family:var(--mono); font-size:var(--fs-m); font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--ink-4);
+}
+/* 中文小标 —— 中文专用，字距近零 */
+.label{
+  font-size:var(--fs-c); font-weight:500;
+  letter-spacing:.01em; color:var(--ink-3);
+}
+.body{ font-size:var(--fs-b); line-height:var(--lh-b); color:var(--ink-2); }
+.cap{ font-size:var(--fs-c); line-height:var(--lh-c); color:var(--ink-3); }
+.num{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+.d2{ font-size:var(--fs-d2); line-height:.95; letter-spacing:-.02em; font-weight:600; }
+
+/* ---- 按钮 ---- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:52px; padding:0 30px;
+  font-size:var(--fs-b); font-weight:500; letter-spacing:.02em;
+  border-radius:var(--r1); text-decoration:none;
+  transition:background .2s var(--ease, ease);
+}
+.btn-primary{
+  background:var(--ink); color:var(--paper-hi);
+  box-shadow:0 1px 0 rgba(255,255,255,.10) inset,
+             0 6px 18px rgba(23,21,18,.14);
+}
+.btn-ghost{
+  background:transparent; color:var(--ink);
+  box-shadow:0 0 0 1px var(--rule-hard) inset;
+}
+
+/* ---- 账本行 ---- */
+.ledger{ display:flex; flex-direction:column; }
+.ledger-row{
+  display:flex; align-items:center; gap:var(--s2);
+  height:52px; border-top:.5px solid var(--rule);
+}
+.ledger-row:last-child{ border-bottom:.5px solid var(--rule); }
+
+/* ============================================================
+   v17 · 空气层
+   v16 的问题是纸只有「一层颜色 + 一层噪声」，看起来是平的。
+   v17 给纸加三件事：一个主光、一层渐变网格、一层反光。
+   所有层都极淡，单独看察觉不到，叠起来才有"厚度"。
+   ============================================================ */
+
+/* ---- 深度：三层浮起 ---- */
+:root{
+  --depth-1: 0 1px 0 rgba(255,255,255,.72), 0 6px 18px rgba(46,38,26,.055), 0 18px 44px rgba(46,38,26,.038);
+  --depth-2: 0 1px 0 rgba(255,255,255,.80), 0 10px 28px rgba(46,38,26,.085), 0 34px 80px rgba(46,38,26,.055);
+  --depth-3: 0 2px 0 rgba(255,255,255,.85), 0 18px 48px rgba(46,38,26,.12), 0 64px 140px rgba(46,38,26,.08);
+  --glass-bg:   rgba(255,252,246,.46);
+  --glass-edge: rgba(255,255,255,.78);
+  --glass-blur: blur(22px) saturate(1.16) brightness(1.045);
+}
+
+/* ---- 渐变网格：让底色不是一块，而是一片有方向的天光 ---- */
+.grad-mesh{
+  position:absolute; inset:-2px; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(72% 54% at 12% -8%,  rgba(255,206,158,.34) 0%, rgba(255,222,186,.15) 38%, transparent 72%),
+    radial-gradient(58% 48% at 92% 6%,   rgba(255,238,214,.26) 0%, transparent 66%),
+    radial-gradient(64% 56% at 88% 96%,  rgba(96,118,104,.13)  0%, rgba(120,138,124,.05) 42%, transparent 76%),
+    radial-gradient(50% 40% at 4% 88%,   rgba(214,196,166,.16) 0%, transparent 70%),
+    linear-gradient(178deg, rgba(255,252,244,.42) 0%, rgba(246,242,233,0) 34%,
+                            rgba(232,224,208,.26) 100%);
+  mix-blend-mode:normal;
+}
+
+/* ---- 主光：一片能指认光源位置的暖光，边缘有形状 ---- */
+.light-main{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(46% 38% at 18% -6%,
+     rgba(255,214,166,.42) 0%,
+     rgba(255,226,190,.20) 30%,
+     rgba(255,240,220,.07) 56%,
+     transparent 78%);
+}
+
+/* ---- 反光：右下冷灰，与主光对冲，纸才有"转过去"的那一面 ---- */
+.light-return{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(52% 46% at 104% 104%,
+     rgba(104,126,112,.17) 0%, rgba(126,146,132,.06) 42%, transparent 74%);
+}
+
+/* ---- 暗角：四周极淡压暗，让中间像被照亮 ---- */
+.vignette{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(120% 96% at 50% 44%, transparent 52%, rgba(58,50,38,.10) 100%);
+}
+
+/* ---- 玻璃：真玻璃（web 可用），边缘有厚度 ---- */
+.glass{
+  position:relative;
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-blur);
+          backdrop-filter:var(--glass-blur);
+  border:.5px solid var(--glass-edge);
+  border-radius:var(--r2);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(255,255,255,.26),
+    inset 0 0 40px rgba(255,246,232,.28),
+    var(--depth-2);
+}
+/* 玻璃上沿的一道高光：从左上斜着下来，不是均匀描边 */
+.glass::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(148deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.10) 22%,
+                             transparent 46%, rgba(255,255,255,.07) 100%);
+  mix-blend-mode:screen;
+}
+/* 玻璃背面的一层暖光渗色，让卡里有"后面有东西"的感觉 */
+.glass::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(80% 70% at 20% 0%, rgba(255,214,170,.22) 0%, transparent 62%);
+}
+.glass > *{ position:relative; z-index:1; }
+
+/* ---- 烘焙玻璃：导出/截图管线的保真版。底是用位图，不依赖 backdrop-filter ---- */
+.glass-baked{
+  position:relative; overflow:hidden;
+  border:.5px solid rgba(255,255,255,.82);
+  border-radius:var(--r2);
+  background-image:var(--bake);
+  background-size:cover; background-position:center;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(255,255,255,.30),
+    var(--depth-3);
+}
+.glass-baked::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(148deg, rgba(255,255,255,.55) 0%, transparent 34%,
+                             rgba(255,255,255,.10) 100%);
+  mix-blend-mode:screen;
+}
+.glass-baked::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,252,246,.30) 0%, rgba(255,252,246,.62) 100%);
+}
+.glass-baked > *{ position:relative; z-index:1; }
+
+/* ---- 纸的厚度：一条 1px 的"断面"---- */
+.deckle{
+  position:absolute; left:0; right:0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,.9) 18%,
+                            rgba(255,255,255,.35) 60%, transparent 100%);
+}
+
+/* ============================================================
+   v17 · 动效层的钩子（参数在 motion.js / motion-spec.json）
+   ============================================================ */
+[data-reveal]{ opacity:0; transform:translateY(14px); }
+[data-reveal].is-in{ opacity:1; transform:none;
+  transition:opacity .62s cubic-bezier(.22,.61,.36,1), transform .62s cubic-bezier(.22,.61,.36,1); }
+
+.tilt{ transition:transform .42s cubic-bezier(.22,.61,.36,1), box-shadow .42s cubic-bezier(.22,.61,.36,1);
+       will-change:transform; transform-style:preserve-3d; }
+.tilt.is-tilting{ transition:transform .12s linear, box-shadow .12s linear; }
+
+.magnet{ transition:transform .38s cubic-bezier(.34,1.56,.64,1); will-change:transform; }
+.magnet.is-pulling{ transition:transform .10s linear; }
+
+/* 名称牌：悬停才出现 */
+.nameplate{
+  position:fixed; z-index:60; pointer-events:none;
+  padding:5px 10px 6px;
+  background:rgba(23,21,18,.90);
+  color:#FCFAF4;
+  font-size:13px; line-height:1.3; letter-spacing:.01em;
+  border-radius:6px;
+  box-shadow:0 6px 18px rgba(30,24,16,.22);
+  opacity:0; transform:translateY(3px);
+  transition:opacity .18s ease-out .06s, transform .18s ease-out .06s;
+  white-space:nowrap;
+}
+.nameplate.show{ opacity:1; transform:none; }
+
+
+
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{ opacity:1; transform:none; transition:none; }
+  .tilt,.magnet{ transition:none; }
+  .spotlight{ display:none; }
+}
+
+
+/* ============ v17 焦点系统（ux 评审：0 可聚焦元素 / 0 焦点样式） ============ */
+a[href], button, [tabindex]:not([tabindex="-1"]){
+  outline:none;
+}
+a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible{
+  outline:2px solid var(--cinnabar);
+  outline-offset:3px;
+  border-radius:4px;
+}
+a[href]:focus-visible::after, button:focus-visible::after{
+  content:""; position:absolute; inset:-6px; border-radius:10px;
+  box-shadow:0 0 0 6px rgba(176,73,29,.12); pointer-events:none;
+}
+/* 页面上所有可点对象都要有可见的可点性 */
+a[href]{ cursor:pointer; }
+
+
+
+
+/* ============ 聚光灯（v2，按 07-cursor-motion.md 改判） ============
+   旧实现方向是反的：中心不亮、整屏均匀压暗，(--ink-3) 5.17→4.19 破 AA。
+   新实现：以「被指向物」为圆心（不是光标），两层叠加——
+     ① multiply 只压暗远场 dimAlpha .035（ΔL* 2.80，ink-3 保 4.81）
+     ② normal 暖光 #FF8F5A α.05（2400K）落在半径内
+   中心 centerAlpha 0，不压暗被指向物本身。只移动 transform，不重写渐变。 */
+.spotlight{
+  position:fixed; inset:0; z-index:30; pointer-events:none;
+  opacity:0; transition:opacity .45s cubic-bezier(.22,.61,.36,1);
+  transform:translate3d(0,0,0);
+}
+.spotlight .dim{
+  position:absolute; left:-50vw; top:-50vh; width:200vw; height:200vh;
+  mix-blend-mode:multiply;
+  background:radial-gradient(circle 480px at 50% 50%,
+    rgba(255,255,255,0) 0%, rgba(255,255,255,0) 46%,
+    rgba(216,206,190,.62) 78%, rgba(208,196,178,.78) 100%);
+}
+.spotlight .warm{
+  position:absolute; left:-50vw; top:-50vh; width:200vw; height:200vh;
+  background:radial-gradient(circle 300px at 50% 50%,
+    rgba(255,143,90,.16) 0%, rgba(255,143,90,.07) 42%, rgba(255,143,90,0) 72%);
+}
+.spotlight.on{ opacity:1; }
+@media (prefers-reduced-motion: reduce){ .spotlight{ transition:none; } }
+
+/* ============ v17 全局光照：每屏同一套天光（art-director 三条指标）============ */
+html{ background:#E9E1CE; }
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(74% 62% at 2% -8%,
+        rgba(255,196,140,.46) 0%, rgba(255,214,176,.30) 26%,
+        rgba(255,230,202,.14) 46%, rgba(255,240,220,.04) 62%, transparent 74%),
+    radial-gradient(46% 40% at 86% -6%,
+        rgba(255,238,214,.24) 0%, rgba(255,244,228,.09) 42%, transparent 70%),
+    radial-gradient(62% 56% at 98% 108%,
+        rgba(78,100,90,.22) 0%, rgba(96,118,104,.10) 38%, transparent 68%),
+    radial-gradient(126% 96% at 50% 44%, transparent 44%, rgba(52,44,32,.135) 100%),
+    linear-gradient(177deg, #FCF8F0 0%, #F7F3EA 30%, #F2ECDF 66%, #E9E2D0 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+.screen, .m, .doc, .arena{ background:transparent; }
+
+/* 纸压纸：可抬升的块（材料层，art-director 第 2 条）*/
+.lift{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.72),
+    inset 0 2px 0 rgba(255,255,255,.45),
+    0 2px 4px rgba(58,44,28,.05),
+    0 24px 40px -18px rgba(58,44,28,.26);
+}
+
+/* ================= 指向痕迹：印刷对位标记（crop marks） =================
+   不替换系统光标。指针进入可点物，四角浮出 14px 墨线角标 —— 这是印刷厂的
+   对位线语言，与本产品的纸本调性同源；离开即隐。零 JS、零 rAF、命中框不动。 */
+.cropable{ position:relative; }
+.cropable > .crop{
+  position:absolute; inset:-7px; pointer-events:none; z-index:9;
+  opacity:0; transition:opacity .16s cubic-bezier(.22,.61,.36,1);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(90deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(180deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(270deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(180deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(90deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(0deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(270deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(0deg, rgba(23,21,18,.62) 0 14px, transparent 14px);
+  background-size:
+    14px 1px, 1px 14px,
+    14px 1px, 1px 14px,
+    14px 1px, 1px 14px,
+    14px 1px, 1px 14px;
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+}
+.cropable:hover > .crop,
+.cropable:focus-visible > .crop{ opacity:1; }
+@media (prefers-reduced-motion: reduce){
+  .cropable > .crop{ transition:none; }
+}

@@ -1,0 +1,29 @@
+=== 00-cover :: 推门 (idx 6773)
+'4-settle.html">14 结算</a>\n      <a href="15-effects.html">15 交互</a>\n    </div>\n  </div>\n\n  <a class="enter" href="01-landing.html" data-name="从这张门进去 · 落地页">\n    推门进去 <span class="arrow">→</span>\n  </a>\n\n  <div class="foot">不承诺变聪明 · 不排名 · 不做医疗诊断 · 数字只跟你自己比</div>\n\n  <div class="spotlight" aria-hidden="true"></div>\n  <div '
+=== 01-landing :: 这一点余额 (idx 9576)
+'交互细节</a>\n      </div>\n    </div>\n\n    <div class="inner">\n      <div class="lead">\n        <div class="eyebrow k"><i></i><span>每天四分钟</span></div>\n        <h1>今天这一点余额，<br>够不够撑完下午</h1>\n        <p>把今天的注意力量成一个 0–100 的数。四分钟，一次。</p>\n      </div>\n\n      <div class="strip">\n        <div class="num"><span class="n">57</span><sp'
+=== 02-today :: 反应慢半拍 (idx 8763)
+'st">\n        <div class="w">发闷</div>\n        <div class="u">/ 100 · 余额</div>\n      </div>\n    </div>\n\n    <div class="say" data-reveal data-delay="80">\n      今天反应慢半拍，先从<em>记位</em>别硬做切换\n    </div>\n\n  </div>\n\n  <div class="ledge" aria-hidden="true"><span class="nub"></span></div>\n\n  <section class="panel glass cropable" '
+=== 03-trend :: 三十天 (idx 1564)
+';\n  font-size:var(--f-h1); color:var(--glow-1); }\n.headline .u{ margin-top:12px; font-size:var(--f-c); color:var(--t-3); letter-spacing:.02em; }\n\n/* ---- 左侧：竖着的三十天 ---- */\n.left{ position:absolute; left:var(--pad); top:118px; width:520px; z-index:6; }\n.left .spine{ position:absolute; right:-58px; top:6px; bottom:0; wid'
+=== 03-trend :: 抬高 (idx 5409)
+'ects.html">交互细节</a>\n      </div>\n    </header>\n  </div>\n\n  <div class="left">\n    <div class="eyebrow"><i></i><span>最近三十天 · 12 次测量</span></div>\n    <h2>三十天，<br>抬高了<em>一档</em>。</h2>\n    <p>差值 <4.4 的点压成平的：有数据，没变化。</p>\n    <div class="rule">一个点是 1 次测量，不是 1 天。<br>一天量两次，只取第一次。</div>\n    <div class="spine"></div>\n  </div>\n\n '
+=== 04-evidence :: 哪些敢说 (idx 4997)
+'in.html" data-name="训练 · 一次一条">训练</a>\n        <a href="03-trend.html" data-name="趋势 · 三十天">趋势</a>\n        <a href="04-evidence.html" class="on" data-name="依据 · 哪些敢说">依据</a>\n        <a href="#m-more" data-menu="m-more" data-name="更多">更多</a>\n      </nav>\n      <div class="hr"></div>\n      <div class="dropdown" id="m-more'
+=== 04-evidence :: 总体智力 (idx 6562)
+'ab"><i>条主张，我们主动放弃</i><u>包括最容易卖钱的那几条</u></div>\n      </div>\n      <div class="items">\n        <div class="it"><span class="i">05</span><span class="q">两周训练能<b>提高总体智力</b></span><span class="g x">不说</span></div>\n        <div class="it"><span class="i">06</span><span class="q">训练能<b>延缓认知衰退</b></span><span class="g x">不做</s'
+=== 05-ai :: 只解释 (idx 6166)
+'ef="15-effects.html">交互细节</a>\n      </div>\n    </header>\n  </div>\n\n  <div class="claim">\n    <div class="eyebrow"><i></i><span>AI 解读 · 可选</span></div>\n    <h2>它只解释，<br><em>不改数</em>。</h2>\n    <p>数由测量给。模型只把它翻成一句话，改不了任何一个数。</p>\n    <div class="keys">\n      <div class="r"><span class="k">模型</span><span class="v">你自己的密钥，存在本'
+=== 05-ai :: C-NEAR (idx 7249)
+'  </div>\n    </div>\n\n    <p class="txt">你今天的余额是 <em>57</em>，比昨天高 1 分。这个差值不到门槛 4.4，所以<b>它还不是变化</b>——只是今天量出来的一个点。\n    真正值得看的是睡眠：六小时四十分，比上周少了四十分钟<span class="ref">C-NEAR-TRANSFER</span>。</p>\n\n    <div class="src">\n      <span class="tag">依据 3 条</span>\n      <span>数来自测量 · 话来自模型 · 分开存</span>\n    </div>\n\n    <div class="pf">'
+=== 05-ai :: 3f2a (idx 7619)
+'>\n      <a class="btn btn-ghost" href="#" data-name="换一个模型">换一个模型</a>\n    </div>\n  </section>\n\n  <div class="byok"><span>连接状态</span><span class="mono">sk-••••••3f2a <span class="zh">· 本地</span></span></div>\n  <div class="foot">不承诺变聪明 · 不排名 · 不做医疗诊断</div>\n\n  <div class="spotlight" aria-hidden="true"></div>\n  <div class='
+=== 05-ai :: 只能读 (idx -1)
+=== 11-train :: 记住上一个 (idx 6043)
+'/div>\n  </div>\n\n  <div class="cards">\n    <article class="card rec cropable" data-name="工作记忆 · 今天推荐">\n      <div class="no">01 / WORKING MEMORY</div>\n      <h3>记住上一个，<br>跟现在比</h3>\n      <p>一次一个字母。和前面第二个一样，就按空格。</p>\n      <div class="spec">\n        <div class="r"><span class="k">时长</span><span class="v">4 分钟</span></div'
+=== 11-train :: 同样的试次 (idx 7271)
+' · 90 秒">开始 · 90 秒</a>\n      </div>\n    </article>\n\n    <article class="card cropable" data-name="加工速度 · 四分钟">\n      <div class="no">03 / SPEED</div>\n      <h3>同样的试次，<br>节奏更紧</h3>\n      <p>规则一换就跟着换：颜色还是形状</p>\n      <div class="spec">\n        <div class="r"><span class="k">时长</span><span class="v">4 分钟</span></div>\n    '
+=== 13-nback :: SPACE (idx 4887)
+'\n\n  <div class="stage">\n    <div class="stim" aria-live="polite">K</div>\n  </div>\n\n  <div class="key">\n    <button class="b" type="button" data-name="一样 · 按空格">SPACE<span class="zh">一样</span></button>\n  </div>\n\n  <div class="dots" aria-hidden="true">\n    <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"><'
+=== 14-settle :: 门槛是 4.4 (idx 5713)
+'side">\n        <span class="w">发闷</span>\n        <span class="u">余额 0–100 · 上次 56</span>\n      </div>\n    </div>\n\n    <p class="sentence">比上次高 <em>1</em> 分。<br>门槛是 4.4 —— 这一次<b>不算变化</b>。</p>\n\n    <div class="facts">\n      <div class="r"><span class="i">01</span><span class="t">余额 0–100 只由测量给出，训练不加分</span></div>\n      <'

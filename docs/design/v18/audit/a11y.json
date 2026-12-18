@@ -1,0 +1,140 @@
+[
+ {
+  "a": 0,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "00-cover.html"
+ },
+ {
+  "a": 8,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "01-landing.html"
+ },
+ {
+  "a": 10,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [
+   [
+    "导出这一季的记录",
+    167,
+    43
+   ],
+   [
+    "换一个模型解读",
+    167,
+    43
+   ],
+   [
+    "设备与数据",
+    167,
+    43
+   ],
+   [
+    "关于测量口径",
+    167,
+    43
+   ]
+  ],
+  "btns": 0,
+  "f": "02-today.html"
+ },
+ {
+  "a": 4,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "03-trend.html"
+ },
+ {
+  "a": 4,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "04-evidence.html"
+ },
+ {
+  "a": 6,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "05-ai.html"
+ },
+ {
+  "a": 3,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "07-mobile.html"
+ },
+ {
+  "a": 1,
+  "btn": 2,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "08-switch.html"
+ },
+ {
+  "a": 7,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "11-train.html"
+ },
+ {
+  "a": 1,
+  "btn": 2,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "12-flanker.html"
+ },
+ {
+  "a": 1,
+  "btn": 1,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "13-nback.html"
+ },
+ {
+  "a": 2,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "14-settle.html"
+ },
+ {
+  "a": 1,
+  "btn": 0,
+  "nohref": 0,
+  "focus": 0,
+  "small": [],
+  "btns": 0,
+  "f": "15-effects.html"
+ }
+]

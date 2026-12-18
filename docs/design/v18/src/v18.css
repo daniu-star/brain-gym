@@ -1,0 +1,194 @@
+/* ============================================================
+   v18 · 三层空间 + 非正交元素 + 图形层
+   解决 v17 的四个量化缺陷：
+   ① 亮度档 4–5 → 8+      ② 正交边占比 70% → ≤45%
+   ③ 元素种类 4 → 9       ④ 每屏只有 1 种材质 → 3 种
+   ============================================================ */
+
+/* ---------- 1. 三层背景：深 / 中 / 亮 ---------- */
+/* 深场：给画面第一个暗台阶（L 10–55）。必须有实拍，否则会读成"填了个黑块" */
+.deep{
+  position:relative;overflow:hidden;
+  background:#15130F;isolation:isolate;
+}
+.deep .deep-plate{
+  position:absolute;inset:0;
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+  filter:saturate(.72) contrast(1.14) brightness(.42);
+}
+/* 深场上再压一层：左上暖钢蓝、右下墨绿，避免"死黑" */
+.deep .deep-wash{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(72% 64% at 8% -6%, rgba(255,182,128,.30) 0%, rgba(255,198,150,.14) 34%, transparent 66%),
+    radial-gradient(66% 60% at 96% 108%, rgba(70,102,92,.34) 0%, rgba(70,102,92,.12) 40%, transparent 70%),
+    linear-gradient(184deg, rgba(20,18,14,.20), rgba(14,12,10,.62) 62%, rgba(12,10,8,.82));
+}
+/* 深场上的细噪：让暗部不死（双极性，非白噪） */
+.deep .deep-grain{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/tex/tex-grain.png");
+  background-size:220px 220px;opacity:.34;mix-blend-mode:overlay;
+}
+
+/* 中场：介于纸与深场之间的"烟色"分区，给层次第三个台阶（L 140–190） */
+.mid{
+  position:relative;
+  background:
+    linear-gradient(180deg, rgba(206,196,176,.92), rgba(214,205,187,.86) 46%, rgba(198,187,166,.92));
+  border-radius: var(--r2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 18px 34px -22px rgba(56,42,26,.30);
+}
+.mid::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background-image:url("../assets/tex/tex-paper.png");
+  background-size:190px 190px;opacity:.30;mix-blend-mode:multiply;
+}
+
+/* ---------- 2. 非正交元素：把 70% 的正交边压下来 ---------- */
+/* 手绘线：真实的"手"来自三个特征——轻微抖动、两端压力不均、笔画有叠合 */
+.hand{position:absolute;pointer-events:none;overflow:visible}
+.hand path{
+  fill:none;stroke:var(--ink-3);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.62;
+}
+.hand path.thin{stroke-width:.9;opacity:.40}
+.hand path.ink{stroke:var(--ink-2);stroke-width:1.6;opacity:.74}
+
+/* 斜切色块：一条 2.4° 的斜向色带，切断"全是水平线"的观感 */
+.diag-wash{
+  position:absolute;pointer-events:none;
+  transform:rotate(-2.4deg);transform-origin:left center;
+  background:linear-gradient(92deg, rgba(176,73,29,.10), rgba(176,73,29,.04) 46%, transparent 78%);
+}
+.diag-wash.cool{
+  background:linear-gradient(92deg, rgba(72,104,92,.12), rgba(72,104,92,.05) 50%, transparent 80%);
+}
+
+/* 撕边：纸的毛口。用 feTurbulence 位移遮罩，比圆角一处就高级一档 */
+.tear{position:absolute;left:0;right:0;pointer-events:none;height:18px;
+  background:var(--paper);filter:url(#tearEdge);}
+.tear.top{top:-9px}
+.tear.bottom{bottom:-9px}
+
+/* 倾斜印章：v17 的方印是"正的"，正是它显得像 logo。给 -6.2° 与渗边 */
+.seal-tilt{
+  position:absolute;transform:rotate(-6.2deg);
+  width:126px;height:126px;border-radius:3px;
+  background:var(--cinnabar);
+  box-shadow:inset 0 0 0 3px rgba(255,246,238,.16), 0 8px 18px -10px rgba(140,52,22,.55);
+  display:flex;align-items:center;justify-content:center;
+  mix-blend-mode:multiply;opacity:.94;
+}
+.seal-tilt span{
+  font-family:var(--serif);font-weight:700;color:var(--paper-hi);
+  font-size:62px;line-height:1;letter-spacing:.02em;writing-mode:vertical-rl;
+}
+.seal-tilt::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:
+    radial-gradient(38% 30% at 18% 12%, var(--paper) 0%, transparent 62%),
+    radial-gradient(30% 24% at 88% 86%, var(--paper) 0%, transparent 60%),
+    radial-gradient(46% 12% at 62% 48%, var(--paper) 0%, transparent 58%);
+  opacity:.62;mix-blend-mode:screen;
+}
+
+/* 透视纸片：给"厚度"。2 层纸 + 1 条侧光，3D 感不靠阴影靠错位 */
+.sheet{
+  position:absolute;border-radius:var(--r2);
+  background:var(--paper-hi);
+  box-shadow:0 26px 50px -28px rgba(52,40,24,.42), 0 2px 0 rgba(255,255,255,.6) inset;
+  transform:rotate(-1.6deg);
+}
+.sheet.back{
+  background:var(--paper-lo);transform:rotate(1.2deg) translate(6px,8px);
+  box-shadow:0 18px 36px -26px rgba(52,40,24,.36);
+}
+
+/* ---------- 3. 图形层：图标 / 小图表 / 批注 / 材质 ---------- */
+/* 6 个图标：2px 描边，24×24，非正交（全部带弧线或斜线） */
+.ico{display:inline-block;width:26px;height:26px;flex:none;color:var(--ink-3)}
+.ico svg{width:100%;height:100%;display:block}
+.ico svg *{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 散点图：36 个观测，带区间带与趋势线 —— 唯一能让"趋势"变成图形的办法 */
+.chart-scatter{position:relative;width:100%;height:100%}
+.chart-scatter svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* 区间图（误差棒）：每个点是"值 + 门槛 4.4"两根线 */
+.chart-int{position:relative;width:100%;height:100%}
+.chart-int svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* 日历热力：30 格，横 6 竖 5，用来表示"哪几天量过" —— 比折线诚实 */
+.chart-heat{position:relative;}
+.chart-heat .hw{display:grid;grid-template-columns:repeat(10,14px);grid-auto-rows:14px;gap:5px}
+.chart-heat .hc{border-radius:2px;background:rgba(31,29,24,.07)}
+.chart-heat .hc.l1{background:rgba(31,29,24,.16)}
+.chart-heat .hc.l2{background:rgba(31,29,24,.28)}
+.chart-heat .hc.l3{background:rgba(176,73,29,.34)}
+.chart-heat .hc.now{background:var(--cinnabar);box-shadow:0 0 0 2px rgba(176,73,29,.16)}
+.chart-heat .hc.void{border:.5px solid rgba(31,29,24,.18);background:transparent}
+
+/* 批注：手写箭头 + 一行小注。这是"人味"最便宜的一处 */
+.annot{position:absolute;pointer-events:none}
+.annot .a-line{overflow:visible}
+.annot .a-line path{fill:none;stroke:var(--cinnabar);stroke-width:1.25;stroke-linecap:round;opacity:.74}
+.annot .a-txt{
+  font-family:var(--serif);font-size:13px;color:var(--cinnabar);
+  letter-spacing:.02em;opacity:.86;white-space:nowrap
+}
+
+/* 第三种材质：玻璃水汽 / 布绒。用 tex-glass 与 tex-paper 叠，让同屏出现 3 种质感 */
+.tex-glass{position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/tex/tex-glass.png");
+  background-size:260px 260px;opacity:.24;mix-blend-mode:soft-light}
+.tex-cloth{position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/tex/tex-paper.png");
+  background-size:120px 120px;opacity:.34;mix-blend-mode:multiply}
+
+/* ---------- 4. 交互态：静态图上也要能看见"它可以被点" ---------- */
+.hover-hint{
+  position:absolute;pointer-events:none;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--paper-hi);background:rgba(21,19,15,.86);
+  padding:5px 9px;border-radius:var(--r1);
+  opacity:0;transform:translateY(3px);
+  transition:opacity .16s ease-out,transform .16s ease-out;
+}
+.host-hint{position:relative}
+.host-hint:hover .hover-hint,.host-hint:focus-within .hover-hint{opacity:1;transform:none}
+
+/* 焦点环：可见、非仅颜色、2px 朱砂 */
+.host-focus{position:relative}
+.host-focus:focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px;border-radius:4px}
+
+/* 空态 / 加载态的视觉语言（一屏只出现一次） */
+.state-empty{
+  border:.5px dashed rgba(31,29,24,.22);border-radius:var(--r2);
+  padding:26px 24px;color:var(--ink-4);
+}
+.state-empty .se-t{font-family:var(--serif);font-size:20px;color:var(--ink-3);line-height:1.5}
+.state-empty .se-b{margin-top:8px;font-size:13px;line-height:1.7}
+
+/* 进度线：任务屏的"节拍"可视化（不是倒计时，是位置感） */
+.beat{position:absolute;left:0;right:0;height:1px;background:rgba(31,29,24,.14)}
+.beat .b-on{position:absolute;left:0;top:0;bottom:0;background:var(--cinnabar);opacity:.72}
+.beat .b-tick{position:absolute;top:-3px;width:1px;height:7px;background:rgba(31,29,24,.22)}
+
+@media (prefers-reduced-motion:reduce){
+  .deep .deep-grain,.tex-glass,.tex-cloth{display:none}
+  .hover-hint{transition:none}
+}
+
+/* ---------- 0. 防压扁：列向容器里的块不允许被压到内容高以下 ---------- */
+.screen > *, .cover > *, .doc > *{ flex-shrink:0; }
+.screen > .grow{ flex:1 1 auto; min-height:0; }
+
+/* ---------- 12. 一排小图标：定义缺失导致各页继承浅色、在纸上看不见 ---------- */
+.icons{
+  display:flex; align-items:center; gap:28px;
+  font-family:var(--sans); font-size:var(--fs-c); letter-spacing:.01em;
+  color:var(--ink-3);
+}
+.icons .it{ display:inline-flex; align-items:center; gap:8px; }
+.icons .ico{ width:16px; height:16px; color:var(--ink-4); }

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 文案设计规范</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 15mm; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#F6F2E9; color:#171512;
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  font-size:10pt; line-height:1.72; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.page{width:180mm; margin:0 auto; padding:0 0 6mm; page-break-after:always}
+.page:last-child{page-break-after:auto}
+h1,h2,h3,p,ul,ol{margin:0}
+.serif{font-family:"SimSun","Songti SC","STSong",serif}
+.mono{font-family:"Consolas","IBM Plex Mono",monospace; font-variant-numeric:tabular-nums}
+
+/* 封面 */
+.cover{height:262mm; display:flex; flex-direction:column; justify-content:space-between;
+  background:#121114; color:#F6F0E4; padding:22mm 18mm; margin:-16mm -15mm 0; width:210mm}
+.cover .kick{font-family:"Consolas",monospace; font-size:8pt; letter-spacing:.34em; color:#FF8F5A}
+.cover h1{font-family:"SimSun",serif; font-size:44pt; line-height:1.14; margin-top:10mm; letter-spacing:.02em}
+.cover .sub{font-size:11pt; color:#C2BAAC; margin-top:8mm; max-width:120mm}
+.cover .rule{height:1px; background:rgba(246,240,228,.22); margin:12mm 0}
+.cover .meta{font-family:"Consolas",monospace; font-size:8.5pt; color:#A79F91; line-height:2}
+.cover .foot{font-family:"Consolas",monospace; font-size:8pt; color:#8F887C; letter-spacing:.16em}
+
+/* 章节 */
+.h2{font-family:"SimSun",serif; font-size:21pt; line-height:1.3; margin:0 0 3mm}
+.eyebrow{font-family:"Consolas",monospace; font-size:7.5pt; letter-spacing:.3em; color:#B0491D; margin-bottom:3mm}
+.lead{font-size:11pt; color:#3A3630; margin-bottom:6mm}
+.h3{font-size:11.5pt; font-weight:700; margin:6mm 0 2mm}
+p.body{margin:0 0 2.5mm; color:#2C2925}
+.note{font-size:8.5pt; color:#5B564D}
+hr.sep{border:0; border-top:1px solid #DCD5C6; margin:6mm 0}
+
+/* 表格 */
+table{width:100%; border-collapse:collapse; margin:3mm 0 4mm; font-size:8.6pt}
+th{text-align:left; font-weight:600; color:#5B564D; font-size:7.6pt; letter-spacing:.08em;
+  border-bottom:1px solid #C9C1B0; padding:2mm 2mm}
+td{border-bottom:1px solid #E4DED0; padding:2.2mm 2mm; vertical-align:top; line-height:1.6}
+td.k{font-family:"Consolas",monospace; font-size:7.8pt; color:#8E3A16; white-space:nowrap}
+td.mono{font-family:"Consolas",monospace; font-size:8pt; white-space:nowrap}
+tr.alt td{background:#EFE9DC}
+
+/* 卡片 */
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:5mm}
+.card{border:1px solid #DCD5C6; border-radius:3mm; padding:4mm 4.5mm; background:#FFFCF6}
+.card .t{font-weight:700; font-size:10pt; margin-bottom:1.5mm}
+.card .d{font-size:8.8pt; color:#5B564D; line-height:1.65}
+.tag{display:inline-block; font-family:"Consolas",monospace; font-size:7pt; letter-spacing:.14em;
+  padding:.6mm 2mm; border-radius:9mm; border:1px solid currentColor}
+.tag.ok{color:#3F6550} .tag.wait{color:#B27B2E} .tag.no{color:#8C8577} .tag.never{color:#8E3A16}
+
+/* 文案清单 */
+.screen{border-top:1px solid #C9C1B0; padding-top:3mm; margin-top:4mm}
+.screen .name{font-family:"Consolas",monospace; font-size:7.6pt; letter-spacing:.2em; color:#B0491D}
+.screen .rows{margin-top:1.5mm}
+.row{display:grid; grid-template-columns:26mm 1fr; gap:3mm; padding:1.1mm 0; border-bottom:1px dotted #E4DED0}
+.row .lab{font-size:7.8pt; color:#8C8577}
+.row .val{font-size:9.2pt}
+.row .val b{font-weight:600}
+.strike{text-decoration:line-through; color:#8C8577}
+
+.big{font-family:"SimSun",serif; font-size:15pt; line-height:1.5; margin:3mm 0}
+.quote{border-left:2px solid #B0491D; padding-left:4mm; margin:3mm 0; font-size:10pt; color:#2C2925}
+ul.tight{margin:0 0 3mm 4mm; padding:0}
+ul.tight li{margin:0 0 1.2mm; font-size:9.2pt; color:#2C2925}
+.kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin:4mm 0}
+.kpi div{border:1px solid #DCD5C6; border-radius:2.5mm; padding:3mm; text-align:center; background:#FFFCF6}
+.kpi .n{font-family:"Consolas",monospace; font-size:16pt; line-height:1}
+.kpi .l{font-size:7.6pt; color:#5B564D; margin-top:1.5mm}
+</style>
+</head>
+<body>
+
+<!-- 1 封面 -->
+<div class="page cover">
+  <div>
+    <div class="kick">RESNAP · COPY DESIGN SPEC</div>
+    <h1>文案设计规范</h1>
+    <div class="sub">一份可被机器检查的对外表述规范。<br>每条能说的话都挂在台账上，每条不能说的话都写进了禁用清单。</div>
+    <div class="rule"></div>
+    <div class="meta">
+      版本 v1.0 · 2026-12-09<br>
+      适用 落地页 / 今天 / 结算 / 趋势 / 依据 / AI 解读 / 移动 / 分享卡 / 报告 PDF<br>
+      台账 11 条 · 审计 500 句 · 越界 0
+    </div>
+  </div>
+  <div class="foot">不承诺变聪明，只承诺今天清醒一点。</div>
+</div>
+
+<!-- 2 立场与语气 -->
+<div class="page">
+  <div class="eyebrow">01 / 立场</div>
+  <h2 class="h2">先说清楚我们不做什么</h2>
+  <p class="lead">这个产品的文案不是用来让人心动的，是用来让人相信的。所以它有三条硬规则，写文案时先过这三条。</p>
+
+  <div class="grid2">
+    <div class="card"><div class="t">一 · 只说能查的</div><div class="d">每一条对外表述必须能指到一个台账条目（<span class="mono">C-XXX</span>）。指不到的，要么改成数据标签（如「睡眠 5.2h」），要么删掉。没有第三条路。</div></div>
+    <div class="card"><div class="t">二 · 数字归数字，形容归形容</div><div class="d">不替用户解读情绪。写「比平时低 4 分，在误差内」，不写「别急着高兴」。替人下情绪判断，等于告诉他该怎么感觉。</div></div>
+    <div class="card"><div class="t">三 · 少解释，多留白</div><div class="d">「怎么看的」放在可点开的依据里，不放在正文。正文只回答三件事：现在是什么、下一步做什么、为什么信你。</div></div>
+    <div class="card"><div class="t">四 · 效果只说近迁移</div><div class="d">最高等级的证据恰恰是「远迁移证据不一致」。所以我们能承诺的是「同类任务会变好」，不是「变聪明」。</div></div>
+  </div>
+
+  <h3 class="h3">语气坐标</h3>
+  <table>
+    <tr><th style="width:30mm">维度</th><th style="width:52mm">我们是这样</th><th>不是这样</th></tr>
+    <tr><td>温度</td><td>冷静但不冷；像一位不夸你的教练</td><td>热情、打气、喊口号、用感叹号</td></tr>
+    <tr><td>句长</td><td>短句为主，一句一件事，平均 ≤ 22 字</td><td>长定语套从句，一句话讲三层意思</td></tr>
+    <tr><td>人称</td><td>对用户称「你」；产品自称「回神」</td><td>「本产品」「我们致力于」式企业腔</td></tr>
+    <tr><td>形容词</td><td>能省则省；必须用时给依据</td><td>「科学」「专业」「智能」「领先」</td></tr>
+    <tr><td>符号</td><td>中文标点；数字用等宽字体；不用 emoji</td><td>用 emoji 当图标、用「~」当语气</td></tr>
+    <tr class="alt"><td>中文字距</td><td><span class="mono">letter-spacing: 0</span></td><td>大字号配 <span class="mono">.26em</span> 字距（会把字拆成碎点）</td></tr>
+  </table>
+
+  <div class="quote">判断一句话能不能用，只问一个问题：<b>如果用户截图发到群里，我们会不会想删。</b></div>
+</div>
+
+<div class="page">
+  <div class="eyebrow">02 / 词汇</div>
+  <h2 class="h2">说与不说</h2>
+  <p class="lead">左列是已经过审计的可用表述，右列是被台账明确禁止的说法。这张表是文案的第一道闸。</p>
+
+  <table>
+    <tr><th style="width:26mm">场景</th><th style="width:74mm">这样说</th><th>不这样说</th></tr>
+    <tr><td>练完之后</td><td>练了同类任务，同类任务会变好</td><td class="strike">变聪明 / 全脑开发 / 提升智力 / 记忆力全面增强</td></tr>
+    <tr class="alt"><td>睡眠与状态</td><td>睡够的周，记录也更稳</td><td class="strike">熬夜导致记忆力下降 / 睡少了所以变笨 / 早起能提高智力</td></tr>
+    <tr><td>分数变化</td><td>在测量误差（MDC 4.4）之内，不当作变化</td><td class="strike">涨 1 分就是进步 / 掉 1 分就是退步</td></tr>
+    <tr class="alt"><td>复测</td><td>复测要换平行版本</td><td class="strike">分数涨了就是变强了</td></tr>
+    <tr><td>计时精度</td><td>单帧量化步长约 16.7 ms</td><td class="strike">毫秒级精确 / 医疗级精度</td></tr>
+    <tr class="alt"><td>注意力指标</td><td>漏抑制试次的比例</td><td class="strike">SART 分数等于专注力</td></tr>
+    <tr><td>能力合成</td><td>脑力余额（0–100，本产品的展示口径）</td><td class="strike">科学证明工作记忆占认知 25%</td></tr>
+    <tr class="alt"><td>健康边界</td><td>不做诊断</td><td class="strike">测你的认知年龄 / 筛查阿尔茨海默 / 改善 ADHD</td></tr>
+  </table>
+
+  <h3 class="h3">三个高频错法（都在真实稿子里出现过）</h3>
+  <ul class="tight">
+    <li><b>把「解释怎么看」塞进副标题。</b>用户不需要在首屏学统计。删掉，改成可点开的依据。</li>
+    <li><b>同一个意思说四遍。</b>「不跟别人比」只留一次；重复不是强调，是心虚。</li>
+    <li><b>把免责声明放进视觉盲区。</b>10px、右下角、低对比度——那是藏，不是声明。免责要放在它保护的那句话旁边。</li>
+  </ul>
+</div>
+
+<!-- 4 四档话术 -->
+<div class="page">
+  <div class="eyebrow">03 / 四档</div>
+  <h2 class="h2">有据 · 待证 · 不说 · 不做</h2>
+  <p class="lead">依据页只有四行结构，每行只说一件事。四档是本产品对外表述的全部法律。</p>
+
+  <table>
+    <tr><th style="width:20mm">档位</th><th style="width:66mm">表述</th><th style="width:30mm">台账 / 状态</th><th>含义</th></tr>
+    <tr><td><span class="tag ok">有据</span></td><td>练了同类任务，同类任务会变好</td><td class="k">C-NEAR-TRANSFER</td><td>近迁移，C 级，可对外</td></tr>
+    <tr class="alt"><td><span class="tag wait">待证</span></td><td>睡得够的周，记录也更稳</td><td class="k">C-RECOVERY</td><td>个人记录层面的观察，不作能力判断</td></tr>
+    <tr><td><span class="tag wait">待证</span></td><td>练两周见效</td><td class="mono">n=86 · 进行中</td><td>我们在测，还没结论，不当作承诺</td></tr>
+    <tr class="alt"><td><span class="tag no">不说</span></td><td class="strike">练一周变聪明</td><td class="k">C-FAR-TRANSFER</td><td>远迁移证据不一致，明确不承诺</td></tr>
+    <tr><td><span class="tag never">不做</span></td><td class="strike">测你的认知年龄</td><td class="k">C-DIAGNOSIS</td><td>不做诊断、治疗、预防</td></tr>
+  </table>
+
+  <h3 class="h3">为什么「不说」要写在页面上</h3>
+  <p class="body">大多数产品把不确定藏起来。我们把不确定做成版式：<b>删除线 + 「无证据」标签</b>。它同时干三件事——守住合规、建立信任、把自己和卖记忆课的产品区分开。这一行不许删，哪怕它不好看。</p>
+
+  </div>
+
+<div class="page">
+  <div class="eyebrow">04 / 台账</div>
+  <h2 class="h2">11 条，逐条可查</h2>
+  <p class="lead">台账是文案的唯一依据。等级 A–D 表示证据强度，状态 <span class="mono">supported</span> 可对外、<span class="mono">assumed</span> 仅内部、<span class="mono">unsupported</span> 只留禁用清单。</p>
+
+  <table>
+    <tr><th style="width:34mm">编号</th><th style="width:10mm">等级</th><th style="width:22mm">状态</th><th>可对外表述 / 范围</th></tr>
+    <tr><td class="k">C-FAR-TRANSFER</td><td class="mono">A</td><td class="mono">supported</td><td>远迁移证据不一致，我们不作为承诺（健康成年人）</td></tr>
+    <tr class="alt"><td class="k">C-MDC</td><td class="mono">C</td><td class="mono">supported</td><td>SEM 与 MDC 可用于区分真实变化与随机误差</td></tr>
+    <tr><td class="k">C-NBACK-FAR</td><td class="mono">C</td><td class="mono">supported</td><td>n-back 可提升 n-back 成绩并近迁移到相似工作记忆任务</td></tr>
+    <tr class="alt"><td class="k">C-NEAR-TRANSFER</td><td class="mono">C</td><td class="mono">supported</td><td>工作记忆训练对近迁移有即时且持续效果</td></tr>
+    <tr><td class="k">C-RECOVERY</td><td class="mono">C</td><td class="mono">assumed</td><td>睡眠影响当天表现，只作状态提示，不判断能力变化</td></tr>
+    <tr class="alt"><td class="k">C-PRACTICE-EFFECT</td><td class="mono">C</td><td class="mono">assumed</td><td>重复做同一测评有练习效应，复测需平行版本</td></tr>
+    <tr><td class="k">C-SART-INDEX</td><td class="mono">C</td><td class="mono">assumed</td><td>持续注意主要指标是漏抑制比例，受速度—准确权衡影响</td></tr>
+    <tr class="alt"><td class="k">C-TIMING</td><td class="mono">C</td><td class="mono">assumed</td><td>Web 端反应时受渲染节拍限制，单帧约 16.7 ms</td></tr>
+    <tr><td class="k">C-WEIGHTS</td><td class="mono">D</td><td class="mono">assumed</td><td>五维权重是产品设计选择，仅作内部展示口径</td></tr>
+    <tr class="alt"><td class="k">C-LAMBDA</td><td class="mono">D</td><td class="mono">assumed</td><td>可靠度收缩系数，仅内部统计使用</td></tr>
+    <tr><td class="k">C-DIAGNOSIS</td><td class="mono">D</td><td class="mono">unsupported</td><td>无可对外表述，仅保留禁用清单</td></tr>
+  </table>
+  <p class="note">注：只有 4 条 <span class="mono">supported</span> 可以直接对外；<span class="mono">assumed</span> 的 6 条只能以「个人记录」「提示」的口径出现，不能成为效果承诺。</p>
+</div>
+
+<!-- 5 屏幕文案清单 -->
+<div class="page">
+  <div class="eyebrow">05 / 清单</div>
+  <h2 class="h2">八屏文案，逐条定稿</h2>
+  <p class="lead">以下是设计稿里的最终文案。改动必须同步重跑审计命令，否则线上与规范会脱节。</p>
+
+  <div class="screen"><div class="name">01 · 落地页</div>
+    <div class="rows">
+      <div class="row"><div class="lab">主标题</div><div class="val"><b>雾会散。</b></div></div>
+      <div class="row"><div class="lab">副标题</div><div class="val">每天四分钟，把脑子还给自己。</div></div>
+      <div class="row"><div class="lab">主按钮</div><div class="val">免费测一次 · 6 分钟</div></div>
+      <div class="row"><div class="lab">次说明</div><div class="val">无需注册</div></div>
+      <div class="row"><div class="lab">第二屏</div><div class="val">测一次，开处方。（右侧大字 68 + 「脑力余额 · 0–100」）</div></div>
+      <div class="row"><div class="lab">第三屏</div><div class="val">哪些敢说，哪些不说。</div></div>
+      <div class="row"><div class="lab">定价</div><div class="val">每月 · 或 ¥128 年</div></div>
+      <div class="row"><div class="lab">页脚</div><div class="val">回神 · 2026 · 不承诺变聪明，只承诺今天清醒一点</div></div>
+    </div>
+  </div>
+
+  <div class="screen"><div class="name">02 · 今天</div>
+    <div class="rows">
+      <div class="row"><div class="lab">主视觉</div><div class="val"><b>68</b> ＋ 状态词（透 / 偏涩 / 发闷 / 糊）</div></div>
+      <div class="row"><div class="lab">状态说明</div><div class="val">这是今天的输入，不是对能力的判断。</div></div>
+      <div class="row"><div class="lab">今日处方</div><div class="val">练这 4 分钟 · 稳住注意　/　共 3 项，今天先做这一项就够</div></div>
+      <div class="row"><div class="lab">趋势块</div><div class="val">近 7 天走势　/　今天回落 4 分 · 连降 3 次才算真走低</div></div>
+      <div class="row"><div class="lab">备选</div><div class="val">今日备选 · 挑 1 项：记位不串行 6 分钟 / 抗打断专注 4 分钟 / 切活不卡壳 3 分钟</div></div>
+    </div>
+  </div>
+
+  <div class="screen"><div class="name">03 · 结算</div>
+    <div class="rows">
+      <div class="row"><div class="lab">主标题</div><div class="val"><b>今天先清到这</b> ＋ <span class="mono">+0.3</span></div></div>
+      <div class="row"><div class="lab">判定</div><div class="val">没超误差，先算打平　/　超 ±0.9 分、且连 3 次同向才算数</div></div>
+      <div class="row"><div class="lab">明细</div><div class="val">3 项 · 4 分 10 秒 · 一口气测完</div></div>
+      <div class="row"><div class="lab">页脚声明</div><div class="val">分数纯实测 · AI 不编数 · 不做医疗诊断</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="screen"><div class="name">04 · 趋势</div>
+    <div class="rows">
+      <div class="row"><div class="lab">主标题</div><div class="val">在慢慢抬。 ＋ <span class="mono">+6.4</span> vs 第一次</div></div>
+      <div class="row"><div class="lab">坐标</div><div class="val">脑力状态 · 每周一次复测</div></div>
+      <div class="row"><div class="lab">协变量</div><div class="val">睡眠 / 咖啡 2.5 → 1.6 杯 / 训练 4 → 5 天每周 / 加班 12 → 6 天</div></div>
+      <div class="row"><div class="lab">注释</div><div class="val">睡够的那两周，线也平一些。　/　加班到 12 天那周，线是塌的。</div></div>
+    </div>
+  </div>
+
+  <div class="screen"><div class="name">05 · 依据</div>
+    <div class="rows">
+      <div class="row"><div class="lab">主标题</div><div class="val">哪些敢说。 ／ 每条都标来源、样本量、置信度</div></div>
+      <div class="row"><div class="lab">四行</div><div class="val">有据 · 练了同类任务，同类任务会变好　　有据 · 睡得够的周，记录也更稳<br>待证 · 练两周见效（n=86 进行中）　　不说 · <span class="strike">练一周变聪明</span>　　不做 · <span class="strike">测你的认知年龄</span></div></div>
+    </div>
+  </div>
+
+  <div class="screen"><div class="name">06 · AI 解读</div>
+    <div class="rows">
+      <div class="row"><div class="lab">主标题</div><div class="val">它只解释，不算数。</div></div>
+      <div class="row"><div class="lab">说明</div><div class="val">数字由服务端算 · AI 只把话说成人话　/　不会诊断，也改不了你的分</div></div>
+      <div class="row"><div class="lab">回答样例</div><div class="val">你这周的偏低，主要压在工作记忆上。周三睡 5.2 小时，那天正好是最低点；周六补到 8 小时，数字回来 5 分。<br>不用加练。把就寝提前半小时就行。</div></div>
+      <div class="row"><div class="lab">依据条</div><div class="val">依据：11.28–12.04 的 7 天记录 · 3 项协变量　/　看依据 · 睡眠</div></div>
+      <div class="row"><div class="lab">隐私</div><div class="val">KEY 只存在你的浏览器里，不上传</div></div>
+    </div>
+  </div>
+
+  <div class="screen"><div class="name">07 · 移动 · 今天</div>
+    <div class="rows">
+      <div class="row"><div class="lab">状态</div><div class="val"><b>68</b> ／ 脑力余额 · 今天偏低 ／ 偏涩 ／ 比平时低 4 分 · 今天练短一点</div></div>
+      <div class="row"><div class="lab">主按钮</div><div class="val">开始今日训练 · 4 分钟</div></div>
+      <div class="row"><div class="lab">底部</div><div class="val">今天 / 状态 / 我的</div></div>
+    </div>
+  </div>
+
+  <div class="screen"><div class="name">08 · 分享卡</div>
+    <div class="rows">
+      <div class="row"><div class="lab">抬头</div><div class="val">RESNAP · 第 12 天</div></div>
+      <div class="row"><div class="lab">主体</div><div class="val"><b>68</b> ／ 偏涩 ／ 今天状态偏低，练短一点</div></div>
+      <div class="row"><div class="lab">落款</div><div class="val">不承诺变聪明，只承诺今天清醒一点。　回神 · 2026</div></div>
+    </div>
+  </div>
+
+  <div class="screen"><div class="name">09 · 报告 PDF（A4 七页）</div>
+    <div class="rows">
+      <div class="row"><div class="lab">封面</div><div class="val">这一天，你的余额是 68。</div></div>
+      <div class="row"><div class="lab">各页小标</div><div class="val">01 你的这一次 / 02 五维 / 03 原始数 / 04 趋势 / 05 依据 / 06 下一次 / 07 说明</div></div>
+      <div class="row"><div class="lab">必带声明</div><div class="val">不承诺变聪明 · 不排名 · 不卖记忆课　｜　单次变化要大于 MDC 4.4 才当作变化</div></div>
+    </div>
+  </div>
+
+  </div>
+
+<div class="page">
+  <div class="eyebrow">06 / 审计</div>
+  <h2 class="h2">文案检查是一个命令，不是一次评审</h2>
+  <p class="lead">规范会漂。所以把规范写成可执行的检查：改完文案跑一次，越界就退出码非 0，进不了合并。</p>
+
+  <div class="kpi">
+    <div><div class="n">500</div><div class="l">本次扫描句数</div></div>
+    <div><div class="n">0</div><div class="l">越界（BLOCKED）</div></div>
+    <div><div class="n">11</div><div class="l">台账条目</div></div>
+    <div><div class="n">2</div><div class="l">检查目录</div></div>
+  </div>
+
+  <table>
+    <tr><th style="width:30mm">判定</th><th style="width:52mm">含义</th><th>处理</th></tr>
+    <tr><td><span class="tag never">BLOCKED</span></td><td>命中禁用表述，或对 assumed/unsupported 话题做了效果断言</td><td>必须改，改完重跑</td></tr>
+    <tr class="alt"><td><span class="tag no">UNSOURCED</span></td><td>没有挂到任何台账条目</td><td>可接受（多为界面标签），但要逐条人工过目</td></tr>
+    <tr><td><span class="tag ok">OK</span></td><td>有台账支撑且无禁用词</td><td>可用</td></tr>
+    <tr class="alt"><td><span class="tag wait">LABEL</span></td><td>纯数据标签（如「睡眠 5.2h」「36 试次」）</td><td>可用，不按断言处理</td></tr>
+  </table>
+
+  <p class="body mono" style="font-size:8.4pt; background:#EFE9DC; padding:3mm; border-radius:2mm">
+    python -m kb.claim_check --text "你要检查的一句话"<br>
+    python -m kb.copy_audit --dir docs/design/html-v10 --dir docs/web --out docs/kb/11-WEB-COPY-AUDIT.md --strict
+  </p>
+
+  <h3 class="h3">写作流程（四步）</h3>
+  <ul class="tight">
+    <li><b>查台账。</b>先确认这句话属于哪个 <span class="mono">C-XXX</span>；没有就改成数据标签或删掉。</li>
+    <li><b>过词汇表。</b>对照「说与不说」检查有没有踩禁用词与变形说法（「变聪明」→「你会变聪明」）。</li>
+    <li><b>跑命令。</b><span class="mono">claim_check</span> 单句、<span class="mono">copy_audit</span> 全站，<span class="mono">--strict</span> 必须退出 0。</li>
+    <li><b>看一遍截图。</b>机器只查措辞，查不出「这句话放错位置」。免责声明是否在它保护的句子旁边，只能人看。</li>
+  </ul>
+  <p class="note">已知边界：检查器按词面匹配，读不出语义。像「× 练一周变聪明」这种否决式文案，必须显式标记 <span class="mono">data-negated</span> 或前置「×」，否则会被当成肯定句判为越界。</p>
+</div>
+
+<!-- 7 版式 -->
+<div class="page">
+  <div class="eyebrow">07 / 版式</div>
+  <h2 class="h2">文案落版时的四条硬规则</h2>
+  <p class="lead">文案不是写完就完了。字号、行高、字距、底色决定它能不能被读进去。</p>
+
+  <table>
+    <tr><th style="width:26mm">项</th><th style="width:60mm">规则</th><th>原因</th></tr>
+    <tr><td>字号</td><td>一级 176 / 132；二级 72；正文 18 / 15；标注 12 / 11（等宽）</td><td>八级足够；层级一多，重点就没了</td></tr>
+    <tr class="alt"><td>行高</td><td>大标题 1.04–1.10；正文 1.6–1.72；标注 1.4</td><td>大字号行高必须显式给，否则会塌</td></tr>
+    <tr><td>字距</td><td>中文 <span class="mono">0</span>；等宽标签 <span class="mono">.12–.32em</span></td><td>中文加字距会把字拆成碎点</td></tr>
+    <tr class="alt"><td>对比度</td><td>正文 ≥ 4.5:1；大字号 ≥ 3:1</td><td>照片底上压字必须先测，不靠眼睛</td></tr>
+    <tr><td>行宽</td><td>正文 ≤ 34 字/行</td><td>再长眼睛会跳行</td></tr>
+    <tr class="alt"><td>免责</td><td>随内容走，不固定贴右下角</td><td>固定在角落等于被设计成看不见</td></tr>
+  </table>
+
+  <h3 class="h3">一句话的三种长度</h3>
+  <p class="body">同一件事要准备三种写法，按空间取用，但不许改变含义：</p>
+  <table>
+    <tr><th style="width:22mm">长度</th><th style="width:28mm">字数</th><th>示例（状态偏低）</th></tr>
+    <tr><td>主标</td><td class="mono">≤ 8</td><td>偏涩</td></tr>
+    <tr class="alt"><td>说明</td><td class="mono">≤ 22</td><td>比平时低 4 分，在测量误差之内，不当作变化。</td></tr>
+    <tr><td>展开</td><td class="mono">≤ 60</td><td>昨晚睡了 5.2 小时，这是今天的输入；单次变化超过 MDC 4.4 才当作一次真实位移。</td></tr>
+  </table>
+
+  <div class="quote">三条自检问题：<b>这句话能被查吗？这句话在哄人吗？这句话非说不可吗？</b>三个都过关，才可以上屏。</div>
+
+  <hr class="sep">
+  <p class="note" style="margin-top:4mm">
+    文档版本 v1.0 · 2026-12-09 · 依据台账 11 条、设计稿 8 屏、网页 429 句、审计命令 <span class="mono">kb.copy_audit</span><br>
+    相关文件：<span class="mono">docs/kb/05-LEDGER.md</span> · <span class="mono">docs/kb/11-WEB-COPY-AUDIT.md</span> · <span class="mono">docs/design/html-v10/</span>
+  </p>
+</div>
+
+</body>
+</html>

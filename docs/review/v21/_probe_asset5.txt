@@ -1,0 +1,59 @@
+## 1. each bg vs ALL v17 plates (downsampled luma NCC) -- top 3
+screen | best1 | best2 | best3 | declared(pred20)
+00-cover | 0.641 plate-band-3.jpg | 0.636 plate-glass-3.jpg | 0.605 plate-glass-1.jpg | plate-glass-3.jpg
+01-landing | 0.421 plate-glass-3.jpg | 0.315 plate-glass-1.jpg | 0.308 plate-hero-1.jpg | plate-band-1.jpg
+02-today | 0.553 plate-glass-1.jpg | 0.474 plate-glass-3.jpg | 0.450 plate-band-3.jpg | plate-hero-1.jpg
+03-trend | 0.717 plate-glass-1.jpg | 0.652 plate-band-3.jpg | 0.609 plate-glass-3.jpg | plate-band-3.jpg
+04-evidence | 0.506 plate-band-3.jpg | 0.340 plate-card-2.jpg | 0.334 plate-texture-1.jpg | plate-card-1.jpg
+05-ai | 0.482 plate-band-3.jpg | 0.478 plate-glass-3.jpg | 0.424 plate-glass-1.jpg | plate-hero-2.jpg
+07-mobile | 0.251 plate-band-3.jpg | 0.218 plate-texture-1.jpg | 0.145 plate-card-2.jpg | plate-glass-2.jpg
+08-switch | 0.431 plate-hero-1.jpg | 0.354 plate-card-2.jpg | 0.325 plate-glass-1.jpg | plate-band-2.jpg
+11-train | 0.275 plate-glass-1.jpg | 0.245 plate-band-3.jpg | 0.224 plate-band-2.jpg | plate-card-1.jpg
+12-flanker | 0.400 plate-band-3.jpg | 0.360 plate-band-2.jpg | 0.274 plate-glass-1.jpg | plate-texture-1.jpg
+13-nback | 0.642 plate-glass-1.jpg | 0.625 plate-band-3.jpg | 0.475 plate-glass-3.jpg | plate-glass-1.jpg
+14-settle | 0.463 plate-card-2.jpg | 0.318 plate-glass-2.jpg | 0.185 plate-hero-1.jpg | plate-glass-2.jpg
+
+## 2. bg vs ref (design png) -- same board size; NCC on luma + MAE
+screen | sizes | ncc | mae | note
+00-cover | (1440, 900) vs (1440, 900) | 0.916 | 4.33 | 
+01-landing | (1440, 2010) vs (1440, 2010) | 0.917 | 3.68 | 
+02-today | (1440, 900) vs (1440, 900) | 0.950 | 3.65 | 
+03-trend | (1440, 900) vs (1440, 900) | 0.922 | 3.51 | 
+04-evidence | ref MISSING
+05-ai | (1440, 900) vs (1440, 900) | 0.962 | 3.38 | 
+07-mobile | (390, 844) vs (390, 844) | 0.963 | 4.83 | 
+08-switch | (1440, 900) vs (1440, 900) | 0.997 | 2.56 | 
+11-train | (1440, 900) vs (1440, 900) | 0.961 | 3.26 | 
+12-flanker | (1440, 900) vs (1440, 900) | 0.963 | 2.29 | 
+13-nback | (1440, 900) vs (1440, 900) | 0.896 | 1.98 | 
+14-settle | (1440, 900) vs (1440, 900) | 0.996 | 3.36 | 
+
+## 3. dark hairline border inside bg (rows/cols whose mean < 100 while center > 180)
+screen | top | bottom | left | right | center
+00-cover | 900 | 900 | 1440 | 1440 | 109.7
+01-landing | 2010 | 2010 | 1440 | 1440 | 12.0
+02-today | 0 | 555 | 1440 | 1440 | 49.7
+03-trend | 900 | 900 | 1440 | 1440 | 55.1
+04-evidence | 96 | 104 | 80 | 80 | 223.7
+05-ai | 900 | 900 | 1440 | 1440 | 49.1
+07-mobile | 450 | 118 | 390 | 390 | 56.3
+08-switch | 0 | 0 | 0 | 300 | 141.7
+11-train | 900 | 900 | 1440 | 1440 | 72.7
+12-flanker | 300 | 369 | 1440 | 1440 | 79.3
+13-nback | 900 | 900 | 1278 | 155 | 65.0
+14-settle | 74 | 74 | 96 | 705 | 163.2
+
+## 4. luminance summary per bg (is the screen light or dark)
+screen | mean | p5 | p50 | p95 | std | frac>200
+00-cover | 52.8 | 8 | 50 | 116 | 34.8 | 0.001
+01-landing | 27.6 | 9 | 12 | 77 | 28.7 | 0.008
+02-today | 73.3 | 16 | 72 | 145 | 35.8 | 0.005
+03-trend | 36.7 | 8 | 35 | 73 | 21.9 | 0.000
+04-evidence | 167.7 | 20 | 225 | 236 | 89.0 | 0.677
+05-ai | 43.4 | 7 | 38 | 109 | 33.6 | 0.000
+07-mobile | 64.3 | 8 | 55 | 168 | 47.9 | 0.028
+08-switch | 181.0 | 18 | 226 | 237 | 80.5 | 0.728
+11-train | 51.3 | 16 | 49 | 88 | 29.8 | 0.010
+12-flanker | 33.5 | 13 | 23 | 89 | 25.6 | 0.000
+13-nback | 39.0 | 16 | 37 | 63 | 21.6 | 0.004
+14-settle | 99.0 | 6 | 31 | 235 | 100.8 | 0.374

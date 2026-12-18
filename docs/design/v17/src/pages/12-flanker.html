@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 注意控制</title>
+<style>
+/*__BASE__*/
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.bar{
+  height:74px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.bar .l{ display:flex; align-items:baseline; column-gap:20px; }
+.bar .l .t{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; letter-spacing:.02em; }
+.bar .l .s{ font-size:var(--fs-c); color:var(--ink-4); }
+.bar .r{ font-size:var(--fs-c); color:var(--ink-4); font-variant-numeric:tabular-nums; }
+
+.prog{ height:2px; background:rgba(31,29,24,.10); flex:0 0 auto; }
+.prog i{ display:block; height:2px; width:41%; background:var(--ink); }
+
+.ask{
+  height:92px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center;
+  font-size:var(--fs-b); color:var(--ink-2);
+}
+
+/* 舞台：与 n-back 完全同一位置。任务不同，靶不换地方 */
+.arena{
+  position:relative;
+  flex:1 1 auto; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.grid{ position:absolute; inset:0; }
+.grid .v{ position:absolute; top:0; bottom:0; width:.5px; background:rgba(31,29,24,.055); }
+.grid .h{ position:absolute; left:0; right:0; height:.5px; background:rgba(31,29,24,.055); }
+.grid .axis{ position:absolute; left:50%; top:0; bottom:0; width:.5px; background:var(--rule-hard); }
+
+/* 刺激行：五个箭头，等距，居中对齐。中靶那个用墨更深 */
+.stim{
+  display:flex; align-items:center; column-gap:30px;
+}
+.stim span{
+  font-family:var(--serif); font-weight:600;
+  font-size:176px; line-height:1;
+  color:var(--ink-4);
+}
+.stim span.mid{ color:var(--ink); }
+
+.keys{
+  height:150px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; column-gap:24px;
+}
+.key{
+  width:240px; height:88px;
+  border:.5px solid var(--rule-hard);
+  border-radius:var(--r1);
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  background:rgba(255,253,247,.42);
+}
+.key .k{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-4); text-transform:uppercase; }
+.key .a{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; }
+.key .pipe{ width:.5px; height:24px; background:var(--rule-hard); }
+
+.foot{
+  height:64px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:.5px solid var(--rule);
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+.foot .r{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-5); }
+</style>
+</head>
+<body data-measure>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="bar">
+    <div class="l"><span class="t">注意控制</span><span class="s">第 1 段，共 2 段</span></div>
+    <div class="r">10 / 24</div>
+  </header>
+
+  <div class="prog"><i></i></div>
+
+  <div class="ask">只看中间那个，别管两边的。</div>
+
+  <div class="arena">
+    <div class="grid">
+      <div class="v" style="left:25%"></div>
+      <div class="v" style="left:50%"></div>
+      <div class="axis"></div>
+      <div class="v" style="left:75%"></div>
+      <div class="h" style="top:33.33%"></div>
+      <div class="h" style="top:66.66%"></div>
+    </div>
+    <div class="stim">
+      <span>←</span><span>←</span><span class="mid">→</span><span>←</span><span>←</span>
+    </div>
+  </div>
+
+  <div class="keys">
+    <div class="key"><span class="k">F</span><span class="pipe"></span><span class="a">向左</span></div>
+    <div class="key"><span class="k">J</span><span class="pipe"></span><span class="a">向右</span></div>
+  </div>
+
+  <div class="foot">
+    <span>段内没有分数，也没有倒计时。</span>
+    <span class="r">FLANKER · 24 TRIALS</span>
+  </div>
+</div>
+</body>
+</html>

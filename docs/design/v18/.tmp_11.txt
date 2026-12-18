@@ -1,0 +1,80 @@
+<body>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a>今天</a><a class="on">训练</a><a>趋势</a><a>依据</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hr"></div>
+
+  <div class="tex-cloth" aria-hidden="true"></div>
+  <div class="head">
+    <div>
+      <h1 class="t">按今天的处方来。</h1>
+      <p class="s">一次做一条，做完可以停。</p>
+    </div>
+    <div class="meta">
+      <div class="n num">3</div>
+      <div class="l">可选，今天只排一条</div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="icons "><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.2"/><path d="M12 9.4v4.2l2.9 1.8"/><path d="M9.4 3.2h5.2"/></svg></span>2–6 分钟</span><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.6 8.4h16.8v7.2H3.6z"/><path d="M7 12h.01M10.3 12h.01M13.6 12h.01M16.9 12h.01"/></svg></span>空格开始</span><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.4 19.2v-4.4M9 19.2v-8.3M13.6 19.2v-6M18.2 19.2V8.2"/><path d="M3 20.4h18"/></svg></span>做完才出数</span></div>
+  <div class="icons"><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.2"/><path d="M12 9.4v4.2l2.9 1.8"/><path d="M9.4 3.2h5.2"/></svg></span>2–6 分钟</span><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3.6 8.4h16.8v7.2H3.6z"/><path d="M7 12h.01M10.3 12h.01M13.6 12h.01M16.9 12h.01"/></svg></span>空格开始</span><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.4 19.2v-4.4M9 19.2v-8.3M13.6 19.2v-6M18.2 19.2V8.2"/><path d="M3 20.4h18"/></svg></span>做完才出数</span></div>
+  <div class="cards">
+    <!-- 主卡 -->
+    <article class="card rec">
+      <div class="plate"><i style="background-image:url('../assets/slot/card-1.jpg')"></i></div>
+      <div class="rec-flag"></div>
+      <div class="no">Today · Recommended</div>
+      <h3>工作记忆</h3>
+      <p class="desc">记住上一个，和现在比。</p>
+      <div class="spec">
+        <div class="r"><span class="k">时长</span><span class="v">四分钟</span></div>
+        <div class="r"><span class="k">试次</span><span class="v num">48</span></div>
+        <div class="r"><span class="k">难度</span><span class="v">跟着你走</span></div>
+      </div>
+      <div class="act"><a class="cropable btn btn-primary"><span class="crop" aria-hidden="true"></span>开始</a></div>
+    </article>
+
+    <!-- 次卡 -->
+    <article class="card">
+      <div class="plate"><i style="background-image:url('../assets/slot/card-2.jpg')"></i></div>
+      <div class="no">Also available</div>
+      <h3>注意控制</h3>
+      <p class="desc">只看方向，别管颜色。</p>
+      <div class="spec">
+        <div class="r"><span class="k">时长</span><span class="v">90 秒</span></div>
+        <div class="r"><span class="k">试次</span><span class="v num">24</span></div>
+        <div class="r"><span class="k">难度</span><span class="v">跟着你走</span></div>
+      </div>
+      <div class="act"><a class="cropable btn btn-ghost"><span class="crop" aria-hidden="true"></span>开始</a></div>
+    </article>
+
+    <article class="card">
+      <div class="plate"><i style="background-image:url('../assets/slot/card-3.jpg')"></i></div>
+      <div class="no">Also available</div>
+      <h3>加工速度</h3>
+      <p class="desc">同样的试次，节奏更紧。</p>
+      <div class="spec">
+        <div class="r"><span class="k">时长</span><span class="v">四分钟</span></div>
+        <div class="r"><span class="k">试次</span><span class="v num">64</span></div>
+        <div class="r"><span class="k">难度</span><span class="v">跟着你走</span></div>
+      </div>
+      <div class="act"><a class="cropable btn btn-ghost"><span class="crop" aria-hidden="true"></span>开始</a></div>
+    </article>
+  </div>
+
+  <div class="foot">
+    <span>练完不加余额，明天再测。</span>
+    <span class="r">ONE TASK A DAY · NO TIMER INSIDE</span>
+  </div>
+</div>
+</body>
+</html>

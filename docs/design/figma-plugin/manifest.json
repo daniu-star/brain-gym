@@ -1,0 +1,9 @@
+{
+  "name": "回神 Resnap · 原型生成器",
+  "id": "resnap-prototype-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ]
+}

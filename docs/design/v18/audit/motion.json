@@ -1,0 +1,38 @@
+{
+ "nameplate": {
+  "text": "训练 · 一次一条",
+  "show": true,
+  "opacity": "1"
+ },
+ "dropdown": {
+  "open_on_hover": true,
+  "still_open_120ms": true,
+  "closed_320ms": true
+ },
+ "tilt": {
+  "t": "matrix3d(0.999969, -0.000765089, 0.00780",
+  "cls": true
+ },
+ "tilt_reset": "matrix3d(0.999628, -0.0272633, 0.000187623, -4.01969e-09, 0.0272633, 0.999628, 0.00011774, -2.5225e-09, -0.000190764, -0.000112581, 1, -2.14242e-05, 0, 0, 0, 1)",
+ "magnet": {
+  "inner_moved": true,
+  "hit_box_unchanged": true
+ },
+ "spotlight": {
+  "on": true,
+  "op": "1"
+ },
+ "reveal_first": {
+  "in": false,
+  "op": "0"
+ },
+ "reveal_scrolled": "4/4",
+ "cursor_css": {
+  "border": "0px",
+  "color": "rgb(251, 247, 239)"
+ },
+ "reduced_motion": {
+  "op": "0.970801",
+  "spot": false
+ }
+}

@@ -1,0 +1,105 @@
+## A. bg webp size / bytes / upscale
+screen | w x h | bytes | KB | B/px | board(css) | up@1x | up@2x | up@1.6x+2x
+00-cover | 1440x900 | 19252 | 18.8 | 0.0149 | 1440x900 | 1.000 | 2.000 | 3.200
+01-landing | 1440x2010 | 20214 | 19.7 | 0.0070 | 1440x2010 | 1.000 | 2.000 | 3.200
+02-today | 1440x900 | 21376 | 20.9 | 0.0165 | 1440x900 | 1.000 | 2.000 | 3.200
+03-trend | 1440x900 | 16494 | 16.1 | 0.0127 | 1440x900 | 1.000 | 2.000 | 3.200
+04-evidence | 1440x900 | 10172 | 9.9 | 0.0078 | 1440x900 | 1.000 | 2.000 | 3.200
+05-ai | 1440x900 | 15944 | 15.6 | 0.0123 | 1440x900 | 1.000 | 2.000 | 3.200
+07-mobile | 390x844 | 6578 | 6.4 | 0.0200 | 390x844 | 1.000 | 2.000 | 3.200
+08-switch | 1440x900 | 17546 | 17.1 | 0.0135 | 1440x900 | 1.000 | 2.000 | 3.200
+11-train | 1440x900 | 13104 | 12.8 | 0.0101 | 1440x900 | 1.000 | 2.000 | 3.200
+12-flanker | 1440x900 | 72314 | 70.6 | 0.0558 | 1440x900 | 1.000 | 2.000 | 3.200
+13-nback | 1440x900 | 20558 | 20.1 | 0.0159 | 1440x900 | 1.000 | 2.000 | 3.200
+14-settle | 1440x900 | 14354 | 14.0 | 0.0111 | 1440x900 | 1.000 | 2.000 | 3.200
+
+total bg webp bytes: 247906 (242.1 KB)
+first screen 00-cover+01-landing: 39466 B / 38.54 KB
+
+## A2. bg png (also shipped in apps/web/assets/bg)
+00-cover.png | 1440x900 | 1374050 B | 1341.8 KB | vs-board 1.000
+01-landing.png | 1440x3905 | 2280542 B | 2227.1 KB | vs-board 1.943
+02-today.png | 1440x900 | 1323207 B | 1292.2 KB | vs-board 1.000
+03-trend.png | 1440x900 | 1157605 B | 1130.5 KB | vs-board 1.000
+04-evidence.png | 1440x900 | 1236235 B | 1207.3 KB | vs-board 1.000
+05-ai.png | 1440x900 | 1164631 B | 1137.3 KB | vs-board 1.000
+07-mobile.png | 390x844 | 299485 B | 292.5 KB | vs-board 1.000
+08-switch.png | 1440x900 | 1304184 B | 1273.6 KB | vs-board 1.000
+11-train.png | 1440x900 | 1116634 B | 1090.5 KB | vs-board 1.000
+12-flanker.png | 1440x900 | 617082 B | 602.6 KB | vs-board 1.000
+13-nback.png | 1440x900 | 477874 B | 466.7 KB | vs-board 1.000
+14-settle.png | 1440x900 | 1075793 B | 1050.6 KB | vs-board 1.000
+04-evidence.png | 1440x900 | 1236235 B | 1207.3 KB | vs-board 1.000
+total bg png bytes: 14663557 (13.98 MB)
+all files under apps/web/assets/bg: 
+  13675228 B = 13.04 MB
+
+## B. compression block artifacts (luma gradient across grid line vs inside cell)
+screen | g4_ratio | g8_ratio | g16_ratio | flat8_frac | note
+00-cover | 2.082 | 1.755 | 1.774 | 0.930
+01-landing | 2.610 | 2.120 | 2.895 | 0.929
+02-today | 1.879 | 1.680 | 1.391 | 0.810
+03-trend | 4.820 | 4.185 | 3.917 | 0.966
+04-evidence | 6.042 | 5.270 | 9.530 | 0.915
+05-ai | 2.631 | 2.724 | 3.427 | 0.812
+07-mobile | 0.942 | 1.165 | 1.631 | 0.704
+08-switch | 2.328 | 0.957 | 1.069 | 0.897
+11-train | 1.749 | 1.536 | 1.892 | 0.873
+12-flanker | 1.327 | 1.333 | 1.212 | 0.655
+13-nback | 2.048 | 1.780 | 1.368 | 0.900
+14-settle | 1.813 | 2.770 | 4.047 | 0.937
+
+worst by 8-grid ratio: 04-evidence=5.270, 03-trend=4.185, 14-settle=2.770, 05-ai=2.724
+
+## C. pairwise similarity among bg (dhash 16x16 hamming + luma corr)
+lowest hamming (0=identical): 04-evidence~14-settle=46; 01-landing~04-evidence=60; 07-mobile~14-settle=66; 01-landing~14-settle=68; 07-mobile~12-flanker=70; 03-trend~05-ai=72
+
+## D. bg webp vs its plate crop (downsampled luma NCC)
+screen | plate file | plate px | ncc | note
+00-cover | plate-glass-3.jpg | v17 2400x1600 ncc=0.636
+01-landing | plate-band-1.jpg | v17 2400x900 ncc=0.176
+02-today | plate-hero-1.jpg | v17 2400x1350 ncc=0.378
+03-trend | plate-band-3.jpg | v17 2400x900 ncc=0.652
+04-evidence | plate-card-1.jpg | v17 1200x1200 ncc=0.217
+05-ai | plate-hero-2.jpg | v17 2400x1350 ncc=0.312
+07-mobile | plate-glass-2.jpg | v17 2400x1600 ncc=0.129
+08-switch | plate-band-2.jpg | v17 2400x900 ncc=0.292
+11-train | plate-card-1.jpg | v17 1200x1200 ncc=0.053
+12-flanker | plate-texture-1.jpg | v17 1600x1067 ncc=0.103
+13-nback | plate-glass-1.jpg | v17 2400x1600 ncc=0.642
+14-settle | plate-glass-2.jpg | v17 2400x1600 ncc=0.318
+
+## E. v20 plate reuse across slots (by prep20 SLOTS table)
+REUSE plate-card-1.jpg -> 04-evidence, 11-train
+REUSE plate-glass-2.jpg -> 07-mobile, 14-settle
+REUSE plate-texture-1.jpg -> 12-flanker, 15-effects
+
+## F. plate chain: source px -> slot target px (upscale inside prep20)
+slot | src px | target px | bg webp px | src->bg scale
+00-cover | 2400x1600 | 1440x900 | 1440x900 | x1.00 / y1.00
+01-landing | 2400x900 | 1440x900 | 1440x2010 | x1.00 / y2.23
+02-today | 2400x1350 | 720x900 | 1440x900 | x2.00 / y1.00
+03-trend | 2400x900 | 1440x900 | 1440x900 | x1.00 / y1.00
+04-evidence | 1200x1200 | 900x900 | 1440x900 | x1.60 / y1.00
+05-ai | 2400x1350 | 1440x900 | 1440x900 | x1.00 / y1.00
+07-mobile | 2400x1600 | 390x844 | 390x844 | x1.00 / y1.00
+08-switch | 2400x900 | 1440x900 | 1440x900 | x1.00 / y1.00
+11-train | 1200x1200 | 1440x900 | 1440x900 | x1.00 / y1.00
+12-flanker | 1600x1067 | 1440x620 | 1440x900 | x1.00 / y1.45
+13-nback | 2400x1600 | 1440x900 | 1440x900 | x1.00 / y1.00
+14-settle | 2400x1600 | 900x900 | 1440x900 | x1.60 / y1.00
+15-effects | 1600x1067 | 1440x900 | 0x0 | x0.00 / y0.00
+
+## G. detail proxy (mean |grad|, unique colors after 5bit) 
+00-cover | mean|grad| 0.40 | unique5bit(128x128) 157
+01-landing | mean|grad| 0.28 | unique5bit(128x128) 125
+02-today | mean|grad| 0.53 | unique5bit(128x128) 307
+03-trend | mean|grad| 0.18 | unique5bit(128x128) 47
+04-evidence | mean|grad| 0.59 | unique5bit(128x128) 102
+05-ai | mean|grad| 0.50 | unique5bit(128x128) 168
+07-mobile | mean|grad| 1.02 | unique5bit(128x128) 435
+08-switch | mean|grad| 0.63 | unique5bit(128x128) 186
+11-train | mean|grad| 0.58 | unique5bit(128x128) 106
+12-flanker | mean|grad| 3.09 | unique5bit(128x128) 65
+13-nback | mean|grad| 0.73 | unique5bit(128x128) 97
+14-settle | mean|grad| 0.58 | unique5bit(128x128) 183

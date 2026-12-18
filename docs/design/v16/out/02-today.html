@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 今天</title>
+<style>
+/* ============================================================
+   回神 Resnap · v16 设计系统
+   单一纸世界 · 12 列栅格 · 8 档字阶 · 一个光源 · 账本语法
+   ============================================================ */
+
+:root{
+  /* ---- 纸：唯一的世界 ---- */
+  --paper:      #F6F2E9;
+  --paper-hi:   #FCFAF4;   /* 光合处 / 抬起面 */
+  --paper-lo:   #EDE7D9;   /* 背光处 / 凹陷带 */
+  --paper-deep: #E3DCCB;   /* 天地头装裱 */
+
+  /* ---- 墨：分五色，不用纯黑 ---- */
+  --ink:    #171512;
+  --ink-2:  #3A3630;
+  --ink-3:  #6B655A;
+  --ink-4:  #9A9387;
+  --ink-5:  #C4BCAC;
+
+  /* ---- 界格发丝线 ---- */
+  --rule:      rgba(31,29,24,.10);
+  --rule-hard: rgba(31,29,24,.20);
+  --rule-soft: rgba(31,29,24,.055);
+
+  /* ---- 朱砂：唯一饱和色，面积受控 ---- */
+  --cinnabar:      #B0491D;
+  --cinnabar-deep: #8E3A16;
+  --cinnabar-wash: rgba(176,73,29,.10);
+
+  /* ---- 辅色：只在指定语义出现 ---- */
+  --ember: #E9703A;   /* 变化为负 / 警示 */
+  --lime:  #D6F25F;   /* 每屏 ≤1 处，仅"今天推荐" */
+  --mist:  #2E7A6F;   /* 恢复 / 睡眠 */
+
+  /* ---- 字阶：7 个阅读级 + 1 个角色级 ----
+     相邻比 ≥1.23（132→176 为 1.33），不存在只差 1px 的两级。
+     12px 是「角色档」不是「阅读档」：只给纯拉丁微标/单位，
+     含中文一律 ≥13px。 */
+  --fs-d1: 176px;  /* 竖排陈述句：一屏至多一个 */
+  --fs-d2: 132px;  /* 主数值 / 印心 */
+  --fs-h1: 48px;   /* 段落标题 */
+  --fs-h2: 30px;   /* 卡片标题 / 状态词 */
+  --fs-h3: 22px;   /* 强调正文 / 数字列 */
+  --fs-b:  16px;   /* 正文 —— CJK 阅读下限之上，16/13=1.23 */
+  --fs-c:  13px;   /* 说明 / 中文最小级 */
+  --fs-m:  12px;   /* 纯拉丁微标、单位、序号（禁中文） */
+
+  --lh-d: .95; --lh-h1: 1.08; --lh-h2: 1.25; --lh-h3: 1.4;
+  --lh-b: 1.7; --lh-c: 1.55;  --lh-m: 1.4;
+
+  /* ---- 栅格 ---- */
+  --col: 78px;  --gutter: 24px;  --content: 1200px;  --pad: 120px;
+
+  /* ---- 间距 4 档 ---- */
+  --s1: 8px;  --s2: 24px;  --s3: 64px;  --s4: 128px;
+
+  /* ---- 圆角 4 档 ---- */
+  --r0: 0;  --r1: 8px;  --r2: 16px;  --r3: 32px;
+
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html,body{ background:var(--paper); }
+
+body{
+  font-family:var(--sans);
+  font-size:var(--fs-b);
+  line-height:var(--lh-b);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"tnum" 1;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ============================================================
+   纸的质地：三层叠起来
+   1) 帘纹  —— 竖向抄纸留下的细密纹
+   2) 界格  —— 横向账本行线，96px 一拍
+   3) 光池  —— 左上 35° 一个暖光源
+   4) 颗粒  —— feTurbulence 双极性
+   四层都极淡，叠起来才像纸，单看任何一层都察觉不到
+   ============================================================ */
+.paper-tex{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    /* 帘纹 */
+    repeating-linear-gradient(90deg,
+      rgba(120,100,64,.055) 0 .5px, transparent .5px 3.5px),
+    /* 界格（更淡，只做暗示） */
+    repeating-linear-gradient(0deg,
+      rgba(31,29,24,.030) 0 .5px, transparent .5px 96px);
+}
+.paper-light{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(78% 66% at 6% -14%,
+      rgba(255,210,164,.52) 0%,
+      rgba(255,224,190,.24) 34%,
+      rgba(255,236,214,.07) 58%,
+      transparent 74%),
+    radial-gradient(52% 44% at 104% 108%,
+      rgba(96,118,104,.10) 0%,
+      transparent 68%);
+}
+.paper-grain{
+  position:absolute; inset:0; pointer-events:none; z-index:1;
+  opacity:.5; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.30'/></svg>");
+}
+
+/* 装裱天地头：页面上下两条略深的纸 */
+.mount-top,.mount-bottom{
+  position:absolute; left:0; right:0; height:40px; z-index:0;
+  background:linear-gradient(180deg, var(--paper-deep), transparent);
+  opacity:.55;
+}
+.mount-top{ top:0; }
+.mount-bottom{ bottom:0; transform:scaleY(-1); }
+
+/* ============================================================
+   骨架
+   ============================================================ */
+.stage{
+  position:relative; z-index:2;
+  width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+
+/* ---- 顶栏 ---- */
+.top{
+  height:72px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.mark{ display:flex; align-items:baseline; gap:10px; }
+.mark .zh{
+  font-family:var(--serif); font-size:22px; font-weight:600;
+  letter-spacing:.04em; color:var(--ink);
+}
+.mark .en{
+  font-family:var(--mono); font-size:var(--fs-m); font-weight:500;
+  letter-spacing:.14em; color:var(--ink-4);
+}
+.nav{ display:flex; gap:32px; align-items:baseline; }
+.nav a{
+  font-size:var(--fs-c); color:var(--ink-3); text-decoration:none;
+}
+.nav a.on{ color:var(--ink); font-weight:500; }
+
+/* ---- 发丝线 ---- */
+.hr{ height:.5px; background:var(--rule); flex:0 0 auto; }
+.hr-hard{ background:var(--rule-hard); }
+.hr-inset{ margin:0; }
+
+/* ---- 竖排大陈述 ---- */
+.vtext{
+  writing-mode:vertical-rl;
+  font-family:var(--serif);
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:.02em;
+  line-height:1.02;
+}
+.vcol{ display:flex; flex-direction:row-reverse; gap:20px; }
+
+/* ---- 朱砂印 ---- */
+.seal{
+  position:relative;
+  width:216px; height:216px;
+  transform:rotate(-3.2deg);
+  filter:drop-shadow(0 2px 0 rgba(176,73,29,.18))
+         drop-shadow(0 14px 28px rgba(120,44,16,.16));
+}
+.seal .plate{
+  position:absolute; inset:0;
+  background:var(--cinnabar);
+  border-radius:10px;
+}
+/* 印泥不匀：靠叠层模拟，不能用位图 */
+.seal .plate::after{
+  content:""; position:absolute; inset:0; border-radius:10px;
+  background:
+    radial-gradient(38% 30% at 24% 18%, rgba(255,255,255,.16), transparent 70%),
+    radial-gradient(46% 38% at 82% 88%, rgba(120,40,10,.34), transparent 72%),
+    repeating-linear-gradient(11deg,
+      rgba(120,40,10,.14) 0 .6px, transparent .6px 5px);
+  mix-blend-mode:multiply;
+}
+.seal .carve{
+  position:absolute; inset:0; display:flex;
+  align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:700;
+  color:var(--paper-hi);
+  letter-spacing:-.01em;
+}
+.seal .grain{
+  position:absolute; inset:0; border-radius:10px;
+  opacity:.55; mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.16'/></svg>");
+}
+
+/* ============================================================
+   文字角色
+   ============================================================ */
+/* 拉丁微标 —— 只给英文/数字，中文永不用 */
+.micro{
+  font-family:var(--mono); font-size:var(--fs-m); font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--ink-4);
+}
+/* 中文小标 —— 中文专用，字距近零 */
+.label{
+  font-size:var(--fs-c); font-weight:500;
+  letter-spacing:.01em; color:var(--ink-3);
+}
+.body{ font-size:var(--fs-b); line-height:var(--lh-b); color:var(--ink-2); }
+.cap{ font-size:var(--fs-c); line-height:var(--lh-c); color:var(--ink-3); }
+.num{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+.d2{ font-size:var(--fs-d2); line-height:.95; letter-spacing:-.02em; font-weight:600; }
+
+/* ---- 按钮 ---- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:52px; padding:0 30px;
+  font-size:var(--fs-b); font-weight:500; letter-spacing:.02em;
+  border-radius:var(--r1); text-decoration:none;
+  transition:background .2s var(--ease, ease);
+}
+.btn-primary{
+  background:var(--ink); color:var(--paper-hi);
+  box-shadow:0 1px 0 rgba(255,255,255,.10) inset,
+             0 6px 18px rgba(23,21,18,.14);
+}
+.btn-ghost{
+  background:transparent; color:var(--ink);
+  box-shadow:0 0 0 1px var(--rule-hard) inset;
+}
+
+/* ---- 账本行 ---- */
+.ledger{ display:flex; flex-direction:column; }
+.ledger-row{
+  display:flex; align-items:center; gap:var(--s2);
+  height:52px; border-top:.5px solid var(--rule);
+}
+.ledger-row:last-child{ border-bottom:.5px solid var(--rule); }
+
+
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.screen .top{ height:74px; }
+
+/* ============ 主体：7 / 5 ============ */
+.main{
+  flex:1 1 auto;
+  display:grid;
+  grid-template-columns:676px 476px;
+  column-gap:48px;
+  min-height:0;
+}
+
+/* ---- 左：今天的数 ---- */
+.today{ display:flex; flex-direction:column; padding-top:2px; }
+
+.today .line{
+  display:flex; align-items:center; gap:18px;
+}
+.today .line .dot{
+  width:6px; height:6px; border-radius:50%;
+  background:var(--cinnabar); flex:0 0 auto;
+}
+.today .line .t{ font-size:var(--fs-c); color:var(--ink-3); letter-spacing:.01em; }
+
+.today .read{
+  margin-top:auto;
+  display:flex; align-items:flex-end; gap:26px;
+}
+.today .read .val{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:264px; font-weight:600;
+  line-height:.76; letter-spacing:-.045em;
+  color:var(--ink);
+}
+.today .read .stack{ padding-bottom:26px; }
+.today .read .state{
+  font-family:var(--serif); font-size:var(--fs-h1); font-weight:600;
+  line-height:1.05; color:var(--cinnabar);
+}
+.today .read .of{
+  margin-top:12px;
+  font-size:var(--fs-c);
+  letter-spacing:.02em; color:var(--ink-4);
+}
+
+.today .say{
+  margin-top:38px;
+  font-size:22px; line-height:1.5; color:var(--ink-2);
+  letter-spacing:.01em;
+}
+.today .rule{
+  margin-top:14px; font-size:var(--fs-c); color:var(--ink-4);
+}
+
+/* 处方条：全页唯一代表"可做"的东西 */
+.rx{
+  margin-top:auto; margin-bottom:8px;
+  display:flex; align-items:center; gap:0;
+  border-top:.5px solid var(--rule-hard);
+  border-bottom:.5px solid var(--rule-hard);
+  padding:22px 0;
+}
+.rx .l{ flex:1 1 auto; }
+.rx .l .k{
+  font-size:var(--fs-m); color:var(--ink-4);
+  letter-spacing:.12em; font-family:var(--mono); text-transform:uppercase;
+}
+.rx .l .h{
+  margin-top:10px;
+  font-family:var(--serif); font-size:22px; font-weight:600;
+  line-height:1.25;
+}
+.rx .l .s{
+  margin-top:10px; font-size:var(--fs-c); color:var(--ink-3);
+}
+.rx .go{
+  flex:0 0 auto; margin-left:34px;
+  width:132px; height:132px; border-radius:50%;
+  background:var(--ink); color:var(--paper-hi);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:3px;
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,
+             0 10px 26px rgba(23,21,18,.20);
+}
+.rx .go .a{ font-family:var(--serif); font-size:22px; font-weight:600; }
+.rx .go .b{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; opacity:.62; }
+
+/* ---- 右：账页 ---- */
+.side{ display:flex; flex-direction:column; padding-top:2px; }
+
+.block{ padding-top:20px; }
+.block + .block{ margin-top:26px; }
+.block .bh{
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding-bottom:12px; border-bottom:.5px solid var(--rule-hard);
+}
+.block .bh .t{ font-size:var(--fs-c); font-weight:500; color:var(--ink); letter-spacing:.02em; }
+.block .bh .n{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-4); }
+
+/* 七天：柱不是柱，是刻度 */
+.week{ margin-top:18px; display:flex; align-items:flex-end; gap:10px; height:96px; }
+.week .d{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:9px; }
+.week .d .bar{
+  width:100%; background:var(--ink-5); border-radius:2px 2px 0 0;
+  position:relative;
+}
+.week .d.flat .bar{ background:rgba(31,29,24,.13); }
+.week .d.today .bar{ background:var(--cinnabar); }
+.week .d .lb{ font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--ink-4); }
+.week .d.today .lb{ color:var(--cinnabar-deep); }
+.week .d.void .bar{ background:transparent; box-shadow:inset 0 0 0 .5px var(--rule-hard); }
+.week-note{ margin-top:14px; font-size:var(--fs-c); line-height:1.7; color:var(--ink-4); }
+
+/* 五维 */
+.dims{ margin-top:16px; }
+.dims .row{
+  display:grid; grid-template-columns:1fr 54px 62px;
+  align-items:baseline; column-gap:14px;
+  height:44px; align-items:center;
+  border-bottom:.5px solid var(--rule);
+}
+.dims .row:first-child{ border-top:.5px solid var(--rule); }
+.dims .k{ font-size:var(--fs-c); color:var(--ink-2); }
+.dims .v{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:22px; font-weight:500; text-align:right; line-height:1;
+}
+.dims .s{ font-size:var(--fs-c); color:var(--ink-4); text-align:right; }
+.dims .row.void .v{ color:var(--ink-5); }
+.dims .row.void .s{ color:var(--ink-5); }
+.dims-note{ margin-top:14px; font-size:var(--fs-c); color:var(--ink-4); }
+
+/* 昨夜 */
+.was{ margin-top:16px; }
+.was .r{
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding:9px 0;
+}
+.was .r + .r{ border-top:.5px solid var(--rule-soft); }
+.was .r .k{ font-size:var(--fs-c); color:var(--ink-3); }
+.was .r .v{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-c); color:var(--ink-2);
+}
+
+/* footer */
+.foot{
+  height:58px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:.5px solid var(--rule);
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="top">
+    <div class="mark">
+      <span class="zh">回神</span><span class="en">RESNAP</span>
+    </div>
+    <nav class="nav">
+      <a class="on">今天</a><a>训练</a><a>趋势</a><a>依据</a>
+    </nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hr"></div>
+
+  <div class="main">
+    <!-- ================= 左 ================= -->
+    <section class="today">
+      <div class="line">
+        <span class="dot"></span>
+        <span class="t">今天量过了 · 比上次高 1 分</span>
+      </div>
+
+      <div class="read">
+        <span class="val num">57</span>
+        <span class="stack">
+          <div class="state">发闷</div>
+          <div class="of">/ 100 余额</div>
+        </span>
+      </div>
+
+      <p class="say">今天切活会慢半拍。</p>
+      <p class="rule">练完不加，明天再测。</p>
+
+      <div class="rx">
+        <div class="l">
+          <div class="k">Today's Prescription</div>
+          <div class="h">工作记忆，四分钟。</div>
+          <div class="s">余额偏低，先稳住再提速。</div>
+        </div>
+        <a class="go">
+          <span class="a">开始</span>
+          <span class="b">4′00″</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= 右 ================= -->
+    <aside class="side">
+      <!-- 七天 -->
+      <div class="block">
+        <div class="bh"><span class="t">七天走势</span><span class="n">7D</span></div>
+        <div class="week">
+          <div class="d void"><div class="bar" style="height:2px"></div><span class="lb">04</span></div>
+          <div class="d"><div class="bar" style="height:44px"></div><span class="lb">05</span></div>
+          <div class="d flat"><div class="bar" style="height:46px"></div><span class="lb">06</span></div>
+          <div class="d void"><div class="bar" style="height:2px"></div><span class="lb">07</span></div>
+          <div class="d"><div class="bar" style="height:58px"></div><span class="lb">08</span></div>
+          <div class="d flat"><div class="bar" style="height:56px"></div><span class="lb">09</span></div>
+          <div class="d today"><div class="bar" style="height:60px"></div><span class="lb">10</span></div>
+        </div>
+        <p class="week-note">差值不到 4.4 的点，画平。<br>连续 3 次同向，才连成一段。</p>
+      </div>
+
+      <!-- 五维 -->
+      <div class="block">
+        <div class="bh"><span class="t">五维</span><span class="n">DIMS</span></div>
+        <div class="dims">
+          <div class="row"><span class="k">工作记忆</span><span class="v num">61</span><span class="s">中</span></div>
+          <div class="row"><span class="k">注意控制</span><span class="v num">54</span><span class="s">低</span></div>
+          <div class="row"><span class="k">加工速度</span><span class="v num">58</span><span class="s">中</span></div>
+          <div class="row void"><span class="k">认知灵活性</span><span class="v">—</span><span class="s">未测</span></div>
+          <div class="row void"><span class="k">情景记忆</span><span class="v">—</span><span class="s">未测</span></div>
+        </div>
+        <p class="dims-note">后两项还没有测量任务。</p>
+      </div>
+
+      <!-- 昨夜 -->
+      <div class="block">
+        <div class="bh"><span class="t">昨夜</span><span class="n">LAST NIGHT</span></div>
+        <div class="was">
+          <div class="r"><span class="k">睡眠</span><span class="v num">6.4 小时</span></div>
+          <div class="r"><span class="k">咖啡</span><span class="v num">2 杯</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <span>数据只存在这台设备上 · 随时可以导出或删掉</span>
+    <span>INDEX 0–100 · MDC 4.4</span>
+  </div>
+</div>
+</body>
+</html>

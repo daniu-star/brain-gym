@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 手机</title>
+<style>
+/*__BASE__*/
+
+.m{ position:relative; width:390px; height:844px; overflow:hidden;
+     display:flex; flex-direction:column; }
+.m .paper-tex,.m .paper-light,.m .paper-grain{ position:absolute; }
+
+/* 状态栏留 44 安全区 */
+.mtop{ height:44px; flex:0 0 auto; }
+.mhead{
+  flex:0 0 auto; padding:0 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.mhead .mk{ font-family:var(--serif); font-size:20px; font-weight:600; letter-spacing:.04em; }
+.mhead .t{ font-family:var(--mono); font-size:13px; letter-spacing:.12em; color:var(--ink-4); }
+
+.mbody{ flex:1 1 auto; min-height:0; padding:0 20px; display:flex; flex-direction:column; }
+
+.mline{ margin-top:30px; display:flex; align-items:center; column-gap:8px;
+       font-size:13px; color:var(--ink-3); }
+.mline .d{ width:5px; height:5px; background:var(--cinnabar); flex:0 0 auto; }
+
+.mread{ margin-top:14px; display:flex; align-items:flex-end; column-gap:14px; }
+.mread .n{
+  font-family:var(--mono); font-size:176px; line-height:.84; font-weight:500;
+  letter-spacing:-.045em; font-variant-numeric:tabular-nums;
+}
+.mread .st{ padding-bottom:10px; }
+.mread .st .w{
+  font-family:var(--serif); font-size:30px; font-weight:600; color:var(--cinnabar);
+  letter-spacing:.02em;
+}
+.mread .st .u{ margin-top:4px; font-family:var(--mono); font-size:13px;
+               letter-spacing:.08em; color:var(--ink-4); }
+
+.msay{ margin-top:30px; font-family:var(--serif); font-size:20px; font-weight:500;
+       line-height:1.45; }
+.mrule{ margin-top:13px; font-size:13px; color:var(--ink-3); line-height:1.6; }
+
+/* 处方按钮：整行，53px，墨色 */
+.mgo{
+  margin-top:30px; height:56px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 20px; background:var(--ink); color:var(--paper-hi);
+  border-radius:var(--r1);
+}
+.mgo .l{ font-size:16px; }
+.mgo .r{ font-family:var(--mono); font-size:13px; letter-spacing:.1em; opacity:.72; }
+
+/* 三段小数据，用界格线分组，不做卡片 */
+.mstats{ margin-top:34px; border-top:.5px solid var(--rule-hard); }
+.mstats .r{
+  display:grid; grid-template-columns:1fr auto;
+  align-items:center; padding:15px 0; border-bottom:.5px solid var(--rule);
+}
+.mstats .k{ font-size:13px; color:var(--ink-3); }
+.mstats .v{ font-family:var(--mono); font-size:16px; font-variant-numeric:tabular-nums; }
+.mstats .v i{ font-style:normal; color:var(--mist); font-size:13px; margin-left:6px; }
+
+.mfoot{ margin-top:auto; padding:18px 20px 0; }
+.mfoot .t{ font-size:13px; color:var(--ink-4); line-height:1.6; }
+
+/* 底部：3 项，不是 5 项；高度 60，留 28 安全区 */
+.mtab{
+  height:60px; flex:0 0 auto; display:grid; grid-template-columns:repeat(3,1fr);
+  border-top:.5px solid var(--rule-hard);
+  background:rgba(246,242,233,.92);
+}
+.mtab a{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  row-gap:3px; font-size:13px; color:var(--ink-4); text-decoration:none;
+}
+.mtab a.on{ color:var(--ink); }
+.mtab a i{ width:14px; height:1px; background:currentColor; opacity:.5; }
+.mtab a.on i{ opacity:1; }
+.msafe{ height:28px; flex:0 0 auto; }
+</style>
+</head>
+<body>
+<div class="m" data-frame="390x844">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <div class="mtop"></div>
+  <div class="mhead">
+    <span class="mk">回神</span>
+    <span class="t">14:10</span>
+  </div>
+
+  <div class="tex-glass" aria-hidden="true"></div>
+  <div class="mbody">
+    <div class="mline"><span class="d"></span>今天量过了 · 比上次高 1 分</div>
+
+    <div class="mread">
+      <div class="n">57</div>
+      <div class="st"><div class="w">发闷</div><div class="u">/ 100</div></div>
+    </div>
+
+    <div class="icons" style="position:absolute;left:30px;top:664px;z-index:4"><span class="it"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.2"/><path d="M12 9.4v4.2l2.9 1.8"/><path d="M9.4 3.2h5.2"/></svg></span>四分钟</span></div><div class="msay">今天切活会慢半拍。</div>
+    <div class="mrule">练完不加，明天再测。</div>
+
+    <div class="mgo">
+      <span class="l">工作记忆，四分钟</span>
+      <span class="r">START</span>
+    </div>
+
+    <div class="mstats">
+      <div class="r"><span class="k">七天</span><span class="v">57<i>+1</i></span></div>
+      <div class="r"><span class="k">工作记忆</span><span class="v">61</span></div>
+      <div class="r"><span class="k">注意控制</span><span class="v">54</span></div>
+    </div>
+
+    <div class="mfoot">
+      <div class="t">数据只存在这台设备上。<br>随时可以导出或删掉。</div>
+    </div>
+  </div>
+
+  <div class="mtab">
+    <a href="#/today" class="on"><i></i data-name="今天 · 余额与处方">今天</a>
+    <a href="11-train.html"><i></i data-name="训练 · 今天只做一件">训练</a>
+    <a href="#/trend"><i></i data-name="趋势 · 三十天">趋势</a>
+    <a href="#/evidence"><i></i data-name="依据 · 哪些敢说">依据</a>
+  </div>
+  <div class="msafe"></div>
+</div>
+</body>
+</html>

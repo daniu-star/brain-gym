@@ -1,0 +1,819 @@
+{
+ "00-cover": {
+  "contrast": {
+   "checked": 24,
+   "fails": 0,
+   "transparentText": 6,
+   "worst": [
+    {
+     "r": 5.33,
+     "need": 3,
+     "fs": 30,
+     "fg": "rgb(168,69,24)",
+     "bg": "rgb(246,242,233)",
+     "txt": "发闷"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "INDEX·11SCREENS"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "2026.12"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "TODAY"
+    }
+   ],
+   "n": 24
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 0,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "01-landing": {
+  "contrast": {
+   "checked": 14,
+   "fails": 7,
+   "transparentText": 15,
+   "worst": [
+    {
+     "r": 1.14,
+     "need": 3,
+     "fs": 48,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(14,12,10)",
+     "txt": "每天四分钟，量一次。"
+    },
+    {
+     "r": 1.63,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(58,54,48)",
+     "bg": "rgb(14,12,10)",
+     "txt": "48"
+    },
+    {
+     "r": 1.63,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(58,54,48)",
+     "bg": "rgb(14,12,10)",
+     "txt": "自己"
+    },
+    {
+     "r": 2.42,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(87,79,66)",
+     "bg": "rgb(14,12,10)",
+     "txt": "不是测你有多聪明。是测今天这一点余额"
+    }
+   ],
+   "n": 14
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 4,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "02-today": {
+  "contrast": {
+   "checked": 50,
+   "fails": 47,
+   "transparentText": 0,
+   "worst": [
+    {
+     "r": 1.14,
+     "need": 4.5,
+     "fs": 20,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(14,12,10)",
+     "txt": "回神"
+    },
+    {
+     "r": 1.14,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(14,12,10)",
+     "txt": "今天"
+    },
+    {
+     "r": 1.14,
+     "need": 3,
+     "fs": 176,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(14,12,10)",
+     "txt": "57"
+    },
+    {
+     "r": 1.14,
+     "need": 4.5,
+     "fs": 20,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(14,12,10)",
+     "txt": "工作记忆，四分钟。"
+    }
+   ],
+   "n": 50
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 0,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "03-trend": {
+  "contrast": {
+   "checked": 28,
+   "fails": 2,
+   "transparentText": 5,
+   "worst": [
+    {
+     "r": 1.05,
+     "need": 4.5,
+     "fs": 20,
+     "fg": "rgb(251,247,239)",
+     "bg": "rgb(246,242,233)",
+     "txt": "回神"
+    },
+    {
+     "r": 1.05,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(251,247,239)",
+     "bg": "rgb(246,242,233)",
+     "txt": "趋势"
+    },
+    {
+     "r": 5.33,
+     "need": 3,
+     "fs": 48,
+     "fg": "rgb(168,69,24)",
+     "bg": "rgb(246,242,233)",
+     "txt": "抬高6.4"
+    },
+    {
+     "r": 5.33,
+     "need": 3,
+     "fs": 30,
+     "fg": "rgb(168,69,24)",
+     "bg": "rgb(246,242,233)",
+     "txt": "一格"
+    }
+   ],
+   "n": 28
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 0,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "04-evidence": {
+  "contrast": {
+   "checked": 35,
+   "fails": 33,
+   "transparentText": 7,
+   "worst": [
+    {
+     "r": 1.15,
+     "need": 3,
+     "fs": 30,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(12,11,9)",
+     "txt": "敢说的四条。"
+    },
+    {
+     "r": 1.15,
+     "need": 4.5,
+     "fs": 20,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(12,11,9)",
+     "txt": "四周的训练，能改善你正在练的这项任务"
+    },
+    {
+     "r": 1.15,
+     "need": 4.5,
+     "fs": 20,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(12,11,9)",
+     "txt": "训练效果不会自动迁移到你没练的事。"
+    },
+    {
+     "r": 1.15,
+     "need": 4.5,
+     "fs": 20,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(12,11,9)",
+     "txt": "单次变化小于4.4分时，读数还在误差"
+    }
+   ],
+   "n": 35
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 0,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "05-ai": {
+  "contrast": {
+   "checked": 5,
+   "fails": 0,
+   "transparentText": 23,
+   "worst": [
+    {
+     "r": 9.28,
+     "need": 3,
+     "fs": 48,
+     "fg": "rgb(233,162,121)",
+     "bg": "rgb(12,11,9)",
+     "txt": "不算数"
+    },
+    {
+     "r": 18.24,
+     "need": 3,
+     "fs": 48,
+     "fg": "rgb(251,246,234)",
+     "bg": "rgb(12,11,9)",
+     "txt": "它只解释，。"
+    },
+    {
+     "r": 18.57,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(252,248,240)",
+     "bg": "rgb(12,11,9)",
+     "txt": "解读"
+    },
+    {
+     "r": 18.72,
+     "need": 3,
+     "fs": 30,
+     "fg": "rgb(253,249,240)",
+     "bg": "rgb(12,11,9)",
+     "txt": "1分"
+    }
+   ],
+   "n": 5
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 1,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "07-mobile": {
+  "contrast": {
+   "checked": 23,
+   "fails": 0,
+   "transparentText": 0,
+   "worst": [
+    {
+     "r": 5.33,
+     "need": 3,
+     "fs": 30,
+     "fg": "rgb(168,69,24)",
+     "bg": "rgb(246,242,233)",
+     "txt": "发闷"
+    },
+    {
+     "r": 5.67,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(39,106,96)",
+     "bg": "rgb(246,242,233)",
+     "txt": "+1"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "14:10"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "/100"
+    }
+   ],
+   "n": 23
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 0,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "08-switch": {
+  "contrast": {
+   "checked": 8,
+   "fails": 6,
+   "transparentText": 3,
+   "worst": [
+    {
+     "r": 1.12,
+     "need": 3,
+     "fs": 48,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(16,14,11)",
+     "txt": "规则会，手别停。"
+    },
+    {
+     "r": 1.12,
+     "need": 4.5,
+     "fs": 16,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(16,14,11)",
+     "txt": "换的那一刻不提示"
+    },
+    {
+     "r": 2.39,
+     "need": 4.5,
+     "fs": 16,
+     "fg": "rgb(87,79,66)",
+     "bg": "rgb(16,14,11)",
+     "txt": "前半段按颜色分，后半段按形状分。，只"
+    },
+    {
+     "r": 2.47,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(16,14,11)",
+     "txt": "SHIFTING·"
+    }
+   ],
+   "n": 8
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 2,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "11-train": {
+  "contrast": {
+   "checked": 40,
+   "fails": 0,
+   "transparentText": 5,
+   "worst": [
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "RESNAP"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "10DEC·14:10"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "可选，今天只排一条"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "Alsoavailable"
+    }
+   ],
+   "n": 40
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 3,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "12-flanker": {
+  "contrast": {
+   "checked": 5,
+   "fails": 0,
+   "transparentText": 5,
+   "worst": [
+    {
+     "r": 5.33,
+     "need": 3,
+     "fs": 48,
+     "fg": "rgb(168,69,24)",
+     "bg": "rgb(246,242,233)",
+     "txt": "箭头"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "←回今天"
+    },
+    {
+     "r": 6.99,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(88,81,73)",
+     "bg": "rgb(246,242,233)",
+     "txt": "INHIBITION·FLANKER"
+    },
+    {
+     "r": 7.22,
+     "need": 4.5,
+     "fs": 16,
+     "fg": "rgb(87,79,66)",
+     "bg": "rgb(246,242,233)",
+     "txt": "两边箭头方向相反。中间朝左就按手，朝"
+    }
+   ],
+   "n": 5
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 2,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "13-nback": {
+  "contrast": {
+   "checked": 1,
+   "fails": 1,
+   "transparentText": 7,
+   "worst": [
+    {
+     "r": 1.07,
+     "need": 4.5,
+     "fs": 20,
+     "fg": "rgb(251,247,239)",
+     "bg": "rgb(240,240,240)",
+     "txt": "一样"
+    }
+   ],
+   "n": 1
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 1,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "14-settle": {
+  "contrast": {
+   "checked": 21,
+   "fails": 20,
+   "transparentText": 2,
+   "worst": [
+    {
+     "r": 1.11,
+     "need": 3,
+     "fs": 48,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(18,16,13)",
+     "txt": "比上次高，还在误差里。"
+    },
+    {
+     "r": 1.11,
+     "need": 3,
+     "fs": 176,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(18,16,13)",
+     "txt": "57"
+    },
+    {
+     "r": 1.11,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(18,16,13)",
+     "txt": "56.0"
+    },
+    {
+     "r": 1.11,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(30,27,21)",
+     "bg": "rgb(18,16,13)",
+     "txt": "4.4"
+    }
+   ],
+   "n": 21
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 0,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "15-effects": {
+  "contrast": {
+   "checked": 37,
+   "fails": 1,
+   "transparentText": 0,
+   "worst": [
+    {
+     "r": 1.06,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(246,242,233)",
+     "bg": "rgb(241,235,222)",
+     "txt": "账本行·12月10日"
+    },
+    {
+     "r": 5.33,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(168,69,24)",
+     "bg": "rgb(246,242,233)",
+     "txt": "01/POINT"
+    },
+    {
+     "r": 5.33,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(168,69,24)",
+     "bg": "rgb(246,242,233)",
+     "txt": "02/NAME"
+    },
+    {
+     "r": 5.33,
+     "need": 4.5,
+     "fs": 13,
+     "fg": "rgb(168,69,24)",
+     "bg": "rgb(246,242,233)",
+     "txt": "03/MENU"
+    }
+   ],
+   "n": 37
+  },
+  "state": {
+   "stateClasses": [],
+   "wordHits": [],
+   "btnLike": 1,
+   "ariaLive": 0,
+   "dialog": 0,
+   "pressed": 0,
+   "forms": 0
+  }
+ },
+ "_spotlight": {
+  "02-today": {
+   "info": {
+    "op": "1",
+    "tf": "matrix(1, 0, 0, 1, -432, -270)",
+    "dimBg": "radial-gradient(480px, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 46%, rgba(216, 206, 190, 0.2) 78%, rgba(208, 196, 178, 0.3) 100%)"
+   },
+   "on": [
+    230,
+    222,
+    207
+   ],
+   "onN": 1359,
+   "off": [
+    238,
+    233,
+    219
+   ],
+   "offN": 1262,
+   "delta": [
+    8,
+    11,
+    12
+   ],
+   "ratio": [
+    0.9664,
+    0.9528,
+    0.9452
+   ]
+  },
+  "04-evidence": {
+   "info": {
+    "op": "1",
+    "tf": "matrix(1, 0, 0, 1, -432, -270)",
+    "dimBg": "radial-gradient(480px, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 46%, rgba(216, 206, 190, 0.2) 78%, rgba(208, 196, 178, 0.3) 100%)"
+   },
+   "on": [
+    230,
+    222,
+    207
+   ],
+   "onN": 178,
+   "off": [
+    46,
+    44,
+    40
+   ],
+   "offN": 157,
+   "delta": [
+    -184,
+    -178,
+    -167
+   ],
+   "ratio": [
+    5.0,
+    5.0455,
+    5.175
+   ]
+  },
+  "01-landing": {
+   "info": {
+    "op": "1",
+    "tf": "matrix(1, 0, 0, 1, -432, -270)",
+    "dimBg": "radial-gradient(480px, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 46%, rgba(216, 206, 190, 0.2) 78%, rgba(208, 196, 178, 0.3) 100%)"
+   },
+   "on": [
+    238,
+    231,
+    221
+   ],
+   "onN": 2982,
+   "off": [
+    251,
+    247,
+    239
+   ],
+   "offN": 5225,
+   "delta": [
+    13,
+    16,
+    18
+   ],
+   "ratio": [
+    0.9482,
+    0.9352,
+    0.9247
+   ]
+  }
+ },
+ "_touch": {
+  "hoverMedia": false,
+  "plateBefore": "0",
+  "namesVisible": [
+   "今天 · 余额与处方",
+   "训练 · 一次一条",
+   "趋势 · 三十天",
+   "依据 · 哪些敢说",
+   "更多 · 设置与导出",
+   "记录时间",
+   "今天的处方 · 工作记忆四分钟",
+   "开始 · 四分钟",
+   "账本 · 七天与五维"
+  ],
+  "tapTarget": {
+   "name": "趋势 · 三十天",
+   "box": {
+    "x": 628.7343139648438,
+    "y": 76,
+    "width": 44.26568603515625,
+    "height": 43.99999237060547
+   }
+  },
+  "plateAfterTap60ms": {
+   "op": "0.0613851",
+   "txt": "趋势 · 三十天",
+   "cls": "nameplate show"
+  },
+  "plateAfterTap560ms": {
+   "op": "1",
+   "txt": "趋势 · 三十天"
+  },
+  "afterTapURL": "file:///D:/%E5%81%A5%E8%84%91/docs/design/v18/out/02-today.html#/trend",
+  "spotInstalled": false,
+  "tiltInstalled": false
+ },
+ "_dropdown": {
+  "openAfterEnter": {
+   "vis": "visible",
+   "op": "0.691088",
+   "cls": "dropdown open"
+  },
+  "closeSamples": [
+   {
+    "t": 813,
+    "vis": "visible",
+    "op": 0.99
+   },
+   {
+    "t": 945,
+    "vis": "visible",
+    "op": 1
+   },
+   {
+    "t": 1033,
+    "vis": "visible",
+    "op": 0.2
+   },
+   {
+    "t": 1109,
+    "vis": "visible",
+    "op": 0.01
+   }
+  ],
+  "everReopened": false
+ },
+ "_magnet": {
+  "hit0": [
+   600,
+   658,
+   112,
+   112
+  ],
+  "innerCls": "magnet-inner go-vis",
+  "hasInner": true
+ },
+ "_tilt": null,
+ "_train": {
+  "magnets": 1,
+  "tilts": 3,
+  "magnetTexts": [
+   "开始"
+  ],
+  "tiltTexts": [
+   "TODAY · RECOMM",
+   "ALSO AVAILABLE",
+   "ALSO AVAILABLE"
+  ]
+ }
+}

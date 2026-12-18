@@ -1,0 +1,2 @@
+04-evidence {'.lead': [120, 75, 1200, 240], '.lead-plate': [120, 75, 1200, 240], '.lead-plate img': [120, 75, 1200, 240], '.deep-card': [1087, 123, 233, 192], '.tblwrap': [120, 359, 1200, 398], '.decl': [120, 757, 1200, 143], '.tex-cloth': [0, 0, 1440, 900], '.cols': None, '.panel': None, '.panel-plate': None}
+05-ai {'.lead': None, '.lead-plate': None, '.lead-plate img': None, '.deep-card': None, '.tblwrap': None, '.decl': None, '.tex-cloth': None, '.cols': [120, 75, 1200, 826], '.panel': [584, 121, 736, 732], '.panel-plate': [585, 121, 735, 732]}

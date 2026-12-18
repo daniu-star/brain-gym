@@ -1,0 +1,108 @@
+/* 健脑房 v27 · 单一真源亮色设计令牌（日光暖纸 × 光学玻璃画廊静馆）
+ * 规则：6 档字阶、4 档圆角（8/16/24/999px）、WCAG AA 对比度全线 >= 5.3:1、零硬编码漂移。
+ */
+
+:root {
+  /* 画布与表面：暖象牙日光底 + 浮雕光纸砖面（靠明度差与微投影立层次，减半硬边细线） */
+  --bg-canvas: #f6efe2;
+  --bg-canvas-cool: #e7f0ee;
+  --bg-surface: #fffdf8;
+  --bg-surface-glass: rgba(255, 253, 248, 0.88);
+  --bg-surface-soft: rgba(255, 253, 248, 0.68);
+  --surface-tile: rgba(255, 253, 248, 0.74);
+  --surface-tile-hover: rgba(255, 253, 248, 0.94);
+  --bg-subtle: #ede6d8;
+  --bg-teal-soft: #dff0ef;
+  --bg-amber-soft: #fae9d2;
+
+  /* 墨色文字三阶：在 #f6efe2 暖象牙底上全部 >= 5.4:1（WCAG AA 全绿） */
+  --ink-1: #132830;
+  --ink-2: #2c4752;
+  --ink-3: #49626e;
+  --ink-on-dark: #fdfaf3;
+
+  /* 品牌主色轴：湖青 + 暖琥珀 + 森林绿 + 警报朱砂（小字对比度全部 >= 5.3:1） */
+  --accent-teal: #13666e;
+  --accent-teal-deep: #0f4e56;
+  --accent-amber: #944b10;
+  --accent-amber-glow: #c97324;
+  --accent-mint: #1b6f56;
+  --accent-danger: #b0381e;
+
+  /* 线条、焦点环与光学聚光灯令牌 */
+  --border-subtle: rgba(19, 40, 48, 0.09);
+  --border-strong: rgba(19, 40, 48, 0.20);
+  --border-glass: rgba(255, 255, 255, 0.94);
+  --focus-ring: #132830;
+  --focus-halo: rgba(19, 102, 110, 0.24);
+  --spot-warm: rgba(244, 184, 96, 0.28);
+  --spot-amber: rgba(201, 115, 36, 0.14);
+  --spot-teal: rgba(19, 102, 110, 0.08);
+  --spot-rim-warm: rgba(201, 115, 36, 0.78);
+  --spot-rim-teal: rgba(19, 102, 110, 0.48);
+
+  /* 阴影层次 */
+  --shadow-tile: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 10px 28px rgba(19, 40, 48, 0.06);
+  --shadow-sm: 0 6px 18px rgba(19, 40, 48, 0.07);
+  --shadow-md: 0 18px 42px rgba(19, 40, 48, 0.11);
+  --shadow-lg: 0 28px 64px rgba(19, 40, 48, 0.15);
+
+  /* 6 档统一字阶（中文正文 15px，辅助 >= 13px） */
+  --fs-d1: clamp(46px, 5vw, 68px);
+  --fs-h1: clamp(28px, 3.2vw, 38px);
+  --fs-h2: clamp(20px, 2.2vw, 25px);
+  --fs-h3: 18px;
+  --fs-body: 15px;
+  --fs-cap: 13px;
+
+  /* 4 档严格圆角体系 */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  /* 统一栅格与宽阔画廊留白 */
+  --container: 1140px;
+  --gutter: clamp(24px, 5.5vw, 76px);
+
+  /* 字体家族（中文零伪粗体 + 等宽表数字） */
+  --sans: "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* 动效曲线与时长 */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --route-ms: 160ms;
+  --route-rise: 8px;
+  --menu-open-ms: 180ms;
+  --menu-offset: 8px;
+  --reveal-ms: 480ms;
+  --reveal-rise: 14px;
+
+  /* 兼容旧基础层语义别名（全部收敛到亮色真源） */
+  --n-900: var(--bg-canvas);
+  --paper: var(--bg-surface);
+  --t-1: var(--ink-1);
+  --t-2: var(--ink-2);
+  --t-3: var(--ink-3);
+  --glow-1: var(--focus-ring);
+  --line-1: var(--border-strong);
+  --line-2: var(--border-subtle);
+  --cinnabar: var(--accent-danger);
+  --f-d1: var(--fs-d1);
+  --f-d2: var(--fs-h1);
+  --f-h1: var(--fs-h1);
+  --f-h2: var(--fs-h2);
+  --f-b: var(--fs-body);
+  --f-c: var(--fs-cap);
+  --lh-d1: 1.02;
+  --lh-d2: 1.15;
+  --lh-h1: 1.24;
+  --lh-h2: 1.38;
+  --lh-b: 1.72;
+  --lh-c: 1.55;
+  --board-w: 1440px;
+  --board-h: 900px;
+  --r1: var(--r-sm);
+}

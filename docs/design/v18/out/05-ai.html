@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>05 AI 解读 · 回神</title>
+<style>
+/* ============================================================
+   回神 Resnap · v16 设计系统
+   单一纸世界 · 12 列栅格 · 8 档字阶 · 一个光源 · 账本语法
+   ============================================================ */
+
+:root{
+  /* ---- 纸：唯一的世界 ---- */
+  --paper:      #F6F2E9;
+  --paper-hi:   #FCFAF4;   /* 光合处 / 抬起面 */
+  --paper-lo:   #EDE7D9;   /* 背光处 / 凹陷带 */
+  --paper-deep: #E3DCCB;   /* 天地头装裱 */
+
+  /* ---- 墨：分五色，不用纯黑 ---- */
+  --ink:    #1E1B15;
+  --ink-2:  #3A3630;
+  --ink-3:  #574F42;
+  --ink-4:  #585149;
+  --ink-5:  #BEB4A2;
+  --ink-3-mid:#4E4740;
+
+  /* ---- 界格发丝线 ---- */
+  --rule:      rgba(31,29,24,.075);
+  --rule-hard: rgba(31,29,24,.20);
+  --rule-soft: rgba(31,29,24,.055);
+
+  /* ---- 朱砂：唯一饱和色，面积受控 ---- */
+  --cinnabar:      #A84518;
+  --cinnabar-deep: #8E3A16;
+  --cinnabar-wash: rgba(168,69,24,.10);
+
+  /* ---- 辅色：只在指定语义出现 ---- */
+  --ember: #E9703A;   /* 变化为负 / 警示 */
+  --lime:  #D6F25F;   /* 每屏 ≤1 处，仅"今天推荐" */
+  --mist:  #276A60;   /* 恢复 / 睡眠 */
+
+  /* ---- 字阶：7 个阅读级 + 1 个角色级 ----
+     相邻比 ≥1.23（132→176 为 1.33），不存在只差 1px 的两级。
+     12px 是「角色档」不是「阅读档」：只给纯拉丁微标/单位，
+     含中文一律 ≥13px。 */
+  --fs-d1: 176px;  /* 竖排陈述句：一屏至多一个 */
+  --fs-d2: 176px;  /* 主数值 / 印心 */
+  --fs-h1: 48px;   /* 段落标题 */
+  --fs-h2: 30px;   /* 卡片标题 / 状态词 */
+  --fs-h3: 20px;   /* 强调正文 / 数字列 */
+  --fs-b:  16px;   /* 正文 —— CJK 阅读下限之上，16/13=1.23 */
+  --fs-c:  13px;   /* 说明 / 中文最小级 */
+  --fs-m:  13px;   /* 纯拉丁微标、单位、序号（禁中文） */
+
+  --lh-d: .95; --lh-h1: 1.08; --lh-h2: 1.25; --lh-h3: 1.4;
+  --lh-b: 1.7; --lh-c: 1.55;  --lh-m: 1.4;
+
+  /* ---- 栅格 ---- */
+  --col: 78px;  --gutter: 24px;  --content: 1200px;  --pad: 120px;
+
+  /* ---- 间距 4 档 ---- */
+  --s1: 8px;  --s2: 24px;  --s3: 64px;  --s4: 128px;
+
+  /* ---- 圆角 4 档 ---- */
+  --r0: 0;  --r1: 12px;  --r2: 20px;  --r3: 40px;  --r-pill: 999px;
+
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html,body{ background:var(--paper); }
+
+body{
+  font-family:var(--sans);
+  font-size:var(--fs-b);
+  line-height:var(--lh-b);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"tnum" 1;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ============================================================
+   纸的质地：三层叠起来
+   1) 帘纹  —— 竖向抄纸留下的细密纹
+   2) 界格  —— 横向账本行线，96px 一拍
+   3) 光池  —— 左上 35° 一个暖光源
+   4) 颗粒  —— feTurbulence 双极性
+   四层都极淡，叠起来才像纸，单看任何一层都察觉不到
+   ============================================================ */
+.paper-tex{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    /* 帘纹 */
+    repeating-linear-gradient(90deg,
+      rgba(120,100,64,.055) 0 .5px, transparent .5px 3.5px),
+    /* 界格（更淡，只做暗示） */
+    repeating-linear-gradient(0deg,
+      rgba(31,29,24,.030) 0 .5px, transparent .5px 96px);
+}
+.paper-light{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(78% 66% at 6% -14%,
+      rgba(255,210,164,.52) 0%,
+      rgba(255,224,190,.24) 34%,
+      rgba(255,236,214,.07) 58%,
+      transparent 74%),
+    radial-gradient(52% 44% at 104% 108%,
+      rgba(96,118,104,.10) 0%,
+      transparent 68%);
+}
+.paper-grain{
+  position:absolute; inset:0; pointer-events:none; z-index:1;
+  opacity:.5; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.30'/></svg>");
+}
+
+/* 装裱天地头：页面上下两条略深的纸 */
+.mount-top,.mount-bottom{
+  position:absolute; left:0; right:0; height:40px; z-index:0;
+  background:linear-gradient(180deg, var(--paper-deep), transparent);
+  opacity:.55;
+}
+.mount-top{ top:0; }
+.mount-bottom{ bottom:0; transform:scaleY(-1); }
+
+/* ============================================================
+   骨架
+   ============================================================ */
+.stage{
+  position:relative; z-index:2;
+  width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+
+/* ---- 顶栏 ---- */
+.top{
+  height:72px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.mark{ display:flex; align-items:baseline; gap:10px; }
+.mark .zh{
+  font-family:var(--serif); font-size:var(--fs-h3); font-weight:600;
+  letter-spacing:.04em; color:var(--ink);
+}
+.mark .en{
+  font-family:var(--mono); font-size:var(--fs-m); font-weight:500;
+  letter-spacing:.14em; color:var(--ink-4);
+}
+.nav{ display:flex; gap:14px; align-items:center; }
+.nav a{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 9px;
+  font-size:var(--fs-c); color:var(--ink-3); text-decoration:none; letter-spacing:.01em;
+}
+.nav a.on{ color:var(--ink); font-weight:500; }
+
+/* ---- 发丝线 ---- */
+.hr{ height:.5px; background:var(--rule); flex:0 0 auto; }
+.hr-hard{ background:var(--rule-hard); }
+.hr-inset{ margin:0; }
+
+/* ---- 竖排大陈述 ---- */
+.vtext{
+  writing-mode:vertical-rl;
+  font-family:var(--serif);
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:.02em;
+  line-height:1.02;
+}
+.vcol{ display:flex; flex-direction:row-reverse; gap:20px; }
+
+/* ---- 朱砂印 ---- */
+.seal{
+  position:relative;
+  width:216px; height:216px;
+  transform:rotate(-3.2deg);
+  filter:drop-shadow(0 2px 0 rgba(176,73,29,.18))
+         drop-shadow(0 14px 28px rgba(120,44,16,.16));
+}
+.seal .plate{
+  position:absolute; inset:0;
+  background:var(--cinnabar);
+  border-radius:10px;
+}
+/* 印泥不匀：靠叠层模拟，不能用位图 */
+.seal .plate::after{
+  content:""; position:absolute; inset:0; border-radius:10px;
+  background:
+    radial-gradient(38% 30% at 24% 18%, rgba(255,255,255,.16), transparent 70%),
+    radial-gradient(46% 38% at 82% 88%, rgba(120,40,10,.34), transparent 72%),
+    repeating-linear-gradient(11deg,
+      rgba(120,40,10,.14) 0 .6px, transparent .6px 5px);
+  mix-blend-mode:multiply;
+}
+.seal .carve{
+  position:absolute; inset:0; display:flex;
+  align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:700;
+  color:var(--paper-hi);
+  letter-spacing:-.01em;
+}
+.seal .grain{
+  position:absolute; inset:0; border-radius:10px;
+  opacity:.55; mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.16'/></svg>");
+}
+
+/* ============================================================
+   文字角色
+   ============================================================ */
+/* 拉丁微标 —— 只给英文/数字，中文永不用 */
+.micro{
+  font-family:var(--mono); font-size:var(--fs-m); font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--ink-4);
+}
+/* 中文小标 —— 中文专用，字距近零 */
+.label{
+  font-size:var(--fs-c); font-weight:500;
+  letter-spacing:.01em; color:var(--ink-3);
+}
+.body{ font-size:var(--fs-b); line-height:var(--lh-b); color:var(--ink-2); }
+.cap{ font-size:var(--fs-c); line-height:var(--lh-c); color:var(--ink-3); }
+.num{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+.d2{ font-size:var(--fs-d2); line-height:.95; letter-spacing:-.02em; font-weight:600; }
+
+/* ---- 按钮 ---- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:52px; padding:0 30px;
+  font-size:var(--fs-b); font-weight:500; letter-spacing:.02em;
+  border-radius:var(--r1); text-decoration:none;
+  transition:background .2s var(--ease, ease);
+}
+.btn-primary{
+  background:var(--ink); color:var(--paper-hi);
+  box-shadow:0 1px 0 rgba(255,255,255,.10) inset,
+             0 6px 18px rgba(23,21,18,.14);
+}
+.btn-ghost{
+  background:transparent; color:var(--ink);
+  box-shadow:0 0 0 1px var(--rule-hard) inset;
+}
+
+/* ---- 账本行 ---- */
+.ledger{ display:flex; flex-direction:column; }
+.ledger-row{
+  display:flex; align-items:center; gap:var(--s2);
+  height:52px; border-top:.5px solid var(--rule);
+}
+.ledger-row:last-child{ border-bottom:.5px solid var(--rule); }
+
+/* ============================================================
+   v17 · 空气层
+   v16 的问题是纸只有「一层颜色 + 一层噪声」，看起来是平的。
+   v17 给纸加三件事：一个主光、一层渐变网格、一层反光。
+   所有层都极淡，单独看察觉不到，叠起来才有"厚度"。
+   ============================================================ */
+
+/* ---- 深度：三层浮起 ---- */
+:root{
+  --depth-1: 0 1px 0 rgba(255,255,255,.72), 0 6px 18px rgba(46,38,26,.055), 0 18px 44px rgba(46,38,26,.038);
+  --depth-2: 0 1px 0 rgba(255,255,255,.80), 0 10px 28px rgba(46,38,26,.085), 0 34px 80px rgba(46,38,26,.055);
+  --depth-3: 0 2px 0 rgba(255,255,255,.85), 0 18px 48px rgba(46,38,26,.12), 0 64px 140px rgba(46,38,26,.08);
+  --glass-bg:   rgba(255,252,246,.46);
+  --glass-edge: rgba(255,255,255,.78);
+  --glass-blur: blur(22px) saturate(1.16) brightness(1.045);
+}
+
+/* ---- 渐变网格：让底色不是一块，而是一片有方向的天光 ---- */
+.grad-mesh{
+  position:absolute; inset:-2px; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(72% 54% at 12% -8%,  rgba(255,206,158,.34) 0%, rgba(255,222,186,.15) 38%, transparent 72%),
+    radial-gradient(58% 48% at 92% 6%,   rgba(255,238,214,.26) 0%, transparent 66%),
+    radial-gradient(64% 56% at 88% 96%,  rgba(96,118,104,.13)  0%, rgba(120,138,124,.05) 42%, transparent 76%),
+    radial-gradient(50% 40% at 4% 88%,   rgba(214,196,166,.16) 0%, transparent 70%),
+    linear-gradient(178deg, rgba(255,252,244,.42) 0%, rgba(246,242,233,0) 34%,
+                            rgba(232,224,208,.26) 100%);
+  mix-blend-mode:normal;
+}
+
+/* ---- 主光：一片能指认光源位置的暖光，边缘有形状 ---- */
+.light-main{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(46% 38% at 18% -6%,
+     rgba(255,214,166,.42) 0%,
+     rgba(255,226,190,.20) 30%,
+     rgba(255,240,220,.07) 56%,
+     transparent 78%);
+}
+
+/* ---- 反光：右下冷灰，与主光对冲，纸才有"转过去"的那一面 ---- */
+.light-return{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(52% 46% at 104% 104%,
+     rgba(104,126,112,.17) 0%, rgba(126,146,132,.06) 42%, transparent 74%);
+}
+
+/* ---- 暗角：四周极淡压暗，让中间像被照亮 ---- */
+.vignette{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(120% 96% at 50% 44%, transparent 52%, rgba(58,50,38,.10) 100%);
+}
+
+/* ---- 玻璃：真玻璃（web 可用），边缘有厚度 ---- */
+.glass{
+  position:relative;
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-blur);
+          backdrop-filter:var(--glass-blur);
+  border:.5px solid var(--glass-edge);
+  border-radius:var(--r2);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(255,255,255,.26),
+    inset 0 0 40px rgba(255,246,232,.28),
+    var(--depth-2);
+}
+/* 玻璃上沿的一道高光：从左上斜着下来，不是均匀描边 */
+.glass::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(148deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.10) 22%,
+                             transparent 46%, rgba(255,255,255,.07) 100%);
+  mix-blend-mode:screen;
+}
+/* 玻璃背面的一层暖光渗色，让卡里有"后面有东西"的感觉 */
+.glass::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(80% 70% at 20% 0%, rgba(255,214,170,.22) 0%, transparent 62%);
+}
+.glass > *{ position:relative; z-index:1; }
+
+/* ---- 烘焙玻璃：导出/截图管线的保真版。底是用位图，不依赖 backdrop-filter ---- */
+.glass-baked{
+  position:relative; overflow:hidden;
+  border:.5px solid rgba(255,255,255,.82);
+  border-radius:var(--r2);
+  background-image:var(--bake);
+  background-size:cover; background-position:center;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(255,255,255,.30),
+    var(--depth-3);
+}
+.glass-baked::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(148deg, rgba(255,255,255,.55) 0%, transparent 34%,
+                             rgba(255,255,255,.10) 100%);
+  mix-blend-mode:screen;
+}
+.glass-baked::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,252,246,.30) 0%, rgba(255,252,246,.62) 100%);
+}
+.glass-baked > *{ position:relative; z-index:1; }
+
+/* ---- 纸的厚度：一条 1px 的"断面"---- */
+.deckle{
+  position:absolute; left:0; right:0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,.9) 18%,
+                            rgba(255,255,255,.35) 60%, transparent 100%);
+}
+
+/* ============================================================
+   v17 · 动效层的钩子（参数在 motion.js / motion-spec.json）
+   ============================================================ */
+.js-motion [data-reveal]{ opacity:0; transform:translate3d(0,16px,0); }  /* 只有 JS 接上了才允许隐藏 */
+.js-motion [data-reveal].is-in{ opacity:1; transform:none;
+  transition:opacity .32s cubic-bezier(.22,.61,.36,1), transform .32s cubic-bezier(.22,.61,.36,1); }
+
+.tilt{ transition:transform .42s cubic-bezier(.22,.61,.36,1), box-shadow .42s cubic-bezier(.22,.61,.36,1);
+       will-change:transform; transform-style:preserve-3d; }
+.tilt.is-tilting{ transition:transform .12s linear, box-shadow .12s linear; }
+
+.magnet{ display:inline-flex; align-items:center; }
+.magnet .magnet-inner{ display:inline-flex; align-items:center; gap:inherit;
+  transition:transform .38s cubic-bezier(.34,1.56,.64,1); }
+.magnet.is-pulling .magnet-inner{ transition:transform .10s linear; }
+
+/* 名称牌：悬停才出现 */
+.nameplate{
+  position:fixed; z-index:60; pointer-events:none;
+  padding:5px 10px 6px;
+  background:rgba(23,21,18,.90);
+  color:#FCFAF4;
+  font-size:13px; line-height:1.3; letter-spacing:.01em;
+  border-radius:6px;
+  box-shadow:0 6px 18px rgba(30,24,16,.22);
+  opacity:0; transform:translateY(3px);
+  transition:opacity .18s ease-out .06s, transform .18s ease-out .06s;
+  white-space:nowrap;
+}
+.nameplate.show{ opacity:1; transform:none; }
+
+
+
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{ opacity:1; transform:none; transition:none; }
+  .tilt,.magnet{ transition:none; }
+  .spotlight{ display:none; }
+}
+
+
+/* ============ v17 焦点系统（ux 评审：0 可聚焦元素 / 0 焦点样式） ============ */
+a[href], button, [tabindex]:not([tabindex="-1"]){
+  outline:none;
+}
+a[href]:focus-visible, button:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible{
+  outline:2px solid var(--cinnabar);
+  outline-offset:3px;
+  border-radius:4px;
+}
+a[href]:focus-visible::after, button:focus-visible::after{
+  content:""; position:absolute; inset:-6px; border-radius:10px;
+  box-shadow:0 0 0 6px rgba(176,73,29,.12); pointer-events:none;
+}
+/* 页面上所有可点对象都要有可见的可点性 */
+a[href]{ cursor:pointer; }
+
+
+
+
+/* ============ 聚光灯（v2，按 07-cursor-motion.md 改判） ============
+   旧实现方向是反的：中心不亮、整屏均匀压暗，(--ink-3) 5.17→4.19 破 AA。
+   新实现：以「被指向物」为圆心（不是光标），两层叠加——
+     ① multiply 只压暗远场 dimAlpha .035（ΔL* 2.80，ink-3 保 4.81）
+     ② normal 暖光 #FF8F5A α.05（2400K）落在半径内
+   中心 centerAlpha 0，不压暗被指向物本身。只移动 transform，不重写渐变。 */
+.spotlight{
+  position:fixed; inset:0; z-index:30; pointer-events:none;
+  opacity:0; transition:opacity .45s cubic-bezier(.22,.61,.36,1);
+  transform:translate3d(0,0,0);
+}
+.spotlight .dim{
+  position:absolute; left:-50vw; top:-50vh; width:200vw; height:200vh;
+  mix-blend-mode:multiply;
+  background:radial-gradient(circle 480px at 50% 50%,
+    rgba(255,255,255,0) 0%, rgba(255,255,255,0) 46%,
+    rgba(216,206,190,.20) 78%, rgba(208,196,178,.30) 100%);
+}
+.spotlight .warm{
+  position:absolute; left:-50vw; top:-50vh; width:200vw; height:200vh;
+  background:radial-gradient(circle 300px at 50% 50%,
+    rgba(255,150,96,.11) 0%, rgba(255,150,96,.05) 42%, rgba(255,150,96,0) 72%);
+}
+.spotlight.on{ opacity:1; }
+@media (prefers-reduced-motion: reduce){ .spotlight{ transition:none; } }
+
+/* ============ v17 全局光照：每屏同一套天光（art-director 三条指标）============ */
+html{ background:#E9E1CE; }
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(74% 62% at 2% -8%,
+        rgba(255,196,140,.46) 0%, rgba(255,214,176,.30) 26%,
+        rgba(255,230,202,.14) 46%, rgba(255,240,220,.04) 62%, transparent 74%),
+    radial-gradient(46% 40% at 86% -6%,
+        rgba(255,238,214,.24) 0%, rgba(255,244,228,.09) 42%, transparent 70%),
+    radial-gradient(62% 56% at 98% 108%,
+        rgba(78,100,90,.22) 0%, rgba(96,118,104,.10) 38%, transparent 68%),
+    radial-gradient(126% 96% at 50% 44%, transparent 44%, rgba(52,44,32,.135) 100%),
+    linear-gradient(177deg, #FCF8F0 0%, #F7F3EA 30%, #F2ECDF 66%, #E9E2D0 100%);
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+.screen, .m, .doc, .arena{ background:transparent; }
+
+/* 纸压纸：可抬升的块（材料层，art-director 第 2 条）*/
+.lift{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.72),
+    inset 0 2px 0 rgba(255,255,255,.45),
+    0 2px 4px rgba(58,44,28,.05),
+    0 24px 40px -18px rgba(58,44,28,.26);
+}
+
+/* ================= 指向痕迹：印刷对位标记（crop marks） =================
+   不替换系统光标。指针进入可点物，四角浮出 14px 墨线角标 —— 这是印刷厂的
+   对位线语言，与本产品的纸本调性同源；离开即隐。零 JS、零 rAF、命中框不动。 */
+.cropable{ position:relative; }
+.cropable > .crop{
+  position:absolute; inset:-7px; pointer-events:none; z-index:9;
+  opacity:0; transition:opacity .16s cubic-bezier(.22,.61,.36,1);
+  background-repeat:no-repeat;
+  background-image:
+    linear-gradient(90deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(180deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(270deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(180deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(90deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(0deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(270deg, rgba(23,21,18,.62) 0 14px, transparent 14px),
+    linear-gradient(0deg, rgba(23,21,18,.62) 0 14px, transparent 14px);
+  background-size:
+    14px 1px, 1px 14px,
+    14px 1px, 1px 14px,
+    14px 1px, 1px 14px,
+    14px 1px, 1px 14px;
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+}
+.cropable:hover > .crop,
+.cropable:focus-visible > .crop{ opacity:1; }
+@media (prefers-reduced-motion: reduce){
+  .cropable > .crop{ transition:none; }
+}
+
+/* 页眉/页脚/动作区里的链接：命中框一律 ≥44px */
+.top a, .bar a, .acts a, .foot a, .rail a, .head a, .strip a{
+  display:inline-flex; align-items:center; min-height:44px;
+}
+.top a.btn, .acts a.btn{ min-height:44px; }
+
+/* 下拉菜单项：命中框 ≥44px，且保持左对齐 */
+.dropdown a, .dropdown button{
+  display:flex; align-items:center; min-height:44px; padding:0 12px; margin:0 -12px;
+}
+
+/* ============ 圆滑化 v2（按美术总监口径：让 ρ 与影层数可判定） ============ */
+:root{
+  --ease: cubic-bezier(.22,1,.36,1);
+  --ease-soft: cubic-bezier(.4,0,.2,1);
+  --r-soft: 26px;      /* 52px 高的按钮取半高 → ρ=1.00，真圆端 */
+  --r-card: 20px;
+  --r-sheet: 18px;     /* 纸片/账本卡统一 18，不再有 4px 直边混入 */
+}
+/* 53px 高的主按钮改成真正的圆端；次级按钮同样 */
+.btn, .btn-primary, .btn-ghost{ border-radius: var(--r-soft); transition: background .22s var(--ease), color .22s var(--ease), box-shadow .22s var(--ease), transform .22s var(--ease); }
+.btn-primary:hover{ background:#241F19; box-shadow: 0 3px 8px -2px rgba(20,16,12,.34), 0 14px 26px -14px rgba(20,16,12,.46); }
+.btn-ghost:hover{ background: rgba(23,21,18,.055); box-shadow: inset 0 0 0 1px rgba(23,21,18,.30); }
+/* 原先 4px / 6px 的纸片一律收到 18，去掉「直边混入」 */
+.book, .leaf, .page, .torn, .obi, .nowrule, .dropdown, .nameplate{ border-radius: var(--r-sheet); }
+.nameplate{ border-radius: 8px; }
+/* 白内高光 α≥.70 的硬边，压到 .46 并改为「上沿一线」而不是整圈 */
+.card, .plan, .block, .rx, .panel{ box-shadow: inset 0 1px 0 rgba(255,255,255,.46), 0 2px 3px rgba(40,32,22,.08), 0 18px 34px -20px rgba(40,32,22,.30); }
+
+/* ============ 测量屏隔离（RT 不得被动效污染，m4 口径） ============ */
+body[data-measure] .spotlight, body[data-measure] .spotlight .dim,
+body[data-measure] .spotlight .warm, body[data-measure] .nameplate{ display:none !important; }
+body[data-measure] [data-reveal]{ opacity:1 !important; transform:none !important; }
+body[data-measure]{ background-attachment: scroll !important; }
+body[data-measure] .tilt{ transform:none !important; }
+
+/* ============================================================
+   v18 · 三层空间 + 非正交元素 + 图形层
+   解决 v17 的四个量化缺陷：
+   ① 亮度档 4–5 → 8+      ② 正交边占比 70% → ≤45%
+   ③ 元素种类 4 → 9       ④ 每屏只有 1 种材质 → 3 种
+   ============================================================ */
+
+/* ---------- 1. 三层背景：深 / 中 / 亮 ---------- */
+/* 深场：给画面第一个暗台阶（L 10–55）。必须有实拍，否则会读成"填了个黑块" */
+.deep{
+  position:relative;overflow:hidden;
+  background:#15130F;isolation:isolate;
+}
+.deep .deep-plate{
+  position:absolute;inset:0;
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+  filter:saturate(.72) contrast(1.14) brightness(.42);
+}
+/* 深场上再压一层：左上暖钢蓝、右下墨绿，避免"死黑" */
+.deep .deep-wash{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(72% 64% at 8% -6%, rgba(255,182,128,.30) 0%, rgba(255,198,150,.14) 34%, transparent 66%),
+    radial-gradient(66% 60% at 96% 108%, rgba(70,102,92,.34) 0%, rgba(70,102,92,.12) 40%, transparent 70%),
+    linear-gradient(184deg, rgba(20,18,14,.20), rgba(14,12,10,.62) 62%, rgba(12,10,8,.82));
+}
+/* 深场上的细噪：让暗部不死（双极性，非白噪） */
+.deep .deep-grain{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/tex/tex-grain.png");
+  background-size:220px 220px;opacity:.34;mix-blend-mode:overlay;
+}
+
+/* 中场：介于纸与深场之间的"烟色"分区，给层次第三个台阶（L 140–190） */
+.mid{
+  position:relative;
+  background:
+    linear-gradient(180deg, rgba(206,196,176,.92), rgba(214,205,187,.86) 46%, rgba(198,187,166,.92));
+  border-radius: var(--r2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 18px 34px -22px rgba(56,42,26,.30);
+}
+.mid::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background-image:url("../assets/tex/tex-paper.png");
+  background-size:190px 190px;opacity:.30;mix-blend-mode:multiply;
+}
+
+/* ---------- 2. 非正交元素：把 70% 的正交边压下来 ---------- */
+/* 手绘线：真实的"手"来自三个特征——轻微抖动、两端压力不均、笔画有叠合 */
+.hand{position:absolute;pointer-events:none;overflow:visible}
+.hand path{
+  fill:none;stroke:var(--ink-3);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.62;
+}
+.hand path.thin{stroke-width:.9;opacity:.40}
+.hand path.ink{stroke:var(--ink-2);stroke-width:1.6;opacity:.74}
+
+/* 斜切色块：一条 2.4° 的斜向色带，切断"全是水平线"的观感 */
+.diag-wash{
+  position:absolute;pointer-events:none;
+  transform:rotate(-2.4deg);transform-origin:left center;
+  background:linear-gradient(92deg, rgba(176,73,29,.10), rgba(176,73,29,.04) 46%, transparent 78%);
+}
+.diag-wash.cool{
+  background:linear-gradient(92deg, rgba(72,104,92,.12), rgba(72,104,92,.05) 50%, transparent 80%);
+}
+
+/* 撕边：纸的毛口。用 feTurbulence 位移遮罩，比圆角一处就高级一档 */
+.tear{position:absolute;left:0;right:0;pointer-events:none;height:18px;
+  background:var(--paper);filter:url(#tearEdge);}
+.tear.top{top:-9px}
+.tear.bottom{bottom:-9px}
+
+/* 倾斜印章：v17 的方印是"正的"，正是它显得像 logo。给 -6.2° 与渗边 */
+.seal-tilt{
+  position:absolute;transform:rotate(-6.2deg);
+  width:126px;height:126px;border-radius:3px;
+  background:var(--cinnabar);
+  box-shadow:inset 0 0 0 3px rgba(255,246,238,.16), 0 8px 18px -10px rgba(140,52,22,.55);
+  display:flex;align-items:center;justify-content:center;
+  mix-blend-mode:multiply;opacity:.94;
+}
+.seal-tilt span{
+  font-family:var(--serif);font-weight:700;color:var(--paper-hi);
+  font-size:62px;line-height:1;letter-spacing:.02em;writing-mode:vertical-rl;
+}
+.seal-tilt::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:
+    radial-gradient(38% 30% at 18% 12%, var(--paper) 0%, transparent 62%),
+    radial-gradient(30% 24% at 88% 86%, var(--paper) 0%, transparent 60%),
+    radial-gradient(46% 12% at 62% 48%, var(--paper) 0%, transparent 58%);
+  opacity:.62;mix-blend-mode:screen;
+}
+
+/* 透视纸片：给"厚度"。2 层纸 + 1 条侧光，3D 感不靠阴影靠错位 */
+.sheet{
+  position:absolute;border-radius:var(--r2);
+  background:var(--paper-hi);
+  box-shadow:0 26px 50px -28px rgba(52,40,24,.42), 0 2px 0 rgba(255,255,255,.6) inset;
+  transform:rotate(-1.6deg);
+}
+.sheet.back{
+  background:var(--paper-lo);transform:rotate(1.2deg) translate(6px,8px);
+  box-shadow:0 18px 36px -26px rgba(52,40,24,.36);
+}
+
+/* ---------- 3. 图形层：图标 / 小图表 / 批注 / 材质 ---------- */
+/* 6 个图标：2px 描边，24×24，非正交（全部带弧线或斜线） */
+.ico{display:inline-block;width:26px;height:26px;flex:none;color:var(--ink-3)}
+.ico svg{width:100%;height:100%;display:block}
+.ico svg *{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 散点图：36 个观测，带区间带与趋势线 —— 唯一能让"趋势"变成图形的办法 */
+.chart-scatter{position:relative;width:100%;height:100%}
+.chart-scatter svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* 区间图（误差棒）：每个点是"值 + 门槛 4.4"两根线 */
+.chart-int{position:relative;width:100%;height:100%}
+.chart-int svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* 日历热力：30 格，横 6 竖 5，用来表示"哪几天量过" —— 比折线诚实 */
+.chart-heat{position:relative;}
+.chart-heat .hw{display:grid;grid-template-columns:repeat(10,14px);grid-auto-rows:14px;gap:5px}
+.chart-heat .hc{border-radius:2px;background:rgba(31,29,24,.07)}
+.chart-heat .hc.l1{background:rgba(31,29,24,.16)}
+.chart-heat .hc.l2{background:rgba(31,29,24,.28)}
+.chart-heat .hc.l3{background:rgba(176,73,29,.34)}
+.chart-heat .hc.now{background:var(--cinnabar);box-shadow:0 0 0 2px rgba(176,73,29,.16)}
+.chart-heat .hc.void{border:.5px solid rgba(31,29,24,.18);background:transparent}
+
+/* 批注：手写箭头 + 一行小注。这是"人味"最便宜的一处 */
+.annot{position:absolute;pointer-events:none}
+.annot .a-line{overflow:visible}
+.annot .a-line path{fill:none;stroke:var(--cinnabar);stroke-width:1.25;stroke-linecap:round;opacity:.74}
+.annot .a-txt{
+  font-family:var(--serif);font-size:13px;color:var(--cinnabar);
+  letter-spacing:.02em;opacity:.86;white-space:nowrap
+}
+
+/* 第三种材质：玻璃水汽 / 布绒。用 tex-glass 与 tex-paper 叠，让同屏出现 3 种质感 */
+.tex-glass{position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/tex/tex-glass.png");
+  background-size:260px 260px;opacity:.24;mix-blend-mode:soft-light}
+.tex-cloth{position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/tex/tex-paper.png");
+  background-size:120px 120px;opacity:.34;mix-blend-mode:multiply}
+
+/* ---------- 4. 交互态：静态图上也要能看见"它可以被点" ---------- */
+.hover-hint{
+  position:absolute;pointer-events:none;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--paper-hi);background:rgba(21,19,15,.86);
+  padding:5px 9px;border-radius:var(--r1);
+  opacity:0;transform:translateY(3px);
+  transition:opacity .16s ease-out,transform .16s ease-out;
+}
+.host-hint{position:relative}
+.host-hint:hover .hover-hint,.host-hint:focus-within .hover-hint{opacity:1;transform:none}
+
+/* 焦点环：可见、非仅颜色、2px 朱砂 */
+.host-focus{position:relative}
+.host-focus:focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px;border-radius:4px}
+
+/* 空态 / 加载态的视觉语言（一屏只出现一次） */
+.state-empty{
+  border:.5px dashed rgba(31,29,24,.22);border-radius:var(--r2);
+  padding:26px 24px;color:var(--ink-4);
+}
+.state-empty .se-t{font-family:var(--serif);font-size:20px;color:var(--ink-3);line-height:1.5}
+.state-empty .se-b{margin-top:8px;font-size:13px;line-height:1.7}
+
+/* 进度线：任务屏的"节拍"可视化（不是倒计时，是位置感） */
+.beat{position:absolute;left:0;right:0;height:1px;background:rgba(31,29,24,.14)}
+.beat .b-on{position:absolute;left:0;top:0;bottom:0;background:var(--cinnabar);opacity:.72}
+.beat .b-tick{position:absolute;top:-3px;width:1px;height:7px;background:rgba(31,29,24,.22)}
+
+@media (prefers-reduced-motion:reduce){
+  .deep .deep-grain,.tex-glass,.tex-cloth{display:none}
+  .hover-hint{transition:none}
+}
+
+/* ---------- 0. 防压扁：列向容器里的块不允许被压到内容高以下 ---------- */
+.screen > *, .cover > *, .doc > *{ flex-shrink:0; }
+.screen > .grow{ flex:1 1 auto; min-height:0; }
+
+/* ---------- 12. 一排小图标：定义缺失导致各页继承浅色、在纸上看不见 ---------- */
+.icons{
+  display:flex; align-items:center; gap:28px;
+  font-family:var(--sans); font-size:var(--fs-c); letter-spacing:.01em;
+  color:var(--ink-3);
+}
+.icons .it{ display:inline-flex; align-items:center; gap:8px; }
+.icons .ico{ width:16px; height:16px; color:var(--ink-4); }
+
+/* ============================================================
+   v18 · 结构件（深场文案 / 图形面板 / 叠层芯片）
+   ============================================================ */
+
+/* 深场里的文案：白纸字，靠字重与行高立住，不靠发光 */
+.deep-inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+.dk{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,242,233,.56)}
+.dh{
+  margin-top:18px;font-family:var(--serif);font-weight:600;color:#FBF7EF;
+  font-size:48px;line-height:1.22;letter-spacing:.01em;
+}
+.dbody{margin-top:20px;max-width:520px;font-size:16px;line-height:1.72;color:rgba(246,242,233,.76)}
+
+/* 图标条：一行 3–4 个，用一个字说明，不做装饰性堆砌 */
+.icons{display:flex;align-items:center;gap:28px;margin-top:30px;font-family:var(--sans);font-size:var(--fs-c);letter-spacing:.01em;color:var(--ink-3)}
+.icons .it{display:flex;align-items:center;gap:9px;color:inherit;font-size:var(--fs-c);letter-spacing:.02em}
+.icons .it .ico{color:var(--ink-4);width:16px;height:16px}
+
+/* 图形面板：把"数"变成"形"。中场底 + 细网格 + 一个可读的图 */
+.chart-panel{
+  position:relative;border-radius:var(--r3);padding:30px 34px 26px;
+  background:linear-gradient(180deg,rgba(206,196,176,.94),rgba(200,190,169,.90));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.44),0 26px 46px -30px rgba(56,42,26,.36);
+  overflow:hidden;
+}
+.chart-panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/tex/tex-paper.png");background-size:180px 180px;opacity:.26;mix-blend-mode:multiply}
+.chart-panel .cp-h{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline}
+.chart-panel .cp-k{font-family:var(--mono);font-size:13px;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-3)}
+.chart-panel .cp-v{font-family:var(--mono);font-size:var(--fs-h2);font-variant-numeric:tabular-nums;color:var(--ink)}
+.chart-panel .cp-body{position:relative;z-index:2;margin-top:20px;height:198px}
+
+/* 叠层芯片：给"暗台阶"一处最小的落地，不做成第二个黑块 */
+.chip-depth{
+  position:absolute;border-radius:var(--r2);overflow:hidden;isolation:isolate;
+  box-shadow:0 22px 40px -26px rgba(46,36,22,.5),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.chip-depth .cd-plate{position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:saturate(.7) contrast(1.16) brightness(.40)}
+.chip-depth .cd-wash{position:absolute;inset:0;
+  background:linear-gradient(172deg,rgba(255,186,132,.26),rgba(16,14,11,.72) 58%,rgba(12,10,8,.86))}
+.chip-depth .cd-txt{position:absolute;left:22px;right:22px;bottom:18px;z-index:2}
+.chip-depth .cd-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,242,233,.56)}
+.chip-depth .cd-t{margin-top:7px;font-family:var(--serif);font-size:20px;line-height:1.45;color:#FBF7EF}
+
+/* 任务屏的深舞台：把白纸舞台换成有深度的场，专注感来自"退到暗处" */
+.arena.deep{
+  background:#100E0B;border-radius:var(--r3);
+  box-shadow:0 40px 70px -46px rgba(40,30,18,.56),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.arena.deep .deep-plate{background-image:url("../assets/plate/plate-glass-2.jpg")}
+.arena.deep .grid .v,.arena.deep .grid .h,.arena.deep .grid .axis{
+  background:rgba(246,242,233,.09);
+}
+
+/* 结算页的对照图：一条横向区间 + 一个点，比两根长条信息更多 */
+.fig-panel{margin-top:18px;flex:0 0 auto}
+
+/* --- v18 修正：中文不进等宽、热力小尺寸、深场图标 --- */
+.icons.dark .it{color:rgba(251,247,239,.64)}
+.icons.dark .it .ico{color:rgba(251,247,239,.80)}
+.chart-heat.mini .hw{grid-template-columns:repeat(15,10px);grid-auto-rows:10px;gap:4px}
+.chart-heat.mini .hc{border-radius:1.5px}
+
+/* --- v18 修正 2：让暗场里有"纹理"，不是"黑块 + 网格线" --- */
+.arena.deep .grid .v,.arena.deep .grid .h,.arena.deep .grid .axis{background:rgba(246,242,233,.035)}
+.arena.deep .deep-plate{filter:saturate(.76) contrast(1.20) brightness(.62)}
+.arena.deep .tex-glass{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background-image:url("../assets/tex/tex-glass.png");background-size:240px 240px;
+  opacity:.34;mix-blend-mode:soft-light}
+/* 图表面板换成"有纹理的纸"，纹理本身就是非正交信息 */
+.chart-panel.photo{background:linear-gradient(180deg,rgba(246,242,233,.80),rgba(240,234,222,.86))}
+.chart-panel.photo::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/plate/plate-band-3.jpg");
+  background-size:cover;background-position:center;
+  filter:saturate(.5) contrast(1.16) brightness(.72);opacity:.34}
+.chart-panel.photo > *{position:relative;z-index:2}
+/* 证据页：lead 后面一条有纹理的横带（不抢字，只给质地） */
+.lead-plate{position:absolute;left:0;right:0;height:100%;overflow:hidden;z-index:-1}
+.lead-plate img{width:100%;height:100%;object-fit:cover;
+  filter:saturate(.42) contrast(1.14) brightness(1.06);opacity:.20}
+
+/* --- 实验：把"洗掉照片的渐变"换成"留下来"的浅洗 --- */
+.arena.deep .deep-wash{
+  background:
+    radial-gradient(70% 62% at 12% -4%, rgba(255,182,128,.26), transparent 66%),
+    radial-gradient(60% 56% at 92% 108%, rgba(78,108,96,.22), transparent 70%),
+    linear-gradient(184deg, rgba(20,18,14,.06), rgba(14,12,10,.28));
+}
+.arena.deep .tex-glass{opacity:.62;mix-blend-mode:multiply;background-size:200px 200px}
+
+/* --- 证据页：账本要像账本，表头压深、表体落在中场纸上 --- */
+.tblwrap.mid{padding:0 30px 8px;border-radius:var(--r3)}
+.tblwrap.mid thead tr{background:#1B1913}
+.tblwrap.mid thead th{color:rgba(251,247,239,.92);padding-top:14px;padding-bottom:14px}
+.tblwrap.mid thead th + th{box-shadow:inset 1px 0 0 rgba(251,247,239,.10)}
+.tblwrap.mid tbody tr:nth-child(odd){background:rgba(255,255,255,.10)}
+
+/* --- 证据页右侧：把"4 / 11"做成一张有照片的深卡 --- */
+.lead .r.deep-card{
+  position:relative;padding:22px 24px;border-radius:var(--r2);overflow:hidden;
+  color:rgba(251,247,239,.94);box-shadow:0 26px 44px -30px rgba(40,30,18,.55);
+}
+.lead .r.deep-card::before{content:"";position:absolute;inset:0;z-index:0;
+  background-image:url("../assets/plate/plate-glass-3.jpg");
+  background-size:cover;background-position:center;
+  filter:saturate(.6) contrast(1.18) brightness(.34)}
+.lead .r.deep-card::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(178deg,rgba(255,186,132,.22),rgba(14,12,10,.72) 62%,rgba(10,9,7,.84))}
+.lead .r.deep-card > *{position:relative;z-index:2}
+.lead .r.deep-card .n{color:#FBF7EF}
+.lead .r.deep-card .t{color:rgba(251,247,239,.74)}
+.lead .r.deep-card .chart-heat .hc{background:rgba(251,247,239,.16)}
+.lead .r.deep-card .chart-heat .hc.l1{background:rgba(251,247,239,.30)}
+.lead .r.deep-card .chart-heat .hc.l2{background:rgba(251,247,239,.48)}
+.lead .r.deep-card .chart-heat .hc.l3{background:rgba(232,124,74,.85)}
+.lead .r.deep-card .chart-heat .hc.now{background:#FF8F5A;box-shadow:0 0 0 2px rgba(255,143,90,.22)}
+.lead .r.deep-card .chart-heat .hc.void{border-color:rgba(251,247,239,.22)}
+
+/* --- 深场里的图标条与批注：不能继承纸面墨色 --- */
+.deep .icons,.deep .icons .it{color:rgba(251,247,239,.68)}
+.deep .icons .ico{color:rgba(251,247,239,.82)}
+.deep .annot,.deep .annot .a-txt{color:rgba(251,247,239,.86)}
+.deep .annot .a-txt{color:rgba(243,176,138,.92)}
+
+html,body{ background:#0C0B09; }
+.screen{
+  position:relative; width:1440px; height:900px; overflow:hidden;
+  color:#F4EFE3;
+}
+
+/* ---------- 底：一张桌面照，压到几乎只剩光 ---------- */
+.ground{
+  position:absolute; inset:0; z-index:0;
+  background:url("../assets/plate/plate-hero-1.jpg") 50% 38% / cover no-repeat;
+  filter:saturate(.48) contrast(1.14) brightness(.40) blur(.7px);
+}
+.wash{
+  position:absolute; inset:0; z-index:1;
+  background:
+    radial-gradient(58% 52% at 52% 44%,
+      rgba(9,8,6,.90) 0%, rgba(9,8,6,.78) 34%, rgba(9,8,6,.46) 62%, rgba(9,8,6,.16) 84%, transparent 100%),
+    radial-gradient(40% 34% at 84% 4%, rgba(255,198,150,.16) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(8,7,5,.62) 0%, rgba(8,7,5,.10) 22%, rgba(8,7,5,.10) 74%, rgba(8,7,5,.58) 100%);
+}
+.grain{
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:url("../assets/tex/tex-grain.png") 0 0 / 220px repeat;
+  opacity:.34; mix-blend-mode:overlay;
+}
+.mark4{ position:absolute; inset:18px; z-index:7; pointer-events:none; }
+.mark4 i{ position:absolute; width:9px; height:9px; border:.5px solid rgba(255,246,232,.30); }
+.mark4 .a{ left:0; top:0; border-right:0; border-bottom:0; }
+.mark4 .b{ right:0; top:0; border-left:0; border-bottom:0; }
+.mark4 .c{ left:0; bottom:0; border-right:0; border-top:0; }
+.mark4 .d{ right:0; bottom:0; border-left:0; border-top:0; }
+
+/* ---------- 页眉 ---------- */
+.top{
+  position:absolute; left:120px; right:120px; top:0; height:86px; z-index:8;
+  display:flex; align-items:center; justify-content:space-between;
+  color:rgba(248,242,232,.66);
+}
+.mark .zh{ color:rgba(250,246,238,.94); }
+.mark .en{ color:rgba(246,240,228,.44); }
+.nav a{ color:rgba(246,240,228,.52); }
+.nav a.on{
+  color:rgba(252,248,240,.96);
+  box-shadow:inset 0 -1px 0 rgba(252,248,240,.44);
+  padding-bottom:3px;
+}
+.top .micro{ color:rgba(246,240,228,.38); }
+.top hr{ display:none; }
+.hair{
+  position:absolute; left:120px; right:120px; top:86px; height:.5px; z-index:8;
+  background:linear-gradient(90deg, rgba(255,246,232,.26), rgba(255,246,232,.06) 62%, transparent);
+}
+
+/* ---------- 正文：一条竖栏，左右留大片空 ---------- */
+.rail-a{ position:absolute; left:440px; top:150px; bottom:120px; width:.5px; z-index:5;
+  background:linear-gradient(180deg, rgba(255,246,232,.30), rgba(255,246,232,.12) 46%, rgba(255,246,232,.02)); }
+.rail-b{ position:absolute; left:1160px; top:150px; height:296px; width:.5px; z-index:5;
+  background:linear-gradient(180deg, rgba(255,246,232,.24), transparent); }
+
+.letter{
+  position:absolute; left:520px; top:118px; width:600px; z-index:6;
+}
+.kick{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--sans); font-size:var(--fs-c); letter-spacing:.02em;
+  color:rgba(246,240,228,.50);
+}
+.kick .d{ width:5px; height:5px; background:var(--cinnabar); border-radius:0; }
+.big{
+  margin-top:28px;
+  font-family:var(--serif); font-weight:600; font-size:var(--fs-h1); line-height:1.16;
+  letter-spacing:.01em; color:#FBF6EA;
+  text-shadow:0 2px 18px rgba(6,5,4,.62);
+}
+.big em{ font-style:normal; color:#E9A279; }
+.overline{
+  margin-top:30px; height:.5px;
+  background:linear-gradient(90deg, rgba(255,246,232,.34), rgba(255,246,232,.10) 74%, transparent);
+}
+
+/* 一段一段读，不做卡片、不做框 */
+.say{
+  margin-top:30px;
+  font-family:var(--serif); font-size:var(--fs-b); line-height:1.95;
+  letter-spacing:.01em; color:rgba(248,243,233,.86);
+}
+.say p{ margin:0 0 20px; }
+.say p:last-child{ margin-bottom:0; }
+.say b{ font-weight:600; color:#FDF9F0; }
+.say .ref{
+  display:inline-block; margin-left:2px; transform:translateY(-4px);
+  font-family:var(--mono); font-size:13px; letter-spacing:0;
+  color:rgba(233,162,121,.92);
+}
+.say p:first-child{
+  font-size:var(--fs-h2); line-height:1.52; letter-spacing:.01em;
+  color:rgba(252,248,240,.94);
+}
+
+/* ---------- 页脚：来源一行，横着排 ---------- */
+.cite{
+  margin-top:34px; padding-top:16px;
+  border-top:.5px solid rgba(255,246,232,.14);
+  display:flex; flex-wrap:wrap; gap:10px 26px;
+  font-size:var(--fs-c); color:rgba(246,240,228,.46);
+}
+.cite .it{ display:inline-flex; gap:6px; align-items:baseline; }
+.cite .it b{ font-family:var(--mono); font-weight:400; font-size:13px; color:rgba(233,162,121,.72); }
+
+/* ---------- 左缘：一条竖批注 + 一枚印 ---------- */
+.note{
+  position:absolute; left:120px; top:262px; width:210px; z-index:6;
+  font-family:var(--sans); font-size:var(--fs-c); line-height:1.9;
+  letter-spacing:.01em; color:rgba(246,240,228,.44);
+}
+.note .t{ color:rgba(250,246,238,.72); }
+.note .sep{ display:block; width:36px; height:.5px; margin:12px 0; background:rgba(255,246,232,.26); }
+
+.seal{
+  position:absolute; left:120px; top:556px; width:96px; height:96px; z-index:6;
+  transform:rotate(-2.2deg);
+}
+.seal .pl{
+  position:absolute; inset:0; background:var(--cinnabar); border-radius:2px;
+  box-shadow:0 2px 3px rgba(6,5,4,.5), 0 14px 26px -14px rgba(6,5,4,.62);
+}
+.seal .pl::after{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(34% 28% at 22% 18%, rgba(255,244,228,.30), transparent 62%),
+    radial-gradient(30% 24% at 80% 84%, rgba(60,18,6,.34), transparent 66%),
+    repeating-linear-gradient(11deg, rgba(255,250,240,.05) 0 1px, rgba(0,0,0,.05) 1px 3px);
+  mix-blend-mode:multiply; opacity:.86;
+}
+.seal .cv{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:700; font-size:48px; color:#FBF4E4;
+  text-shadow:0 -1px 0 rgba(112,40,14,.5), 0 1px 0 rgba(255,255,255,.14);
+}
+.seal .gr{
+  position:absolute; inset:0; opacity:.5; mix-blend-mode:screen;
+  background:url("../assets/tex/tex-grain.png") 0 0 / 96px repeat;
+}
+
+/* ---------- 右下：一个操作，一个说明 ---------- */
+.acts{ position:absolute; right:120px; bottom:104px; z-index:9; text-align:right; }
+.acts .btn{
+  height:52px; padding:0 28px;
+  border:.5px solid rgba(255,246,232,.44); color:rgba(252,248,240,.94);
+  background:rgba(246,240,228,.06);
+  box-shadow:0 3px 10px -4px rgba(6,5,4,.7), 0 20px 40px -22px rgba(6,5,4,.8);
+  backdrop-filter:blur(8px) saturate(1.1);
+}
+.acts .hint{
+  display:block; margin-top:14px; max-width:260px;
+  font-size:var(--fs-m); line-height:1.7; letter-spacing:.02em;
+  color:rgba(246,240,228,.34);
+}
+
+/* ---------- 右上：模型一行，贴在页眉下面 ---------- */
+.model{
+  position:absolute; right:120px; top:118px; z-index:6; text-align:right;
+}
+.model .l{
+  font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.12em;
+  text-transform:uppercase; color:rgba(246,240,228,.32);
+}
+.model .n{
+  display:block; margin-top:8px;
+  font-family:var(--sans); font-size:var(--fs-b); letter-spacing:.01em;
+  color:rgba(250,246,238,.90);
+}
+.model .s{
+  display:block; margin-top:6px;
+  font-size:var(--fs-c); letter-spacing:.02em; color:rgba(150,196,170,.72);
+}
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+  <div class="ground"></div>
+  <div class="wash"></div>
+  <div class="grain"></div>
+  <div class="mark4"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a href="#/today" data-name="今天 · 余额与处方">今天</a><a href="#/train" data-name="训练 · 一次一条">训练</a><a href="#/trend" data-name="趋势 · 三十天">趋势</a><a href="#/evidence" data-name="依据 · 哪些敢说">依据</a><a href="#/today" class="on">解读</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hair"></div>
+
+  <div class="rail-a"></div>
+  <div class="rail-b"></div>
+
+  <main class="letter">
+    <div class="kick"><span class="d"></span>这一局的解读 · 第 12 次记录</div>
+    <h1 class="big">它只解释，<br><em>不算数</em>。</h1>
+    <div class="overline"></div>
+
+    <div class="say">
+      <p>这次比上次高 <b>1 分</b>，没到误差门槛 4.4，按规则<b>不算变化</b><span class="ref">1</span>。</p>
+      <p>工作记忆那项：正确率 92%，中位反应 608 毫秒<span class="ref">2</span>。比上个月最快的一次慢 11 毫秒。</p>
+      <p>注意控制那项基本没动，误报两次，和上次一样<span class="ref">3</span>。</p>
+      <p>要连着三次同向，才谈得上「在变好」<span class="ref">4</span>。所以这一页只回答「这个数是怎么来的」，不回答「你会不会更清醒」。</p>
+    </div>
+
+    <div class="cite">
+      <span class="it"><b>1</b>测量误差 MDC 4.4</span>
+      <span class="it"><b>2</b>本局原始记录</span>
+      <span class="it"><b>3</b>本局原始记录</span>
+      <span class="it"><b>4</b>变化判定规则</span>
+    </div>
+  </main>
+
+  <div class="model">
+    <span class="l">Read only</span>
+    <span class="n">DeepSeek V4 Flash</span>
+    <span class="s">已连接 · 密钥只在这台设备</span>
+  </div>
+
+  <div class="note">
+    <span class="t">解读用的是你自己的模型。</span>
+    <span class="sep"></span>
+    它读的是这一局的原始试次，不是分数本身。
+    <span class="sep"></span>
+    改模型只改这一页的文字，不动任何数。
+  </div>
+
+  <div class="seal">
+    <span class="pl"></span>
+    <span class="cv">神</span>
+    <span class="gr"></span>
+  </div>
+
+  <div class="acts">
+    <a href="#/ai" class="btn btn-ghost">换一个模型</a>
+    <span class="hint">换模型只改这页的文字，不改任何分数。</span>
+  </div>
+</div>
+<script>
+/* ============================================================
+   回神 Resnap · v17 交互层
+   六个效果 + 自定义光标。参数与 motion-spec.json 对齐。
+   铁律：任何效果都不移动命中框，只动视觉层。
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var FINE = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var MEASURE = document.body.hasAttribute('data-measure');
+
+  function on(el, ev, fn, opt) { el.addEventListener(ev, fn, opt || false); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function smoothstep(e0, e1, x) {
+    var t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  /* ---------------- 1. 指向痕迹：不替换系统光标（印刷对位标记由 CSS 完成）
+     方案一：光标仍是系统箭头，只在可点物四角浮出 4 段 14px 墨线角标。
+     依据 reviews/07-cursor-motion.md A.2：不产生第二焦点、不夺取系统箭头、
+     不引入 rAF 常驻循环；48px² 描边面积 vs 20px 环 62.8px²。 ---------------- */
+  function initCursor() {
+    if (MEASURE) return;   /* 测量屏：任何会改变时序/视觉的层一律不装 */
+    // 没有角标节点的可点物，补一个（保证每个可点对象都有同一种指向痕迹）
+    // 每一个可点对象都要有同一种「指向痕迹」，不挑类名（m1 实测 55 个目标只有 7 个有角标）
+    var cs = document.querySelectorAll('a[href], button, [role="button"], .cropable');
+    Array.prototype.forEach.call(cs, function (el) {
+      if (el.closest('[data-measure-only]')) return;
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      if (!el.querySelector(':scope > .crop')) {
+        var i = document.createElement('span');
+        i.className = 'crop'; i.setAttribute('aria-hidden', 'true');
+        el.appendChild(i);
+      }
+    });
+  }
+
+  /* ---------------- 2. 悬停才显示名称 ---------------- */
+  function initNameplates() {
+    if (MEASURE) return;
+    var hosts = document.querySelectorAll('[data-name]');
+    if (!hosts.length) return;
+    var plate = document.createElement('div'); plate.className = 'nameplate';
+    document.body.appendChild(plate);
+    var timer = 0;
+
+    Array.prototype.forEach.call(hosts, function (host) {
+      on(host, 'pointerenter', function () {
+        clearTimeout(timer);
+        plate.textContent = host.getAttribute('data-name');
+        // 锚在对象的右侧或上侧，不跟光标（更安静，也不会遮住内容）
+        var r = host.getBoundingClientRect();
+        var x = r.right + 12, y = r.top + 2;
+        if (x + plate.offsetWidth > window.innerWidth - 12) { x = r.left - plate.offsetWidth - 12; }
+        if (x < 12) { x = r.left; y = r.top - plate.offsetHeight - 8; }
+        plate.style.left = x + 'px'; plate.style.top = y + 'px';
+        plate.classList.add('show');
+      });
+      on(host, 'pointerleave', function () {
+        timer = setTimeout(function () { plate.classList.remove('show'); }, 120);
+      });
+      // 键盘用户：focus 也要看到名字（hover 在触屏/键盘上根本不会发生）
+      var show = function () { clearTimeout(timer); plate.textContent = host.getAttribute('data-name');
+        var r = host.getBoundingClientRect();
+        var x = r.right + 12, y = r.top + 2;
+        if (x + plate.offsetWidth > window.innerWidth - 12) x = r.left - plate.offsetWidth - 12;
+        if (x < 12) { x = r.left; y = r.top - plate.offsetHeight - 8; }
+        plate.style.left = x + 'px'; plate.style.top = y + 'px'; plate.classList.add('show'); };
+      on(host, 'focusin', show);
+      on(window, 'scroll', function () { plate.classList.remove('show'); }, { passive: true });
+      on(host, 'focusout', function () { timer = setTimeout(function () { plate.classList.remove('show'); }, 120); });
+      // 兜底：把名字本身也写进 aria-label，读屏与无指针环境同样拿得到
+      if (host.hasAttribute('data-name') && !host.getAttribute('aria-label')) {
+        host.setAttribute('aria-label', host.getAttribute('data-name'));
+      }
+    });
+  }
+
+  /* ---------------- 3. 下拉菜单：移开后 0.2s 才收（含 safe triangle） ---------------- */
+  function initDropdowns() {
+    if (MEASURE) return;   /* 测量屏：任何会改变时序/视觉的层一律不装 */
+    var trg = document.querySelectorAll('[data-menu]');
+    if (!trg.length) return;
+    Array.prototype.forEach.call(trg, function (t) {
+      var id = t.getAttribute('data-menu');
+      var panel = document.getElementById(id);
+      if (!panel) return;
+      var t0 = 0;
+      function open() { clearTimeout(t0); panel.classList.add('open'); t0 = 0; }
+      function closeSoon() {
+        clearTimeout(t0);
+        t0 = setTimeout(function () { panel.classList.remove('open'); }, 200);
+      }
+      on(t, 'pointerenter', open); on(t, 'pointerleave', closeSoon);
+      on(panel, 'pointerenter', open); on(panel, 'pointerleave', closeSoon);
+      on(t, 'focus', open); on(t, 'blur', closeSoon);
+      on(document, 'keydown', function (e) { if (e.key === 'Escape') { clearTimeout(t0); panel.classList.remove('open'); } });
+    });
+  }
+
+  /* ---------------- 4. 聚光灯：以被指向物为圆心，不动光标 ---------------- */
+  var spot = null, spotOn = false, spotTimer = null;
+
+  function initSpotlight() {
+    if (MEASURE || RM.matches || !FINE.matches) return;   /* 无精确指针设备不装聚光灯 */
+    var host = document.querySelector('[data-spot]');
+    if (!host) return;
+    spot = document.createElement('div');
+    spot.className = 'spotlight';
+    spot.setAttribute('aria-hidden', 'true');
+    spot.innerHTML = '<div class="dim"></div><div class="warm"></div>';
+    document.body.appendChild(spot);
+
+    function place(el) {
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      spot.style.transform = 'translate3d(' + (r.left + r.width / 2 - window.innerWidth / 2).toFixed(1) + 'px,' + (r.top + r.height / 2 - window.innerHeight / 2).toFixed(1) + 'px,0)';
+    }
+    // 指向谁就照谁：先找卡片/按钮这类「对象」，找不到就退到最近的块级容器
+    var sel = '[data-magnet],.card,.rx,.block,.d,.plan,.row,.key,.choose,.page,.leaf,.panel';
+    on(host, 'pointerover', function (e) {
+      var t = e.target.closest && e.target.closest(sel);
+      if (!t) {
+        // 退到「最近的非行内祖先」，但绝不停在整屏容器上（否则等于全屏打光）
+        var n = e.target;
+        while (n && n !== host && getComputedStyle(n).display === 'inline') n = n.parentElement;
+        t = (n && n !== host) ? n : null;
+      }
+      if (!t) return;
+      if (spotTimer) { clearTimeout(spotTimer); spotTimer = null; }
+      place(t);
+      if (!spotOn) { spotOn = true; spot.classList.add('on'); }
+    });
+    on(host, 'pointerleave', function () {
+      if (spotTimer) clearTimeout(spotTimer);
+      spotTimer = setTimeout(function () { spotOn = false; spot.classList.remove('on'); }, 180);
+    });
+  }
+
+  /* ---------------- 5. 滚动渐显 ---------------- */
+  function initReveal() {
+    if (MEASURE) return;   /* 测量屏：任何会改变时序/视觉的层一律不装 */
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!els.length) return;
+    if (RM.matches || !('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(els, function (e) { e.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var big = en.boundingClientRect.height > innerHeight * 0.62 && en.intersectionRatio < 0.18;
+        var d = parseInt(en.target.getAttribute('data-delay') || '0', 10);
+        setTimeout(function () { en.target.classList.add('is-in'); }, big ? 0 : d);
+        io.unobserve(en.target);
+      });
+    }, { threshold: [0.18, 0.3], rootMargin: '0px 0px -4% 0px' });
+    Array.prototype.forEach.call(els, function (e) {
+      // 已在首屏内的直接入场，避免「加载了却看不见」
+      var r = e.getBoundingClientRect();
+      if (r.top < innerHeight * 0.92 && r.bottom > 0) { e.classList.add('is-in'); return; }
+      io.observe(e);
+    });
+    // 兜底：2.6s 后仍未入场的强制可见（JS/IO 异常不得让内容消失）
+    setTimeout(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]:not(.is-in)'), function (e) { e.classList.add('is-in'); });
+    }, 1200);   /* 兜底从 2.6s 收到 1.2s：内容宁可早到，不许晚到 */
+  }
+
+  /* ---------------- 6. 倾斜卡片：最大 2.4°，文字反向补偿 ---------------- */
+  function initTilt() {
+    if (MEASURE || RM.matches || !FINE.matches) return;
+    var cards = document.querySelectorAll('.tilt');
+    var MAX = 1.8;   /* 1.8°：够读出体积，又不把字形揉出水波纹 */
+    Array.prototype.forEach.call(cards, function (c) {
+      var inner = c.querySelector('.tilt-inner');
+      on(c, 'pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / r.width - 0.5;
+        var ny = (e.clientY - r.top) / r.height - 0.5;
+        c.classList.add('is-tilting');
+        c.style.transform = 'perspective(1100px) rotateY(' + (nx * MAX * 2).toFixed(2) + 'deg) rotateX(' + (-ny * MAX * 2).toFixed(2) + 'deg) translateZ(0)';
+        c.style.boxShadow = '0 ' + (10 + ny * 8) + 'px ' + (28 + ny * 20) + 'px rgba(46,38,26,' + (0.09 - ny * 0.03) + '), 0 ' + (34 + ny * 24) + 'px ' + (80 + ny * 40) + 'px rgba(46,38,26,.055)';
+        if (inner) inner.style.transform = 'rotateY(' + (-nx * MAX * 2).toFixed(2) + 'deg) rotateX(' + (ny * MAX * 2).toFixed(2) + 'deg)';
+      });
+      on(c, 'pointerleave', function () {
+        c.classList.remove('is-tilting');
+        c.style.transform = '';
+        c.style.boxShadow = '';
+        if (inner) inner.style.transform = '';
+      });
+    });
+  }
+
+  /* ---------------- 7. 磁吸按钮：位移写在内容层，命中框不动 ---------------- */
+  function initMagnet() {
+    if (MEASURE || RM.matches || !FINE.matches) return;
+    var R = 72, MAXD = 5;
+    var items = document.querySelectorAll('.magnet');
+    if (!items.length) return;
+    var running = false, px = -999, py = -999;
+    on(document, 'pointermove', function (e) { px = e.clientX; py = e.clientY; if (!running) { running = true; requestAnimationFrame(step); } }, { passive: true });
+    function step() {
+      running = false;
+      Array.prototype.forEach.call(items, function (it) {
+        var r = it.getBoundingClientRect();
+        // 取「到矩形边缘」的距离，而不是到中心：小按钮与宽按钮判定一致
+        var ex = Math.max(r.left - px, 0, px - r.right);
+        var ey = Math.max(r.top - py, 0, py - r.bottom);
+        var d = Math.sqrt(ex * ex + ey * ey);
+        var target = it.querySelector('.magnet-inner') || it.firstElementChild || it;
+        if (d < R) {
+          var cx = Math.min(Math.max(px, r.left), r.right), cy = Math.min(Math.max(py, r.top), r.bottom);
+          var dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+          var L = Math.sqrt(dx * dx + dy * dy) || 1;
+          var t = Math.min(1, Math.max(0, 1 - d / R));
+          var s = (t * t * (3 - 2 * t)) * MAXD;
+          it.classList.add('is-pulling');
+          target.style.transform = 'translate3d(' + (dx / L * s).toFixed(2) + 'px,' + (dy / L * s).toFixed(2) + 'px,0)';
+        } else if (it.classList.contains('is-pulling')) {
+          it.classList.remove('is-pulling');
+          target.style.transform = '';
+        }
+      });
+    }
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function boot() {
+    // 只有 JS 真的跑起来才允许隐藏待入场元素（JS 失败时内容必须可见）
+    document.documentElement.classList.add('js-motion');
+    initCursor(); initNameplates(); initDropdowns(); initSpotlight();
+    initReveal(); initTilt(); initMagnet();
+  }
+  if (document.readyState === 'loading') on(document, 'DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>

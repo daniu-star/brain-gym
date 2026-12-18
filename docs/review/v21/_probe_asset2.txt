@@ -1,0 +1,67 @@
+## 1. block artifact: png (source) vs webp (derived)
+screen | png g8 | png g16 | webp g8 | webp g16 | png B/px | webp B/px
+00-cover | 0.95 | 0.96 | 1.75 | 1.77 | 1.0602 | 0.0149
+01-landing | 1.03 | 1.24 | 2.12 | 2.89 | 0.4056 | 0.0070
+02-today | 1.15 | 0.94 | 1.68 | 1.39 | 1.0210 | 0.0165
+03-trend | 1.02 | 0.99 | 4.19 | 3.92 | 0.8932 | 0.0127
+04-evidence | 1.94 | 3.01 | 5.27 | 9.53 | 0.9539 | 0.0078
+05-ai | 1.40 | 1.70 | 2.72 | 3.43 | 0.8986 | 0.0123
+07-mobile | 0.93 | 1.22 | 1.17 | 1.63 | 0.9098 | 0.0200
+08-switch | 0.86 | 0.84 | 0.96 | 1.07 | 1.0063 | 0.0135
+11-train | 0.96 | 1.10 | 1.54 | 1.89 | 0.8616 | 0.0101
+12-flanker | 1.10 | 0.98 | 1.33 | 1.21 | 0.4761 | 0.0558
+13-nback | 1.02 | 0.86 | 1.78 | 1.37 | 0.3687 | 0.0159
+14-settle | 1.43 | 1.92 | 2.77 | 4.05 | 0.8301 | 0.0111
+
+## 2. baked-text / small-blob detection (edge components, bbox h 8..40 & w 3..40, contrast>60)
+(pure numpy)
+00-cover | strong-edge frac 0.0019 | busiest cells (800,1200)=0.021, (200,200)=0.020, (300,200)=0.020
+01-landing | strong-edge frac 0.0022 | busiest cells (1900,100)=0.033, (1900,400)=0.032, (1900,200)=0.030
+02-today | strong-edge frac 0.0022 | busiest cells (700,1300)=0.026, (300,800)=0.020, (500,300)=0.020
+03-trend | strong-edge frac 0.0000 | busiest cells (0,1100)=0.003, (0,1200)=0.001, (0,0)=0.000
+04-evidence | strong-edge frac 0.0057 | busiest cells (700,200)=0.040, (700,100)=0.038, (600,700)=0.030
+05-ai | strong-edge frac 0.0034 | busiest cells (700,1100)=0.035, (700,1200)=0.035, (700,700)=0.030
+07-mobile | strong-edge frac 0.0094 | busiest cells (500,0)=0.022, (700,100)=0.020, (500,100)=0.018
+08-switch | strong-edge frac 0.0050 | busiest cells (700,1000)=0.032, (600,1000)=0.032, (800,100)=0.029
+11-train | strong-edge frac 0.0065 | busiest cells (800,400)=0.043, (700,400)=0.042, (800,100)=0.037
+12-flanker | strong-edge frac 0.0155 | busiest cells (500,200)=0.062, (600,100)=0.055, (500,300)=0.053
+13-nback | strong-edge frac 0.0078 | busiest cells (700,600)=0.045, (700,700)=0.043, (300,100)=0.041
+14-settle | strong-edge frac 0.0056 | busiest cells (700,1000)=0.040, (700,900)=0.039, (700,1100)=0.036
+
+## 3. high-frequency residual (grain) after 3x3 median-ish blur
+00-cover | hf_std 1.690 | hf_absmean 0.386 | hf_p99 1.67 | webp 19252 B
+01-landing | hf_std 2.601 | hf_absmean 0.308 | hf_p99 4.00 | webp 20214 B
+02-today | hf_std 1.842 | hf_absmean 0.481 | hf_p99 7.00 | webp 21376 B
+03-trend | hf_std 0.526 | hf_absmean 0.183 | hf_p99 1.11 | webp 16494 B
+04-evidence | hf_std 4.755 | hf_absmean 0.688 | hf_p99 15.33 | webp 10172 B
+05-ai | hf_std 2.828 | hf_absmean 0.493 | hf_p99 5.00 | webp 15944 B
+07-mobile | hf_std 5.083 | hf_absmean 0.994 | hf_p99 27.67 | webp 6578 B
+08-switch | hf_std 4.076 | hf_absmean 0.620 | hf_p99 5.89 | webp 17546 B
+11-train | hf_std 3.281 | hf_absmean 0.647 | hf_p99 18.00 | webp 13104 B
+12-flanker | hf_std 6.433 | hf_absmean 2.423 | hf_p99 27.44 | webp 72314 B
+13-nback | hf_std 4.871 | hf_absmean 0.735 | hf_p99 17.78 | webp 20558 B
+14-settle | hf_std 4.836 | hf_absmean 0.674 | hf_p99 16.33 | webp 14354 B
+
+## 4. quantisation in flat areas (unique luma levels inside low-variance 64x64 tiles)
+00-cover | flat64 tiles 48 | mean unique levels in flat tile 12.35 | max 19
+01-landing | flat64 tiles 405 | mean unique levels in flat tile 3.70 | max 17
+02-today | flat64 tiles 49 | mean unique levels in flat tile 11.49 | max 20
+03-trend | flat64 tiles 157 | mean unique levels in flat tile 9.04 | max 19
+04-evidence | flat64 tiles 155 | mean unique levels in flat tile 9.33 | max 21
+05-ai | flat64 tiles 82 | mean unique levels in flat tile 8.04 | max 22
+07-mobile | flat64 tiles 4 | mean unique levels in flat tile 7.25 | max 11
+08-switch | flat64 tiles 181 | mean unique levels in flat tile 9.74 | max 23
+11-train | flat64 tiles 71 | mean unique levels in flat tile 8.62 | max 19
+12-flanker | flat64 tiles 166 | mean unique levels in flat tile 4.69 | max 13
+13-nback | flat64 tiles 176 | mean unique levels in flat tile 8.70 | max 29
+14-settle | flat64 tiles 161 | mean unique levels in flat tile 8.91 | max 28
+
+## 5. deliverable weight (gzip)
+js_gz 67400 B (65.8 KB)  css_gz 10906 B (10.7 KB)  html_gz 601 B
+fonts: plex-mono-400-sub.woff2=6364, plex-mono-400.woff2=14812, plex-mono-500-sub.woff2=6416, plex-mono-500.woff2=14988, plex-mono-600-sub.woff2=7128, plex-mono-600.woff2=15704
+subset 3 weights total 19908 B (19.4 KB)
+route 00-cover: js+css+html+subfonts+bg = 118067 B (115.3 KB)
+route 01-landing: js+css+html+subfonts+bg = 119029 B (116.2 KB)
+
+what perf.py counts for first_screen_kb: only responses on ONE page load of #/today
+  -> includes js+css+fonts+bg used by that route; excludes assets/ref/*

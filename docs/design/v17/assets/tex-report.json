@@ -1,0 +1,58 @@
+[
+ {
+  "file": "tex-paper.png",
+  "w": 512,
+  "h": 512,
+  "mode": "L",
+  "bytes": 31960,
+  "mean": 225.45,
+  "sigma": 2.25,
+  "seam_lr": 0.143,
+  "seam_tb": 0.318,
+  "seam_lr_ref": 0.121,
+  "seam_tb_ref": 0.338,
+  "seamless": true
+ },
+ {
+  "file": "tex-grain.png",
+  "w": 256,
+  "h": 256,
+  "mode": "L",
+  "bytes": 36996,
+  "mean": 127.5,
+  "sigma": 6.01,
+  "seam_lr": 5.391,
+  "seam_tb": 4.949,
+  "seam_lr_ref": 5.234,
+  "seam_tb_ref": 4.988,
+  "seamless": true
+ },
+ {
+  "file": "tex-glass.png",
+  "w": 512,
+  "h": 512,
+  "mode": "L",
+  "bytes": 20413,
+  "mean": 234.85,
+  "sigma": 4.04,
+  "seam_lr": 0.057,
+  "seam_tb": 0.053,
+  "seam_lr_ref": 0.08,
+  "seam_tb_ref": 0.082,
+  "seamless": true
+ },
+ {
+  "file": "tex-ink.png",
+  "w": 256,
+  "h": 256,
+  "mode": "L",
+  "bytes": 26487,
+  "mean": 217.93,
+  "sigma": 57.34,
+  "seam_lr": 44.891,
+  "seam_tb": 51.543,
+  "seam_lr_ref": 46.699,
+  "seam_tb_ref": 48.555,
+  "seamless": true
+ }
+]

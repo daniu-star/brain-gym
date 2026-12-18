@@ -1,0 +1,51 @@
+assets\fonts\plex-mono-400-sub.woff2 6364
+assets\fonts\plex-mono-400.woff2 14812
+assets\fonts\plex-mono-500-sub.woff2 6416
+assets\fonts\plex-mono-500.woff2 14988
+assets\fonts\plex-mono-600-sub.woff2 7128
+assets\fonts\plex-mono-600.woff2 15704
+assets\glass\plate-00-cover-glass.jpg 33071
+assets\glass\plate-01-landing-glass.jpg 44678
+assets\glass\plate-02-today-glass.jpg 20457
+assets\glass\plate-03-trend-glass.jpg 25554
+assets\glass\plate-04-evidence-glass.jpg 14467
+assets\glass\plate-05-ai-glass.jpg 48805
+assets\glass\plate-07-mobile-glass.jpg 13088
+assets\glass\plate-08-switch-glass.jpg 35301
+assets\glass\plate-11-train-glass.jpg 24873
+assets\glass\plate-12-flanker-glass.jpg 23146
+assets\glass\plate-13-nback-glass.jpg 19400
+assets\glass\plate-14-settle-glass.jpg 26948
+assets\glass\plate-15-effects-glass.jpg 34156
+--- index.html ---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>回神 Resnap · 每天四分钟</title>
+  <meta name="description" content="每天四分钟，看清自己此刻的脑力状态。不排名，不社交，不做医疗诊断。" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="preload" href="./styles/tokens.css" as="style" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/fonts.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/render.css" />
+  <link rel="stylesheet" href="./styles/fx.css" />
+  <link rel="stylesheet" href="./styles/screens/today.css" />
+  <link rel="stylesheet" href="./styles/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="app" aria-live="polite"></div>
+  <noscript>
+    <p style="padding:24px;color:#f6eee0">回神 Resnap 需要 JavaScript 才能运行。</p>
+  </noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
+
+--- ref count ---
+['00-cover.png', '01-landing.png', '02-today.png', '03-trend.png', '05-ai.png', '07-mobile.png', '08-switch.png', '11-train.png', '12-flanker.png', '13-nback.png', '14-settle.png']
+--- bg count ---
+['00-cover.png', '00-cover.webp', '01-landing.png', '01-landing.webp', '02-today.png', '02-today.webp', '03-trend.png', '03-trend.webp', '04-evidence.png', '04-evidence.webp', '05-ai.png', '05-ai.webp', '07-mobile.png', '07-mobile.webp', '08-switch.png', '08-switch.webp', '11-train.png', '11-train.webp', '12-flanker.png', '12-flanker.webp', '13-nback.png', '13-nback.webp', '14-settle.png', '14-settle.webp']

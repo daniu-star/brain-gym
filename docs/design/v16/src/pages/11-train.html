@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 训练台</title>
+<style>
+/*__BASE__*/
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.screen .top{ height:74px; }
+
+/* 标题带 */
+.head{ padding:30px 0 0; display:flex; align-items:flex-end; justify-content:space-between; }
+.head .t{
+  font-family:var(--serif); font-size:var(--fs-h1); font-weight:600;
+  line-height:1.05; letter-spacing:.01em;
+}
+.head .s{ margin-top:14px; font-size:var(--fs-b); color:var(--ink-2); }
+.head .meta{ text-align:right; }
+.head .meta .n{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-h2); font-weight:600; line-height:1; color:var(--ink);
+}
+.head .meta .l{ margin-top:8px; font-size:var(--fs-c); color:var(--ink-4); }
+
+.rule{ margin-top:34px; height:.5px; background:var(--rule-hard); }
+
+/* 三卡：等宽同构，靠"有没有墨底"分主次 */
+.cards{
+  margin-top:40px;
+  display:grid; grid-template-columns:repeat(3, 1fr);
+  column-gap:24px;
+  flex:1 1 auto; min-height:0;
+}
+.card{
+  position:relative;
+  border:.5px solid var(--rule-hard);
+  border-radius:var(--r2);
+  padding:34px 32px 30px;
+  display:flex; flex-direction:column;
+  background:rgba(255,253,247,.5);
+}
+.card.rec{
+  background:var(--ink); border-color:var(--ink); color:var(--paper-hi);
+}
+.card .no{
+  font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.14em; color:var(--ink-4); text-transform:uppercase;
+}
+.card.rec .no{ color:rgba(246,242,233,.42); }
+
+.card h3{
+  margin-top:22px;
+  font-family:var(--serif); font-size:var(--fs-h2); font-weight:600;
+  line-height:1.2; letter-spacing:.01em;
+}
+.card .desc{
+  margin-top:16px; font-size:var(--fs-b); line-height:1.7; color:var(--ink-2);
+}
+.card.rec .desc{ color:rgba(246,242,233,.74); }
+
+/* 卡内的小账：三行，只有训练才有的信息 */
+.card .spec{ margin-top:auto; padding-top:28px; }
+.card .spec .r{
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding:11px 0; border-top:.5px solid var(--rule);
+}
+.card.rec .spec .r{ border-top-color:rgba(246,242,233,.16); }
+.card .spec .k{ font-size:var(--fs-c); color:var(--ink-3); }
+.card.rec .spec .k{ color:rgba(246,242,233,.60); }
+.card .spec .v{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-c); color:var(--ink); font-weight:500;
+}
+.card.rec .spec .v{ color:var(--paper-hi); }
+
+.card .act{ margin-top:26px; }
+.card .btn{ width:100%; }
+.card.rec .btn-primary{ background:var(--paper-hi); color:var(--ink); }
+.card.rec .btn-primary{ box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 8px 20px rgba(0,0,0,.28); }
+
+/* 推荐标记：全屏唯一青柠，且只做一条 3px 短线 —— 不是徽章 */
+.rec-flag{
+  position:absolute; left:32px; right:32px; top:0;
+  height:3px; background:var(--lime);
+  border-radius:0 0 2px 2px;
+}
+
+/* 页脚 */
+.foot{
+  height:66px; flex:0 0 auto;
+  margin-top:36px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:.5px solid var(--rule);
+  font-size:var(--fs-c); color:var(--ink-3);
+}
+.foot .r{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-4); }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a>今天</a><a class="on">训练</a><a>趋势</a><a>依据</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hr"></div>
+
+  <div class="head">
+    <div>
+      <h1 class="t">按今天的处方来。</h1>
+      <p class="s">一次做一条，做完可以停。</p>
+    </div>
+    <div class="meta">
+      <div class="n num">3</div>
+      <div class="l">可选，今天只排一条</div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="cards">
+    <!-- 主卡 -->
+    <article class="card rec">
+      <div class="rec-flag"></div>
+      <div class="no">Today · Recommended</div>
+      <h3>工作记忆</h3>
+      <p class="desc">记住上一个，和现在比。</p>
+      <div class="spec">
+        <div class="r"><span class="k">时长</span><span class="v">四分钟</span></div>
+        <div class="r"><span class="k">试次</span><span class="v num">48</span></div>
+        <div class="r"><span class="k">难度</span><span class="v">跟着你走</span></div>
+      </div>
+      <div class="act"><a class="btn btn-primary">开始</a></div>
+    </article>
+
+    <!-- 次卡 -->
+    <article class="card">
+      <div class="no">Also available</div>
+      <h3>注意控制</h3>
+      <p class="desc">只看方向，别管颜色。</p>
+      <div class="spec">
+        <div class="r"><span class="k">时长</span><span class="v">90 秒</span></div>
+        <div class="r"><span class="k">试次</span><span class="v num">24</span></div>
+        <div class="r"><span class="k">难度</span><span class="v">跟着你走</span></div>
+      </div>
+      <div class="act"><a class="btn btn-ghost">开始</a></div>
+    </article>
+
+    <article class="card">
+      <div class="no">Also available</div>
+      <h3>加工速度</h3>
+      <p class="desc">同样的试次，节奏更紧。</p>
+      <div class="spec">
+        <div class="r"><span class="k">时长</span><span class="v">四分钟</span></div>
+        <div class="r"><span class="k">试次</span><span class="v num">64</span></div>
+        <div class="r"><span class="k">难度</span><span class="v">跟着你走</span></div>
+      </div>
+      <div class="act"><a class="btn btn-ghost">开始</a></div>
+    </article>
+  </div>
+
+  <div class="foot">
+    <span>练完不加余额，明天再测。</span>
+    <span class="r">ONE TASK A DAY · NO TIMER INSIDE</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,3236 @@
+[
+ {
+  "page": 900,
+  "clips": [
+   {
+    "tag": "div",
+    "cls": "deep",
+    "text": "回 神 RESNAP PAPER EDITION 每天四分钟，量一次今天的脑力。 它",
+    "sw": 707,
+    "cw": 638,
+    "sh": 900,
+    "ch": 900,
+    "ov": "hidden",
+    "ox": "hidden",
+    "oy": "hidden",
+    "x": 0,
+    "y": 0
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "text": "神",
+    "sw": 75,
+    "cw": 62,
+    "sh": 63,
+    "ch": 63,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 604,
+    "y": 588
+   },
+   {
+    "tag": "div",
+    "cls": "",
+    "text": "雾在退之前，先知道它在。",
+    "sw": 650,
+    "cw": 650,
+    "sh": 118,
+    "ch": 111,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 714,
+    "y": 129
+   },
+   {
+    "tag": "div",
+    "cls": "",
+    "text": "57 发闷",
+    "sw": 310,
+    "cw": 310,
+    "sh": 167,
+    "ch": 158,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 714,
+    "y": 387
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "text": "57",
+    "sw": 169,
+    "cw": 169,
+    "sh": 167,
+    "ch": 158,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 714,
+    "y": 387
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "cover",
+    "disp": "block",
+    "dir": "row",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "deep",
+      "x": 0,
+      "w": 638,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "",
+      "x": 638,
+      "w": 802,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "[object SVGAnimatedString]",
+      "x": 690,
+      "w": 150,
+      "y": 92,
+      "h": 54
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "box": [
+     638,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-wash",
+    "box": [
+     638,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "box": [
+     638,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "220px 220px",
+    "clip": null
+   }
+  ],
+  "file": "00-cover.html"
+ },
+ {
+  "page": 3620.21875,
+  "clips": [
+   {
+    "tag": "header",
+    "cls": "top",
+    "text": "回神RESNAP 今天训练趋势依据 开始测量",
+    "sw": 1207,
+    "cw": 1200,
+    "sh": 76,
+    "ch": 76,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 0
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-ghost",
+    "text": "开始测量",
+    "sw": 100,
+    "cw": 93,
+    "sh": 51,
+    "ch": 44,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1227,
+    "y": 16
+   },
+   {
+    "tag": "div",
+    "cls": "statement",
+    "text": "量到 57。 今天 14:10四分钟两次按键它只跟你自己比 4′00″ 一次测量。4",
+    "sw": 723,
+    "cw": 690,
+    "sh": 761,
+    "ch": 760,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 76
+   },
+   {
+    "tag": "div",
+    "cls": "vtext",
+    "text": "量到 57。",
+    "sw": 390,
+    "cw": 352,
+    "sh": 760,
+    "ch": 760,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 452,
+    "y": 76
+   },
+   {
+    "tag": "div",
+    "cls": "num-big",
+    "text": "4′00″",
+    "sw": 296,
+    "cw": 296,
+    "sh": 59,
+    "ch": 48,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 524
+   },
+   {
+    "tag": "div",
+    "cls": "reading",
+    "text": "57 发闷 /100",
+    "sw": 414,
+    "cw": 414,
+    "sh": 197,
+    "ch": 141,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 871,
+    "y": 152
+   },
+   {
+    "tag": "span",
+    "cls": "val num",
+    "text": "57",
+    "sw": 195,
+    "cw": 195,
+    "sh": 197,
+    "ch": 141,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 871,
+    "y": 152
+   },
+   {
+    "tag": "span",
+    "cls": "v num",
+    "text": "72",
+    "sw": 64,
+    "cw": 64,
+    "sh": 24,
+    "ch": 20,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1160,
+    "y": 345
+   },
+   {
+    "tag": "span",
+    "cls": "v num",
+    "text": "58",
+    "sw": 64,
+    "cw": 64,
+    "sh": 24,
+    "ch": 20,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1160,
+    "y": 393
+   },
+   {
+    "tag": "span",
+    "cls": "v num",
+    "text": "64",
+    "sw": 64,
+    "cw": 64,
+    "sh": 24,
+    "ch": 20,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1160,
+    "y": 441
+   },
+   {
+    "tag": "div",
+    "cls": "cta-wrap",
+    "text": "开始今天的测量 · 6 分钟 不用注册 · 随时退出 · 数据只存在你的浏览器里",
+    "sw": 421,
+    "cw": 414,
+    "sh": 121,
+    "ch": 121,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 871,
+    "y": 686
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-primary",
+    "text": "开始今天的测量 · 6 分钟",
+    "sw": 421,
+    "cw": 414,
+    "sh": 63,
+    "ch": 56,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 871,
+    "y": 716
+   },
+   {
+    "tag": "div",
+    "cls": "deep",
+    "text": "Why four minutes 长了就做不完，做不完就明天再测。 48 试次是 n",
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 469,
+    "ch": 392,
+    "ov": "hidden",
+    "ox": "hidden",
+    "oy": "hidden",
+    "x": 0,
+    "y": 900
+   },
+   {
+    "tag": "div",
+    "cls": "dh",
+    "text": "长了就做不完，做不完就明天再测。",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 122,
+    "ch": 117,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 994
+   },
+   {
+    "tag": "div",
+    "cls": "sec-head",
+    "text": "三步，四分钟。 01 / How it works",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 60,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 0,
+    "y": 1524
+   },
+   {
+    "tag": "h2",
+    "cls": "t",
+    "text": "三步，四分钟。",
+    "sw": 339,
+    "cw": 339,
+    "sh": 60,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 0,
+    "y": 1524
+   },
+   {
+    "tag": "div",
+    "cls": "sec-head",
+    "text": "哪些敢说，哪些不说。 02 / Evidence",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 60,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 0,
+    "y": 2115
+   },
+   {
+    "tag": "h2",
+    "cls": "t",
+    "text": "哪些敢说，哪些不说。",
+    "sw": 485,
+    "cw": 485,
+    "sh": 60,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 0,
+    "y": 2115
+   },
+   {
+    "tag": "b",
+    "cls": "num",
+    "text": "4 / 11",
+    "sw": 370,
+    "cw": 370,
+    "sh": 59,
+    "ch": 48,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 0,
+    "y": 2386
+   },
+   {
+    "tag": "div",
+    "cls": "sec-head",
+    "text": "先测，再决定。 03 / Pricing",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 60,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 2762
+   },
+   {
+    "tag": "h2",
+    "cls": "t",
+    "text": "先测，再决定。",
+    "sw": 339,
+    "cw": 339,
+    "sh": 60,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 2762
+   },
+   {
+    "tag": "div",
+    "cls": "amount",
+    "text": "¥0永久",
+    "sw": 389,
+    "cw": 389,
+    "sh": 201,
+    "ch": 159,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 2944
+   },
+   {
+    "tag": "span",
+    "cls": "n num",
+    "text": "0",
+    "sw": 99,
+    "cw": 99,
+    "sh": 201,
+    "ch": 148,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 138,
+    "y": 2944
+   },
+   {
+    "tag": "div",
+    "cls": "act",
+    "text": "现在开始",
+    "sw": 389,
+    "cw": 389,
+    "sh": 89,
+    "ch": 82,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 3242
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-primary",
+    "text": "现在开始",
+    "sw": 132,
+    "cw": 125,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 3272
+   },
+   {
+    "tag": "div",
+    "cls": "amount",
+    "text": "¥18/ 月",
+    "sw": 342,
+    "cw": 342,
+    "sh": 201,
+    "ch": 159,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 602,
+    "y": 2944
+   },
+   {
+    "tag": "span",
+    "cls": "n num",
+    "text": "18",
+    "sw": 197,
+    "cw": 197,
+    "sh": 201,
+    "ch": 148,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 620,
+    "y": 2944
+   },
+   {
+    "tag": "div",
+    "cls": "act",
+    "text": "按月订",
+    "sw": 342,
+    "cw": 342,
+    "sh": 89,
+    "ch": 82,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 602,
+    "y": 3242
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-ghost",
+    "text": "按月订",
+    "sw": 116,
+    "cw": 109,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 602,
+    "y": 3272
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "doc",
+    "disp": "block",
+    "dir": "row",
+    "gtc": "none",
+    "box": [
+     1440,
+     3620
+    ],
+    "kids": [
+     {
+      "cls": "hero",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "band",
+      "x": 0,
+      "w": 1440,
+      "y": 900,
+      "h": 476
+     },
+     {
+      "cls": "band how",
+      "x": 0,
+      "w": 1440,
+      "y": 1376,
+      "h": 700
+     },
+     {
+      "cls": "band ev",
+      "x": 0,
+      "w": 1440,
+      "y": 2076,
+      "h": 629
+     },
+     {
+      "cls": "band price",
+      "x": 0,
+      "w": 1440,
+      "y": 2705,
+      "h": 915
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "hero-plate",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "hero-veil",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto, auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "grain",
+    "box": [
+     138,
+     138
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "ledger-col",
+    "box": [
+     486,
+     760
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "box": [
+     1440,
+     392
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-wash",
+    "box": [
+     1440,
+     392
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "box": [
+     1440,
+     392
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "220px 220px",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "box": [
+     1440,
+     392
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "260px 260px",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     700
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     700
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     629
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     629
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     915
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     915
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   }
+  ],
+  "file": "01-landing.html"
+ },
+ {
+  "page": 900,
+  "clips": [
+   {
+    "tag": "div",
+    "cls": "window",
+    "text": "一个数就够了",
+    "sw": 680,
+    "cw": 660,
+    "sh": 920,
+    "ch": 900,
+    "ov": "hidden",
+    "ox": "hidden",
+    "oy": "hidden",
+    "x": 780,
+    "y": 0
+   },
+   {
+    "tag": "div",
+    "cls": "today",
+    "text": "今天量过了 · 比上次高 1 分 57 发闷/ 100 余额 今天切活会慢半拍。 练",
+    "sw": 635,
+    "cw": 628,
+    "sh": 706,
+    "ch": 698,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 132
+   },
+   {
+    "tag": "div",
+    "cls": "read is-in",
+    "text": "57 发闷/ 100 余额",
+    "sw": 628,
+    "cw": 628,
+    "sh": 158,
+    "ch": 141,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 171
+   },
+   {
+    "tag": "div",
+    "cls": "n",
+    "text": "57",
+    "sw": 158,
+    "cw": 158,
+    "sh": 158,
+    "ch": 141,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 171
+   },
+   {
+    "tag": "div",
+    "cls": "w",
+    "text": "发闷",
+    "sw": 98,
+    "cw": 98,
+    "sh": 58,
+    "ch": 48,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 298,
+    "y": 207
+   },
+   {
+    "tag": "div",
+    "cls": "rx tilt is-in",
+    "text": "Today's Prescription 工作记忆，四分钟。 余额偏低，先稳住，再提",
+    "sw": 635,
+    "cw": 628,
+    "sh": 145,
+    "ch": 138,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 692
+   },
+   {
+    "tag": "a",
+    "cls": "cropable go magnet",
+    "text": "开始 4′00″",
+    "sw": 125,
+    "cw": 118,
+    "sh": 125,
+    "ch": 118,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 630,
+    "y": 713
+   },
+   {
+    "tag": "span",
+    "cls": "v num",
+    "text": "61",
+    "sw": 52,
+    "cw": 52,
+    "sh": 24,
+    "ch": 20,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1162,
+    "y": 462
+   },
+   {
+    "tag": "span",
+    "cls": "v num",
+    "text": "54",
+    "sw": 52,
+    "cw": 52,
+    "sh": 24,
+    "ch": 20,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1162,
+    "y": 499
+   },
+   {
+    "tag": "span",
+    "cls": "v num",
+    "text": "58",
+    "sw": 52,
+    "cw": 52,
+    "sh": 24,
+    "ch": 20,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1162,
+    "y": 536
+   },
+   {
+    "tag": "span",
+    "cls": "v",
+    "text": "—",
+    "sw": 52,
+    "cw": 52,
+    "sh": 24,
+    "ch": 20,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1162,
+    "y": 573
+   },
+   {
+    "tag": "span",
+    "cls": "v",
+    "text": "—",
+    "sw": 52,
+    "cw": 52,
+    "sh": 24,
+    "ch": 20,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1162,
+    "y": 610
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "screen",
+    "disp": "block",
+    "dir": "row",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "grad-mesh",
+      "x": -2,
+      "w": 1444,
+      "y": -2,
+      "h": 904
+     },
+     {
+      "cls": "light-main",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "light-return",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "window",
+      "x": 780,
+      "w": 660,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "stage",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "grad-mesh",
+    "box": [
+     1444,
+     904
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto, auto, auto, auto",
+    "clip": {
+     "pcls": "screen",
+     "cutL": 2,
+     "cutR": 2,
+     "cutT": 2,
+     "cutB": 2
+    }
+   },
+   {
+    "tag": "div",
+    "cls": "light-main",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "light-return",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "box": [
+     660,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "260px 260px",
+    "clip": null
+   },
+   {
+    "tag": "img",
+    "cls": "plate",
+    "box": [
+     700,
+     940
+    ],
+    "op": "52% 50%",
+    "fit": "cover",
+    "bg": "auto",
+    "clip": {
+     "pcls": "window",
+     "cutL": 20,
+     "cutR": 20,
+     "cutT": 20,
+     "cutB": 20
+    }
+   },
+   {
+    "tag": "div",
+    "cls": "scrim",
+    "box": [
+     660,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "warm",
+    "box": [
+     660,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "aside",
+    "cls": "side is-in",
+    "box": [
+     508,
+     698
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "dim",
+    "box": [
+     2880,
+     1800
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": {
+     "pcls": "",
+     "cutL": 720,
+     "cutR": 720,
+     "cutT": 450,
+     "cutB": 450
+    }
+   },
+   {
+    "tag": "div",
+    "cls": "warm",
+    "box": [
+     2880,
+     1800
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": {
+     "pcls": "",
+     "cutL": 720,
+     "cutR": 720,
+     "cutT": 450,
+     "cutB": 450
+    }
+   },
+   {
+    "tag": "div",
+    "cls": "dim",
+    "box": [
+     2880,
+     1800
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": {
+     "pcls": "",
+     "cutL": 720,
+     "cutR": 720,
+     "cutT": 450,
+     "cutB": 450
+    }
+   },
+   {
+    "tag": "div",
+    "cls": "warm",
+    "box": [
+     2880,
+     1800
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": {
+     "pcls": "",
+     "cutL": 720,
+     "cutR": 720,
+     "cutT": 450,
+     "cutB": 450
+    }
+   }
+  ],
+  "file": "02-today.html"
+ },
+ {
+  "page": 900,
+  "clips": [
+   {
+    "tag": "div",
+    "cls": "lead",
+    "text": "最近 30 天 · 12 次测量 30 天里抬高 6.4只抬了一档 +6.4 30 ",
+    "sw": 1241,
+    "cw": 1200,
+    "sh": 243,
+    "ch": 223,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 75
+   },
+   {
+    "tag": "div",
+    "cls": "l",
+    "text": "最近 30 天 · 12 次测量 30 天里抬高 6.4只抬了一档",
+    "sw": 796,
+    "cw": 796,
+    "sh": 160,
+    "ch": 153,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 144
+   },
+   {
+    "tag": "h2",
+    "cls": "h",
+    "text": "30 天里抬高 6.4只抬了一档",
+    "sw": 796,
+    "cw": 796,
+    "sh": 118,
+    "ch": 111,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 186
+   },
+   {
+    "tag": "div",
+    "cls": "r",
+    "text": "+6.4 30 天余额变化 · 单次变化门槛 4.4",
+    "sw": 380,
+    "cw": 339,
+    "sh": 197,
+    "ch": 177,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 980,
+    "y": 121
+   },
+   {
+    "tag": "div",
+    "cls": "v num",
+    "text": "+6.4",
+    "sw": 348,
+    "cw": 307,
+    "sh": 197,
+    "ch": 141,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1013,
+    "y": 121
+   },
+   {
+    "tag": "div",
+    "cls": "cp-body",
+    "text": "",
+    "sw": 1139,
+    "cw": 1132,
+    "sh": 207,
+    "ch": 198,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 154,
+    "y": 424
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "screen",
+    "disp": "flex",
+    "dir": "column",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "paper-tex",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-light",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-grain",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "top",
+      "x": 120,
+      "w": 1200,
+      "y": 0,
+      "h": 74
+     },
+     {
+      "cls": "lead",
+      "x": 120,
+      "w": 1200,
+      "y": 75,
+      "h": 223
+     },
+     {
+      "cls": "chart-panel photo",
+      "x": 120,
+      "w": 1200,
+      "y": 297,
+      "h": 351
+     },
+     {
+      "cls": "xax",
+      "x": 120,
+      "w": 1200,
+      "y": 658,
+      "h": 22
+     },
+     {
+      "cls": "legend",
+      "x": 120,
+      "w": 1200,
+      "y": 715,
+      "h": 70
+     },
+     {
+      "cls": "cov",
+      "x": 120,
+      "w": 1200,
+      "y": 868,
+      "h": 32
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-light",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "chart-panel photo",
+    "box": [
+     1200,
+     351
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   }
+  ],
+  "file": "03-trend.html"
+ },
+ {
+  "page": 900,
+  "clips": [
+   {
+    "tag": "div",
+    "cls": "lead",
+    "text": "这个产品说过的每一句话，都在这里 哪些敢说，哪些不说。 4 / 11 11 条主张里",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 246,
+    "ch": 240,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 75
+   },
+   {
+    "tag": "div",
+    "cls": "lead-plate",
+    "text": "",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 247,
+    "ch": 240,
+    "ov": "hidden",
+    "ox": "hidden",
+    "oy": "hidden",
+    "x": 120,
+    "y": 75
+   },
+   {
+    "tag": "div",
+    "cls": "l",
+    "text": "这个产品说过的每一句话，都在这里 哪些敢说，哪些不说。",
+    "sw": 242,
+    "cw": 242,
+    "sh": 158,
+    "ch": 151,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 163
+   },
+   {
+    "tag": "h2",
+    "cls": "h",
+    "text": "哪些敢说，哪些不说。",
+    "sw": 242,
+    "cw": 242,
+    "sh": 118,
+    "ch": 111,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 203
+   },
+   {
+    "tag": "div",
+    "cls": "n num",
+    "text": "4 / 11",
+    "sw": 185,
+    "cw": 185,
+    "sh": 59,
+    "ch": 48,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1111,
+    "y": 145
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "screen",
+    "disp": "flex",
+    "dir": "column",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "paper-tex",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-light",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-grain",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "top",
+      "x": 120,
+      "w": 1200,
+      "y": 0,
+      "h": 74
+     },
+     {
+      "cls": "lead",
+      "x": 120,
+      "w": 1200,
+      "y": 75,
+      "h": 240
+     },
+     {
+      "cls": "tex-cloth",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "tblwrap mid",
+      "x": 120,
+      "w": 1200,
+      "y": 359,
+      "h": 398
+     },
+     {
+      "cls": "decl",
+      "x": 120,
+      "w": 1200,
+      "y": 757,
+      "h": 143
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-light",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "img",
+    "cls": "",
+    "box": [
+     1200,
+     240
+    ],
+    "op": "50% 50%",
+    "fit": "cover",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "tex-cloth",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "120px 120px",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "tblwrap mid",
+    "box": [
+     1200,
+     398
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   }
+  ],
+  "file": "04-evidence.html"
+ },
+ {
+  "page": 900,
+  "clips": [
+   {
+    "tag": "div",
+    "cls": "big",
+    "text": "它只解释，不算数。",
+    "sw": 392,
+    "cw": 392,
+    "sh": 121,
+    "ch": 115,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 173
+   },
+   {
+    "tag": "div",
+    "cls": "panel",
+    "text": "这一局的解读 · 12 月 10 日 14:10 Read only DeepSee",
+    "sw": 735,
+    "cw": 735,
+    "sh": 739,
+    "ch": 732,
+    "ov": "hidden",
+    "ox": "hidden",
+    "oy": "hidden",
+    "x": 584,
+    "y": 121
+   },
+   {
+    "tag": "div",
+    "cls": "acts",
+    "text": "换一个模型 换模型只改这页的文字，不改任何分数。",
+    "sw": 687,
+    "cw": 687,
+    "sh": 89,
+    "ch": 82,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 633,
+    "y": 770
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-ghost",
+    "text": "换一个模型",
+    "sw": 149,
+    "cw": 142,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 633,
+    "y": 800
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "screen",
+    "disp": "flex",
+    "dir": "column",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "paper-tex",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-light",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-grain",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "top",
+      "x": 120,
+      "w": 1200,
+      "y": 0,
+      "h": 74
+     },
+     {
+      "cls": "icons",
+      "x": 120,
+      "w": 272,
+      "y": 826,
+      "h": 22
+     },
+     {
+      "cls": "cols",
+      "x": 120,
+      "w": 1200,
+      "y": 75,
+      "h": 826
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-light",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "panel-plate",
+    "box": [
+     735,
+     732
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   }
+  ],
+  "file": "05-ai.html"
+ },
+ {
+  "page": 844,
+  "clips": [
+   {
+    "tag": "div",
+    "cls": "mread",
+    "text": "57 发闷/ 100",
+    "sw": 350,
+    "cw": 350,
+    "sh": 161,
+    "ch": 148,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 20,
+    "y": 144
+   },
+   {
+    "tag": "div",
+    "cls": "n",
+    "text": "57",
+    "sw": 160,
+    "cw": 160,
+    "sh": 161,
+    "ch": 148,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 20,
+    "y": 144
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "m",
+    "disp": "flex",
+    "dir": "column",
+    "gtc": "none",
+    "box": [
+     390,
+     844
+    ],
+    "kids": [
+     {
+      "cls": "paper-tex",
+      "x": 0,
+      "w": 390,
+      "y": 0,
+      "h": 844
+     },
+     {
+      "cls": "paper-light",
+      "x": 0,
+      "w": 390,
+      "y": 0,
+      "h": 844
+     },
+     {
+      "cls": "paper-grain",
+      "x": 0,
+      "w": 390,
+      "y": 0,
+      "h": 844
+     },
+     {
+      "cls": "mtop",
+      "x": 0,
+      "w": 390,
+      "y": 0,
+      "h": 44
+     },
+     {
+      "cls": "mhead",
+      "x": 0,
+      "w": 390,
+      "y": 44,
+      "h": 34
+     },
+     {
+      "cls": "tex-glass",
+      "x": 0,
+      "w": 390,
+      "y": 0,
+      "h": 844
+     },
+     {
+      "cls": "mbody",
+      "x": 0,
+      "w": 390,
+      "y": 78,
+      "h": 678
+     },
+     {
+      "cls": "mtab",
+      "x": 0,
+      "w": 390,
+      "y": 756,
+      "h": 60
+     },
+     {
+      "cls": "msafe",
+      "x": 0,
+      "w": 390,
+      "y": 816,
+      "h": 28
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     390,
+     844
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-light",
+    "box": [
+     390,
+     844
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     390,
+     844
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "box": [
+     390,
+     844
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "260px 260px",
+    "clip": null
+   }
+  ],
+  "file": "07-mobile.html"
+ },
+ {
+  "page": 900,
+  "clips": [],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "screen",
+    "disp": "flex",
+    "dir": "column",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "paper-tex",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-light",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-grain",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "bar",
+      "x": 120,
+      "w": 1200,
+      "y": 0,
+      "h": 74
+     },
+     {
+      "cls": "prog",
+      "x": 120,
+      "w": 1200,
+      "y": 74,
+      "h": 2
+     },
+     {
+      "cls": "rulebar",
+      "x": 120,
+      "w": 1200,
+      "y": 76,
+      "h": 92
+     },
+     {
+      "cls": "arena deep",
+      "x": 120,
+      "w": 1200,
+      "y": 168,
+      "h": 518
+     },
+     {
+      "cls": "keys",
+      "x": 120,
+      "w": 1200,
+      "y": 686,
+      "h": 150
+     },
+     {
+      "cls": "foot",
+      "x": 120,
+      "w": 1200,
+      "y": 836,
+      "h": 64
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-light",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "200px 200px",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-wash",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "220px 220px",
+    "clip": null
+   }
+  ],
+  "file": "08-switch.html"
+ },
+ {
+  "page": 900,
+  "clips": [
+   {
+    "tag": "h1",
+    "cls": "t",
+    "text": "按今天的处方来。",
+    "sw": 388,
+    "cw": 388,
+    "sh": 59,
+    "ch": 50,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 105
+   },
+   {
+    "tag": "div",
+    "cls": "n num",
+    "text": "3",
+    "sw": 117,
+    "cw": 117,
+    "sh": 37,
+    "ch": 30,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1203,
+    "y": 136
+   },
+   {
+    "tag": "div",
+    "cls": "cards",
+    "text": "Today · Recommended 工作记忆 记住上一个，和现在比。 时长四分钟",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 503,
+    "ch": 423,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 375
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "text": "工作记忆",
+    "sw": 318,
+    "cw": 318,
+    "sh": 40,
+    "ch": 36,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 153,
+    "y": 522
+   },
+   {
+    "tag": "div",
+    "cls": "act",
+    "text": "开始",
+    "sw": 325,
+    "cw": 318,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 153,
+    "y": 794
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-primary",
+    "text": "开始",
+    "sw": 325,
+    "cw": 318,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 153,
+    "y": 794
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "text": "注意控制",
+    "sw": 318,
+    "cw": 318,
+    "sh": 40,
+    "ch": 36,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 561,
+    "y": 522
+   },
+   {
+    "tag": "div",
+    "cls": "act",
+    "text": "开始",
+    "sw": 325,
+    "cw": 318,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 561,
+    "y": 794
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-ghost",
+    "text": "开始",
+    "sw": 325,
+    "cw": 318,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 561,
+    "y": 794
+   },
+   {
+    "tag": "h3",
+    "cls": "",
+    "text": "加工速度",
+    "sw": 318,
+    "cw": 318,
+    "sh": 40,
+    "ch": 36,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 969,
+    "y": 522
+   },
+   {
+    "tag": "div",
+    "cls": "act",
+    "text": "开始",
+    "sw": 325,
+    "cw": 318,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 969,
+    "y": 794
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-ghost",
+    "text": "开始",
+    "sw": 325,
+    "cw": 318,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 969,
+    "y": 794
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "screen",
+    "disp": "flex",
+    "dir": "column",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "paper-tex",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-light",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-grain",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "top",
+      "x": 120,
+      "w": 1200,
+      "y": 0,
+      "h": 74
+     },
+     {
+      "cls": "tex-cloth",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "head",
+      "x": 120,
+      "w": 1200,
+      "y": 75,
+      "h": 122
+     },
+     {
+      "cls": "icons ",
+      "x": 120,
+      "w": 1200,
+      "y": 261,
+      "h": 22
+     },
+     {
+      "cls": "icons",
+      "x": 120,
+      "w": 1200,
+      "y": 313,
+      "h": 22
+     },
+     {
+      "cls": "cards",
+      "x": 120,
+      "w": 1200,
+      "y": 375,
+      "h": 423
+     },
+     {
+      "cls": "foot",
+      "x": 120,
+      "w": 1200,
+      "y": 834,
+      "h": 66
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-light",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "tex-cloth",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "120px 120px",
+    "clip": null
+   },
+   {
+    "tag": "i",
+    "cls": "",
+    "box": [
+     382,
+     108
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "i",
+    "cls": "",
+    "box": [
+     382,
+     108
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "i",
+    "cls": "",
+    "box": [
+     382,
+     108
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   }
+  ],
+  "file": "11-train.html"
+ },
+ {
+  "page": 900,
+  "clips": [
+   {
+    "tag": "div",
+    "cls": "stim",
+    "text": "←←→←←",
+    "sw": 1000,
+    "cw": 1000,
+    "sh": 214,
+    "ch": 176,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 220,
+    "y": 339
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "text": "←",
+    "sw": 176,
+    "cw": 176,
+    "sh": 214,
+    "ch": 176,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 220,
+    "y": 339
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "text": "←",
+    "sw": 176,
+    "cw": 176,
+    "sh": 214,
+    "ch": 176,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 426,
+    "y": 339
+   },
+   {
+    "tag": "span",
+    "cls": "mid",
+    "text": "→",
+    "sw": 176,
+    "cw": 176,
+    "sh": 214,
+    "ch": 176,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 632,
+    "y": 339
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "text": "←",
+    "sw": 176,
+    "cw": 176,
+    "sh": 214,
+    "ch": 176,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 838,
+    "y": 339
+   },
+   {
+    "tag": "span",
+    "cls": "",
+    "text": "←",
+    "sw": 176,
+    "cw": 176,
+    "sh": 214,
+    "ch": 176,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 1044,
+    "y": 339
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "screen",
+    "disp": "flex",
+    "dir": "column",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "paper-tex",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-light",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-grain",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "bar",
+      "x": 120,
+      "w": 1200,
+      "y": 0,
+      "h": 74
+     },
+     {
+      "cls": "prog",
+      "x": 120,
+      "w": 1200,
+      "y": 74,
+      "h": 2
+     },
+     {
+      "cls": "ask",
+      "x": 120,
+      "w": 1200,
+      "y": 76,
+      "h": 92
+     },
+     {
+      "cls": "arena deep",
+      "x": 120,
+      "w": 1200,
+      "y": 168,
+      "h": 518
+     },
+     {
+      "cls": "keys",
+      "x": 120,
+      "w": 1200,
+      "y": 686,
+      "h": 150
+     },
+     {
+      "cls": "foot",
+      "x": 120,
+      "w": 1200,
+      "y": 836,
+      "h": 64
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-light",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "200px 200px",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-wash",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "220px 220px",
+    "clip": null
+   },
+   {
+    "tag": "span",
+    "cls": "mid",
+    "box": [
+     176,
+     176
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   }
+  ],
+  "file": "12-flanker.html"
+ },
+ {
+  "page": 900,
+  "clips": [
+   {
+    "tag": "div",
+    "cls": "stim",
+    "text": "K",
+    "sw": 132,
+    "cw": 132,
+    "sh": 214,
+    "ch": 176,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 654,
+    "y": 339
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "screen",
+    "disp": "flex",
+    "dir": "column",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "paper-tex",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-light",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-grain",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "bar",
+      "x": 120,
+      "w": 1200,
+      "y": 0,
+      "h": 74
+     },
+     {
+      "cls": "prog",
+      "x": 120,
+      "w": 1200,
+      "y": 74,
+      "h": 2
+     },
+     {
+      "cls": "ask",
+      "x": 120,
+      "w": 1200,
+      "y": 76,
+      "h": 92
+     },
+     {
+      "cls": "arena deep",
+      "x": 120,
+      "w": 1200,
+      "y": 168,
+      "h": 518
+     },
+     {
+      "cls": "keys",
+      "x": 120,
+      "w": 1200,
+      "y": 686,
+      "h": 150
+     },
+     {
+      "cls": "foot",
+      "x": 120,
+      "w": 1200,
+      "y": 836,
+      "h": 64
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-light",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "tex-glass",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "200px 200px",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-plate",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "cover",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-wash",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "deep-grain",
+    "box": [
+     1200,
+     518
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "220px 220px",
+    "clip": null
+   }
+  ],
+  "file": "13-nback.html"
+ },
+ {
+  "page": 900,
+  "clips": [
+   {
+    "tag": "div",
+    "cls": "tell",
+    "text": "今天量到的数 · 第 12 次记录 比上次高 1不算变化",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 224,
+    "ch": 217,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 75
+   },
+   {
+    "tag": "h2",
+    "cls": "h",
+    "text": "比上次高 1不算变化",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 118,
+    "ch": 111,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 181
+   },
+   {
+    "tag": "div",
+    "cls": "figure",
+    "text": "57 / 100 上一次 56.0 · 差值超过 4.4 才算变化",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 199,
+    "ch": 164,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 332
+   },
+   {
+    "tag": "span",
+    "cls": "v num",
+    "text": "57",
+    "sw": 197,
+    "cw": 197,
+    "sh": 199,
+    "ch": 144,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 120,
+    "y": 332
+   },
+   {
+    "tag": "div",
+    "cls": "fig-panel chart-panel",
+    "text": "SAME RULER 两次都落在 ±2.2 里",
+    "sw": 1200,
+    "cw": 1200,
+    "sh": 153,
+    "ch": 62,
+    "ov": "hidden",
+    "ox": "hidden",
+    "oy": "hidden",
+    "x": 120,
+    "y": 590
+   },
+   {
+    "tag": "div",
+    "cls": "",
+    "text": "",
+    "sw": 1144,
+    "cw": 1144,
+    "sh": 78,
+    "ch": 74,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 148,
+    "y": 651
+   },
+   {
+    "tag": "aside",
+    "cls": "side",
+    "text": "This session 正确率92% 试次48 中位反应608 计时质量A 这些是",
+    "sw": 398,
+    "cw": 391,
+    "sh": 476,
+    "ch": 469,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 928,
+    "y": 74
+   },
+   {
+    "tag": "div",
+    "cls": "acts",
+    "text": "看趋势 回今天",
+    "sw": 362,
+    "cw": 355,
+    "sh": 124,
+    "ch": 117,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 965,
+    "y": 426
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-primary",
+    "text": "看趋势",
+    "sw": 362,
+    "cw": 355,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 965,
+    "y": 426
+   },
+   {
+    "tag": "a",
+    "cls": "cropable btn btn-ghost",
+    "text": "回今天",
+    "sw": 362,
+    "cw": 355,
+    "sh": 59,
+    "ch": 52,
+    "ov": "visible",
+    "ox": "visible",
+    "oy": "visible",
+    "x": 965,
+    "y": 491
+   }
+  ],
+  "seams": [],
+  "blocks": [
+   {
+    "cls": "screen",
+    "disp": "flex",
+    "dir": "column",
+    "gtc": "none",
+    "box": [
+     1440,
+     900
+    ],
+    "kids": [
+     {
+      "cls": "paper-tex",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-light",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "paper-grain",
+      "x": 0,
+      "w": 1440,
+      "y": 0,
+      "h": 900
+     },
+     {
+      "cls": "top",
+      "x": 120,
+      "w": 1200,
+      "y": 0,
+      "h": 74
+     },
+     {
+      "cls": "tell",
+      "x": 120,
+      "w": 1200,
+      "y": 75,
+      "h": 217
+     },
+     {
+      "cls": "figure",
+      "x": 120,
+      "w": 1200,
+      "y": 332,
+      "h": 164
+     },
+     {
+      "cls": "verdict",
+      "x": 120,
+      "w": 1200,
+      "y": 530,
+      "h": 34
+     },
+     {
+      "cls": "fig-panel chart-panel",
+      "x": 120,
+      "w": 1200,
+      "y": 590,
+      "h": 62
+     },
+     {
+      "cls": "tracks",
+      "x": 120,
+      "w": 640,
+      "y": 704,
+      "h": 111
+     },
+     {
+      "cls": "foot-notes",
+      "x": 120,
+      "w": 1200,
+      "y": 816,
+      "h": 84
+     },
+     {
+      "cls": "side",
+      "x": 928,
+      "w": 392,
+      "y": 74,
+      "h": 469
+     }
+    ]
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "div",
+    "cls": "paper-tex",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-light",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto, auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "paper-grain",
+    "box": [
+     1440,
+     900
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   },
+   {
+    "tag": "div",
+    "cls": "fig-panel chart-panel",
+    "box": [
+     1200,
+     62
+    ],
+    "op": "50% 50%",
+    "fit": "fill",
+    "bg": "auto",
+    "clip": null
+   }
+  ],
+  "file": "14-settle.html"
+ }
+]

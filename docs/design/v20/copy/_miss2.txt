@@ -1,0 +1,8 @@
+=== 04-evidence :: 敢说的
+' class="spread">\n    <div class="page l">\n      <div class="ph"><span class="k">敢说的</span><span class="n">VERIFIED</span></div>\n      <div class="big">\n        <b>4</b>\n        <div class="lab"><i>条主张，可外引</i><u>11 条里剩下的 7 条，不在这页</u></div>\n      </div>\n      <div class="items">\n        <div class="it'
+=== 05-ai :: 只读
+'存在本机</span></div>\n      <div class="r"><span class="k">权限</span><span class="v">只读。它不能写入你的记录</span></div>\n      <div class="r"><span class="k">可撤</span><span class="v">关掉后与免费版完全一致</span></div>\n    </div>\n  </div>\n\n  <section class="panel glass cropable" data-reveal>\n    <div class="catch"></div>\n   '
+=== 05-ai :: 不能写入
+'</span></div>\n      <div class="r"><span class="k">权限</span><span class="v">只读。它不能写入你的记录</span></div>\n      <div class="r"><span class="k">可撤</span><span class="v">关掉后与免费版完全一致</span></div>\n    </div>\n  </div>\n\n  <section class="panel glass cropable" data-reveal>\n    <div class="catch"></div>\n    <di'
+=== 03-trend :: <h2
+'s="left">\n    <div class="eyebrow"><i></i><span>最近三十天 · 12 次测量</span></div>\n    <h2>三十天，<br>抬高了<em>一档</em>。</h2>\n    <p>差值 <4.4 的点压成平的：有数据，没变化。</p>\n    <div class="rule">一个点是 1 次测量，不是 1 天。<br>一天量两次，只取第一次。</div>\n    <div class="spine"></div>\n  </div>\n\n  <div class="headline">\n    <div class="eyebrow"'

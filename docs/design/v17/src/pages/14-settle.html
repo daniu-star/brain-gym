@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 今天量到的数</title>
+<style>
+/*__BASE__*/
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+
+.top{ height:74px; flex:0 0 auto; }
+
+/* ---- 叙事区：一句话 + 一个数 ---- */
+.tell{ padding:54px 0 0; }
+.tell .kicker{
+  display:flex; align-items:baseline; column-gap:16px;
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+.tell .kicker .dot{
+  width:6px; height:6px; border-radius:50%;
+  background:var(--cinnabar); display:inline-block;
+  transform:translateY(-1px);
+}
+.tell .h{
+  margin-top:30px;
+  font-family:var(--serif);
+  font-size:var(--fs-h1); font-weight:600; line-height:1.16;
+  letter-spacing:.01em;
+}
+.tell .h em{ font-style:normal; color:var(--cinnabar); }
+
+/* 主数：只保留一个，且带单位与比较对象 */
+.figure{
+  margin-top:40px;
+  display:flex; align-items:baseline; column-gap:30px;
+}
+.figure .v{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-d2); font-weight:600;
+  line-height:.82; letter-spacing:-.03em;
+}
+.figure .u{ font-size:var(--fs-h3); color:var(--ink-3); }
+.figure .cmp{
+  padding-bottom:10px;
+  font-size:var(--fs-c); color:var(--ink-3);
+}
+.figure .cmp b{
+  font-weight:500; color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+/* 朱批：整页唯一一条强调线 —— 不是圆、不是印、不是发光 */
+.verdict{
+  margin-top:34px;
+  display:flex; align-items:center; column-gap:18px;
+}
+.verdict .line{ width:64px; height:3px; background:var(--cinnabar); }
+.verdict .t{
+  font-size:var(--fs-h3); color:var(--ink);
+}
+.verdict .t b{ font-weight:600; }
+
+/* ---- 双轨对比：同轴，不画图表 ---- */
+.tracks{ margin-top:52px; width:640px; }
+.track{
+  padding:16px 0; border-top:.5px solid var(--rule);
+  display:flex; align-items:center; column-gap:18px;
+}
+.track:last-child{ border-bottom:.5px solid var(--rule); }
+.track .lb{ width:88px; font-size:var(--fs-c); color:var(--ink-3); flex:0 0 auto; }
+.track .rail{ position:relative; flex:1 1 auto; height:10px; }
+.track .rail i{
+  position:absolute; top:0; height:10px; border-radius:1px;
+  background:rgba(31,29,24,.16);
+}
+.track.now .rail i{ background:var(--ink); }
+.track .n{
+  width:56px; text-align:right; flex:0 0 auto;
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-c); color:var(--ink-2);
+}
+.track .sc{ width:76px; text-align:right; flex:0 0 auto; font-size:var(--fs-c); color:var(--ink-4); }
+
+/* ---- 三段脚注：固定顺序，固定三条 ---- */
+.foot-notes{
+  margin-top:auto; padding-bottom:6px;
+  display:flex; flex-direction:column; gap:8px;
+  font-size:var(--fs-c); color:var(--ink-4); line-height:1.6;
+}
+.foot-notes span::before{
+  content:""; display:inline-block;
+  width:5px; height:.5px; background:var(--ink-5);
+  vertical-align:middle; margin-right:10px;
+}
+
+/* ---- 右侧：三个指标压成一行，不做第二张表 ---- */
+.side{
+  position:absolute; right:var(--pad); top:74px; width:392px;
+  border-left:.5px solid var(--rule-hard);
+  padding:38px 0 0 36px;
+}
+.side .h{
+  font-size:var(--fs-m); font-family:var(--mono);
+  letter-spacing:.12em; color:var(--ink-4); text-transform:uppercase;
+  padding-bottom:16px; border-bottom:.5px solid var(--rule-hard);
+}
+.side .row{
+  display:grid; grid-template-columns:1fr 62px;
+  align-items:baseline; column-gap:13px; height:46px;
+  border-bottom:.5px solid var(--rule);
+}
+.side .row .k{ font-size:var(--fs-c); color:var(--ink-3); }
+.side .row .v{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-h3); font-weight:500; text-align:right;
+}
+.side .note{ margin-top:18px; font-size:var(--fs-c); color:var(--ink-4); line-height:1.65; }
+.side .acts{ margin-top:30px; display:flex; flex-direction:column; row-gap:13px; }
+.side .acts .btn{ width:100%; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a class="on">今天</a><a>训练</a><a>趋势</a><a>依据</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hr"></div>
+
+  <div class="tell">
+    <div class="kicker"><span class="dot"></span><span>今天量到的数 · 第 12 次记录</span></div>
+    <h2 class="h">比上次高 <em>1</em><br>不算变化</h2>
+  </div>
+
+  <div class="figure">
+    <span class="v num">57</span>
+    <span class="u">/ 100</span>
+    <span class="cmp">上一次 <b>56.0</b> · 差值超过 <b>4.4</b> 才算变化</span>
+  </div>
+
+  <div class="verdict">
+    <span class="line"></span>
+    <span class="t">今天的余额，够做完一件事。</span>
+  </div>
+
+  <div class="tracks">
+    <div class="track">
+      <span class="lb">上次</span>
+      <span class="rail"><i style="left:0;width:56%"></i></span>
+      <span class="n num">56.0</span>
+      <span class="sc">误差 ±2.2</span>
+    </div>
+    <div class="track now">
+      <span class="lb">这次</span>
+      <span class="rail"><i style="left:0;width:57%"></i></span>
+      <span class="n num">57.0</span>
+      <span class="sc">误差 ±2.2</span>
+    </div>
+  </div>
+
+  <div class="foot-notes">
+    <span>余额 0 到 100，只由测量得出。</span>
+    <span>一次变化不叫趋势，连着三次同向才算。</span>
+    <span>认知灵活性与情景记忆尚未测量，不入这个数。</span>
+  </div>
+
+  <aside class="side">
+    <div class="h">This session</div>
+    <div class="row"><span class="k">正确率</span><span class="v num">92%</span></div>
+    <div class="row"><span class="k">试次</span><span class="v num">48</span></div>
+    <div class="row"><span class="k">中位反应</span><span class="v num">608</span></div>
+    <div class="row"><span class="k">计时质量</span><span class="v">A</span></div>
+    <div class="note">这些是这一局的原始记录，不是分数。<br>它们只用来算上面那个数。</div>
+    <div class="acts">
+      <a class="cropable btn btn-primary"><span class="crop" aria-hidden="true"></span>看趋势</a>
+      <a class="cropable btn btn-ghost"><span class="crop" aria-hidden="true"></span>回今天</a>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

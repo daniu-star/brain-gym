@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0d0c}
+.photo{position:absolute;inset:0;background-image:url("plate1440.jpg");background-size:cover;
+  background-position:center;filter:saturate(.5) brightness(.40) contrast(1.08)}
+.lay{position:absolute;inset:-6%;will-change:transform}
+#css{background:repeating-linear-gradient(18deg, rgba(255,241,214,.34) 0 30px, rgba(255,241,214,0) 30px 118px);
+  -webkit-mask-image:linear-gradient(18deg, rgba(0,0,0,.95) 0 20%, rgba(0,0,0,0) 64%);
+  mask-image:linear-gradient(18deg, rgba(0,0,0,.95) 0 20%, rgba(0,0,0,0) 64%);
+  mix-blend-mode:screen;display:none}
+#svg{display:none;mix-blend-mode:screen}
+#bake{display:none;background-image:url("bands1440.png");background-size:cover;mix-blend-mode:screen}
+</style></head><body><div class="photo"></div>
+<div class="lay" id="css"></div>
+<svg class="lay" id="svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+ <defs><filter id="fb" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="22"/></filter>
+  <linearGradient id="gm" x1="0" y1="0" x2="1" y2=".36">
+   <stop offset="0" stop-color="#FFF1D6" stop-opacity=".5"/><stop offset=".72" stop-color="#FFF1D6" stop-opacity=".18"/>
+   <stop offset="1" stop-color="#FFF1D6" stop-opacity="0"/></linearGradient></defs>
+ <g id="grp" filter="url(#fb)" fill="url(#gm)">
+  <rect class="rb" x="-160" y="-60" width="30" height="1040" transform="rotate(18 -160 450)"/>
+  <rect class="rb" x="90" y="-60" width="30" height="1040" transform="rotate(18 90 450)"/>
+  <rect class="rb" x="340" y="-60" width="30" height="1040" transform="rotate(18 340 450)"/>
+  <rect class="rb" x="590" y="-60" width="30" height="1040" transform="rotate(18 590 450)"/>
+  <rect class="rb" x="840" y="-60" width="30" height="1040" transform="rotate(18 840 450)"/>
+  <rect class="rb" x="1090" y="-60" width="30" height="1040" transform="rotate(18 1090 450)"/>
+  <rect class="rb" x="1340" y="-60" width="30" height="1040" transform="rotate(18 1340 450)"/>
+ </g></svg>
+<div class="lay" id="bake"></div>
+<script>window.__f=[];(function t(){window.__f.push(performance.now());requestAnimationFrame(t);})();</script></body></html>

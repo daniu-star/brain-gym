@@ -1,0 +1,46 @@
+[
+ {
+  "phase": "A-backdrop-filter(blur26)",
+  "frames": 97,
+  "med_ms": 16.7,
+  "p95_ms": 16.7,
+  "max_ms": 16.8,
+  "over16.7_pct": 2.1,
+  "task_ms_s": 360.5,
+  "gpu_ish": null,
+  "dpr": 1
+ },
+ {
+  "phase": "B-baked(no backdrop-filter)",
+  "frames": 95,
+  "med_ms": 16.7,
+  "p95_ms": 16.7,
+  "max_ms": 16.8,
+  "over16.7_pct": 2.1,
+  "task_ms_s": 248.3,
+  "gpu_ish": null,
+  "dpr": 1
+ },
+ {
+  "phase": "A-backdrop-filter(blur26)",
+  "frames": 95,
+  "med_ms": 16.7,
+  "p95_ms": 16.7,
+  "max_ms": 33.3,
+  "over16.7_pct": 3.2,
+  "task_ms_s": 286.5,
+  "gpu_ish": null,
+  "dpr": 2
+ },
+ {
+  "phase": "B-baked(no backdrop-filter)",
+  "frames": 95,
+  "med_ms": 16.7,
+  "p95_ms": 16.8,
+  "max_ms": 16.8,
+  "over16.7_pct": 9.5,
+  "task_ms_s": 167.5,
+  "gpu_ish": null,
+  "dpr": 2
+ }
+]

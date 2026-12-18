@@ -1,0 +1,37 @@
+## 1. dead-flat area: fraction of 64x64 tiles with std<1.0  (and tiles count)
+00-cover | 1440x900 | tiles 308 | flat 0 | flat_fraction 0.000 | flat_area 0.00 Mpix
+01-landing | 1440x2010 | tiles 682 | flat 298 | flat_fraction 0.437 | flat_area 1.22 Mpix
+02-today | 1440x900 | tiles 308 | flat 7 | flat_fraction 0.023 | flat_area 0.03 Mpix
+03-trend | 1440x900 | tiles 308 | flat 19 | flat_fraction 0.062 | flat_area 0.08 Mpix
+04-evidence | 1440x900 | tiles 308 | flat 71 | flat_fraction 0.231 | flat_area 0.29 Mpix
+05-ai | 1440x900 | tiles 308 | flat 21 | flat_fraction 0.068 | flat_area 0.09 Mpix
+07-mobile | 390x844 | tiles 78 | flat 1 | flat_fraction 0.013 | flat_area 0.00 Mpix
+08-switch | 1440x900 | tiles 308 | flat 81 | flat_fraction 0.263 | flat_area 0.33 Mpix
+11-train | 1440x900 | tiles 308 | flat 13 | flat_fraction 0.042 | flat_area 0.05 Mpix
+12-flanker | 1440x900 | tiles 308 | flat 78 | flat_fraction 0.253 | flat_area 0.32 Mpix
+13-nback | 1440x900 | tiles 308 | flat 14 | flat_fraction 0.045 | flat_area 0.06 Mpix
+14-settle | 1440x900 | tiles 308 | flat 47 | flat_fraction 0.153 | flat_area 0.19 Mpix
+
+## 2. 04-evidence white-paper bbox (L>200)
+white frac 0.677  bbox x 80..1359  y 96..795  (w 1280 h 700)
+inverse: rows with >30% white: 96..795 (699)  cols: 80..1359 (1276)
+
+## 3. pairwise NCC all bg (downsample 64x64 luma); show >=0.55 only
+00-cover ~ 03-trend : 0.857
+00-cover ~ 05-ai : 0.612
+00-cover ~ 13-nback : 0.700
+02-today ~ 03-trend : 0.551
+03-trend ~ 05-ai : 0.662
+03-trend ~ 13-nback : 0.747
+04-evidence ~ 13-nback : 0.551
+12-flanker ~ 13-nback : 0.682
+(no output above = no pair >=0.55)
+top5 pairs: 00-cover~03-trend 0.857, 03-trend~13-nback 0.747, 00-cover~13-nback 0.700, 12-flanker~13-nback 0.682, 03-trend~05-ai 0.662
+
+## 4. horizontal/vertical structure of 08-switch and 14-settle (col/row means, every 60px)
+08-switch colmeans: 0:231 180:224 360:225 540:219 720:200 900:217 1080:202 1260:39
+08-switch rowmeans: 0:196 90:197 180:197 270:196 360:190 450:179 540:185 630:165 720:173 810:129
+14-settle colmeans: 0:30 180:197 360:198 540:199 720:64 900:18 1080:15 1260:25
+14-settle rowmeans: 0:27 90:109 180:111 270:113 360:115 450:112 540:107 630:111 720:132 810:50
+04-evidence colmeans: 0:53 180:187 360:186 540:186 720:172 900:183 1080:181 1260:179
+04-evidence rowmeans: 0:36 90:196 180:214 270:214 360:212 450:209 540:199 630:201 720:195 810:21

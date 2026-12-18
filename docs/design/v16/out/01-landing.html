@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 落地</title>
+<style>
+/* ============================================================
+   回神 Resnap · v16 设计系统
+   单一纸世界 · 12 列栅格 · 8 档字阶 · 一个光源 · 账本语法
+   ============================================================ */
+
+:root{
+  /* ---- 纸：唯一的世界 ---- */
+  --paper:      #F6F2E9;
+  --paper-hi:   #FCFAF4;   /* 光合处 / 抬起面 */
+  --paper-lo:   #EDE7D9;   /* 背光处 / 凹陷带 */
+  --paper-deep: #E3DCCB;   /* 天地头装裱 */
+
+  /* ---- 墨：分五色，不用纯黑 ---- */
+  --ink:    #171512;
+  --ink-2:  #3A3630;
+  --ink-3:  #6B655A;
+  --ink-4:  #9A9387;
+  --ink-5:  #C4BCAC;
+
+  /* ---- 界格发丝线 ---- */
+  --rule:      rgba(31,29,24,.10);
+  --rule-hard: rgba(31,29,24,.20);
+  --rule-soft: rgba(31,29,24,.055);
+
+  /* ---- 朱砂：唯一饱和色，面积受控 ---- */
+  --cinnabar:      #B0491D;
+  --cinnabar-deep: #8E3A16;
+  --cinnabar-wash: rgba(176,73,29,.10);
+
+  /* ---- 辅色：只在指定语义出现 ---- */
+  --ember: #E9703A;   /* 变化为负 / 警示 */
+  --lime:  #D6F25F;   /* 每屏 ≤1 处，仅"今天推荐" */
+  --mist:  #2E7A6F;   /* 恢复 / 睡眠 */
+
+  /* ---- 字阶：7 个阅读级 + 1 个角色级 ----
+     相邻比 ≥1.23（132→176 为 1.33），不存在只差 1px 的两级。
+     12px 是「角色档」不是「阅读档」：只给纯拉丁微标/单位，
+     含中文一律 ≥13px。 */
+  --fs-d1: 176px;  /* 竖排陈述句：一屏至多一个 */
+  --fs-d2: 132px;  /* 主数值 / 印心 */
+  --fs-h1: 48px;   /* 段落标题 */
+  --fs-h2: 30px;   /* 卡片标题 / 状态词 */
+  --fs-h3: 22px;   /* 强调正文 / 数字列 */
+  --fs-b:  16px;   /* 正文 —— CJK 阅读下限之上，16/13=1.23 */
+  --fs-c:  13px;   /* 说明 / 中文最小级 */
+  --fs-m:  12px;   /* 纯拉丁微标、单位、序号（禁中文） */
+
+  --lh-d: .95; --lh-h1: 1.08; --lh-h2: 1.25; --lh-h3: 1.4;
+  --lh-b: 1.7; --lh-c: 1.55;  --lh-m: 1.4;
+
+  /* ---- 栅格 ---- */
+  --col: 78px;  --gutter: 24px;  --content: 1200px;  --pad: 120px;
+
+  /* ---- 间距 4 档 ---- */
+  --s1: 8px;  --s2: 24px;  --s3: 64px;  --s4: 128px;
+
+  /* ---- 圆角 4 档 ---- */
+  --r0: 0;  --r1: 8px;  --r2: 16px;  --r3: 32px;
+
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html,body{ background:var(--paper); }
+
+body{
+  font-family:var(--sans);
+  font-size:var(--fs-b);
+  line-height:var(--lh-b);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"tnum" 1;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ============================================================
+   纸的质地：三层叠起来
+   1) 帘纹  —— 竖向抄纸留下的细密纹
+   2) 界格  —— 横向账本行线，96px 一拍
+   3) 光池  —— 左上 35° 一个暖光源
+   4) 颗粒  —— feTurbulence 双极性
+   四层都极淡，叠起来才像纸，单看任何一层都察觉不到
+   ============================================================ */
+.paper-tex{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    /* 帘纹 */
+    repeating-linear-gradient(90deg,
+      rgba(120,100,64,.055) 0 .5px, transparent .5px 3.5px),
+    /* 界格（更淡，只做暗示） */
+    repeating-linear-gradient(0deg,
+      rgba(31,29,24,.030) 0 .5px, transparent .5px 96px);
+}
+.paper-light{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(78% 66% at 6% -14%,
+      rgba(255,210,164,.52) 0%,
+      rgba(255,224,190,.24) 34%,
+      rgba(255,236,214,.07) 58%,
+      transparent 74%),
+    radial-gradient(52% 44% at 104% 108%,
+      rgba(96,118,104,.10) 0%,
+      transparent 68%);
+}
+.paper-grain{
+  position:absolute; inset:0; pointer-events:none; z-index:1;
+  opacity:.5; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.30'/></svg>");
+}
+
+/* 装裱天地头：页面上下两条略深的纸 */
+.mount-top,.mount-bottom{
+  position:absolute; left:0; right:0; height:40px; z-index:0;
+  background:linear-gradient(180deg, var(--paper-deep), transparent);
+  opacity:.55;
+}
+.mount-top{ top:0; }
+.mount-bottom{ bottom:0; transform:scaleY(-1); }
+
+/* ============================================================
+   骨架
+   ============================================================ */
+.stage{
+  position:relative; z-index:2;
+  width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+
+/* ---- 顶栏 ---- */
+.top{
+  height:72px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.mark{ display:flex; align-items:baseline; gap:10px; }
+.mark .zh{
+  font-family:var(--serif); font-size:22px; font-weight:600;
+  letter-spacing:.04em; color:var(--ink);
+}
+.mark .en{
+  font-family:var(--mono); font-size:var(--fs-m); font-weight:500;
+  letter-spacing:.14em; color:var(--ink-4);
+}
+.nav{ display:flex; gap:32px; align-items:baseline; }
+.nav a{
+  font-size:var(--fs-c); color:var(--ink-3); text-decoration:none;
+}
+.nav a.on{ color:var(--ink); font-weight:500; }
+
+/* ---- 发丝线 ---- */
+.hr{ height:.5px; background:var(--rule); flex:0 0 auto; }
+.hr-hard{ background:var(--rule-hard); }
+.hr-inset{ margin:0; }
+
+/* ---- 竖排大陈述 ---- */
+.vtext{
+  writing-mode:vertical-rl;
+  font-family:var(--serif);
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:.02em;
+  line-height:1.02;
+}
+.vcol{ display:flex; flex-direction:row-reverse; gap:20px; }
+
+/* ---- 朱砂印 ---- */
+.seal{
+  position:relative;
+  width:216px; height:216px;
+  transform:rotate(-3.2deg);
+  filter:drop-shadow(0 2px 0 rgba(176,73,29,.18))
+         drop-shadow(0 14px 28px rgba(120,44,16,.16));
+}
+.seal .plate{
+  position:absolute; inset:0;
+  background:var(--cinnabar);
+  border-radius:10px;
+}
+/* 印泥不匀：靠叠层模拟，不能用位图 */
+.seal .plate::after{
+  content:""; position:absolute; inset:0; border-radius:10px;
+  background:
+    radial-gradient(38% 30% at 24% 18%, rgba(255,255,255,.16), transparent 70%),
+    radial-gradient(46% 38% at 82% 88%, rgba(120,40,10,.34), transparent 72%),
+    repeating-linear-gradient(11deg,
+      rgba(120,40,10,.14) 0 .6px, transparent .6px 5px);
+  mix-blend-mode:multiply;
+}
+.seal .carve{
+  position:absolute; inset:0; display:flex;
+  align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:700;
+  color:var(--paper-hi);
+  letter-spacing:-.01em;
+}
+.seal .grain{
+  position:absolute; inset:0; border-radius:10px;
+  opacity:.55; mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.16'/></svg>");
+}
+
+/* ============================================================
+   文字角色
+   ============================================================ */
+/* 拉丁微标 —— 只给英文/数字，中文永不用 */
+.micro{
+  font-family:var(--mono); font-size:var(--fs-m); font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--ink-4);
+}
+/* 中文小标 —— 中文专用，字距近零 */
+.label{
+  font-size:var(--fs-c); font-weight:500;
+  letter-spacing:.01em; color:var(--ink-3);
+}
+.body{ font-size:var(--fs-b); line-height:var(--lh-b); color:var(--ink-2); }
+.cap{ font-size:var(--fs-c); line-height:var(--lh-c); color:var(--ink-3); }
+.num{ font-family:var(--sans); font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+.d2{ font-size:var(--fs-d2); line-height:.95; letter-spacing:-.02em; font-weight:600; }
+
+/* ---- 按钮 ---- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:52px; padding:0 30px;
+  font-size:var(--fs-b); font-weight:500; letter-spacing:.02em;
+  border-radius:var(--r1); text-decoration:none;
+  transition:background .2s var(--ease, ease);
+}
+.btn-primary{
+  background:var(--ink); color:var(--paper-hi);
+  box-shadow:0 1px 0 rgba(255,255,255,.10) inset,
+             0 6px 18px rgba(23,21,18,.14);
+}
+.btn-ghost{
+  background:transparent; color:var(--ink);
+  box-shadow:0 0 0 1px var(--rule-hard) inset;
+}
+
+/* ---- 账本行 ---- */
+.ledger{ display:flex; flex-direction:column; }
+.ledger-row{
+  display:flex; align-items:center; gap:var(--s2);
+  height:52px; border-top:.5px solid var(--rule);
+}
+.ledger-row:last-child{ border-bottom:.5px solid var(--rule); }
+
+
+
+/* ============ 落地页 ============ */
+.doc{ width:1440px; }
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative; width:1440px; height:900px;
+  display:flex; flex-direction:column;
+  padding:0 var(--pad);
+}
+.hero .top{ height:76px; }
+
+.hero-body{
+  flex:1 1 auto;
+  display:grid;
+  grid-template-columns:690px 486px;
+  column-gap:24px;
+}
+
+/* 左：竖排陈述（右侧）+ 落款（左下），构成书页题跋 */
+.statement{ position:relative; }
+
+.statement .vtext{
+  position:absolute; right:6px; top:0;
+  writing-mode:vertical-rl;
+  font-family:var(--serif); font-weight:600; color:var(--ink);
+  font-size:var(--fs-d1);
+  line-height:1.0;
+  letter-spacing:.02em;          /* 竖排字距 ≤.04em */
+}
+.statement .vsub{
+  position:absolute; right:184px; top:118px;
+  writing-mode:vertical-rl;
+  font-family:var(--sans);
+  font-size:var(--fs-c);
+  line-height:2.05;
+  letter-spacing:.04em;          /* 竖排字距 ≤.04em */
+  color:var(--ink-3);
+}
+.statement .vsub b{ font-weight:500; color:var(--ink-2); }
+
+/* 落款：说明 + 印，压在左下 */
+.sign{
+  position:absolute; left:0; bottom:2px; width:296px;
+}
+.sign .num-big{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-h1); font-weight:600; letter-spacing:-.01em;
+  line-height:1; color:var(--ink);
+}
+.sign p{
+  margin-top:12px; font-size:var(--fs-b); line-height:1.72; color:var(--ink-2);
+}
+
+/* 印：单字朱文。只做「盖上去」的物理，不做发光 —— 印泥不发光 */
+.seal{
+  margin-top:34px;
+  position:relative;
+  width:132px; height:132px;
+  transform:rotate(-2.6deg);
+}
+.seal .plate{
+  position:absolute; inset:0;
+  background:var(--cinnabar);
+  border-radius:3px;
+}
+.seal .plate::after{
+  content:""; position:absolute; inset:0; border-radius:3px;
+  background:
+    radial-gradient(46% 38% at 20% 14%, rgba(255,255,255,.14), transparent 66%),
+    radial-gradient(58% 48% at 86% 92%, rgba(110,36,8,.34), transparent 72%),
+    repeating-linear-gradient(12deg,
+      rgba(110,36,8,.20) 0 .6px, transparent .6px 5px);
+  mix-blend-mode:multiply;
+}
+/* 露白：印泥没压到的地方，让边缘不齐 */
+.seal .plate::before{
+  content:""; position:absolute; inset:0; border-radius:3px;
+  background:
+    radial-gradient(22% 18% at 92% 42%, var(--paper) 48%, transparent 74%),
+    radial-gradient(16% 22% at 8% 78%, var(--paper) 44%, transparent 72%),
+    radial-gradient(12% 12% at 64% 6%, var(--paper) 40%, transparent 70%);
+  opacity:.72;
+}
+.seal .carve{
+  position:absolute; inset:0; display:flex;
+  align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:700;
+  font-size:78px; line-height:1;
+  color:var(--paper-hi);
+  text-shadow:0 -1px 0 rgba(120,44,16,.55), 0 1px 0 rgba(255,255,255,.18);
+}
+.seal .grain{
+  position:absolute; inset:0; border-radius:3px;
+  opacity:.5; mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.18'/></svg>");
+}
+
+/* 右：账页 */
+.ledger-col{
+  position:relative;
+  border-left:.5px solid var(--rule-hard);
+  padding-left:36px;
+  display:flex; flex-direction:column;
+  padding-top:6px;
+}
+.ledger-col .head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding-bottom:16px;
+}
+.reading{
+  margin-top:30px;
+  display:flex; align-items:flex-end; gap:18px;
+}
+.reading .val{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-d2); font-weight:600;
+  line-height:.8; letter-spacing:-.035em;
+}
+.reading .state{
+  font-family:var(--serif); font-size:var(--fs-h2); font-weight:600;
+  line-height:1; padding-bottom:11px; color:var(--cinnabar);
+}
+.reading .of{
+  font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em;
+  color:var(--ink-4); padding-bottom:13px;
+}
+
+.dims{ margin-top:38px; }
+.dims .row{
+  display:grid; grid-template-columns:1fr 64px 48px;
+  align-items:center; column-gap:12px;
+  height:48px; border-top:.5px solid var(--rule);
+}
+.dims .row:last-child{ border-bottom:.5px solid var(--rule); }
+.dims .k{ font-size:var(--fs-c); color:var(--ink-3); letter-spacing:.01em; }
+.dims .v{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-h3); font-weight:500; text-align:right; line-height:1;
+}
+.dims .d{
+  font-family:var(--mono); font-size:var(--fs-m); text-align:right; line-height:1;
+  color:var(--ink-5);
+}
+.dims .d.up{ color:var(--mist); }
+.dims .d.down{ color:var(--ember); }
+
+.ledger-col .note{
+  margin-top:20px; font-size:var(--fs-c); line-height:1.62; color:var(--ink-3);
+}
+.ledger-col .cta-wrap{ margin-top:auto; padding-top:26px; }
+.ledger-col .cta-wrap .btn{ width:100%; height:56px; }
+.ledger-col .cta-wrap .under{
+  margin-top:13px; text-align:center;
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+
+/* bottom rail */
+.rail{
+  height:64px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:.5px solid var(--rule);
+}
+.rail .zh{ font-size:var(--fs-c); color:var(--ink-3); letter-spacing:.02em; }
+.rail .en{
+  font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.12em; color:var(--ink-4); text-transform:uppercase;
+}
+
+/* ---------- 通用段 ---------- */
+.band{ position:relative; padding:0 var(--pad); }
+.band > .inner{ width:1200px; }
+
+.sec-head{ display:flex; align-items:flex-end; justify-content:space-between; }
+.sec-head .t{
+  font-family:var(--serif); font-size:var(--fs-h1); font-weight:600;
+  line-height:var(--lh-h1); letter-spacing:.01em;
+}
+.sec-head .n{
+  font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.12em; color:var(--ink-4); text-transform:uppercase;
+}
+
+/* ---------- 怎么用 ---------- */
+.how{ padding:148px 0 132px; }
+.steps{
+  margin-top:72px;
+  display:grid; grid-template-columns:repeat(3, 1fr); column-gap:0;
+}
+.step{
+  padding:26px 44px 30px 0;
+  border-top:.5px solid var(--rule-hard);
+}
+.step + .step{ padding-left:44px; border-left:.5px solid var(--rule); }
+.step .idx{
+  font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.14em; color:var(--cinnabar); text-transform:uppercase;
+}
+.step h3{
+  margin-top:26px; font-family:var(--serif); font-size:var(--fs-h2); font-weight:600;
+  line-height:1.3; letter-spacing:.01em;
+}
+.step p{ margin-top:14px; font-size:var(--fs-b); line-height:1.76; color:var(--ink-2); }
+.step .meta{
+  margin-top:24px; font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.10em; color:var(--ink-4); text-transform:uppercase;
+}
+
+/* ---------- 证据 ---------- */
+.ev{ padding:0 0 140px; }
+.ev .inner{ border-top:.5px solid var(--rule-hard); padding-top:38px; }
+.ev-grid{ display:grid; grid-template-columns:370px 1fr; column-gap:92px; margin-top:46px; }
+.ev-lead p{ font-size:var(--fs-b); line-height:1.8; color:var(--ink-2); }
+.ev-lead .stat{ margin-top:36px; padding-top:20px; border-top:.5px solid var(--rule); }
+.ev-lead .stat b{
+  display:block; font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-h1); font-weight:600; line-height:1; letter-spacing:-.02em;
+}
+.ev-lead .stat span{ display:block; margin-top:12px; font-size:var(--fs-c); color:var(--ink-3); }
+
+.tbl{ width:100%; border-collapse:collapse; }
+.tbl th{
+  text-align:left; font-weight:500; font-size:var(--fs-c); font-family:var(--sans);
+  letter-spacing:.01em; color:var(--ink-4);
+  padding:0 0 13px; border-bottom:.5px solid var(--rule-hard);
+}
+.tbl td{
+  padding:18px 0; border-bottom:.5px solid var(--rule);
+  font-size:var(--fs-c); line-height:1.55; color:var(--ink-2); vertical-align:top;
+}
+.tbl td.q{ width:50%; color:var(--ink); font-size:var(--fs-b); padding-right:40px; }
+.tbl .tag{
+  display:inline-block; padding:3px 10px; border-radius:3px;
+  font-size:var(--fs-c); letter-spacing:.02em; white-space:nowrap;
+}
+.tag.a{ background:var(--cinnabar-wash); color:var(--cinnabar-deep); }
+.tag.c{ background:rgba(31,29,24,.065); color:var(--ink-3); }
+.tag.n{ background:rgba(31,29,24,.035); color:var(--ink-4); }
+
+/* ---------- 定价 ---------- */
+.price .inner{ border-top:.5px solid var(--rule-hard); padding:56px 0 0; }
+.price-grid{
+  display:grid; grid-template-columns:1fr 1fr 330px; align-items:stretch;
+  margin-top:44px;
+}
+.plan{ padding:32px 46px 36px 0; display:flex; flex-direction:column; }
+.plan + .plan{ padding-left:46px; border-left:.5px solid var(--rule); }
+.plan .name{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; }
+.plan .amount{ margin-top:22px; display:flex; align-items:baseline; gap:7px; }
+.plan .amount .cur{ font-size:var(--fs-h3); color:var(--ink-3); }
+.plan .amount .n{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-d2); font-weight:600; line-height:.84; letter-spacing:-.03em;
+}
+.plan .amount .per{ font-size:var(--fs-c); color:var(--ink-4); }
+.plan ul{ margin-top:26px; list-style:none; }
+.plan li{
+  font-size:var(--fs-c); line-height:2.1; color:var(--ink-2);
+  padding-left:18px; position:relative;
+}
+.plan li::before{
+  content:""; position:absolute; left:0; top:.92em;
+  width:7px; height:.5px; background:var(--ink-5);
+}
+.plan .act{ margin-top:auto; padding-top:30px; }
+.price-aside{
+  border-left:.5px solid var(--rule); padding-left:46px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+.price-aside .q{
+  font-family:var(--serif); font-size:var(--fs-h2); font-weight:600; line-height:1.36;
+}
+.price-aside p{ margin-top:18px; font-size:var(--fs-c); line-height:1.78; color:var(--ink-3); }
+
+/* ---------- 页脚 ---------- */
+.foot{
+  margin-top:92px; border-top:.5px solid var(--rule-hard);
+  padding:34px var(--pad) 66px;
+  display:flex; justify-content:space-between; align-items:flex-start;
+}
+.foot .l{ display:flex; flex-direction:column; gap:11px; }
+.foot .l .m{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; }
+.foot .l .s{ font-size:var(--fs-c); color:var(--ink-4); }
+.foot ul{ list-style:none; display:flex; gap:44px; }
+.foot ul li{ font-size:var(--fs-c); color:var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+  <div class="mount-top"></div>
+
+  <header class="top">
+    <div class="mark">
+      <span class="zh">回神</span><span class="en">RESNAP</span>
+    </div>
+    <nav class="nav">
+      <a class="on">今天</a><a>训练</a><a>趋势</a><a>依据</a>
+    </nav>
+    <a class="btn btn-ghost" style="height:44px;padding:0 22px;font-size:13px">开始测量</a>
+  </header>
+
+  <div class="hero-body">
+    <!-- 左：竖排 + 落款 -->
+    <div class="statement">
+      <div class="vtext">雾在退。</div>
+      <div class="vsub">每天四分钟<br>量一次<b>今天的脑力</b><br>只跟昨天的你比</div>
+
+      <div class="sign">
+        <div class="num-big">4′00″</div>
+        <p>一次测量。48 个字母，3 段。<br>做完你得到一个 0–100 的数，和一个状态词。</p>
+        <div class="seal">
+          <div class="plate"></div>
+          <div class="carve">神</div>
+          <div class="grain"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：账页 -->
+    <div class="ledger-col">
+      <div class="head">
+        <span class="micro">Last Reading</span>
+        <span class="label">12 月 10 日 · 14:10</span>
+      </div>
+
+      <div class="reading">
+        <span class="val num">68</span>
+        <span class="state">偏涩</span>
+        <span class="of">/100</span>
+      </div>
+
+      <div class="dims">
+        <div class="row">
+          <span class="k">工作记忆</span>
+          <span class="v num">72</span>
+          <span class="d up">+4</span>
+        </div>
+        <div class="row">
+          <span class="k">注意控制</span>
+          <span class="v num">58</span>
+          <span class="d down">−2</span>
+        </div>
+        <div class="row">
+          <span class="k">加工速度</span>
+          <span class="v num">64</span>
+          <span class="d">0</span>
+        </div>
+      </div>
+
+      <p class="note">比上次高 4 分。单次变化要超过 4.4 才算数，<br>所以这次算打平。</p>
+
+      <div class="cta-wrap">
+        <a class="btn btn-primary">开始今天的测量 · 6 分钟</a>
+        <div class="under">不用注册 · 随时退出 · 数据只存在你的浏览器里</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rail">
+    <span class="zh">不承诺变聪明 · 不排名 · 不卖记忆课</span>
+    <span class="en">EST. 2026 · WUHAN</span>
+  </div>
+</section>
+
+<!-- ================= 怎么用 ================= -->
+<section class="band how">
+  <div class="paper-tex"></div>
+  <div class="paper-grain"></div>
+  <div class="inner">
+    <div class="sec-head">
+      <h2 class="t">三步，四分钟。</h2>
+      <span class="n">01 / How it works</span>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="idx">Step 01</div>
+        <h3>测一次</h3>
+        <p>48 个字母，一次一个。和前面第二个一样就按空格。3 段，每段之间可以停。</p>
+        <div class="meta">6 min · 3 blocks</div>
+      </div>
+      <div class="step">
+        <div class="idx">Step 02</div>
+        <h3>拿一个数</h3>
+        <p>一个 0–100 的余额，加一个状态词。它不是智商，也不是排名，只是今天的你。</p>
+        <div class="meta">Index 0–100 · MDC 4.4</div>
+      </div>
+      <div class="step">
+        <div class="idx">Step 03</div>
+        <h3>照着练</h3>
+        <p>系统给你今天的处方：练什么、多久、多难。难度跟着你走，打到刚好，不是打到最高。</p>
+        <div class="meta">Target acc 80%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 证据 ================= -->
+<section class="band ev">
+  <div class="paper-tex"></div>
+  <div class="paper-grain"></div>
+  <div class="inner">
+    <div class="sec-head">
+      <h2 class="t">哪些敢说，哪些不说。</h2>
+      <span class="n">02 / Evidence</span>
+    </div>
+
+    <div class="ev-grid">
+      <div class="ev-lead">
+        <p>每一条结论都挂着出处。我们说「有据」，是因为真的读到了；说「待证」，是因为还没读够。<br><br>你随时可以点开看原始条目。</p>
+        <div class="stat">
+          <b class="num">4 / 11</b>
+          <span>已核验成立的主张<br>其余标「待证」或直接不说</span>
+        </div>
+      </div>
+
+      <table class="tbl">
+        <tr>
+          <th style="width:50%">主张</th><th style="width:18%">等级</th><th>依据</th>
+        </tr>
+        <tr>
+          <td class="q">训练可以迁移到未训练过的相近任务</td>
+          <td><span class="tag a">有据</span></td>
+          <td>近迁移效应量 d≈0.3，样本 n=86</td>
+        </tr>
+        <tr>
+          <td class="q">单次训练能提升当天的持续注意</td>
+          <td><span class="tag a">有据</span></td>
+          <td>Flanker 一致性效应稳定复现</td>
+        </tr>
+        <tr>
+          <td class="q">两周训练能提高总体智力</td>
+          <td><span class="tag n">不说</span></td>
+          <td>现有证据不支持，我们不宣称</td>
+        </tr>
+        <tr>
+          <td class="q">本产品能延缓认知衰退</td>
+          <td><span class="tag n">不做</span></td>
+          <td>这是医疗声明，超出产品边界</td>
+        </tr>
+        <tr>
+          <td class="q">睡眠不足会拉低当天的工作记忆</td>
+          <td><span class="tag c">待证</span></td>
+          <td>有方向一致的观察，但样本太短</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 定价 ================= -->
+<section class="band price">
+  <div class="paper-tex"></div>
+  <div class="paper-grain"></div>
+  <div class="inner">
+    <div class="sec-head">
+      <h2 class="t">先测，再决定。</h2>
+      <span class="n">03 / Pricing</span>
+    </div>
+
+    <div class="price-grid">
+      <div class="plan">
+        <div class="name">自己用</div>
+        <div class="amount"><span class="cur">¥</span><span class="n num">0</span><span class="per">永久</span></div>
+        <ul>
+          <li>无限次测量与训练</li>
+          <li>五维明细与趋势</li>
+          <li>证据台账可查</li>
+          <li>数据只存本地</li>
+        </ul>
+        <div class="act"><a class="btn btn-primary">现在开始</a></div>
+      </div>
+
+      <div class="plan">
+        <div class="name">认真用</div>
+        <div class="amount"><span class="cur">¥</span><span class="n num">18</span><span class="per">/ 月</span></div>
+        <ul>
+          <li>包含「自己用」全部</li>
+          <li>AI 解读：用你自己的模型解释你的数</li>
+          <li>A4 报告导出，可带给医生</li>
+          <li>跨设备同步</li>
+        </ul>
+        <div class="act"><a class="btn btn-ghost">按月订</a></div>
+      </div>
+
+      <div class="price-aside">
+        <div class="q">不卖<br>记忆课。</div>
+        <p>训练内容全部来自已发表的范式，不做付费解锁，不做连续天数，不给你加速包。</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="l">
+      <span class="m">回神 Resnap</span>
+      <span class="s">不承诺变聪明，只承诺今天清醒一点。</span>
+    </div>
+    <ul>
+      <li>隐私</li><li>证据台账</li><li>致谢文献</li><li>联系</li>
+    </ul>
+  </footer>
+</section>
+
+</div>
+</body>
+</html>

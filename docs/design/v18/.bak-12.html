@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 注意控制</title>
+<style>
+/*__BASE__*/
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.bar{
+  height:74px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.bar .l{ display:flex; align-items:baseline; column-gap:20px; }
+.bar .l .t{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; letter-spacing:.02em; }
+.bar .l .s{ font-size:var(--fs-c); color:var(--ink-4); }
+.bar .r{ font-size:var(--fs-c); color:var(--ink-4); font-variant-numeric:tabular-nums; }
+
+.prog{ height:2px; background:rgba(31,29,24,.10); flex:0 0 auto; }
+.prog i{ display:block; height:2px; width:41%; background:var(--ink); }
+
+.ask{
+  height:92px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center;
+  font-size:var(--fs-b); color:var(--ink-2);
+}
+
+/* 舞台：与 n-back 完全同一位置。任务不同，靶不换地方 */
+.arena{
+  position:relative;
+  flex:1 1 auto; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.grid{ position:absolute; inset:0; }
+.grid .v{ position:absolute; top:0; bottom:0; width:.5px; background:rgba(31,29,24,.055); }
+.grid .h{ position:absolute; left:0; right:0; height:.5px; background:rgba(31,29,24,.055); }
+.grid .axis{ position:absolute; left:50%; top:0; bottom:0; width:.5px; background:var(--rule-hard); }
+
+/* 刺激行：五个箭头，等距，居中对齐。中靶那个用墨更深 */
+.stim{
+  display:flex; align-items:center; column-gap:30px;
+}
+.stim span{
+  font-family:var(--serif); font-weight:600;
+  font-size:176px; line-height:1;
+  color:var(--ink-4);
+}
+.stim span.mid{ color:var(--ink); }
+
+.keys{
+  height:150px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; column-gap:24px;
+}
+.key{
+  width:240px; height:88px;
+  border:.5px solid var(--rule-hard);
+  border-radius:var(--r1);
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  background:rgba(255,253,247,.42);
+}
+.key .k{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-4); text-transform:uppercase; }
+.key .a{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; }
+.key .pipe{ width:.5px; height:24px; background:var(--rule-hard); }
+
+.foot{
+  height:64px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:.5px solid var(--rule);
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+.foot .r{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-5); }
+
+html,body{ background:#F6F2E9; }
+.screen{ position:relative; width:1440px; height:900px; overflow:hidden;
+  background:#F6F2E9; }
+
+/* 顶部只有一条极细的进度，横贯满幅（不设页头区块） */
+.topline{ position:absolute; left:0; right:0; top:0; height:2px; background:rgba(31,29,24,.08); }
+.topline i{ position:absolute; left:0; top:0; height:2px; width:31%; background:var(--ink); }
+.tag{ position:absolute; left:120px; top:104px;
+  font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.14em;
+  color:var(--ink-4); text-transform:uppercase; }
+.say{ position:absolute; left:120px; top:148px; width:520px;
+  font-family:var(--serif); font-weight:600; font-size:var(--fs-h1);
+  line-height:1.08; letter-spacing:.01em; color:var(--ink); }
+.say em{ font-style:normal; color:var(--cinnabar); }
+.sub{ position:absolute; left:120px; top:266px; width:460px;
+  font-size:var(--fs-b); line-height:1.72; color:var(--ink-3); }
+
+/* 箭行：横贯满幅、略高于中线，左右各留 1 格；字距负一点收紧成一条带 */
+.stimband{ position:absolute; left:0; right:0; top:398px;
+  display:flex; align-items:center; justify-content:center; column-gap:0; }
+.stimband span{ font-family:var(--serif); font-weight:600; font-size:200px;
+  line-height:1; color:var(--ink); letter-spacing:-.01em; }
+/* 中轴短线：告诉眼睛这一行的中点在哪 */
+.mid{ position:absolute; left:50%; top:352px; height:1px; width:88px;
+  transform:translateX(-50%); background:var(--rule-hard); }
+
+/* 键位：F 在左下、J 在右下，中间空出来 —— 不是居中的一对 */
+.key{ position:absolute; bottom:96px; display:flex; flex-direction:column; row-gap:8px; }
+.key.l{ left:120px; }
+.key.r{ right:120px; align-items:flex-end; }
+.key .k{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.14em;
+  color:var(--ink-4); }
+.key .h{ font-size:var(--fs-m); letter-spacing:.01em; color:var(--ink-4); }
+.key .a{ font-family:var(--serif); font-weight:600; font-size:var(--fs-h2); color:var(--ink); }
+
+/* 底部：一句话压在中线，与两侧键位错位 */
+.disc{ position:absolute; left:50%; bottom:104px; transform:translateX(-50%);
+  text-align:center; font-size:var(--fs-m); line-height:1.8; color:var(--ink-4); }
+</style>
+</head>
+<body data-measure>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <div class="topline"><i></i></div>
+  <div class="tag">INHIBITION · FLANKER</div>
+  <h1 class="say">只看中间那个<em>箭头</em>。</h1>
+  <div class="sub">两边箭头方向相反。中间朝左就按手，朝右就按另一只手；两边的不用管。</div>
+
+  <div class="mid"></div>
+  <div class="stimband"><span>→</span><span>→</span><span>←</span><span>→</span><span>→</span></div>
+
+  <div class="key l"><span class="k">F</span><span class="h">左方向键</span><span class="a">朝左就按</span></div>
+  <div class="key r"><span class="k">J</span><span class="h">右方向键</span><span class="a">朝右就按</span></div>
+  <div class="disc">24 试次，段内没有分数。<br>做完才给结果。</div>
+</div>
+</body>
+</html>

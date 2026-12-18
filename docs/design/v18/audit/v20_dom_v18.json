@@ -1,0 +1,920 @@
+{
+ "00-cover": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 1,
+   "13px": 23,
+   "48px": 2,
+   "16px": 3,
+   "62px": 1,
+   "176px": 1,
+   "30px": 1
+  },
+  "radAll": {
+   "3px": 1,
+   "2px": 30
+  },
+  "gradEl": 1,
+  "gradLin": 1,
+  "gradRad": 2,
+  "gradUniq": 1,
+  "backdrop": 0,
+  "radEl": 31,
+  "vertical": 1,
+  "textCount": 32,
+  "eyebrows": [
+   {
+    "t": "RESNAP PAPER EDITION",
+    "fs": "13px",
+    "ls": "2.6px",
+    "col": "rgba(251, 247, 239, 0.42)"
+   },
+   {
+    "t": "INDEX · 11 SCREENS",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "TODAY",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "LAST 30 DAYS",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "INSIDE",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   }
+  ],
+  "shortTitles": [
+   "每天四分钟，量一次今天的脑力。",
+   "雾在退之前，先知道它在。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 1,
+  "bg": "rgb(246, 242, 233)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "01-landing": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 6,
+   "13px": 71,
+   "48px": 7,
+   "176px": 3,
+   "30px": 5,
+   "16px": 13
+  },
+  "radAll": {
+   "26px": 4,
+   "18px": 1,
+   "32px": 1,
+   "3px": 5
+  },
+  "gradEl": 7,
+  "gradLin": 11,
+  "gradRad": 3,
+  "gradUniq": 4,
+  "backdrop": 0,
+  "radEl": 11,
+  "vertical": 0,
+  "textCount": 105,
+  "eyebrows": [
+   {
+    "t": "RESNAP · PAPER EDITION",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgba(251, 247, 239, 0.6)"
+   },
+   {
+    "t": "TODAY",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgba(251, 247, 239, 0.5)"
+   },
+   {
+    "t": "NEXT",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgba(251, 247, 239, 0.5)"
+   },
+   {
+    "t": "RULE",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgba(251, 247, 239, 0.5)"
+   },
+   {
+    "t": "EST. 2026 · WUHAN",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgba(251, 247, 239, 0.44)"
+   },
+   {
+    "t": "Why four minutes",
+    "fs": "13px",
+    "ls": "2.08px",
+    "col": "rgba(246, 242, 233, 0.56)"
+   },
+   {
+    "t": "01 / How it works",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "Step 01",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(168, 69, 24)"
+   },
+   {
+    "t": "6 min · 3 blocks",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "Step 02",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(168, 69, 24)"
+   },
+   {
+    "t": "Index 0–100 · MDC 4.4",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "Step 03",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(168, 69, 24)"
+   },
+   {
+    "t": "Target acc 80%",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "02 / Evidence",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "03 / Pricing",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   }
+  ],
+  "shortTitles": [
+   "每天四分钟，量一次。",
+   "长了就做不完，做不完就明天再测。",
+   "三步，四分钟。",
+   "哪些敢说，哪些不说。",
+   "先测，再决定。",
+   "不卖记忆课。",
+   "不承诺变聪明，只承诺今天清醒一点。"
+  ],
+  "gridGroups": 2,
+  "gridCards": 7,
+  "card3": 3,
+  "cardN": 3,
+  "bg": "rgb(246, 242, 233)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "02-today": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "13px": 45,
+   "20px": 7,
+   "176px": 1,
+   "48px": 1,
+   "30px": 1,
+   "16px": 1
+  },
+  "radAll": {
+   "18px": 1,
+   "50%": 1,
+   "4px": 1,
+   "2px": 7
+  },
+  "gradEl": 7,
+  "gradLin": 6,
+  "gradRad": 6,
+  "gradUniq": 7,
+  "backdrop": 0,
+  "radEl": 10,
+  "vertical": 1,
+  "textCount": 56,
+  "eyebrows": [
+   {
+    "t": "10 DEC · THU · 14:10",
+    "fs": "13px",
+    "ls": "2.6px",
+    "col": "rgba(255, 244, 228, 0.46)"
+   },
+   {
+    "t": "RESNAP",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "14:10",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "Today's Prescription",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "INDEX 0–100 · MDC 4.4",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "7D",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "DIMS",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "LAST NIGHT",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   }
+  ],
+  "shortTitles": [
+   "今天切活会慢半拍。",
+   "练完不加，明天再测。",
+   "工作记忆，四分钟。",
+   "余额偏低，先稳住，再提速。",
+   "后两项还没有测量任务。"
+  ],
+  "gridGroups": 1,
+  "gridCards": 5,
+  "card3": 0,
+  "cardN": 1,
+  "bg": "rgb(14, 12, 10)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 1,
+  "noPhoto": false
+ },
+ "03-trend": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 1,
+   "13px": 27,
+   "48px": 2,
+   "16px": 1,
+   "176px": 1,
+   "30px": 1
+  },
+  "radAll": {
+   "50%": 3
+  },
+  "gradEl": 3,
+  "gradLin": 1,
+  "gradRad": 2,
+  "gradUniq": 3,
+  "backdrop": 0,
+  "radEl": 3,
+  "vertical": 0,
+  "textCount": 33,
+  "eyebrows": [
+   {
+    "t": "RESNAP",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgba(251, 247, 239, 0.6)"
+   },
+   {
+    "t": "10 DEC · 14:10",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgba(251, 247, 239, 0.5)"
+   },
+   {
+    "t": "Same window",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   }
+  ],
+  "shortTitles": [
+   "三十天，也就是一档。",
+   "一个点是一次测量，不是一天。"
+  ],
+  "gridGroups": 1,
+  "gridCards": 4,
+  "card3": 1,
+  "cardN": 1,
+  "bg": "rgb(246, 242, 233)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 1,
+  "noPhoto": false
+ },
+ "04-evidence": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 10,
+   "13px": 30,
+   "30px": 2,
+   "176px": 1
+  },
+  "radAll": {
+   "20px": 1,
+   "18px": 2
+  },
+  "gradEl": 11,
+  "gradLin": 10,
+  "gradRad": 3,
+  "gradUniq": 9,
+  "backdrop": 0,
+  "radEl": 3,
+  "vertical": 0,
+  "textCount": 43,
+  "eyebrows": [
+   {
+    "t": "RESNAP",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgba(251, 247, 239, 0.58)"
+   },
+   {
+    "t": "10 DEC · 14:10",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgba(251, 247, 239, 0.52)"
+   },
+   {
+    "t": "What we claim",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "n=173",
+    "fs": "13px",
+    "ls": "1.04px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "n=112",
+    "fs": "13px",
+    "ls": "1.04px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "n=86",
+    "fs": "13px",
+    "ls": "1.04px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "What we don't",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   }
+  ],
+  "shortTitles": [
+   "敢说的四条。",
+   "四周的训练，能改善你正在练的这项任务。",
+   "训练效果不会自动迁移到你没练的事。",
+   "单次变化小于 4.4 分时，读数还在误差里。",
+   "四分钟是一个能坚持的量。",
+   "不说的三条。",
+   "每天四分钟能不能撑住四周，我们还没有留存数据。",
+   "所以不写「坚持就会有效」，只写「今天先做完这一条」。",
+   "样本是你自己，不算证据。图上不画结论线。",
+   "宁可不标，也不往上凑。"
+  ],
+  "gridGroups": 1,
+  "gridCards": 4,
+  "card3": 0,
+  "cardN": 1,
+  "bg": "rgb(14, 12, 10)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 1,
+  "noPhoto": false
+ },
+ "05-ai": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 1,
+   "13px": 25,
+   "48px": 3,
+   "30px": 3,
+   "16px": 5
+  },
+  "radAll": {
+   "2px": 1,
+   "26px": 1
+  },
+  "gradEl": 3,
+  "gradLin": 1,
+  "gradRad": 4,
+  "gradUniq": 3,
+  "backdrop": 1,
+  "radEl": 2,
+  "vertical": 0,
+  "textCount": 37,
+  "eyebrows": [
+   {
+    "t": "RESNAP",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgba(246, 240, 228, 0.44)"
+   },
+   {
+    "t": "10 DEC · 14:10",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgba(246, 240, 228, 0.38)"
+   },
+   {
+    "t": "Read only",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgba(246, 240, 228, 0.32)"
+   }
+  ],
+  "shortTitles": [
+   "它只解释，。",
+   "这次比上次高，没到误差门槛 4.4，按规则。",
+   "注意控制那项基本没动，误报两次，和上次一样。",
+   "解读用的是你自己的模型。",
+   "换模型只改这页的文字，不改任何分数。"
+  ],
+  "gridGroups": 2,
+  "gridCards": 8,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(12, 11, 9)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "07-mobile": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 2,
+   "13px": 15,
+   "176px": 1,
+   "30px": 1,
+   "16px": 4
+  },
+  "radAll": {
+   "12px": 1
+  },
+  "gradEl": 2,
+  "gradLin": 2,
+  "gradRad": 2,
+  "gradUniq": 2,
+  "backdrop": 0,
+  "radEl": 1,
+  "vertical": 0,
+  "textCount": 23,
+  "eyebrows": [
+   {
+    "t": "START",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(252, 250, 244)"
+   }
+  ],
+  "shortTitles": [
+   "今天切活会慢半拍。",
+   "练完不加，明天再测。",
+   "数据只存在这台设备上。随时可以导出或删掉。"
+  ],
+  "gridGroups": 1,
+  "gridCards": 3,
+  "card3": 0,
+  "cardN": 1,
+  "bg": "rgb(246, 242, 233)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "08-switch": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "13px": 7,
+   "48px": 2,
+   "16px": 2,
+   "30px": 2
+  },
+  "radAll": {
+   "18px": 1,
+   "12px": 2
+  },
+  "gradEl": 4,
+  "gradLin": 4,
+  "gradRad": 3,
+  "gradUniq": 4,
+  "backdrop": 2,
+  "radEl": 3,
+  "vertical": 0,
+  "textCount": 13,
+  "eyebrows": [
+   {
+    "t": "SHIFTING ·",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "SPACE",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgba(246, 240, 228, 0.56)"
+   }
+  ],
+  "shortTitles": [
+   "规则会，手别停。",
+   "段内没有分数，也没有倒计时。"
+  ],
+  "gridGroups": 1,
+  "gridCards": 3,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(246, 242, 233)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 1,
+  "noPhoto": false
+ },
+ "11-train": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "20px": 1,
+   "13px": 33,
+   "48px": 1,
+   "16px": 7,
+   "30px": 4
+  },
+  "radAll": {
+   "20px": 6,
+   "26px": 3
+  },
+  "gradEl": 6,
+  "gradLin": 4,
+  "gradRad": 4,
+  "gradUniq": 5,
+  "backdrop": 0,
+  "radEl": 9,
+  "vertical": 0,
+  "textCount": 46,
+  "eyebrows": [
+   {
+    "t": "RESNAP",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "10 DEC · 14:10",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "Today · Recommended",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgba(246, 242, 233, 0.42)"
+   },
+   {
+    "t": "Also available",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "Also available",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "ONE TASK A DAY · NO TIMER INSIDE",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(88, 81, 73)"
+   }
+  ],
+  "shortTitles": [
+   "按今天的处方来。",
+   "一次做一条，做完可以停。",
+   "记住上一个，和现在比。",
+   "只看方向，别管颜色。",
+   "同样的试次，节奏更紧。",
+   "练完不加余额，明天再测。"
+  ],
+  "gridGroups": 4,
+  "gridCards": 13,
+  "card3": 0,
+  "cardN": 1,
+  "bg": "rgb(246, 242, 233)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "12-flanker": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "13px": 7,
+   "48px": 2,
+   "16px": 1,
+   "176px": 5,
+   "30px": 2
+  },
+  "radAll": {
+   "12px": 4
+  },
+  "gradEl": 4,
+  "gradLin": 4,
+  "gradRad": 3,
+  "gradUniq": 4,
+  "backdrop": 0,
+  "radEl": 4,
+  "vertical": 0,
+  "textCount": 17,
+  "eyebrows": [
+   {
+    "t": "INHIBITION · FLANKER",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "F",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgba(246, 240, 228, 0.62)"
+   },
+   {
+    "t": "J",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgba(246, 240, 228, 0.62)"
+   }
+  ],
+  "shortTitles": [
+   "只看中间那个。",
+   "24 试次，段内没有分数。做完才给结果。"
+  ],
+  "gridGroups": 1,
+  "gridCards": 5,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(246, 242, 233)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 1,
+  "noPhoto": false
+ },
+ "13-nback": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "13px": 7,
+   "176px": 1,
+   "20px": 1
+  },
+  "radAll": {},
+  "gradEl": 1,
+  "gradLin": 0,
+  "gradRad": 3,
+  "gradUniq": 1,
+  "backdrop": 0,
+  "radEl": 0,
+  "vertical": 2,
+  "textCount": 9,
+  "eyebrows": [
+   {
+    "t": "Space",
+    "fs": "13px",
+    "ls": "1.82px",
+    "col": "rgba(246, 242, 233, 0.38)"
+   }
+  ],
+  "shortTitles": [
+   "和两步前一样，就按空格。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(16, 14, 11)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 0,
+  "noPhoto": true
+ },
+ "14-settle": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "13px": 17,
+   "48px": 2,
+   "176px": 1,
+   "20px": 6,
+   "16px": 1
+  },
+  "radAll": {
+   "18px": 1,
+   "50%": 1,
+   "12px": 1
+  },
+  "gradEl": 7,
+  "gradLin": 3,
+  "gradRad": 6,
+  "gradUniq": 7,
+  "backdrop": 0,
+  "radEl": 3,
+  "vertical": 1,
+  "textCount": 27,
+  "eyebrows": [
+   {
+    "t": "10 DEC · THU · 20:41",
+    "fs": "13px",
+    "ls": "2.86px",
+    "col": "rgba(250, 246, 236, 0.4)"
+   },
+   {
+    "t": "SAME RULER",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "This session",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   }
+  ],
+  "shortTitles": [
+   "比上次高，还在误差里。",
+   "今天的余额，够做完一件事。",
+   "这一局的原始记录，不是分数。它们只用来算左边那个数。"
+  ],
+  "gridGroups": 0,
+  "gridCards": 0,
+  "card3": 1,
+  "cardN": 1,
+  "bg": "rgb(18, 16, 13)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 1,
+  "noPhoto": false
+ },
+ "15-effects": {
+  "w": 1440,
+  "h": 900,
+  "fsAll": {
+   "48px": 1,
+   "16px": 1,
+   "13px": 29,
+   "20px": 6
+  },
+  "radAll": {
+   "20px": 6,
+   "12px": 6,
+   "26px": 3,
+   "18px": 3,
+   "8px": 1,
+   "14px": 3,
+   "6px": 3
+  },
+  "gradEl": 11,
+  "gradLin": 10,
+  "gradRad": 3,
+  "gradUniq": 6,
+  "backdrop": 0,
+  "radEl": 25,
+  "vertical": 0,
+  "textCount": 37,
+  "eyebrows": [
+   {
+    "t": "Interaction Spec · 6 items · 1440 × 900",
+    "fs": "13px",
+    "ls": "1.56px",
+    "col": "rgb(88, 81, 73)"
+   },
+   {
+    "t": "01 / POINT",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(168, 69, 24)"
+   },
+   {
+    "t": "02 / NAME",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(168, 69, 24)"
+   },
+   {
+    "t": "03 / MENU",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(168, 69, 24)"
+   },
+   {
+    "t": "04 / SPOT",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(168, 69, 24)"
+   },
+   {
+    "t": "05 / REVEAL",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(168, 69, 24)"
+   },
+   {
+    "t": "06 / TILT & MAGNET",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(168, 69, 24)"
+   },
+   {
+    "t": "MEASURE SCREENS: 0 OF 6",
+    "fs": "13px",
+    "ls": "1.3px",
+    "col": "rgb(88, 81, 73)"
+   }
+  ],
+  "shortTitles": [
+   "六种手上的反应。",
+   "可点对象在四角长出 14px 墨线，不是换光标。",
+   "名字锚在对象外侧，不跟着指针跑。",
+   "收起时是隐藏的，不留可聚焦的空壳。",
+   "只压暗远场 30%，被指向物本身不压暗。",
+   "一屏最多六件，320ms 走完；不滚也看得见。",
+   "1.8° 上限；磁吸只动内层，命中框不动。",
+   "六件都可用键盘退出；减少动态时全部降级为静止。"
+  ],
+  "gridGroups": 2,
+  "gridCards": 10,
+  "card3": 0,
+  "cardN": 0,
+  "bg": "rgb(246, 242, 233)",
+  "color": "rgb(30, 27, 21)",
+  "ff": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+  "imgs": 0,
+  "noPhoto": true
+ }
+}

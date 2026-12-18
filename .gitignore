@@ -1,0 +1,65 @@
+# Python & Runtime
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+nohup.out
+*.log
+
+# Local Runtime Databases & Env
+.env
+.env.*
+.mcp.json
+apps/api/data/*.db
+apps/api/data/*.sqlite*
+kb/kb_meta.sqlite3
+
+# Large Offline Models & Vector Indices (keep kb/db/kb_meta.sqlite3)
+kb/models/
+kb/index/
+kb/raw/
+kb/db/kb_public.sqlite3
+kb/db/kb_internal.sqlite3
+*.safetensors
+*.bin
+*.npy
+*.onnx
+
+# Scratch, Temp & Local Tool Artifacts
+.tmp/
+.tmp_fe/
+.run/
+.verify/
+.ardot-assets/
+.ardot-shots/
+.design-review/
+._bak2_*
+.build_tokens.py
+.cnt.py
+.contrast.py
+.lint.py
+.lstar.py
+.make_noise.py
+.verify.py
+.wire.py
+ART-01.jpg
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Heavy Historical Design Renders & Audit Screenshots (keep Markdown docs + v27 showcase)
+docs/design/**/*.png
+docs/design/**/*.jpg
+docs/design/**/*.jpeg
+docs/design/**/*.webp
+docs/design/**/*.pdf
+docs/review/**/*.png
+docs/review/**/*.jpg
+!docs/review/v27/*.png
+

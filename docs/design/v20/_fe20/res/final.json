@@ -1,0 +1,80 @@
+{
+ "bands": {
+  "headless/grad_alpha_noBlend_noFilter": {
+   "n": 128,
+   "p50": 16.7,
+   "p95": 17.8,
+   "max": 18.3,
+   "fps": 60.0,
+   "over17": 48
+  },
+  "headless/grad_screen_noFilter": {
+   "n": 128,
+   "p50": 24.9,
+   "p95": 27.4,
+   "max": 28.8,
+   "fps": 41.5,
+   "over17": 124
+  },
+  "headless/grad_screen_photoFilter": {
+   "n": 128,
+   "p50": 22.6,
+   "p95": 26.0,
+   "max": 29.1,
+   "fps": 44.9,
+   "over17": 122
+  },
+  "headless/bake_screen_photoFilter": {
+   "n": 128,
+   "p50": 17.3,
+   "p95": 22.0,
+   "max": 23.7,
+   "fps": 56.0,
+   "over17": 72
+  },
+  "headed/grad_alpha_noBlend_noFilter": {
+   "n": 137,
+   "p50": 8.3,
+   "p95": 8.5,
+   "max": 9.0,
+   "fps": 120.0,
+   "over17": 0
+  },
+  "headed/grad_screen_noFilter": {
+   "n": 137,
+   "p50": 8.3,
+   "p95": 8.5,
+   "max": 8.9,
+   "fps": 120.0,
+   "over17": 0
+  },
+  "headed/grad_screen_photoFilter": {
+   "n": 137,
+   "p50": 8.3,
+   "p95": 8.5,
+   "max": 9.0,
+   "fps": 120.6,
+   "over17": 0
+  },
+  "headed/bake_screen_photoFilter": {
+   "n": 137,
+   "p50": 8.3,
+   "p95": 8.5,
+   "max": 9.5,
+   "fps": 120.0,
+   "over17": 0
+  }
+ },
+ "dark_contrast": {
+  "plate_after_filter_p05_p50_p95": [
+   0.012,
+   0.064,
+   0.326
+  ],
+  "cr_text_on_p50": 16.1,
+  "cr_text_on_p95": 6.52,
+  "cr_text_on_p05": 17.5,
+  "cr_white_15px_rgba88": 5.45,
+  "badAreaPct_below4.5": 0.7
+ }
+}

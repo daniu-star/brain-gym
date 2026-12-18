@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>05 AI 解读 · 回神</title>
+<style>
+/*__BASE__*/
+html,body{ background:#0C0B09; }
+.screen{
+  position:relative; width:1440px; height:900px; overflow:hidden;
+  color:#F4EFE3;
+}
+
+/* ---------- 底：一张桌面照，压到几乎只剩光 ---------- */
+.ground{
+  position:absolute; inset:0; z-index:0;
+  background:url("../assets/plate/plate-hero-1.jpg") 50% 38% / cover no-repeat;
+  filter:saturate(.48) contrast(1.14) brightness(.40) blur(.7px);
+}
+.wash{
+  position:absolute; inset:0; z-index:1;
+  background:
+    radial-gradient(58% 52% at 52% 44%,
+      rgba(9,8,6,.90) 0%, rgba(9,8,6,.78) 34%, rgba(9,8,6,.46) 62%, rgba(9,8,6,.16) 84%, transparent 100%),
+    radial-gradient(40% 34% at 84% 4%, rgba(255,198,150,.16) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(8,7,5,.62) 0%, rgba(8,7,5,.10) 22%, rgba(8,7,5,.10) 74%, rgba(8,7,5,.58) 100%);
+}
+.grain{
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:url("../assets/tex/tex-grain.png") 0 0 / 220px repeat;
+  opacity:.34; mix-blend-mode:overlay;
+}
+.mark4{ position:absolute; inset:18px; z-index:7; pointer-events:none; }
+.mark4 i{ position:absolute; width:9px; height:9px; border:.5px solid rgba(255,246,232,.30); }
+.mark4 .a{ left:0; top:0; border-right:0; border-bottom:0; }
+.mark4 .b{ right:0; top:0; border-left:0; border-bottom:0; }
+.mark4 .c{ left:0; bottom:0; border-right:0; border-top:0; }
+.mark4 .d{ right:0; bottom:0; border-left:0; border-top:0; }
+
+/* ---------- 页眉 ---------- */
+.top{
+  position:absolute; left:120px; right:120px; top:0; height:86px; z-index:8;
+  display:flex; align-items:center; justify-content:space-between;
+  color:rgba(248,242,232,.66);
+}
+.mark .zh{ color:rgba(250,246,238,.94); }
+.mark .en{ color:rgba(246,240,228,.44); }
+.nav a{ color:rgba(246,240,228,.52); }
+.nav a.on{
+  color:rgba(252,248,240,.96);
+  box-shadow:inset 0 -1px 0 rgba(252,248,240,.44);
+  padding-bottom:3px;
+}
+.top .micro{ color:rgba(246,240,228,.38); }
+.top hr{ display:none; }
+.hair{
+  position:absolute; left:120px; right:120px; top:86px; height:.5px; z-index:8;
+  background:linear-gradient(90deg, rgba(255,246,232,.26), rgba(255,246,232,.06) 62%, transparent);
+}
+
+/* ---------- 正文：一条竖栏，左右留大片空 ---------- */
+.rail-a{ position:absolute; left:440px; top:150px; bottom:120px; width:.5px; z-index:5;
+  background:linear-gradient(180deg, rgba(255,246,232,.30), rgba(255,246,232,.12) 46%, rgba(255,246,232,.02)); }
+.rail-b{ position:absolute; left:1160px; top:150px; height:296px; width:.5px; z-index:5;
+  background:linear-gradient(180deg, rgba(255,246,232,.24), transparent); }
+
+.letter{
+  position:absolute; left:520px; top:118px; width:600px; z-index:6;
+}
+.kick{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--sans); font-size:var(--fs-c); letter-spacing:.02em;
+  color:rgba(246,240,228,.50);
+}
+.kick .d{ width:5px; height:5px; background:var(--cinnabar); border-radius:0; }
+.big{
+  margin-top:28px;
+  font-family:var(--serif); font-weight:600; font-size:var(--fs-h1); line-height:1.16;
+  letter-spacing:.01em; color:#FBF6EA;
+  text-shadow:0 2px 18px rgba(6,5,4,.62);
+}
+.big em{ font-style:normal; color:#E9A279; }
+.overline{
+  margin-top:30px; height:.5px;
+  background:linear-gradient(90deg, rgba(255,246,232,.34), rgba(255,246,232,.10) 74%, transparent);
+}
+
+/* 一段一段读，不做卡片、不做框 */
+.say{
+  margin-top:30px;
+  font-family:var(--serif); font-size:var(--fs-b); line-height:1.95;
+  letter-spacing:.01em; color:rgba(248,243,233,.86);
+}
+.say p{ margin:0 0 20px; }
+.say p:last-child{ margin-bottom:0; }
+.say b{ font-weight:600; color:#FDF9F0; }
+.say .ref{
+  display:inline-block; margin-left:2px; transform:translateY(-4px);
+  font-family:var(--mono); font-size:13px; letter-spacing:0;
+  color:rgba(233,162,121,.92);
+}
+.say p:first-child{
+  font-size:var(--fs-h2); line-height:1.52; letter-spacing:.01em;
+  color:rgba(252,248,240,.94);
+}
+
+/* ---------- 页脚：来源一行，横着排 ---------- */
+.cite{
+  margin-top:34px; padding-top:16px;
+  border-top:.5px solid rgba(255,246,232,.14);
+  display:flex; flex-wrap:wrap; gap:10px 26px;
+  font-size:var(--fs-c); color:rgba(246,240,228,.46);
+}
+.cite .it{ display:inline-flex; gap:6px; align-items:baseline; }
+.cite .it b{ font-family:var(--mono); font-weight:400; font-size:13px; color:rgba(233,162,121,.72); }
+
+/* ---------- 左缘：一条竖批注 + 一枚印 ---------- */
+.note{
+  position:absolute; left:120px; top:262px; width:210px; z-index:6;
+  font-family:var(--sans); font-size:var(--fs-c); line-height:1.9;
+  letter-spacing:.01em; color:rgba(246,240,228,.44);
+}
+.note .t{ color:rgba(250,246,238,.72); }
+.note .sep{ display:block; width:36px; height:.5px; margin:12px 0; background:rgba(255,246,232,.26); }
+
+.seal{
+  position:absolute; left:120px; top:556px; width:96px; height:96px; z-index:6;
+  transform:rotate(-2.2deg);
+}
+.seal .pl{
+  position:absolute; inset:0; background:var(--cinnabar); border-radius:2px;
+  box-shadow:0 2px 3px rgba(6,5,4,.5), 0 14px 26px -14px rgba(6,5,4,.62);
+}
+.seal .pl::after{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(34% 28% at 22% 18%, rgba(255,244,228,.30), transparent 62%),
+    radial-gradient(30% 24% at 80% 84%, rgba(60,18,6,.34), transparent 66%),
+    repeating-linear-gradient(11deg, rgba(255,250,240,.05) 0 1px, rgba(0,0,0,.05) 1px 3px);
+  mix-blend-mode:multiply; opacity:.86;
+}
+.seal .cv{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:700; font-size:48px; color:#FBF4E4;
+  text-shadow:0 -1px 0 rgba(112,40,14,.5), 0 1px 0 rgba(255,255,255,.14);
+}
+.seal .gr{
+  position:absolute; inset:0; opacity:.5; mix-blend-mode:screen;
+  background:url("../assets/tex/tex-grain.png") 0 0 / 96px repeat;
+}
+
+/* ---------- 右下：一个操作，一个说明 ---------- */
+.acts{ position:absolute; right:120px; bottom:104px; z-index:9; text-align:right; }
+.acts .btn{
+  height:52px; padding:0 28px;
+  border:.5px solid rgba(255,246,232,.44); color:rgba(252,248,240,.94);
+  background:rgba(246,240,228,.06);
+  box-shadow:0 3px 10px -4px rgba(6,5,4,.7), 0 20px 40px -22px rgba(6,5,4,.8);
+  backdrop-filter:blur(8px) saturate(1.1);
+}
+.acts .hint{
+  display:block; margin-top:14px; max-width:260px;
+  font-size:var(--fs-m); line-height:1.7; letter-spacing:.02em;
+  color:rgba(246,240,228,.34);
+}
+
+/* ---------- 右上：模型一行，贴在页眉下面 ---------- */
+.model{
+  position:absolute; right:120px; top:118px; z-index:6; text-align:right;
+}
+.model .l{
+  font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.12em;
+  text-transform:uppercase; color:rgba(246,240,228,.32);
+}
+.model .n{
+  display:block; margin-top:8px;
+  font-family:var(--sans); font-size:var(--fs-b); letter-spacing:.01em;
+  color:rgba(250,246,238,.90);
+}
+.model .s{
+  display:block; margin-top:6px;
+  font-size:var(--fs-c); letter-spacing:.02em; color:rgba(150,196,170,.72);
+}
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+  <div class="ground"></div>
+  <div class="wash"></div>
+  <div class="grain"></div>
+  <div class="mark4"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a href="#/today" data-name="今天 · 余额与处方">今天</a><a href="#/train" data-name="训练 · 一次一条">训练</a><a href="#/trend" data-name="趋势 · 三十天">趋势</a><a href="#/evidence" data-name="依据 · 哪些敢说">依据</a><a href="#/today" class="on">解读</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hair"></div>
+
+  <div class="rail-a"></div>
+  <div class="rail-b"></div>
+
+  <main class="letter">
+    <div class="kick"><span class="d"></span>这一局的解读 · 第 12 次记录</div>
+    <h1 class="big">它只解释，<br><em>不算数</em>。</h1>
+    <div class="overline"></div>
+
+    <div class="say">
+      <p>这次比上次高 <b>1 分</b>，没到误差门槛 4.4，按规则<b>不算变化</b><span class="ref">1</span>。</p>
+      <p>工作记忆那项：正确率 92%，中位反应 608 毫秒<span class="ref">2</span>。比上个月最快的一次慢 11 毫秒。</p>
+      <p>注意控制那项基本没动，误报两次，和上次一样<span class="ref">3</span>。</p>
+      <p>要连着三次同向，才谈得上「在变好」<span class="ref">4</span>。所以这一页只回答「这个数是怎么来的」，不回答「你会不会更清醒」。</p>
+    </div>
+
+    <div class="cite">
+      <span class="it"><b>1</b>测量误差 MDC 4.4</span>
+      <span class="it"><b>2</b>本局原始记录</span>
+      <span class="it"><b>3</b>本局原始记录</span>
+      <span class="it"><b>4</b>变化判定规则</span>
+    </div>
+  </main>
+
+  <div class="model">
+    <span class="l">Read only</span>
+    <span class="n">DeepSeek V4 Flash</span>
+    <span class="s">已连接 · 密钥只在这台设备</span>
+  </div>
+
+  <div class="note">
+    <span class="t">解读用的是你自己的模型。</span>
+    <span class="sep"></span>
+    它读的是这一局的原始试次，不是分数本身。
+    <span class="sep"></span>
+    改模型只改这一页的文字，不动任何数。
+  </div>
+
+  <div class="seal">
+    <span class="pl"></span>
+    <span class="cv">神</span>
+    <span class="gr"></span>
+  </div>
+
+  <div class="acts">
+    <a href="#/ai" class="btn btn-ghost">换一个模型</a>
+    <span class="hint">换模型只改这页的文字，不改任何分数。</span>
+  </div>
+</div>
+</body>
+</html>

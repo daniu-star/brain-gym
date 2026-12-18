@@ -1,0 +1,420 @@
+/* ============================================================
+   回神 Resnap · v20 设计系统
+   世界：一间还没开灯的屋子，晨光从百叶窗斜切进来。
+   —— 暗是底，光是主角，玻璃是光的形状，纸是光的落点。
+   七层深度：照片 → 调色 → 光柱 → 雾 → 玻璃 → 字 → 颗粒
+   ============================================================ */
+
+:root{
+  /* ---- 暗：暖黑，不是纯黑，分五档 ---- */
+  --void:    #08070A;
+  --n-900:   #0D0B0C;
+  --n-800:   #14100E;
+  --n-700:   #1C1713;
+  --n-600:   #272019;
+  --n-500:   #342B22;
+
+  /* ---- 光：晨光的四个温度 ---- */
+  --glow-hi: #FFF2DC;   /* 光核 —— 只在最亮的一条上用 */
+  --glow-1:  #FFDDAE;   /* 主光 */
+  --glow-2:  #F0A868;   /* 光边 / 琥珀 */
+  --glow-3:  #C97A3E;   /* 光的落点 / 深琥珀 */
+
+  /* ---- 冷：窗外的天光，只做对冲，不做主色 ---- */
+  --cool-1:  #7C9A94;
+  --cool-2:  #46605C;
+
+  /* ---- 纸：光的落点，只占一小块 ---- */
+  --paper:   #F3ECDD;
+  --paper-2: #E4DAC6;
+
+  /* ---- 字：暗场上的三档，全部过 4.5:1 ---- */
+  --t-1: #F6EEE0;   /* 主字，暗底上 ~15:1 */
+  --t-2: #C4B9A8;   /* 次字，暗底上 ~7:1 */
+  --t-3: #B5A78F;   /* 微标，暗底上 ~4.6:1 —— 下限，不许再淡 */
+
+  /* ---- 界格：暗场里的线是光不是墨 ---- */
+  --line-1: rgba(255,226,186,.20);
+  --line-2: rgba(255,226,186,.10);
+  --line-3: rgba(0,0,0,.42);
+
+  /* ---- 朱砂：只在「此刻的读数」上出现，一屏 ≤2 处 ---- */
+  --cinnabar:     #D9603A;
+  --cinnabar-dim: #A6472A;
+
+  /* ---- 字阶：6 档，最长的相邻比 1.83，最短 1.59 ---- */
+  --f-d1: 176px;  /* 陈述 / 主数值 —— 一屏一个 */
+  --f-d2: 96px;   /* 次陈述 / 印 / 大编号 */
+  --f-h1: 44px;   /* 屏题 */
+  --f-h2: 26px;   /* 段落 / 卡题 */
+  --f-b:  17px;   /* 正文 —— 暗底上比 15 舒服 */
+  --f-c:  15px;   /* 注释 / 中文最小级 */
+
+  --lh-d1: .88; --lh-d2: 1.0; --lh-h1: 1.14;
+  --lh-h2: 1.42; --lh-b: 1.76; --lh-c: 1.62;
+
+  /* ---- 栅格 ---- */
+  --content: 1240px;
+  --pad: 100px;
+
+  /* ---- 光与玻璃的物理常数 ---- */
+  --shaft-deg: 108deg;     /* 光柱方向：从左上到右下，18° 偏角 */
+  --glass-blur: 22px;      /* 玻璃内部模糊（烘焙时用） */
+  --glass-tint: .10;       /* 玻璃上的纸色覆膜 */
+  --r0: 0px;
+  --r1: 2px;
+  --r2: 3px;
+
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+
+  --ease: cubic-bezier(.22,1,.36,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ background:var(--void); }
+
+body{
+  font-family:var(--sans);
+  font-size:var(--f-b);
+  line-height:var(--lh-b);
+  color:var(--t-1);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  overflow:hidden;
+}
+
+/* ============================================================
+   画框
+   ============================================================ */
+.screen{
+  position:relative; width:1440px; height:900px;
+  overflow:hidden; isolation:isolate;
+  background:var(--void);
+}
+.wrap{ position:relative; z-index:6; padding:0 var(--pad); height:100%;
+       display:flex; flex-direction:column; }
+
+/* ============================================================
+   第一层：照片。
+   真实照片做地，压暗去饱和，只留明暗结构与一点点金属色。
+   这是「自然感」的唯一来源 —— 不是渐变能伪造的。
+   ============================================================ */
+.plate{ position:absolute; inset:0; z-index:0; overflow:hidden; }
+.plate img{
+  width:100%; height:100%; object-fit:cover;
+  filter:saturate(.52) contrast(1.16) brightness(.62);
+  transform:scale(1.04);
+}
+/* 调色：把照片压进我们的暖黑色域，并留一条冷色在天光一侧 */
+.plate .grade{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(74% 62% at 18% 4%, rgba(255,196,132,.30) 0%, rgba(255,180,110,.10) 42%, transparent 72%),
+    radial-gradient(52% 58% at 92% 96%, rgba(56,86,82,.34) 0%, transparent 76%),
+    linear-gradient(174deg, rgba(8,7,10,.28) 0%, rgba(8,7,10,.06) 34%, rgba(8,7,10,.46) 78%, rgba(8,7,10,.82) 100%);
+}
+/* 暗角：照片的物理衰减，让四角沉下去 */
+.plate .vig{
+  position:absolute; inset:-1px;
+  background:radial-gradient(118% 96% at 50% 42%, transparent 34%, rgba(6,5,8,.34) 74%, rgba(6,5,8,.72) 100%);
+}
+
+/* ============================================================
+   第二层：光柱 —— 百叶窗。
+   做法：一堆等宽软边条带，方向 --shaft-deg，用 mask 收边，
+   再整体 blur 让边缘没有硬线。只在画面左上到中右这一条上出现。
+   这是「渐变感 + 动态感 + 自然感」的同一个动作。
+   ============================================================ */
+.shaft{ position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+.shaft .bands{
+  position:absolute; left:-22%; top:-34%; width:150%; height:190%;
+  transform:rotate(-18deg); transform-origin:50% 50%;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0 62px,
+    rgba(255,222,176,.075) 62px 74px,
+    rgba(255,232,198,.155) 74px 106px,
+    rgba(255,222,176,.075) 106px 118px,
+    transparent 118px 180px
+  );
+  filter:blur(11px);
+  -webkit-mask-image:radial-gradient(72% 68% at 26% 12%, #000 0%, rgba(0,0,0,.72) 46%, transparent 82%);
+          mask-image:radial-gradient(72% 68% at 26% 12%, #000 0%, rgba(0,0,0,.72) 46%, transparent 82%);
+}
+/* 光核：最亮的一条，单独一层，带一点点热 */
+.shaft .core{
+  position:absolute; left:-16%; top:-30%; width:110%; height:170%;
+  transform:rotate(-18deg); transform-origin:50% 50%;
+  background:linear-gradient(90deg, transparent 0%, rgba(255,240,214,.24) 34%, rgba(255,246,226,.40) 50%, rgba(255,240,214,.22) 66%, transparent 100%);
+  filter:blur(34px);
+  -webkit-mask-image:radial-gradient(60% 56% at 30% 8%, #000 0%, transparent 78%);
+          mask-image:radial-gradient(60% 56% at 30% 8%, #000 0%, transparent 78%);
+  mix-blend-mode:screen;
+}
+
+/* ============================================================
+   第三层：雾。空气本身也要有厚度，否则光是「贴上去」的。
+   ============================================================ */
+.haze{
+  position:absolute; inset:0; z-index:3; pointer-events:none;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(255,214,168,.045) 26%, rgba(255,206,158,.075) 44%, rgba(120,110,100,.03) 62%, transparent 82%);
+  filter:blur(26px);
+}
+
+/* ============================================================
+   第四层：玻璃。
+   必须「内部模糊 + 边缘锐利 + 上沿一道高光 + 透光率 0.18–0.42」。
+   内部模糊用烘焙位图（--bake），不依赖 backdrop-filter ——
+   因为 print 与 Ardot 序列化都会把它丢掉。
+   ============================================================ */
+.glass{
+  position:relative; overflow:hidden;
+  background-color:rgba(20,17,14,.18);
+  background-image:
+    linear-gradient(168deg, rgba(255,244,224,.13) 0%, rgba(255,236,206,.055) 38%, rgba(16,13,10,.10) 100%),
+    var(--bake, none);
+  background-size:cover, cover;
+  background-position:center, center;
+  box-shadow:
+    inset 0 1px 0 rgba(255,248,236,.42),
+    inset 0 -1px 0 rgba(0,0,0,.34),
+    inset 0 0 0 .5px rgba(255,240,214,.20),
+    0 2px 6px rgba(4,3,6,.34),
+    0 22px 44px -14px rgba(4,3,6,.62),
+    0 62px 110px -40px rgba(4,3,6,.70);
+}
+/* 斜向高光：玻璃上的一道光，位置随屏可调 */
+.glass::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(148deg, rgba(255,250,240,.20) 0%, rgba(255,246,232,.06) 24%, transparent 46%, rgba(255,238,212,.045) 74%, transparent 92%);
+  mix-blend-mode:screen;
+}
+/* 边缘折射：玻璃厚度带来的内暗边 */
+.glass::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,240,214,.16), inset 0 12px 24px -18px rgba(255,246,230,.55);
+}
+
+/* 光落在玻璃上：一小片暖斑，让玻璃「接着光」而不是浮着 */
+.glass .catch{
+  position:absolute; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,226,182,.34) 0%, rgba(255,214,164,.12) 46%, transparent 78%);
+  mix-blend-mode:screen; filter:blur(2px);
+}
+
+/* ============================================================
+   第五层：字
+   ============================================================ */
+.d1{
+  font-family:var(--serif); font-weight:600;
+  font-size:var(--f-d1); line-height:var(--lh-d1);
+  letter-spacing:.02em; color:var(--t-1);
+  text-shadow:0 2px 40px rgba(255,206,150,.16), 0 1px 2px rgba(0,0,0,.42);
+}
+.d2{
+  font-family:var(--serif); font-weight:600;
+  font-size:var(--f-d2); line-height:var(--lh-d2);
+  letter-spacing:.02em; color:var(--t-1);
+}
+.num{
+  font-family:var(--mono); font-weight:500;
+  font-variant-numeric:tabular-nums; letter-spacing:-.045em;
+  color:var(--glow-hi);
+  text-shadow:0 0 46px rgba(255,196,132,.34), 0 0 12px rgba(255,214,168,.20);
+}
+.h1{ font-family:var(--serif); font-weight:600; font-size:var(--f-h1);
+     line-height:var(--lh-h1); letter-spacing:.02em; color:var(--t-1); }
+.h2{ font-size:var(--f-h2); line-height:var(--lh-h2); font-weight:500; color:var(--t-1); }
+.b { font-size:var(--f-b); line-height:var(--lh-b); color:var(--t-2); }
+.c { font-size:var(--f-c); line-height:var(--lh-c); color:var(--t-3); }
+.mono{ font-family:var(--mono); font-variant-numeric:tabular-nums; letter-spacing:.04em; }
+.serif{ font-family:var(--serif); }
+
+/* 眉批：贴线的小标签。含中文走 sans + 近零字距；纯拉丁才加 .lat 走等宽宽字距 */
+.eyebrow{
+  font-family:var(--sans); font-size:var(--f-c); font-weight:400;
+  letter-spacing:.02em; color:var(--t-3);
+  display:flex; align-items:center; gap:12px;
+}
+.eyebrow.lat{ font-family:var(--mono); letter-spacing:.22em; text-transform:uppercase; }
+.eyebrow i{ display:block; width:34px; height:1px; background:currentColor; opacity:.6; }
+
+/* 朱砂点：本屏的「此刻」标记，全稿 ≤1 处/屏 */
+.live{ display:inline-flex; align-items:center; gap:9px; }
+.live i{
+  width:6px; height:6px; border-radius:50%; background:var(--cinnabar);
+  box-shadow:0 0 0 4px rgba(217,96,58,.16), 0 0 18px rgba(217,96,58,.55);
+}
+
+/* ============================================================
+   第六层：颗粒 + 扫描。
+   颗粒必须压在内容之上，否则永远「没有空气」。
+   全稿只有这一处 mix-blend-mode，避免混色失控。
+   ============================================================ */
+.grain{
+  position:absolute; inset:0; z-index:9; pointer-events:none; opacity:.34;
+  mix-blend-mode:overlay;
+  background-image:var(--tex-grain,none);
+  background-size:220px 220px;
+}
+
+/* ============================================================
+   结构件
+   ============================================================ */
+.top{ height:74px; flex:0 0 auto; display:flex; align-items:center;
+      justify-content:space-between; }
+.mark{ display:flex; align-items:baseline; gap:11px; }
+.mark .zh{ font-family:var(--serif); font-size:var(--f-h2); font-weight:600;
+           letter-spacing:.02em; color:var(--t-1); }
+.mark .en{ font-family:var(--mono); font-size:var(--f-c); letter-spacing:.30em;
+           color:var(--t-3); }
+.nav{ display:flex; gap:34px; align-items:center; }
+.nav a{
+  display:flex; align-items:center; min-height:44px;
+  font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2);
+  text-decoration:none; position:relative; transition:color .28s var(--ease);
+}
+.nav a:hover,.nav a:focus-visible,.nav a.on{ color:var(--glow-1); }
+.nav a.on::after{
+  content:""; position:absolute; left:0; right:0; bottom:9px; height:1px;
+  background:linear-gradient(90deg, transparent, var(--cinnabar) 22%, var(--cinnabar) 78%, transparent);
+}
+.hr{ height:1px; flex:0 0 auto;
+     background:linear-gradient(90deg, var(--line-1) 0%, var(--line-2) 60%, transparent 100%); }
+.hr.soft{ background:linear-gradient(90deg, transparent, var(--line-2) 18%, var(--line-2) 82%, transparent); }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  height:52px; padding:0 30px; border:0; border-radius:var(--r1);
+  font-family:var(--sans); font-size:var(--f-b); letter-spacing:.02em;
+  cursor:pointer; text-decoration:none; position:relative;
+  transition:transform .34s var(--ease-out), box-shadow .34s var(--ease-out), background-color .28s var(--ease), color .28s var(--ease);
+}
+.btn-lit{
+  color:#1A1208;
+  background:linear-gradient(168deg, var(--glow-hi) 0%, var(--glow-1) 46%, var(--glow-2) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset, 0 10px 26px -8px rgba(240,168,104,.60), 0 30px 60px -22px rgba(240,168,104,.46);
+}
+.btn-lit:hover{ transform:translateY(-2px);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 34px -8px rgba(240,168,104,.72), 0 40px 76px -22px rgba(240,168,104,.54); }
+.btn-ghost{
+  color:var(--t-1); background:rgba(255,238,212,.05);
+  box-shadow:inset 0 0 0 1px rgba(255,232,196,.30);
+}
+.btn-ghost:hover{ background:rgba(255,238,212,.10);
+  box-shadow:inset 0 0 0 1px rgba(255,232,196,.52); }
+.btn:focus-visible{ outline:2px solid var(--glow-1); outline-offset:3px; }
+
+/* 可点对象上的四角裁切记号：悬停才亮，其余时候隐退 */
+.crop{ position:absolute; inset:-7px; pointer-events:none; opacity:0;
+       transition:opacity .2s var(--ease); }
+.crop i{ position:absolute; width:7px; height:7px; border:0 solid var(--glow-1); }
+.crop i:nth-child(1){ left:0; top:0; border-left-width:1px; border-top-width:1px; }
+.crop i:nth-child(2){ right:0; top:0; border-right-width:1px; border-top-width:1px; }
+.crop i:nth-child(3){ left:0; bottom:0; border-left-width:1px; border-bottom-width:1px; }
+.crop i:nth-child(4){ right:0; bottom:0; border-right-width:1px; border-bottom-width:1px; }
+a:hover > .crop, a:focus-visible > .crop, button:hover > .crop,
+button:focus-visible > .crop, .cropable:hover > .crop, .cropable:focus-visible > .crop{ opacity:.85; }
+
+/* 名称牌：悬停对象右侧浮出，不是跟光标 */
+.nameplate{
+  position:fixed; z-index:60; pointer-events:none;
+  padding:7px 12px; border-radius:var(--r1);
+  background:rgba(14,11,9,.90); color:var(--t-1);
+  font-size:var(--f-c); letter-spacing:.02em; white-space:nowrap;
+  box-shadow:inset 0 0 0 .5px rgba(255,232,196,.26), 0 12px 28px rgba(0,0,0,.52);
+  opacity:0; transform:translateY(4px);
+  transition:opacity .18s var(--ease), transform .18s var(--ease);
+}
+.nameplate.on{ opacity:1; transform:none; }
+
+/* 下拉：一张暗色小纸牌 */
+.dropdown{
+  position:absolute; z-index:40; width:214px; padding:10px 0;
+  visibility:hidden; opacity:0; transform:translateY(-10px) scale(.985);
+  transition:opacity .26s var(--ease), transform .26s var(--ease), visibility 0s .2s;
+  background:linear-gradient(174deg, rgba(24,19,15,.96), rgba(14,11,9,.98));
+  box-shadow:inset 0 0 0 .5px rgba(255,232,196,.24), 0 20px 48px -12px rgba(0,0,0,.72);
+  border-radius:var(--r2);
+}
+.dropdown.open{ visibility:visible; opacity:1; transform:none;
+  transition:opacity .26s var(--ease), transform .26s var(--ease), visibility 0s 0s; }
+.dropdown a{
+  display:flex; align-items:center; min-height:44px; padding:0 18px;
+  font-size:var(--f-c); color:var(--t-2); text-decoration:none;
+  transition:background-color .2s var(--ease), color .2s var(--ease);
+}
+.dropdown a:hover,.dropdown a:focus-visible{ background:rgba(255,232,196,.07); color:var(--glow-1); }
+
+/* 聚光灯：只在本屏的指定区域生效，安全边界 alpha ≤.05 */
+.spotlight{
+  position:fixed; inset:0; z-index:5; pointer-events:none; opacity:0;
+  transition:opacity .4s var(--ease);
+  background:radial-gradient(circle 620px at var(--sx,50%) var(--sy,50%),
+              rgba(255,238,208,.055) 0%, rgba(255,224,178,.030) 42%, rgba(4,3,6,.048) 100%);
+  mix-blend-mode:soft-light;
+}
+.spotlight.on{ opacity:1; }
+
+/* 滚动 / 入场渐显 */
+[data-reveal]{
+  opacity:0; transform:translateY(16px);
+  transition:opacity .52s var(--ease-out), transform .52s var(--ease-out);
+}
+html.js-motion [data-reveal]{ opacity:0; }
+[data-reveal].is-in{ opacity:1; transform:none; }
+html.js-motion [data-reveal].is-in{ opacity:1; transform:none; }
+html:not(.js-motion) [data-reveal]{ opacity:1; transform:none; }
+
+/* 倾斜：只给不含正文的卡片用，最大 1.8° */
+.tilt{ transition:transform .46s var(--ease-out); transform-style:preserve-3d; }
+.tilt.is-tilting{ transition:transform .12s linear; }
+
+/* 磁吸：位移只写在 .magnet-inner，命中框不动 */
+.magnet{ position:relative; }
+.magnet .magnet-inner{ display:flex; align-items:center; justify-content:center; }
+.magnet .magnet-inner, .magnet > *:first-child{
+  transition:transform .40s cubic-bezier(.34,1.5,.64,1);
+}
+.magnet.is-pulling .magnet-inner, .magnet.is-pulling > *:first-child{
+  transition:transform .10s linear;
+}
+
+/* contrast fix */
+.mark .en{ color:#C9BCA6 !important; }
+.orb .tx .b{ color:#1E130A !important; }
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{ opacity:1; transform:none; transition:none; }
+  .tilt{ transform:none !important; transition:none; }
+  .magnet .magnet-inner{ transform:none !important; transition:none; }
+  .spotlight{ display:none; }
+  .nameplate{ display:none; }
+  .btn{ transition:none; }
+}
+
+/* 测量屏隔离：动效归零，命中最稳定 */
+body[data-measure] .spotlight,
+body[data-measure] .nameplate{ display:none; }
+body[data-measure] .plate img{ transform:none; }
+body[data-measure] [data-reveal]{ opacity:1; transform:none; transition:none; }
+body[data-measure] .tilt,
+body[data-measure] .magnet .magnet-inner{ transform:none !important; transition:none; }
+
+/* 纯拉丁眉标才用等宽 + 大字距；含中文一律走默认 */
+.eyebrow.lat{ font-family:var(--mono); letter-spacing:.22em; text-transform:uppercase; }
+
+/* 焦点环：全站可见，不用 UA 默认（暗底上 UA 环只有 1.06:1） */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+  outline:2px solid var(--glow-1); outline-offset:3px; border-radius:2px;
+}
+/* 暗场的「聚光灯」不压暗，改成一道跟随光标的柔光带 —— multiply 在 #08070A 上无效 */
+.spotlight{
+  background:radial-gradient(circle 620px at var(--sx,50%) var(--sy,50%),
+    rgba(255,214,170,.075) 0%, rgba(255,206,150,.036) 34%, transparent 68%);
+  mix-blend-mode:screen;
+}

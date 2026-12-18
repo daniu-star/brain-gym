@@ -1,0 +1,7 @@
+C:\Users\13067\AppData\Roaming\Python\Python314\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 17269.96it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 3300.27it/s]
+MISS Q05 browser reaction time measurement accuracy毫秒 | gold: ['reaction time', 'browser', 'timing'] | const: True | n_ev: 0
+MISS Q22 认知训练研究中 active control 为什么重要 | gold: ['active control', 'placebo'] | const: False | n_ev: 8
+MISS N03 60Hz 显示器一帧多少毫秒 | gold: ['reaction time', 'frame', 'refresh'] | const: True | n_ev: 0

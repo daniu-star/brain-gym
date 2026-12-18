@@ -1,0 +1,18 @@
+00-test LS 176 雾在退。
+00-test OFF x=1075 神
+01-landing OFF x=622 今天
+01-landing OFF x=738 趋势
+01-landing OFF x=796 依据
+01-landing OFF x=1223 开始测量
+02-today  12  / 100 余额
+02-today  12  后两项还没有测量任务。
+02-today  12  数据只存在这台设备上 · 随时可以导出或删掉
+02-today LS 12 / 100 余额
+02-today OFF x=674 训练
+02-today OFF x=732 趋势
+02-today OFF x=790 依据
+02-today OFF x=1210 10 DEC · 14:10
+11-train OFF x=674 训练
+11-train OFF x=732 趋势
+11-train OFF x=790 依据
+11-train OFF x=1210 10 DEC · 14:10

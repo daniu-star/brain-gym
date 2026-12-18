@@ -1,0 +1,29 @@
+[Unit]
+Description=Resnap API (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=resnap
+Group=resnap
+WorkingDirectory=/srv/resnap/apps/api
+Environment=PYTHONUNBUFFERED=1
+Environment=RESNAP_ENV=prod
+Environment=RESNAP_SECRET=CHANGE_ME_BEFORE_LAUNCH
+Environment=RESNAP_DB=postgresql+psycopg://resnap:CHANGE_ME@127.0.0.1:5432/resnap
+Environment=RESNAP_CORS=https://huishen.example.com
+Environment=RESNAP_DATA=/var/lib/resnap
+ExecStart=/srv/resnap/.venv/bin/python /srv/resnap/apps/api/run.py --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+
+# 收紧权限：只需要写 /var/lib/resnap
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/resnap
+
+[Install]
+WantedBy=multi-user.target

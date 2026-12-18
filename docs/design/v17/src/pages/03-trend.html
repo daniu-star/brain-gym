@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 趋势</title>
+<style>
+/*__BASE__*/
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.top{ height:74px; flex:0 0 auto; }
+
+/* ---- 抬头：一句陈述 + 一个数 ---- */
+.lead{
+  padding:46px 0 0;
+  display:grid; grid-template-columns:1fr 340px; column-gap:64px;
+  align-items:end;
+}
+.lead .l .k{ font-size:var(--fs-c); color:var(--ink-4); }
+.lead .l .h{
+  margin-top:20px;
+  font-family:var(--serif); font-size:var(--fs-h1); font-weight:600;
+  line-height:1.16; letter-spacing:.01em;
+}
+.lead .l .h em{ font-style:normal; color:var(--cinnabar); }
+.lead .r{
+  border-left:.5px solid var(--rule-hard); padding-left:32px;
+}
+.lead .r .v{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-d2); font-weight:600; line-height:.8; letter-spacing:-.03em;
+}
+.lead .r .u{ font-size:var(--fs-c); color:var(--ink-3); margin-top:14px; }
+
+/* ---- 图：只有刻度与折线，没有卡片 ---- */
+.chart{
+  position:relative;
+  margin-top:56px;
+  height:300px;
+  border-top:.5px solid var(--rule-hard);
+}
+.chart .bands{ position:absolute; inset:0; }
+/* 误差带：调色是"一条淡面"，不是发光 */
+.chart .band{
+  position:absolute; left:0; right:0;
+  background:rgba(176,73,29,.055);
+}
+/* 水平刻度线：只有 3 条 */
+.chart .gl{
+  position:absolute; left:0; right:0; height:.5px;
+  background:var(--rule);
+}
+.chart .gl span{
+  position:absolute; left:0; top:-9px;
+  font-size:var(--fs-m); color:var(--ink-5);
+  font-variant-numeric:tabular-nums;
+}
+.chart .pts{ position:absolute; inset:0; }
+.chart .pt{
+  position:absolute; width:7px; height:7px; border-radius:50%;
+  background:var(--ink); transform:translate(-3.5px,-3.5px);
+}
+.chart .pt.flat{ background:var(--ink-5); }
+.chart .pt.now{ width:11px; height:11px; background:var(--cinnabar); transform:translate(-5.5px,-5.5px); }
+.chart svg{ position:absolute; inset:0; width:100%; height:100%; }
+
+.xax{
+  margin-top:10px;
+  display:flex; justify-content:space-between;
+  font-size:var(--fs-m); color:var(--ink-4);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---- 图注：三句，解释怎么读 ---- */
+.legend{
+  margin-top:34px;
+  display:grid; grid-template-columns:repeat(3,1fr); column-gap:48px;
+  border-top:.5px solid var(--rule);
+  padding-top:20px;
+}
+.legend .it .t{ font-size:var(--fs-c); color:var(--ink); }
+.legend .it .d{ margin-top:7px; font-size:var(--fs-c); color:var(--ink-4); line-height:1.55; }
+.legend .it .sw{
+  display:inline-block; width:9px; height:9px; border-radius:50%;
+  margin-right:8px; vertical-align:baseline;
+}
+.legend .it .sw.a{ background:var(--ink); }
+.legend .it .sw.b{ background:var(--ink-5); }
+.legend .it .sw.c{ background:var(--cinnabar); }
+
+/* ---- 脚下：协变量作为脚注，不做第二张表 ---- */
+.cov{
+  margin-top:auto; padding-bottom:10px;
+  display:flex; align-items:center; column-gap:38px;
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+.cov .h{
+  font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.12em; color:var(--ink-4); text-transform:uppercase;
+}
+.cov .it b{ font-weight:500; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a>今天</a><a>训练</a><a class="on">趋势</a><a>依据</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hr"></div>
+
+  <div class="lead">
+    <div class="l">
+      <div class="k">最近 30 天 · 12 次测量</div>
+      <h2 class="h">30 天里<em>抬高 6.4</em><br>只抬了一档</h2>
+    </div>
+    <div class="r">
+      <div class="v num">+6.4</div>
+      <div class="u">30 天余额变化 · 单次变化门槛 4.4</div>
+    </div>
+  </div>
+
+  <div class="chart">
+    <div class="bands">
+      <!-- 误差带：以趋势线为中心的一段淡面 -->
+      <div class="band" style="top:150px;height:74px"></div>
+    </div>
+    <div class="gl" style="top:60px"><span>80</span></div>
+    <div class="gl" style="top:150px"><span>60</span></div>
+    <div class="gl" style="top:240px"><span>40</span></div>
+
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+      <polyline fill="none" stroke="#171512" stroke-width="1.5"
+        points="0,206 100,198 200,212 300,192 400,198 500,180 600,186 700,168 800,176 900,158 1000,150 1100,144 1200,140"/>
+    </svg>
+
+    <div class="pts">
+      <i class="pt" style="left:0%;top:68.7%"></i>
+      <i class="pt flat" style="left:8.33%;top:66%"></i>
+      <i class="pt" style="left:16.66%;top:70.7%"></i>
+      <i class="pt flat" style="left:25%;top:64%"></i>
+      <i class="pt" style="left:33.33%;top:66%"></i>
+      <i class="pt" style="left:41.66%;top:60%"></i>
+      <i class="pt flat" style="left:50%;top:62%"></i>
+      <i class="pt" style="left:58.33%;top:56%"></i>
+      <i class="pt" style="left:66.66%;top:58.7%"></i>
+      <i class="pt" style="left:75%;top:52.7%"></i>
+      <i class="pt" style="left:83.33%;top:50%"></i>
+      <i class="pt" style="left:91.66%;top:48%"></i>
+      <i class="pt now" style="left:100%;top:46.7%"></i>
+    </div>
+  </div>
+
+  <div class="xax"><span>11.01</span><span>11.10</span><span>11.20</span><span>11.30</span><span>12.10</span></div>
+
+  <div class="legend">
+    <div class="it">
+      <div class="t"><span class="sw a"></span>实心点：这一次数了</div>
+      <div class="d">差值超过 4.4，才算真的动过。</div>
+    </div>
+    <div class="it">
+      <div class="t"><span class="sw b"></span>空心点：画平</div>
+      <div class="d">差值不到 4.4，落在误差里，画平不画动。</div>
+    </div>
+    <div class="it">
+      <div class="t"><span class="sw c"></span>今天</div>
+      <div class="d">连着三次同向，才在这里连成一段。</div>
+    </div>
+  </div>
+
+  <div class="cov">
+    <span class="h">Same window</span>
+    <span class="it">睡眠 <b>6.4 → 7.2</b> 小时</span>
+    <span class="it">咖啡 <b>2.5 → 1.6</b> 杯</span>
+    <span class="it">训练 <b>4 → 5</b> 次</span>
+    <span class="it">加班 <b>12 → 6</b> 天</span>
+  </div>
+</div>
+</body>
+</html>

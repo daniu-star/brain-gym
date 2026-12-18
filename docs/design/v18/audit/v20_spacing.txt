@@ -1,0 +1,47 @@
+== per-page spacing census (gap/margin/padding, no var) ==
+page           on  off    on%  distinct values
+00-cover        2   19   9.5%  20px:3 6px:2 14px:2 12px:2 54px:1 64px:1 56px:1 76px:1 36px:1 38px:1 10px:1 8px:1 42px:1 18px:1
+01-landing      2   48   4.0%  44px:5 30px:5 18px:4 46px:4 10px:3 20px:3 12px:2 38px:2 36px:2 13px:2 34px:1 16px:1 6px:1 8px:1
+02-today        3   26  10.3%  12px:4 22px:3 8px:3 34px:2 18px:2 10px:2 14px:2 11px:2 56px:1 30px:1 5px:1 26px:1 28px:1 15px:1
+03-trend        0    9   0.0%  14px:3 36px:1 32px:1 12px:1 16px:1 18px:1 28px:1
+04-evidence     3   16  15.8%  14px:3 12px:2 10px:2 8px:2 16px:2 -176px:1 28px:1 36px:1 32px:1 22px:1 44px:1 18px:1 64px:1
+05-ai           1   16   5.9%  10px:2 28px:2 30px:2 6px:2 3px:1 20px:1 2px:1 34px:1 16px:1 26px:1 12px:1 14px:1 8px:1
+07-mobile       0   15   0.0%  20px:4 30px:3 14px:1 10px:1 4px:1 13px:1 34px:1 15px:1 6px:1 18px:1
+08-switch       0    6   0.0%  12px:2 14px:1 18px:1 22px:1 4px:1
+11-train        3   12  20.0%  22px:2 24px:2 30px:1 14px:1 8px:1 34px:1 26px:1 16px:1 12px:1 18px:1 11px:1 20px:1 40px:1
+12-flanker      0    2   0.0%  14px:1 4px:1
+13-nback        0    1   0.0%  4px:1
+14-settle       1   16   5.9%  12px:4 14px:3 10px:2 24px:1 20px:1 30px:1 16px:1 22px:1 18px:1 40px:1 3px:1
+15-effects      0   23   0.0%  10px:5 16px:3 6px:3 14px:2 18px:2 120px:1 48px:1 34px:1 20px:1 4px:1 12px:1 22px:1 40px:1
+TOTAL on-scale 15 / off-scale 209 -> 6.7% on 4-step scale
+
+== per-page radius census (no var) ==
+00-cover     
+01-landing   3px:1 32px:1
+02-today     2px:2 4px:1 6px:1
+03-trend     
+04-evidence  3px:1
+05-ai        0:1 2px:1
+07-mobile    
+08-switch    0:1
+11-train     2px:2
+12-flanker   12px:1
+13-nback     
+14-settle    
+15-effects   14px:3 12px:1 8px:1 6px:1
+
+== 12-col grid literal usage ==
+00-cover     repeat(12)=0  var(--col/gutter/content)=0
+01-landing   repeat(12)=0  var(--col/gutter/content)=0
+02-today     repeat(12)=0  var(--col/gutter/content)=0
+03-trend     repeat(12)=0  var(--col/gutter/content)=0
+04-evidence  repeat(12)=0  var(--col/gutter/content)=0
+05-ai        repeat(12)=0  var(--col/gutter/content)=0
+07-mobile    repeat(12)=0  var(--col/gutter/content)=0
+08-switch    repeat(12)=0  var(--col/gutter/content)=0
+11-train     repeat(12)=0  var(--col/gutter/content)=0
+12-flanker   repeat(12)=0  var(--col/gutter/content)=0
+13-nback     repeat(12)=0  var(--col/gutter/content)=0
+14-settle    repeat(12)=0  var(--col/gutter/content)=0
+15-effects   repeat(12)=0  var(--col/gutter/content)=0
+  TOTAL repeat(12) in 13 pages: 0

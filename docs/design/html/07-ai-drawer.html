@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>07 AI 解读抽屉</title>
+<style>
+:root{--paper:#F6F2E9;--card:#FFFCF6;--ink:#171512;--ink2:#5A554B;--ink3:#726D60;
+  --line:#DFD8C8;--bar:#E6DFD0;--terra:#B0491D;--lime:#D6F25F;--fog:#2E7A6F;--moss:#3F6550}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:#DED7C8;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+
+/* 背景页（虚化） */
+.page{position:absolute;left:0;top:0;width:1440px;height:900px;background:var(--paper);padding:40px 56px;opacity:.55}
+.pmesh{position:absolute;inset:0;
+  background:radial-gradient(880px 640px at 6% -10%, rgba(255,143,90,.22), rgba(255,143,90,0) 64%)}
+.pbig{font-family:"Noto Serif SC",serif;font-weight:900;font-size:118px;line-height:1;letter-spacing:-4px;margin-top:26px}
+.pline{height:10px;border-radius:5px;background:#E6DFD0;margin-top:18px}
+.mask{position:absolute;inset:0;background:rgba(23,21,18,.34)}
+
+/* 抽屉 */
+.drawer{position:absolute;right:0;top:0;width:560px;height:900px;
+  background:rgba(255,252,246,.86);backdrop-filter:blur(28px) saturate(1.2);
+  border-left:1px solid rgba(255,255,255,.75);
+  box-shadow:-40px 0 100px rgba(23,21,18,.22);
+  display:flex;flex-direction:column;padding:34px 34px 26px}
+.dhd{display:flex;align-items:center;justify-content:space-between}
+.dhd .l{display:flex;align-items:center;gap:10px}
+.spark{width:24px;height:24px;stroke:var(--terra);fill:none;stroke-width:1.6;stroke-linecap:round}
+.dhd h2{font-family:"Noto Serif SC",serif;font-weight:900;font-size:26px;letter-spacing:-.5px}
+.dhd .badge{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:2px;color:#2F4E3D;
+  background:rgba(63,101,80,.14);padding:4px 8px;border-radius:999px}
+.close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.close:after{content:"";width:11px;height:11px;border-top:1.6px solid var(--ink2);border-right:1.6px solid var(--ink2);transform:rotate(45deg)}
+.dsub{font-size:12px;color:var(--ink3);margin-top:10px;letter-spacing:.5px}
+
+.sec{margin-top:24px}
+.sec h4{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:3px;color:var(--ink3);margin-bottom:12px}
+.models{display:flex;flex-direction:column;gap:8px}
+.mrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;
+  border:1px solid rgba(223,216,200,.9);background:rgba(255,255,255,.5)}
+.mrow.on{border-color:rgba(23,21,18,.85);background:rgba(255,255,255,.85)}
+.radio{width:16px;height:16px;border-radius:50%;border:1.4px solid var(--ink3);position:relative;flex:none}
+.mrow.on .radio{border-color:var(--ink)}
+.mrow.on .radio:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ink)}
+.mrow .nm{flex:1;font-size:13px;letter-spacing:.3px}
+.mrow .nm em{display:block;font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:10px;color:var(--ink3);margin-top:3px;letter-spacing:.5px}
+.tagx{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:1px;color:var(--ink3);
+  border:1px solid var(--line);padding:3px 7px;border-radius:999px}
+
+.keybox{display:flex;align-items:center;gap:10px;height:46px;border-radius:12px;border:1px solid rgba(23,21,18,.16);
+  background:rgba(255,255,255,.7);padding:0 14px;margin-top:10px}
+.keybox .dot{width:7px;height:7px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 3px rgba(63,101,80,.16)}
+.keybox .val{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:2px;color:var(--ink2);flex:1}
+.keybox .act{font-size:11px;color:var(--ink3);letter-spacing:.5px}
+.hint{font-size:11px;color:var(--ink3);margin-top:8px;line-height:1.6;letter-spacing:.2px}
+
+.answer{margin-top:22px;flex:1;overflow:hidden}
+.ai{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ai i{width:18px;height:18px;border-radius:5px;background:var(--ink);display:flex;align-items:center;justify-content:center;
+  font-family:"IBM Plex Mono",monospace;font-size:9px;font-style:normal;color:#EFE9DC}
+.ai span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:2px;color:var(--ink3)}
+.answer p{font-size:14px;line-height:1.85;color:var(--ink);letter-spacing:.3px;margin-bottom:12px}
+.answer p.muted{color:var(--ink2)}
+.basis{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.5px;color:var(--ink2);
+  border:1px solid rgba(223,216,200,.95);background:rgba(255,255,255,.6);padding:5px 9px;border-radius:8px}
+
+.dfoot{margin-top:14px;padding-top:16px;border-top:1px solid rgba(223,216,200,.9)}
+.dfoot .row{display:flex;gap:10px}
+.btn{height:46px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px}
+.btn.pri{flex:1;background:var(--terra);color:#FFFCF6}
+.btn.gho{width:132px;border:1px solid rgba(23,21,18,.18);color:var(--ink)}
+.disc{font-size:10px;color:var(--ink3);margin-top:12px;letter-spacing:.3px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="page"><div class="pmesh"></div>
+  <div class="plab" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:4px;color:#726D60">脑力余额</div>
+  <div class="pbig">偏涩</div>
+  <div class="pline" style="width:420px"></div>
+  <div class="pline" style="width:280px"></div>
+</div>
+<div class="mask"></div>
+
+<div class="drawer">
+  <div class="dhd">
+    <div class="l">
+      <svg class="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+      <h2>AI 解读</h2>
+      <span class="badge">只解释 · 不算分</span>
+    </div>
+    <div class="close"></div>
+  </div>
+  <div class="dsub">分数由服务端算。AI 只负责把你的数据讲成人话。</div>
+
+  <div class="sec">
+    <h4>用哪个模型</h4>
+    <div class="models">
+      <div class="mrow on"><i class="radio"></i><div class="nm">DeepSeek V4.1 Flash<em>快、便宜，够用</em></div><span class="tagx">默认</span></div>
+      <div class="mrow"><i class="radio"></i><div class="nm">DeepSeek V4 Pro<em>慢一点，解释更细</em></div></div>
+      <div class="mrow"><i class="radio"></i><div class="nm">豆包<em>国内直连更稳</em></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h4>你的 Key</h4>
+    <div class="keybox"><i class="dot"></i><span class="val">sk-••••••••••••3f2a</span><span class="act">更换</span></div>
+    <div class="hint">Key 只存在这台设备的浏览器里，不上传我们的服务器。你可以随时删掉它，AI 解读会退回内置规则。</div>
+  </div>
+
+  <div class="answer">
+    <div class="ai"><i>AI</i><span>基于本次数据</span></div>
+    <p>你今天 68 分，比上次高 0.3。这个差值小于误差范围（±0.9），所以严格说：<b>没变化</b>。</p>
+    <p class="muted">但注意注意控制掉到 58，而工作记忆还稳在 72。这个组合更像是昨晚没睡够，而不是能力在退。</p>
+    <div class="basis">
+      <span class="chip">本次 68</span><span class="chip">上次 67.7</span>
+      <span class="chip">睡眠 6.1h</span><span class="chip">有效训练 14 次</span>
+    </div>
+  </div>
+
+  <div class="dfoot">
+    <div class="row"><div class="btn gho">看依据</div><div class="btn pri">对，就是睡少了</div></div>
+    <div class="disc">AI 不生成任何数字，也不做诊断。所有分数来自服务端算法，可逐项核对。</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 今天</title>
+<style>
+/*__BASE__*/
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.screen .top{ height:74px; }
+
+/* ============ 主体：7 / 5 ============ */
+.main{
+  flex:1 1 auto;
+  display:grid;
+  grid-template-columns:676px 476px;
+  column-gap:48px;
+  min-height:0;
+}
+
+/* ---- 左：今天的数 ---- */
+.today{ display:flex; flex-direction:column; padding-top:2px; }
+
+.today .line{
+  display:flex; align-items:center; gap:18px;
+}
+.today .line .dot{
+  width:6px; height:6px; border-radius:50%;
+  background:var(--cinnabar); flex:0 0 auto;
+}
+.today .line .t{ font-size:var(--fs-c); color:var(--ink-3); letter-spacing:.01em; }
+
+.today .read{
+  margin-top:auto;
+  display:flex; align-items:flex-end; gap:26px;
+}
+.today .read .val{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:264px; font-weight:600;
+  line-height:.76; letter-spacing:-.045em;
+  color:var(--ink);
+}
+.today .read .stack{ padding-bottom:26px; }
+.today .read .state{
+  font-family:var(--serif); font-size:var(--fs-h1); font-weight:600;
+  line-height:1.05; color:var(--cinnabar);
+}
+.today .read .of{
+  margin-top:12px;
+  font-size:var(--fs-c);
+  letter-spacing:.02em; color:var(--ink-4);
+}
+
+.today .say{
+  margin-top:38px;
+  font-size:22px; line-height:1.5; color:var(--ink-2);
+  letter-spacing:.01em;
+}
+.today .rule{
+  margin-top:14px; font-size:var(--fs-c); color:var(--ink-4);
+}
+
+/* 处方条：全页唯一代表"可做"的东西 */
+.rx{
+  margin-top:auto; margin-bottom:8px;
+  display:flex; align-items:center; gap:0;
+  border-top:.5px solid var(--rule-hard);
+  border-bottom:.5px solid var(--rule-hard);
+  padding:22px 0;
+}
+.rx .l{ flex:1 1 auto; }
+.rx .l .k{
+  font-size:var(--fs-m); color:var(--ink-4);
+  letter-spacing:.12em; font-family:var(--mono); text-transform:uppercase;
+}
+.rx .l .h{
+  margin-top:10px;
+  font-family:var(--serif); font-size:22px; font-weight:600;
+  line-height:1.25;
+}
+.rx .l .s{
+  margin-top:10px; font-size:var(--fs-c); color:var(--ink-3);
+}
+.rx .go{
+  flex:0 0 auto; margin-left:34px;
+  width:132px; height:132px; border-radius:50%;
+  background:var(--ink); color:var(--paper-hi);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:3px;
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,
+             0 10px 26px rgba(23,21,18,.20);
+}
+.rx .go .a{ font-family:var(--serif); font-size:22px; font-weight:600; }
+.rx .go .b{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; opacity:.62; }
+
+/* ---- 右：账页 ---- */
+.side{ display:flex; flex-direction:column; padding-top:2px; }
+
+.block{ padding-top:20px; }
+.block + .block{ margin-top:26px; }
+.block .bh{
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding-bottom:12px; border-bottom:.5px solid var(--rule-hard);
+}
+.block .bh .t{ font-size:var(--fs-c); font-weight:500; color:var(--ink); letter-spacing:.02em; }
+.block .bh .n{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-4); }
+
+/* 七天：柱不是柱，是刻度 */
+.week{ margin-top:18px; display:flex; align-items:flex-end; gap:10px; height:96px; }
+.week .d{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:9px; }
+.week .d .bar{
+  width:100%; background:var(--ink-5); border-radius:2px 2px 0 0;
+  position:relative;
+}
+.week .d.flat .bar{ background:rgba(31,29,24,.13); }
+.week .d.today .bar{ background:var(--cinnabar); }
+.week .d .lb{ font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--ink-4); }
+.week .d.today .lb{ color:var(--cinnabar-deep); }
+.week .d.void .bar{ background:transparent; box-shadow:inset 0 0 0 .5px var(--rule-hard); }
+.week-note{ margin-top:14px; font-size:var(--fs-c); line-height:1.7; color:var(--ink-4); }
+
+/* 五维 */
+.dims{ margin-top:16px; }
+.dims .row{
+  display:grid; grid-template-columns:1fr 54px 62px;
+  align-items:baseline; column-gap:14px;
+  height:44px; align-items:center;
+  border-bottom:.5px solid var(--rule);
+}
+.dims .row:first-child{ border-top:.5px solid var(--rule); }
+.dims .k{ font-size:var(--fs-c); color:var(--ink-2); }
+.dims .v{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:22px; font-weight:500; text-align:right; line-height:1;
+}
+.dims .s{ font-size:var(--fs-c); color:var(--ink-4); text-align:right; }
+.dims .row.void .v{ color:var(--ink-5); }
+.dims .row.void .s{ color:var(--ink-5); }
+.dims-note{ margin-top:14px; font-size:var(--fs-c); color:var(--ink-4); }
+
+/* 昨夜 */
+.was{ margin-top:16px; }
+.was .r{
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding:9px 0;
+}
+.was .r + .r{ border-top:.5px solid var(--rule-soft); }
+.was .r .k{ font-size:var(--fs-c); color:var(--ink-3); }
+.was .r .v{
+  font-family:var(--sans); font-variant-numeric:tabular-nums;
+  font-size:var(--fs-c); color:var(--ink-2);
+}
+
+/* footer */
+.foot{
+  height:58px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:.5px solid var(--rule);
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="top">
+    <div class="mark">
+      <span class="zh">回神</span><span class="en">RESNAP</span>
+    </div>
+    <nav class="nav">
+      <a class="on">今天</a><a>训练</a><a>趋势</a><a>依据</a>
+    </nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hr"></div>
+
+  <div class="main">
+    <!-- ================= 左 ================= -->
+    <section class="today">
+      <div class="line">
+        <span class="dot"></span>
+        <span class="t">今天量过了 · 比上次高 1 分</span>
+      </div>
+
+      <div class="read">
+        <span class="val num">57</span>
+        <span class="stack">
+          <div class="state">发闷</div>
+          <div class="of">/ 100 余额</div>
+        </span>
+      </div>
+
+      <p class="say">今天切活会慢半拍。</p>
+      <p class="rule">练完不加，明天再测。</p>
+
+      <div class="rx">
+        <div class="l">
+          <div class="k">Today's Prescription</div>
+          <div class="h">工作记忆，四分钟。</div>
+          <div class="s">余额偏低，先稳住再提速。</div>
+        </div>
+        <a class="go">
+          <span class="a">开始</span>
+          <span class="b">4′00″</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= 右 ================= -->
+    <aside class="side">
+      <!-- 七天 -->
+      <div class="block">
+        <div class="bh"><span class="t">七天走势</span><span class="n">7D</span></div>
+        <div class="week">
+          <div class="d void"><div class="bar" style="height:2px"></div><span class="lb">04</span></div>
+          <div class="d"><div class="bar" style="height:44px"></div><span class="lb">05</span></div>
+          <div class="d flat"><div class="bar" style="height:46px"></div><span class="lb">06</span></div>
+          <div class="d void"><div class="bar" style="height:2px"></div><span class="lb">07</span></div>
+          <div class="d"><div class="bar" style="height:58px"></div><span class="lb">08</span></div>
+          <div class="d flat"><div class="bar" style="height:56px"></div><span class="lb">09</span></div>
+          <div class="d today"><div class="bar" style="height:60px"></div><span class="lb">10</span></div>
+        </div>
+        <p class="week-note">差值不到 4.4 的点，画平。<br>连续 3 次同向，才连成一段。</p>
+      </div>
+
+      <!-- 五维 -->
+      <div class="block">
+        <div class="bh"><span class="t">五维</span><span class="n">DIMS</span></div>
+        <div class="dims">
+          <div class="row"><span class="k">工作记忆</span><span class="v num">61</span><span class="s">中</span></div>
+          <div class="row"><span class="k">注意控制</span><span class="v num">54</span><span class="s">低</span></div>
+          <div class="row"><span class="k">加工速度</span><span class="v num">58</span><span class="s">中</span></div>
+          <div class="row void"><span class="k">认知灵活性</span><span class="v">—</span><span class="s">未测</span></div>
+          <div class="row void"><span class="k">情景记忆</span><span class="v">—</span><span class="s">未测</span></div>
+        </div>
+        <p class="dims-note">后两项还没有测量任务。</p>
+      </div>
+
+      <!-- 昨夜 -->
+      <div class="block">
+        <div class="bh"><span class="t">昨夜</span><span class="n">LAST NIGHT</span></div>
+        <div class="was">
+          <div class="r"><span class="k">睡眠</span><span class="v num">6.4 小时</span></div>
+          <div class="r"><span class="k">咖啡</span><span class="v num">2 杯</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="foot">
+    <span>数据只存在这台设备上 · 随时可以导出或删掉</span>
+    <span>INDEX 0–100 · MDC 4.4</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,259 @@
+FILES=13
+
+==============================================================================
+## 00-cover.html  bytes=52130 textlen=898 routes=0
+KEYWORDS {"promise_smart": 2, "rank_social": 1, "medical": 2, "streak": 0, "untested": 0, "mdc": 1, "range": 0, "reliab": 0}
+ROUTES []
+HREFS_NONHASH ["02-today.html"]
+--- NUMBER SEGMENTS (16) ---
+INDEX · 11 SCREENS
+2026.12
+57
+比上次高 1 · 门槛 4.4 · 不算变化
+LAST 30 DAYS
+01 落地
+02 今天
+03 趋势
+04 依据
+05 解读
+06 移动
+07 换挡
+08 训练台
+09 Flanker
+10 n-back
+11 结算
+
+==============================================================================
+## 01-landing.html  bytes=63539 textlen=2826 routes=8
+KEYWORDS {"promise_smart": 3, "rank_social": 2, "medical": 1, "streak": 2, "untested": 0, "mdc": 4, "range": 0, "reliab": 0}
+ROUTES ["assess", "evidence", "today", "train", "trend"]
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (28) ---
+48
+3
+4
+57
+/ 100 余额
+今天 14:10 量到的。
+比上次高 1 分，门槛 4.4，算没变。
+今天 14:10 · 第 12 次记录
+差值超过 4.4 才叫变化
+EST. 2026 · WUHAN
+48 试次是 n-back 的有效剂量。再长的后半段，正确率会掉进噪声，量出来的数也不能用。
+48 试次
+01 / How it works
+Step 01
+48 个字母，一次一个。和前面第二个一样就按空格。3 段，每段之间可以停。
+6 min · 3 blocks
+Step 02
+一个 0–100 的余额，加一个状态词。它不是智商，也不是排名，只是今天的你。
+Index 0–100 · MDC 4.4
+Step 03
+Target acc 80%
+02 / Evidence
+4 / 11
+近迁移效应量 d≈0.3，样本 n=86
+03 / Pricing
+0
+18
+A4 报告导出，可带给医生
+
+==============================================================================
+## 02-today.html  bytes=61030 textlen=1315 routes=9
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 1, "untested": 2, "mdc": 3, "range": 0, "reliab": 0}
+ROUTES ["ai", "evidence", "more", "report", "today", "train", "trend"]
+HREFS_NONHASH ["11-train.html"]
+--- NUMBER SEGMENTS (22) ---
+10 DEC · THU · 14:10
+14:10
+今天量过了 · 比上次高 1 分
+57
+/ 100 余额
+4′00″
+INDEX 0–100 · MDC 4.4
+7D
+04
+05
+06
+07
+08
+09
+10
+差值不到 4.4 的点，画平。
+连续 3 次同向，才连成一段。
+61
+54
+58
+6.4 小时
+2 杯
+
+==============================================================================
+## 03-trend.html  bytes=52606 textlen=719 routes=4
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 1, "untested": 0, "mdc": 2, "range": 0, "reliab": 0}
+ROUTES ["evidence", "today", "train", "trend"]
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (18) ---
+10 DEC · 14:10
+最近 30 天 · 12 次测量
+抬高 6.4
+差值不到 4.4 的点，画平。连续 3 次同向，才连成一段。
++6.4
+30 天余额变化 · 门槛 4.4
+11.01
+11.20
+今天 · 12.10
+11.08 · 睡眠第一次过 7 小时
+11.29 ·
+55
+57
+· 再高 1 分
+6.4 → 7.2
+2.5 → 1.6
+4 → 5
+12 → 6
+
+==============================================================================
+## 04-evidence.html  bytes=57680 textlen=1088 routes=4
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 0, "untested": 0, "mdc": 1, "range": 0, "reliab": 0}
+ROUTES ["evidence", "today", "train", "trend"]
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (13) ---
+10 DEC · 14:10
+01 · 近迁移
+n=173
+02 · 远迁移
+n=112
+03 · 测量误差
+单次变化小于 4.4 分时，读数还在误差里。
+n=86
+04 · 用量
+05 · 待证
+06 · 待证
+07 · 不做
+4
+
+==============================================================================
+## 05-ai.html  bytes=54887 textlen=761 routes=6
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 0, "untested": 0, "mdc": 3, "range": 0, "reliab": 0}
+ROUTES ["ai", "evidence", "today", "train", "trend"]
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (17) ---
+05 AI 解读 · 回神
+10 DEC · 14:10
+这一局的解读 · 第 12 次记录
+1 分
+，没到误差门槛 4.4，按规则
+1
+工作记忆那项：正确率 92%，中位反应 608 毫秒
+2
+。比上个月最快的一次慢 11 毫秒。
+3
+4
+1
+测量误差 MDC 4.4
+2
+3
+4
+DeepSeek V4 Flash
+
+==============================================================================
+## 07-mobile.html  bytes=50817 textlen=441 routes=3
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 0, "untested": 0, "mdc": 0, "range": 0, "reliab": 0}
+ROUTES ["evidence", "today", "trend"]
+HREFS_NONHASH ["11-train.html"]
+--- NUMBER SEGMENTS (8) ---
+14:10
+今天量过了 · 比上次高 1 分
+57
+/ 100
+57
++1
+61
+54
+
+==============================================================================
+## 08-switch.html  bytes=55531 textlen=266 routes=1
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 0, "untested": 0, "mdc": 0, "range": 0, "reliab": 0}
+ROUTES ["today"]
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (2) ---
+第 1 段
+16 / 32
+
+==============================================================================
+## 11-train.html  bytes=54268 textlen=912 routes=7
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 0, "untested": 0, "mdc": 0, "range": 0, "reliab": 0}
+ROUTES ["evidence", "today", "train", "trend"]
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (7) ---
+10 DEC · 14:10
+3
+2–6 分钟
+48
+90 秒
+24
+64
+
+==============================================================================
+## 12-flanker.html  bytes=53303 textlen=263 routes=1
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 0, "untested": 0, "mdc": 0, "range": 0, "reliab": 0}
+ROUTES ["today"]
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (1) ---
+24 试次，段内没有分数。
+
+==============================================================================
+## 13-nback.html  bytes=50443 textlen=237 routes=1
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 0, "untested": 0, "mdc": 0, "range": 0, "reliab": 0}
+ROUTES ["today"]
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (2) ---
+工作记忆 · 第 1 段 / 共 4 段
+12 / 48
+
+==============================================================================
+## 14-settle.html  bytes=55173 textlen=712 routes=0
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 0, "untested": 0, "mdc": 1, "range": 0, "reliab": 0}
+ROUTES []
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (13) ---
+10 DEC · THU · 20:41
+今天量到的数 · 第 12 次记录
+1
+57
+/ 100
+56.0
+4.4
+56.0
+57.0
+两次都落在 ±2.2 的误差里。够了门槛，才算真的动过。
+92%
+48
+608 ms
+
+==============================================================================
+## 15-effects.html  bytes=54237 textlen=1267 routes=0
+KEYWORDS {"promise_smart": 0, "rank_social": 0, "medical": 0, "streak": 0, "untested": 0, "mdc": 0, "range": 0, "reliab": 0}
+ROUTES []
+HREFS_NONHASH []
+--- NUMBER SEGMENTS (20) ---
+Interaction Spec · 6 items · 1440 × 900
+01 / POINT
+可点对象在四角长出 14px 墨线，不是换光标。
+INSET -7PX · LINE 14PX · OPACITY .16S
+02 / NAME
+12 月 10 日 · 14:10
+账本行 · 12 月 10 日
+ANCHOR R.RIGHT+12 · OUT 120MS
+03 / MENU
+IN 0MS · OUT 200MS · 12PX SEAM
+04 / SPOT
+只压暗远场 30%，被指向物本身不压暗。
+R 480PX · FAR ALPHA .30 · TAU 180MS
+05 / REVEAL
+一屏最多六件，320ms 走完；不滚也看得见。
+Y +16PX · 320MS · FALLBACK 1.2S
+06 / TILT & MAGNET
+1.8° 上限；磁吸只动内层，命中框不动。
+MAX 1.8° · R 72PX · MAGNET 5PX
+MEASURE SCREENS: 0 OF 6

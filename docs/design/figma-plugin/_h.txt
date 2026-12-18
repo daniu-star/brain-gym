@@ -1,0 +1,21 @@
+HTTP/1.1 401 Unauthorized
+Content-Type: text/plain; charset=utf-8
+Content-Length: 12
+Connection: keep-alive
+Date: Fri, 04 Dec 2026 10:27:43 GMT
+server-timing: proxy;dur=11
+x-figma-rest-api-request-id: f403c3da-fecb-4776-9a22-16cdd2260fc1
+access-control-allow-origin: *
+access-control-allow-headers: Content-Type, X-Figma-Token, Authorization
+access-control-expose-headers: Retry-After, X-Figma-Plan-Tier, X-Figma-Rate-Limit-Type, X-Figma-Upgrade-Link, WWW-Authenticate
+vary: X-Figma-Token, Authorization
+cache-control: no-cache, no-store
+www-authenticate: Bearer resource_metadata="https://mcp.figma.com/.well-known/oauth-protected-resource",scope="mcp:connect",authorization_uri="https://api.figma.com/.well-known/oauth-authorization-server"
+x-content-type-options: nosniff
+X-Cache: Error from cloudfront
+Via: 1.1 650ddcac4370b35e9c5f62ea4ced2a74.cloudfront.net (CloudFront)
+X-Amz-Cf-Pop: LAX53-P5
+Alt-Svc: h3=":443"; ma=86400
+X-Amz-Cf-Id: EpxTGwn34fdRmCfCxpkLK-Qti33hbNIgoBPT7KduXE8OQW2d2bbetQ==
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+

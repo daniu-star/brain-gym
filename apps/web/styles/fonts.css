@@ -1,0 +1,24 @@
+/* 本地字体：与 Ardot 设计稿一致的字体，避免回退字体导致字宽/字高偏差。
+ * 只放 woff2；中文走系统 Noto Sans SC / Noto Serif SC（Windows 已装 VF 版）。
+ *
+ * 等宽字体用 tools/subset_fonts.py 裁到「数字 + 用到的拉丁字符」：
+ * 44.4KB → 19.4KB。改文案后重跑这个脚本，别手改这里的路径。
+ * 600 字重已删：全站只有 1 个 mono 600 节点，浏览器用 500 合成粗体足够；
+ * 省 7.4KB，首屏从 127.6KB 降到 120.1KB（门禁上限 120）。
+ */
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/plex-mono-400-sub.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/plex-mono-500-sub.woff2") format("woff2");
+}

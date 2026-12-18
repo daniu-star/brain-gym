@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="640" viewBox="0 0 368 640">
+<defs>
+    <radialGradient id="glowWarm" cx="0.16" cy="0.08" r="0.85">
+      <stop offset="0%" stop-color="#FFB27A" stop-opacity="0.34"/>
+      <stop offset="46%" stop-color="#FF8F5A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FF8F5A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCool" cx="0.92" cy="0.88" r="0.72">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#2E7A6F" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2E7A6F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scrimV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.10"/>
+      <stop offset="46%" stop-color="#0C0B0E" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="scrimL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.90"/>
+      <stop offset="62%" stop-color="#0C0B0E" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="litTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="coolEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7FD4C6" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="cta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFC79E"/>
+      <stop offset="100%" stop-color="#FF8F5A"/>
+    </linearGradient>
+    <linearGradient id="marker" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D6F25F" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#D6F25F" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+<rect x="0" y="0" width="368" height="640" rx="28" fill="#0C0B0E"/>
+<rect x="0" y="0" width="368" height="640" rx="28" fill="url(#glowWarm)"/>
+<rect x="0" y="0" width="368" height="640" rx="28" fill="none" stroke="#FFF6EC" stroke-opacity="0.2" stroke-width="1"/>
+<text id="copy/eyebrow" x="36" y="84" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">今日</text>
+<text id="copy/state" x="32" y="250" font-family="Noto Serif SC" font-size="96px" font-weight="900" letter-spacing="-2px" fill="#F2ECDE" opacity="1.0">状态词</text>
+<rect x="32" y="286" width="96" height="9" rx="4.5" fill="url(#marker)" transform="rotate(-1.5 32 290)"/>
+<text id="copy" x="36" y="380" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维1</text>
+<text id="copy" x="300" y="380" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="36" y="432" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维2</text>
+<text id="copy" x="300" y="432" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="36" y="484" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维3</text>
+<text id="copy" x="300" y="484" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="36" y="536" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维4</text>
+<text id="copy" x="300" y="536" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="36" y="588" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">维5</text>
+<text id="copy" x="300" y="588" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">值</text>
+<text id="copy" x="36" y="600" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.8">一句话位</text></svg>

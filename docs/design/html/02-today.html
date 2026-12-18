@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>02 今天</title>
+<style>
+:root{
+  --paper:#F6F2E9; --card:#FFFCF6; --ink1:#171512; --ink2:#5A554B; --ink3:#726D60;
+  --line:#DFD8C8; --bar:#E6DFD0; --terra:#B0491D; --glow:#FF8F5A; --lime:#D6F25F;
+  --fog:#2E7A6F; --moss:#3F6550;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:1024px;overflow:hidden}
+body{
+  background:var(--paper);color:var(--ink1);position:relative;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.mesh{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(920px 720px at 6% -12%, rgba(255,143,90,.24), rgba(255,143,90,0) 64%),
+    radial-gradient(760px 640px at 98% 6%, rgba(46,122,111,.15), rgba(46,122,111,0) 62%),
+    radial-gradient(640px 520px at 56% 112%, rgba(214,242,95,.12), rgba(214,242,95,0) 66%);
+}
+.wrap{position:relative;padding:36px 56px 44px;height:1024px;display:flex;flex-direction:column;gap:26px}
+
+/* ---------- 顶栏 ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:26px;height:26px;border:2px solid var(--ink1);border-radius:6px;position:relative}
+.mark:after{content:"";position:absolute;right:-2px;top:-2px;width:10px;height:10px;background:var(--paper);border-left:2px solid var(--ink1);border-bottom:2px solid var(--ink1);border-radius:0 0 0 3px}
+.word{font-family:"Noto Serif SC",serif;font-weight:900;font-size:23px;letter-spacing:2px}
+.eng{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:3px;color:var(--ink3);margin-left:2px}
+.topR{display:flex;align-items:center;gap:14px}
+.streak{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;
+  background:rgba(255,252,246,.72);border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 8px 20px rgba(23,21,18,.06);font-size:12px;color:var(--ink2);letter-spacing:.5px}
+.dot-lime{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(214,242,95,.25)}
+.clock{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:1.5px;color:var(--ink3)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#E7DFCF,#D8CDB8);border:1px solid rgba(255,255,255,.9)}
+
+/* ---------- 主体 ---------- */
+.grid{display:flex;gap:24px;flex:1;min-height:0}
+.colL{flex:1;display:flex;flex-direction:column;gap:22px}
+.colR{width:372px;display:flex;flex-direction:column;gap:18px}
+
+/* 卡片 */
+.card{background:rgba(255,252,246,.74);border:1px solid rgba(255,255,255,.8);border-radius:18px;
+  box-shadow:0 24px 48px rgba(23,21,18,.08);backdrop-filter:blur(12px) saturate(1.1);padding:26px 28px}
+
+/* 状态卡 */
+.state{padding:26px 30px 24px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:4px;color:var(--ink3)}
+.big{font-family:"Noto Serif SC",serif;font-weight:900;font-size:124px;line-height:1;letter-spacing:-4px;margin:10px 0 8px}
+.sub{font-size:18px;color:var(--ink2);letter-spacing:.5px}
+.stateTop{display:flex;align-items:flex-end;justify-content:space-between}
+.ring{width:96px;height:96px;border-radius:50%;position:relative;
+  background:conic-gradient(var(--terra) 0 68%, var(--bar) 68% 100%);display:flex;align-items:center;justify-content:center}
+.ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:rgba(255,252,246,.92)}
+.ring span{position:relative;font-family:"IBM Plex Mono",monospace;font-size:20px;letter-spacing:-.5px}
+.ring em{position:relative;display:block;font-size:9px;font-style:normal;letter-spacing:1px;color:var(--ink3);text-align:center}
+
+/* dot plot */
+.dims{display:flex;gap:22px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(223,216,200,.9)}
+.dim{flex:1}
+.dim .lab{font-size:12px;color:var(--ink3);letter-spacing:1px;margin-bottom:12px;display:flex;justify-content:space-between}
+.dim .lab b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--ink2);font-size:11px}
+.track{position:relative;height:26px}
+.track .rail{position:absolute;left:0;right:0;top:11px;height:4px;border-radius:2px;background:var(--bar)}
+.track .range{position:absolute;top:12px;height:2px;border-radius:1px;background:rgba(23,21,18,.35)}
+.track .now{position:absolute;top:5px;width:14px;height:14px;border-radius:50%;background:var(--ink1);
+  box-shadow:0 0 0 3px rgba(255,252,246,.9),0 4px 10px rgba(23,21,18,.18)}
+.track .prev{position:absolute;top:8px;width:2px;height:9px;background:rgba(23,21,18,.28)}
+
+/* 处方 */
+.planHd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.planHd h3{font-size:15px;font-weight:500;letter-spacing:1px}
+.planHd span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink3);letter-spacing:1px}
+.mods{display:flex;gap:14px}
+.mod{flex:1;background:rgba(255,252,246,.9);border:1px solid rgba(223,216,200,.9);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.mod.pri{background:var(--ink1);border-color:var(--ink1);color:#EFE9DC}
+.mod .ic{width:26px;height:26px;color:var(--ink1)}
+.mod.pri .ic{color:var(--lime)}
+.mod h4{font-size:16px;font-weight:500;letter-spacing:.5px}
+.mod .meta{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:1px;color:var(--ink3)}
+.mod.pri .meta{color:#B5AEA0}
+.lvl{display:flex;gap:4px;margin-top:auto}
+.lvl i{width:14px;height:3px;border-radius:2px;background:var(--bar);display:block}
+.lvl i.on{background:var(--terra)}
+.mod.pri .lvl i{background:rgba(239,233,220,.24)}
+.mod.pri .lvl i.on{background:var(--lime)}
+
+/* 右侧 */
+.trendHd{display:flex;align-items:baseline;justify-content:space-between}
+.trendHd h3{font-size:14px;font-weight:500;letter-spacing:1px}
+.trendHd em{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:11px;color:var(--ink3);letter-spacing:1px}
+.spark{margin:14px 0 6px}
+.legend{display:flex;gap:16px;font-size:11px;color:var(--ink3);letter-spacing:.5px}
+.legend i{display:inline-block;width:14px;height:2px;border-radius:1px;vertical-align:middle;margin-right:5px}
+.entries{display:flex;flex-direction:column;gap:2px}
+.entry{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid rgba(223,216,200,.7)}
+.entry:last-child{border-bottom:none}
+.entry .ic{width:22px;height:22px;color:var(--ink2)}
+.entry span{font-size:14px;color:var(--ink1);letter-spacing:.5px}
+.entry em{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:11px;color:var(--ink3);margin-left:auto;letter-spacing:1px}
+.recover{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;
+  background:linear-gradient(120deg, rgba(63,101,80,.14), rgba(63,101,80,.04));
+  border:1px solid rgba(63,101,80,.22)}
+.recover .ic{width:22px;height:22px;color:var(--moss)}
+.recover p{font-size:13px;line-height:1.5;color:#2F4E3D;letter-spacing:.3px}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="wrap">
+
+  <!-- 顶栏 -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark"></div>
+      <div class="word">回神</div>
+      <div class="eng">RESNAP</div>
+    </div>
+    <div class="topR">
+      <div class="streak"><i class="dot-lime"></i>连续 12 天</div>
+      <div class="clock">周四 14:10</div>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="colL">
+      <!-- 状态卡 -->
+      <div class="card state">
+        <div class="stateTop">
+          <div>
+            <div class="eyebrow">脑力余额 · 刚刚测过</div>
+            <div class="big">偏涩</div>
+            <div class="sub">比平时低一点。今天练短一点。</div>
+          </div>
+          <div class="ring"><span>68<em>今日</em></span></div>
+        </div>
+        <div class="dims">
+          <div class="dim"><div class="lab">工作记忆<b>72</b></div><div class="track"><div class="rail"></div><div class="range" style="left:44%;width:24%"></div><div class="prev" style="left:66%"></div><div class="now" style="left:70%"></div></div></div>
+          <div class="dim"><div class="lab">注意控制<b>58</b></div><div class="track"><div class="rail"></div><div class="range" style="left:38%;width:20%"></div><div class="prev" style="left:60%"></div><div class="now" style="left:56%"></div></div></div>
+          <div class="dim"><div class="lab">加工速度<b>64</b></div><div class="track"><div class="rail"></div><div class="range" style="left:48%;width:22%"></div><div class="prev" style="left:63%"></div><div class="now" style="left:62%"></div></div></div>
+          <div class="dim"><div class="lab">认知灵活<b>46</b></div><div class="track"><div class="rail"></div><div class="range" style="left:34%;width:18%"></div><div class="prev" style="left:52%"></div><div class="now" style="left:45%"></div></div></div>
+          <div class="dim"><div class="lab">情景记忆<b>51</b></div><div class="track"><div class="rail"></div><div class="range" style="left:40%;width:19%"></div><div class="prev" style="left:56%"></div><div class="now" style="left:50%"></div></div></div>
+        </div>
+      </div>
+
+      <!-- 今日处方 -->
+      <div class="card">
+        <div class="planHd"><h3>今日处方</h3><span>4 分 10 秒 · 3 模块</span></div>
+        <div class="mods">
+          <div class="mod pri">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="6" height="10" rx="1.5"/><rect x="12" y="4" width="6" height="16" rx="1.5"/><rect x="21" y="9" width="0.1" height="6"/></svg>
+            <h4>空间 n-back</h4>
+            <div class="meta">120 秒 · 2-back</div>
+            <div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          </div>
+          <div class="mod">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+            <h4>持续注意</h4>
+            <div class="meta">90 秒 · SART</div>
+            <div class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="mod">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 15l5-5 4 4 6-7"/><path d="M4 20h16"/></svg>
+            <h4>任务切换</h4>
+            <div class="meta">70 秒 · 轻量</div>
+            <div class="lvl"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="colR">
+      <!-- 趋势 -->
+      <div class="card">
+        <div class="trendHd"><h3>最近 7 天</h3><em>+4.2</em></div>
+        <div class="spark">
+          <svg width="316" height="92" viewBox="0 0 316 92" fill="none">
+            <defs>
+              <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#B0491D" stop-opacity=".16"/>
+                <stop offset="1" stop-color="#B0491D" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 62 L44 54 L88 58 L132 40 L176 46 L220 30 L264 34 L316 26 L316 76 L0 76 Z" fill="url(#band)"/>
+            <path d="M0 62 L44 54 L88 58 L132 40 L176 46 L220 30 L264 34 L316 26" stroke="#B0491D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M0 44 L316 44" stroke="#DFD8C8" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="316" cy="26" r="4" fill="#171512"/>
+            <circle cx="316" cy="26" r="8" fill="#171512" fill-opacity=".08"/>
+          </svg>
+        </div>
+        <div class="legend"><span><i style="background:#B0491D"></i>脑力余额</span><span><i style="background:#DFD8C8"></i>基线</span></div>
+      </div>
+
+      <!-- 快速入口 -->
+      <div class="card" style="padding:8px 22px">
+        <div class="entries">
+          <div class="entry">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>
+            <span>状态与趋势</span><em>看基线</em>
+          </div>
+          <div class="entry">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 4h9l5 5v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg>
+            <span>证据说明</span><em>3 条</em>
+          </div>
+          <div class="entry">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>
+            <span>情境笔记</span><em>今天没记</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- 恢复建议 -->
+      <div class="recover">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21c4 0 7-3 7-7 0-5-7-11-7-11S5 9 5 14c0 4 3 7 7 7z"/><path d="M12 21v-6"/></svg>
+        <p>今天别硬扛。二十分钟小睡比再加一轮训练更划算。</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

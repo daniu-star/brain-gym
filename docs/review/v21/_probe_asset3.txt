@@ -1,0 +1,51 @@
+## 1. banding: unique luma levels in flat 64x64 tiles -- ref(design png) vs bg png vs bg webp
+screen | ref tiles / mean lv | bgpng tiles / mean lv | bgwebp tiles / mean lv
+00-cover | 2 / 9.00 | 4 / 12.75 | 5 / 10.80
+01-landing | 267 / 2.22 | 833 / 3.53 | 333 / 2.41
+02-today | 9 / 7.56 | 19 / 11.79 | 26 / 9.31
+03-trend | 46 / 5.80 | 54 / 9.50 | 76 / 6.53
+04-evidence | - | 94 / 12.83 | 117 / 8.09
+05-ai | 41 / 5.32 | 51 / 8.67 | 59 / 6.42
+07-mobile | 1 / 5.00 | 3 / 7.00 | 3 / 6.00
+08-switch | 106 / 11.98 | 137 / 13.34 | 166 / 9.31
+11-train | 23 / 5.43 | 41 / 8.80 | 44 / 6.43
+12-flanker | 145 / 4.90 | 166 / 3.60 | 165 / 4.64
+13-nback | 87 / 7.09 | 264 / 5.91 | 109 / 6.71
+14-settle | 67 / 7.07 | 112 / 10.20 | 122 / 7.34
+
+## 2. vertical gradient quantisation (step histogram along a clean column band)
+screen | col-band x | rows | max|dL| | mean step | #plateaus(step==0)>3
+00-cover | 360..399 | 900 | 59.07 | 0.267 | 11
+01-landing | 360..399 | 2010 | 203.55 | 0.587 | 311
+05-ai | 360..399 | 900 | 20.90 | 0.322 | 21
+04-evidence | 360..399 | 900 | 179.00 | 0.829 | 31
+08-switch | 360..399 | 900 | 151.23 | 0.639 | 23
+
+## 3. 12-flanker periodic pattern: dominant spatial period (autocorrelation of detrended row/col means)
+cols(x) strongest periods: p=70 r=0.138, p=52 r=0.119, p=27 r=0.087, p=64 r=0.032, p=67 r=0.022
+rows(y) strongest periods: p=52 r=0.162, p=34 r=0.131, p=68 r=0.083, p=30 r=0.078, p=27 r=0.038
+
+## 4. 12-flanker 2D FFT radial energy (share of energy above 0.25 cyc/px)
+band 0.00-0.05 cyc/px: 85.26% of energy
+band 0.05-0.15 cyc/px: 5.59% of energy
+band 0.15-0.25 cyc/px: 3.72% of energy
+band 0.25-0.50 cyc/px: 5.30% of energy
+band 0.50-0.71 cyc/px: 0.13% of energy
+compare 00-cover: >0.25 cyc/px = 0.20%
+compare 02-today: >0.25 cyc/px = 0.34%
+compare 13-nback: >0.25 cyc/px = 3.93%
+
+## 5. edge crop check: is content touching the frame edge (subject cut)?
+screen | border row/col mean |L-meanL| | nonzero border cells
+00-cover | top 19.79 bot 42.25 left 23.07 right 40.64
+01-landing | top 22.84 bot 15.70 left 14.99 right 16.03
+02-today | top 31.80 bot 60.80 left 41.56 right 22.29
+03-trend | top 22.26 bot 27.95 left 15.30 right 19.82
+04-evidence | top 136.48 bot 150.92 left 116.49 right 126.00
+05-ai | top 23.19 bot 34.87 left 19.06 right 30.44
+07-mobile | top 29.88 bot 55.95 left 28.36 right 45.35
+08-switch | top 71.07 bot 59.38 left 48.45 right 135.18
+11-train | top 24.81 bot 42.25 left 17.59 right 24.57
+12-flanker | top 20.45 bot 20.18 left 16.32 right 19.57
+13-nback | top 16.64 bot 23.97 left 14.18 right 17.19
+14-settle | top 70.57 bot 68.20 left 70.83 right 89.16

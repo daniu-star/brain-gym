@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1024" viewBox="0 0 1440 1024">
+<defs>
+    <radialGradient id="glowWarm" cx="0.16" cy="0.08" r="0.85">
+      <stop offset="0%" stop-color="#FFB27A" stop-opacity="0.34"/>
+      <stop offset="46%" stop-color="#FF8F5A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FF8F5A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCool" cx="0.92" cy="0.88" r="0.72">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#2E7A6F" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2E7A6F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scrimV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.10"/>
+      <stop offset="46%" stop-color="#0C0B0E" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="scrimL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.90"/>
+      <stop offset="62%" stop-color="#0C0B0E" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="litTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="coolEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7FD4C6" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="cta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFC79E"/>
+      <stop offset="100%" stop-color="#FF8F5A"/>
+    </linearGradient>
+    <linearGradient id="marker" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D6F25F" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#D6F25F" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+<rect x="0" y="0" width="1440" height="1024" fill="#0C0B0E"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#glowWarm)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#glowCool)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#scrimL)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#scrimV)" opacity="0.7"/>
+<text id="copy/eyebrow" x="96" y="150" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">RESNAP / 01</text>
+<text id="copy/h1" x="92" y="352" font-family="Noto Serif SC" font-size="168px" font-weight="900" letter-spacing="-6px" fill="#F2ECDE" opacity="1.0">标题位</text>
+<text id="copy/sub" x="96" y="424" font-family="Noto Sans SC" font-size="27px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.86">副标题位 · 一句话说清它给你什么</text>
+<g id="cta">
+      <rect x="96" y="486" width="268" height="62" rx="31.0" fill="url(#cta)"/>
+      <rect x="96" y="486" width="268" height="62" rx="31.0" fill="none" stroke="#FFE3CE" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+<text id="copy/cta" x="140" y="527.0" font-family="Noto Sans SC" font-size="19px" font-weight="600" letter-spacing="0.5px" fill="#20130C" opacity="1.0">主按钮</text>
+<rect x="96" y="586" width="150" height="9" rx="4.5" fill="url(#marker)" transform="rotate(-1.4 96 590)"/>
+<g id="glass">
+      <rect x="840" y="150" width="520" height="700" rx="46" fill="#1A181C" opacity="0.42"/>
+      <rect x="840" y="150" width="520" height="700" rx="46" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="841" y="151" width="518" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="1037.6" y="848" width="322.4" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="892" y="220" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">此刻</text>
+<text id="copy/state" x="888" y="364" font-family="Noto Serif SC" font-size="96px" font-weight="700" letter-spacing="-2px" fill="#F2ECDE" opacity="1.0">状态词</text>
+<text id="copy" x="892" y="450" font-family="Noto Sans SC" font-size="18px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">维度一</text>
+<text id="copy" x="1140" y="450" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">区间位</text>
+<rect x="892" y="472" width="416" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="892" y="546" font-family="Noto Sans SC" font-size="18px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">维度二</text>
+<text id="copy" x="1140" y="546" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">区间位</text>
+<rect x="892" y="568" width="416" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="892" y="642" font-family="Noto Sans SC" font-size="18px" font-weight="400" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">维度三</text>
+<text id="copy" x="1140" y="642" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">区间位</text>
+<rect x="892" y="664" width="416" height="1" fill="#FFF6EC" opacity="0.10"/>
+<text id="copy" x="892" y="798" font-family="Noto Sans SC" font-size="17px" font-weight="500" letter-spacing="1px" fill="#CAECE5" opacity="0.9">入口位</text>
+<g id="photo-slot"><rect x="840" y="150" width="0" height="0"/></g></svg>

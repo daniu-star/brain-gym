@@ -1,0 +1,534 @@
+{
+ "cursor": {
+  "headed/svg-corner": {
+   "init": "svg-corner on, moves=0",
+   "drive": {
+    "n": 96,
+    "p50": 0.4,
+    "p95": 17.1,
+    "max": 18.3,
+    "mean": 1.47,
+    "over17": 6,
+    "fps": 679.4,
+    "gbcr": 0,
+    "moves": 90
+   },
+   "nohit_test": {
+    "at_dot": "hidden",
+    "at_ring": "hidden",
+    "at_canvas": "hidden",
+    "pe_dot": "none",
+    "pe_canvas": "none",
+    "curnone": "pointer"
+   },
+   "aria_focusable": {
+    "n": 3,
+    "tabidx": [
+     "auto",
+     "auto",
+     "auto"
+    ],
+    "cursorEls": 4
+   }
+  },
+  "headed/canvas-trail": {
+   "init": "canvas-trail on, moves=0",
+   "drive": {
+    "n": 296,
+    "p50": 0.5,
+    "p95": 0.9,
+    "max": 1.7,
+    "mean": 0.57,
+    "over17": 0,
+    "fps": 1754.6,
+    "gbcr": 0,
+    "moves": 90
+   },
+   "nohit_test": {
+    "at_dot": "hidden",
+    "at_ring": "hidden",
+    "at_canvas": "DIV#",
+    "pe_dot": "none",
+    "pe_canvas": "none",
+    "curnone": "pointer"
+   },
+   "aria_focusable": {
+    "n": 3,
+    "tabidx": [
+     "auto",
+     "auto",
+     "auto"
+    ],
+    "cursorEls": 4
+   }
+  },
+  "headed/css-var-follow": {
+   "init": "css-var-follow on, moves=0",
+   "drive": {
+    "n": 162,
+    "p50": 0.4,
+    "p95": 0.8,
+    "max": 18.2,
+    "mean": 0.96,
+    "over17": 5,
+    "fps": 1041.1,
+    "gbcr": 0,
+    "moves": 90
+   },
+   "nohit_test": {
+    "at_dot": "DIV#",
+    "at_ring": "DIV#",
+    "at_canvas": "hidden",
+    "pe_dot": "none",
+    "pe_canvas": "none",
+    "curnone": "pointer"
+   },
+   "aria_focusable": {
+    "n": 3,
+    "tabidx": [
+     "auto",
+     "auto",
+     "auto"
+    ],
+    "cursorEls": 4
+   }
+  },
+  "headed/touch-fallback": {
+   "probe": {
+    "fine": true,
+    "hover": true,
+    "pointer": true,
+    "maxTouch": 0
+   }
+  },
+  "headless/svg-corner": {
+   "init": "svg-corner on, moves=0",
+   "drive": {
+    "n": 96,
+    "p50": 16.6,
+    "p95": 17.5,
+    "max": 18.0,
+    "mean": 16.66,
+    "over17": 35,
+    "fps": 60.0,
+    "gbcr": 0,
+    "moves": 90
+   },
+   "nohit_test": {
+    "at_dot": "hidden",
+    "at_ring": "hidden",
+    "at_canvas": "hidden",
+    "pe_dot": "none",
+    "pe_canvas": "none",
+    "curnone": "pointer"
+   },
+   "aria_focusable": {
+    "n": 3,
+    "tabidx": [
+     "auto",
+     "auto",
+     "auto"
+    ],
+    "cursorEls": 4
+   }
+  },
+  "headless/canvas-trail": {
+   "init": "canvas-trail on, moves=0",
+   "drive": {
+    "n": 97,
+    "p50": 16.6,
+    "p95": 17.7,
+    "max": 18.3,
+    "mean": 16.66,
+    "over17": 35,
+    "fps": 60.0,
+    "gbcr": 0,
+    "moves": 90
+   },
+   "nohit_test": {
+    "at_dot": "hidden",
+    "at_ring": "hidden",
+    "at_canvas": "DIV#",
+    "pe_dot": "none",
+    "pe_canvas": "none",
+    "curnone": "pointer"
+   },
+   "aria_focusable": {
+    "n": 3,
+    "tabidx": [
+     "auto",
+     "auto",
+     "auto"
+    ],
+    "cursorEls": 4
+   }
+  },
+  "headless/css-var-follow": {
+   "init": "css-var-follow on, moves=0",
+   "drive": {
+    "n": 96,
+    "p50": 16.7,
+    "p95": 17.6,
+    "max": 18.5,
+    "mean": 16.67,
+    "over17": 35,
+    "fps": 60.0,
+    "gbcr": 0,
+    "moves": 90
+   },
+   "nohit_test": {
+    "at_dot": "DIV#",
+    "at_ring": "DIV#",
+    "at_canvas": "hidden",
+    "pe_dot": "none",
+    "pe_canvas": "none",
+    "curnone": "pointer"
+   },
+   "aria_focusable": {
+    "n": 3,
+    "tabidx": [
+     "auto",
+     "auto",
+     "auto"
+    ],
+    "cursorEls": 4
+   }
+  },
+  "headless/touch-fallback": {
+   "probe": {
+    "fine": true,
+    "hover": true,
+    "pointer": true,
+    "maxTouch": 0
+   }
+  },
+  "touch-emulated": {
+   "fine": false,
+   "hover": false,
+   "pointer": false,
+   "maxTouch": 1
+  }
+ },
+ "bands": {
+  "headed/css": {
+   "show": "css",
+   "anim": {
+    "n": 97,
+    "p50": 0.5,
+    "p95": 17.3,
+    "max": 18.0,
+    "mean": 1.81,
+    "over17": 7,
+    "fps": 553.3,
+    "gbcr": null,
+    "moves": null
+   },
+   "cost_once": 0.3
+  },
+  "headed/svg": {
+   "show": "svg",
+   "anim": {
+    "n": 96,
+    "p50": 0.7,
+    "p95": 16.9,
+    "max": 18.3,
+    "mean": 1.8,
+    "over17": 6,
+    "fps": 555.9,
+    "gbcr": null,
+    "moves": null
+   },
+   "cost_once": 0.2
+  },
+  "headed/bake": {
+   "show": "bake",
+   "anim": {
+    "n": 96,
+    "p50": 0.6,
+    "p95": 17.1,
+    "max": 18.8,
+    "mean": 1.67,
+    "over17": 6,
+    "fps": 599.6,
+    "gbcr": null,
+    "moves": null
+   },
+   "cost_once": 0.3
+  },
+  "headless/css": {
+   "show": "css",
+   "anim": {
+    "n": 96,
+    "p50": 16.6,
+    "p95": 17.6,
+    "max": 23.8,
+    "mean": 16.66,
+    "over17": 33,
+    "fps": 60.0,
+    "gbcr": null,
+    "moves": null
+   },
+   "cost_once": 0.4
+  },
+  "headless/svg": {
+   "show": "svg",
+   "anim": {
+    "n": 96,
+    "p50": 16.7,
+    "p95": 17.6,
+    "max": 23.4,
+    "mean": 16.67,
+    "over17": 39,
+    "fps": 60.0,
+    "gbcr": null,
+    "moves": null
+   },
+   "cost_once": 0.1
+  },
+  "headless/bake": {
+   "show": "bake",
+   "anim": {
+    "n": 97,
+    "p50": 16.7,
+    "p95": 17.9,
+    "max": 18.4,
+    "mean": 16.65,
+    "over17": 35,
+    "fps": 60.0,
+    "gbcr": null,
+    "moves": null
+   },
+   "cost_once": 0.1
+  }
+ },
+ "bake": {
+  "grid": [
+   {
+    "sigma": 6,
+    "alpha": 0.55,
+    "transmission": 0.406,
+    "lum_pane": 205.1,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 6,
+    "alpha": 0.68,
+    "transmission": 0.289,
+    "lum_pane": 217.2,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 6,
+    "alpha": 0.78,
+    "transmission": 0.199,
+    "lum_pane": 226.5,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 6,
+    "alpha": 0.86,
+    "transmission": 0.126,
+    "lum_pane": 233.9,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 6,
+    "alpha": 0.92,
+    "transmission": 0.072,
+    "lum_pane": 239.5,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 10,
+    "alpha": 0.55,
+    "transmission": 0.38,
+    "lum_pane": 204.8,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 10,
+    "alpha": 0.68,
+    "transmission": 0.27,
+    "lum_pane": 217.0,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 10,
+    "alpha": 0.78,
+    "transmission": 0.186,
+    "lum_pane": 226.4,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 10,
+    "alpha": 0.86,
+    "transmission": 0.118,
+    "lum_pane": 233.9,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 10,
+    "alpha": 0.92,
+    "transmission": 0.068,
+    "lum_pane": 239.5,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 14,
+    "alpha": 0.55,
+    "transmission": 0.355,
+    "lum_pane": 204.5,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 14,
+    "alpha": 0.68,
+    "transmission": 0.253,
+    "lum_pane": 216.8,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 14,
+    "alpha": 0.78,
+    "transmission": 0.174,
+    "lum_pane": 226.2,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 14,
+    "alpha": 0.86,
+    "transmission": 0.111,
+    "lum_pane": 233.8,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 14,
+    "alpha": 0.92,
+    "transmission": 0.063,
+    "lum_pane": 239.4,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 20,
+    "alpha": 0.55,
+    "transmission": 0.319,
+    "lum_pane": 203.8,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 20,
+    "alpha": 0.68,
+    "transmission": 0.227,
+    "lum_pane": 216.3,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 20,
+    "alpha": 0.78,
+    "transmission": 0.156,
+    "lum_pane": 225.9,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 20,
+    "alpha": 0.86,
+    "transmission": 0.099,
+    "lum_pane": 233.5,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   },
+   {
+    "sigma": 20,
+    "alpha": 0.92,
+    "transmission": 0.057,
+    "lum_pane": 239.3,
+    "lum_plate": 154.2,
+    "cr_vs_15px": null
+   }
+  ],
+  "recipe": {
+   "sigma": 10,
+   "alpha": 0.78,
+   "edge_dL": 4.97,
+   "inner_grad": 0.41,
+   "pane_png": "D:\\健脑\\docs\\design\\v20\\_fe20\\tmp\\pane_baked.png"
+  }
+ },
+ "edge": {
+  "live_backdrop": {
+   "edgeStep_dL": 4.0,
+   "inside_std": 15.89,
+   "outside_std": 75.61
+  },
+  "baked_png": {
+   "edgeStep_dL": 0.0,
+   "inside_std": 11.3,
+   "outside_std": 98.37
+  }
+ },
+ "magnet_runs": [
+  {
+   "n": 711,
+   "p50": 0.2,
+   "p95": 0.4,
+   "max": 17.9,
+   "mean": 0.24,
+   "over17": 1,
+   "fps": 4145.8
+  },
+  {
+   "n": 890,
+   "p50": 0.1,
+   "p95": 0.3,
+   "max": 17.4,
+   "mean": 0.17,
+   "over17": 1,
+   "fps": 5794.3
+  },
+  {
+   "n": 1047,
+   "p50": 0.1,
+   "p95": 0.2,
+   "max": 17.1,
+   "mean": 0.14,
+   "over17": 1,
+   "fps": 6943.0
+  },
+  {
+   "n": 1022,
+   "p50": 0.1,
+   "p95": 0.2,
+   "max": 18.5,
+   "mean": 0.15,
+   "over17": 1,
+   "fps": 6666.7
+  },
+  {
+   "n": 759,
+   "p50": 0.2,
+   "p95": 0.3,
+   "max": 17.9,
+   "mean": 0.2,
+   "over17": 1,
+   "fps": 4919.0
+  }
+ ]
+}

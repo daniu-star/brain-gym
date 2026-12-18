@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · Flanker</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   Flanker —— 一条照片带横贯腰部，箭头就站在那条带上。
+   它不需要舞台盒：整条带子就是舞台，其余全是暗的。
+   ============================================================ */
+.screen{ background:var(--void); }
+
+/* 照片带：只占中间 300px，上下压黑，像一条被灯照过的桌面 */
+.band{ position:absolute; left:0; right:0; top:300px; height:300px; z-index:0; overflow:hidden; }
+.band img{ width:100%; height:100%; object-fit:cover; object-position:50% 50%;
+  filter:saturate(.20) contrast(1.18) brightness(.30); }
+.band::after{ content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(8,7,10,.94), rgba(8,7,10,.28) 22%, rgba(8,7,10,.28) 78%, rgba(8,7,10,.94)); }
+.vig{ background:radial-gradient(70% 60% at 50% 50%, transparent 10%, rgba(4,3,6,.9) 82%); }
+
+/* 箭头：五个，等距，站在带子上 —— 中间那个是目标 */
+.stim{ position:absolute; left:0; right:0; top:300px; height:300px; z-index:6;
+  display:flex; align-items:center; justify-content:center; gap:26px; }
+.stim span{
+  font-family:var(--mono); font-weight:500; font-size:var(--f-d2); line-height:1;
+  color:var(--t-1);
+  text-shadow:0 0 2px rgba(255,248,232,.28), 0 0 60px rgba(255,206,150,.18);
+}
+.stim span.mid{ color:var(--glow-hi);
+  text-shadow:0 0 2px rgba(255,248,232,.7), 0 0 34px rgba(255,206,150,.55), 0 0 90px rgba(240,168,104,.3); }
+
+/* 上下各一条细线，把带子夹住 */
+.edge{ position:absolute; left:var(--pad); right:var(--pad); height:1px; z-index:5;
+  background:linear-gradient(90deg, transparent, rgba(255,226,186,.26) 20%, rgba(255,226,186,.26) 80%, transparent); }
+.edge.t{ top:300px; } .edge.b{ top:600px; }
+
+.brief{ position:absolute; left:0; right:0; top:96px; z-index:7; text-align:center; }
+.brief .t{ font-family:var(--serif); font-weight:400; font-size:var(--f-h2);
+  line-height:1.44; color:var(--t-2); letter-spacing:.01em; }
+.brief .s{ margin-top:10px; font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+
+/* 键：两个分居画框下角，不是并排居中 —— 这样眼睛不用离开靶就够得着 */
+.keys{ position:absolute; left:var(--pad); right:var(--pad); bottom:112px; z-index:7;
+  display:flex; justify-content:space-between; }
+.keys .k{ text-align:center; }
+.keys .k .b{
+  width:104px; height:88px; border-radius:var(--r1); display:flex; align-items:center; justify-content:center;
+  background:rgba(255,246,230,.05); border:1px solid rgba(255,232,196,.24);
+  font-family:var(--mono); font-size:var(--f-h2); color:var(--t-1); cursor:pointer;
+  transition:background .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease);
+}
+.keys .k .b:hover{ background:rgba(255,246,230,.11); border-color:rgba(255,232,196,.44); }
+.keys .k .b:active{ transform:translateY(1px); background:rgba(255,238,212,.22); }
+.keys .k .l{ margin-top:10px; font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+
+.foot{ position:absolute; left:var(--pad); right:var(--pad); bottom:22px; z-index:8;
+  display:flex; align-items:baseline; justify-content:space-between;
+  font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.exit{ position:absolute; left:var(--pad); top:26px; z-index:8; font-size:var(--f-c);
+  color:var(--t-2); text-decoration:none; min-height:44px; display:inline-flex;
+  align-items:center; gap:8px; letter-spacing:.02em; }
+.exit:hover{ color:var(--glow-1); }
+</style>
+</head>
+<body data-measure>
+<div class="screen">
+
+  <div class="band"><img src="../assets/plate/plate-12-flanker.jpg" alt=""></div>
+  <div class="vig"></div>
+  <div class="haze"></div>
+
+  <a class="exit" href="11-train.html" data-name="回到训练台">← 回训练台</a>
+
+  <div class="edge t"></div>
+  <div class="edge b"></div>
+
+  <div class="brief">
+    <div class="t">只看中间那个，朝哪边就按哪边</div>
+    <div class="s">两侧是干扰 · 24 试次</div>
+  </div>
+
+  <div class="stim" aria-live="polite">
+    <span>→</span><span>→</span><span class="mid">←</span><span>→</span><span>→</span>
+  </div>
+
+  <div class="keys">
+    <div class="k"><button class="b" type="button" data-name="按 F · 向左">F</button><div class="l">向左</div></div>
+    <div class="k"><button class="b" type="button" data-name="按 J · 向右">J</button><div class="l">向右</div></div>
+  </div>
+
+  <div class="foot">
+    <span>数据只存这台设备</span>
+    <span>90 秒 · 过程中不显示分数</span>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

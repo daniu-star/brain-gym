@@ -1,0 +1,27 @@
+index.html bytes 1153
+html tag: <html lang="zh-CN">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="每天四分钟，看清自己此刻的脑力状态。不排名，不社交，不做医疗诊断。" />
+<meta name="color-scheme" content="dark" />
+<link rel="preload" href="./styles/tokens.css" as="style" />
+<link rel="stylesheet" href="./styles/tokens.css" />
+<link rel="stylesheet" href="./styles/fonts.css" />
+<link rel="stylesheet" href="./styles/base.css" />
+<link rel="stylesheet" href="./styles/render.css" />
+<link rel="stylesheet" href="./styles/fx.css" />
+<link rel="stylesheet" href="./styles/screens/today.css" />
+<link rel="stylesheet" href="./styles/pages.css" />
+styles\base.css:160 .t-serif { font-family: var(--serif); }
+styles\fonts.css:2 * 只放 woff2；中文走系统 Noto Sans SC / Noto Serif SC（Windows 已装 VF 版）。
+styles\fx.css:90 font-family: var(--sans, 'Noto Sans SC', sans-serif);
+styles\fx.css:138 font-family: var(--sans, 'Noto Sans SC', sans-serif);
+styles\pages.css:36 .share__logo { font-family: var(--serif); font-size: 26px; letter-spacing: .04em; }
+styles\pages.css:47 .share__status { font-family: var(--serif); font-size: 30px; color: var(--cinnabar); }
+styles\pages.css:77 .report__logo { font-family: var(--serif); font-size: 24px; }
+styles\pages.css:85 .report__status { font-family: var(--serif); font-size: 26px; color: var(--cinnabar); }
+styles\pages.css:123 .set__h1 { font-family: var(--serif); font-size: 44px; font-weight: 400; margin: 0; }
+styles\render.css:43 .tx--serif {
+styles\render.css:44 font-family: var(--serif);
+styles\tokens.css:72 --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+styles\tokens.css:73 --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;

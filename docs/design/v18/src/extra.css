@@ -1,0 +1,124 @@
+/* ============================================================
+   v18 · 结构件（深场文案 / 图形面板 / 叠层芯片）
+   ============================================================ */
+
+/* 深场里的文案：白纸字，靠字重与行高立住，不靠发光 */
+.deep-inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+.dk{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,242,233,.56)}
+.dh{
+  margin-top:18px;font-family:var(--serif);font-weight:600;color:#FBF7EF;
+  font-size:48px;line-height:1.22;letter-spacing:.01em;
+}
+.dbody{margin-top:20px;max-width:520px;font-size:16px;line-height:1.72;color:rgba(246,242,233,.76)}
+
+/* 图标条：一行 3–4 个，用一个字说明，不做装饰性堆砌 */
+.icons{display:flex;align-items:center;gap:28px;margin-top:30px;font-family:var(--sans);font-size:var(--fs-c);letter-spacing:.01em;color:var(--ink-3)}
+.icons .it{display:flex;align-items:center;gap:9px;color:inherit;font-size:var(--fs-c);letter-spacing:.02em}
+.icons .it .ico{color:var(--ink-4);width:16px;height:16px}
+
+/* 图形面板：把"数"变成"形"。中场底 + 细网格 + 一个可读的图 */
+.chart-panel{
+  position:relative;border-radius:var(--r3);padding:30px 34px 26px;
+  background:linear-gradient(180deg,rgba(206,196,176,.94),rgba(200,190,169,.90));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.44),0 26px 46px -30px rgba(56,42,26,.36);
+  overflow:hidden;
+}
+.chart-panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/tex/tex-paper.png");background-size:180px 180px;opacity:.26;mix-blend-mode:multiply}
+.chart-panel .cp-h{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:baseline}
+.chart-panel .cp-k{font-family:var(--mono);font-size:13px;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-3)}
+.chart-panel .cp-v{font-family:var(--mono);font-size:var(--fs-h2);font-variant-numeric:tabular-nums;color:var(--ink)}
+.chart-panel .cp-body{position:relative;z-index:2;margin-top:20px;height:198px}
+
+/* 叠层芯片：给"暗台阶"一处最小的落地，不做成第二个黑块 */
+.chip-depth{
+  position:absolute;border-radius:var(--r2);overflow:hidden;isolation:isolate;
+  box-shadow:0 22px 40px -26px rgba(46,36,22,.5),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.chip-depth .cd-plate{position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:saturate(.7) contrast(1.16) brightness(.40)}
+.chip-depth .cd-wash{position:absolute;inset:0;
+  background:linear-gradient(172deg,rgba(255,186,132,.26),rgba(16,14,11,.72) 58%,rgba(12,10,8,.86))}
+.chip-depth .cd-txt{position:absolute;left:22px;right:22px;bottom:18px;z-index:2}
+.chip-depth .cd-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,242,233,.56)}
+.chip-depth .cd-t{margin-top:7px;font-family:var(--serif);font-size:20px;line-height:1.45;color:#FBF7EF}
+
+/* 任务屏的深舞台：把白纸舞台换成有深度的场，专注感来自"退到暗处" */
+.arena.deep{
+  background:#100E0B;border-radius:var(--r3);
+  box-shadow:0 40px 70px -46px rgba(40,30,18,.56),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.arena.deep .deep-plate{background-image:url("../assets/plate/plate-glass-2.jpg")}
+.arena.deep .grid .v,.arena.deep .grid .h,.arena.deep .grid .axis{
+  background:rgba(246,242,233,.09);
+}
+
+/* 结算页的对照图：一条横向区间 + 一个点，比两根长条信息更多 */
+.fig-panel{margin-top:18px;flex:0 0 auto}
+
+/* --- v18 修正：中文不进等宽、热力小尺寸、深场图标 --- */
+.icons.dark .it{color:rgba(251,247,239,.64)}
+.icons.dark .it .ico{color:rgba(251,247,239,.80)}
+.chart-heat.mini .hw{grid-template-columns:repeat(15,10px);grid-auto-rows:10px;gap:4px}
+.chart-heat.mini .hc{border-radius:1.5px}
+
+/* --- v18 修正 2：让暗场里有"纹理"，不是"黑块 + 网格线" --- */
+.arena.deep .grid .v,.arena.deep .grid .h,.arena.deep .grid .axis{background:rgba(246,242,233,.035)}
+.arena.deep .deep-plate{filter:saturate(.76) contrast(1.20) brightness(.62)}
+.arena.deep .tex-glass{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background-image:url("../assets/tex/tex-glass.png");background-size:240px 240px;
+  opacity:.34;mix-blend-mode:soft-light}
+/* 图表面板换成"有纹理的纸"，纹理本身就是非正交信息 */
+.chart-panel.photo{background:linear-gradient(180deg,rgba(246,242,233,.80),rgba(240,234,222,.86))}
+.chart-panel.photo::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("../assets/plate/plate-band-3.jpg");
+  background-size:cover;background-position:center;
+  filter:saturate(.5) contrast(1.16) brightness(.72);opacity:.34}
+.chart-panel.photo > *{position:relative;z-index:2}
+/* 证据页：lead 后面一条有纹理的横带（不抢字，只给质地） */
+.lead-plate{position:absolute;left:0;right:0;height:100%;overflow:hidden;z-index:-1}
+.lead-plate img{width:100%;height:100%;object-fit:cover;
+  filter:saturate(.42) contrast(1.14) brightness(1.06);opacity:.20}
+
+/* --- 实验：把"洗掉照片的渐变"换成"留下来"的浅洗 --- */
+.arena.deep .deep-wash{
+  background:
+    radial-gradient(70% 62% at 12% -4%, rgba(255,182,128,.26), transparent 66%),
+    radial-gradient(60% 56% at 92% 108%, rgba(78,108,96,.22), transparent 70%),
+    linear-gradient(184deg, rgba(20,18,14,.06), rgba(14,12,10,.28));
+}
+.arena.deep .tex-glass{opacity:.62;mix-blend-mode:multiply;background-size:200px 200px}
+
+/* --- 证据页：账本要像账本，表头压深、表体落在中场纸上 --- */
+.tblwrap.mid{padding:0 30px 8px;border-radius:var(--r3)}
+.tblwrap.mid thead tr{background:#1B1913}
+.tblwrap.mid thead th{color:rgba(251,247,239,.92);padding-top:14px;padding-bottom:14px}
+.tblwrap.mid thead th + th{box-shadow:inset 1px 0 0 rgba(251,247,239,.10)}
+.tblwrap.mid tbody tr:nth-child(odd){background:rgba(255,255,255,.10)}
+
+/* --- 证据页右侧：把"4 / 11"做成一张有照片的深卡 --- */
+.lead .r.deep-card{
+  position:relative;padding:22px 24px;border-radius:var(--r2);overflow:hidden;
+  color:rgba(251,247,239,.94);box-shadow:0 26px 44px -30px rgba(40,30,18,.55);
+}
+.lead .r.deep-card::before{content:"";position:absolute;inset:0;z-index:0;
+  background-image:url("../assets/plate/plate-glass-3.jpg");
+  background-size:cover;background-position:center;
+  filter:saturate(.6) contrast(1.18) brightness(.34)}
+.lead .r.deep-card::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(178deg,rgba(255,186,132,.22),rgba(14,12,10,.72) 62%,rgba(10,9,7,.84))}
+.lead .r.deep-card > *{position:relative;z-index:2}
+.lead .r.deep-card .n{color:#FBF7EF}
+.lead .r.deep-card .t{color:rgba(251,247,239,.74)}
+.lead .r.deep-card .chart-heat .hc{background:rgba(251,247,239,.16)}
+.lead .r.deep-card .chart-heat .hc.l1{background:rgba(251,247,239,.30)}
+.lead .r.deep-card .chart-heat .hc.l2{background:rgba(251,247,239,.48)}
+.lead .r.deep-card .chart-heat .hc.l3{background:rgba(232,124,74,.85)}
+.lead .r.deep-card .chart-heat .hc.now{background:#FF8F5A;box-shadow:0 0 0 2px rgba(255,143,90,.22)}
+.lead .r.deep-card .chart-heat .hc.void{border-color:rgba(251,247,239,.22)}
+
+/* --- 深场里的图标条与批注：不能继承纸面墨色 --- */
+.deep .icons,.deep .icons .it{color:rgba(251,247,239,.68)}
+.deep .icons .ico{color:rgba(251,247,239,.82)}
+.deep .annot,.deep .annot .a-txt{color:rgba(251,247,239,.86)}
+.deep .annot .a-txt{color:rgba(243,176,138,.92)}

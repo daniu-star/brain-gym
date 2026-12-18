@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1024" viewBox="0 0 1440 1024">
+<defs>
+    <radialGradient id="glowWarm" cx="0.16" cy="0.08" r="0.85">
+      <stop offset="0%" stop-color="#FFB27A" stop-opacity="0.34"/>
+      <stop offset="46%" stop-color="#FF8F5A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FF8F5A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCool" cx="0.92" cy="0.88" r="0.72">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#2E7A6F" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2E7A6F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scrimV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.10"/>
+      <stop offset="46%" stop-color="#0C0B0E" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="scrimL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.90"/>
+      <stop offset="62%" stop-color="#0C0B0E" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="litTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="coolEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7FD4C6" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="cta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFC79E"/>
+      <stop offset="100%" stop-color="#FF8F5A"/>
+    </linearGradient>
+    <linearGradient id="marker" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D6F25F" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#D6F25F" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+<rect x="0" y="0" width="1440" height="1024" fill="#0C0B0E"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#glowWarm)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#glowCool)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#scrimV)" opacity="0.5"/>
+<text id="copy/eyebrow" x="88" y="124" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">趋势 · 30 天</text>
+<text id="copy/number" x="80" y="400" font-family="IBM Plex Mono" font-size="200px" font-weight="500" letter-spacing="-6px" fill="#F2ECDE" opacity="1.0">68</text>
+<text id="copy/sub" x="88" y="448" font-family="Noto Sans SC" font-size="24px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.88">一句结论位</text>
+<g id="glass">
+      <rect x="620" y="120" width="740" height="520" rx="32" fill="#1A181C" opacity="0.36"/>
+      <rect x="620" y="120" width="740" height="520" rx="32" fill="none" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1"/>
+<rect x="621" y="121" width="738" height="2.4" fill="url(#litTop)" rx="1.2"/>
+<rect x="901.2" y="638" width="458.8" height="2" fill="url(#coolEdge)"/>
+</g>
+<text id="copy/eyebrow" x="664" y="182" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">区间与复测</text>
+<line x1="664" y1="421.5" x2="1316" y2="421.5" stroke="#FFF6EC" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 8"/>
+<polyline points="664.0,365.4 736.4,364.7 808.9,390.5 881.3,393.1 953.8,392.5 1026.2,418.2 1098.7,420.8 1171.1,420.2 1243.6,445.9 1316.0,448.6" fill="none" stroke="#F2ECDE" stroke-opacity="0.92" stroke-width="2.5"/>
+<circle cx="664.0" cy="365.4" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="736.4" cy="364.7" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="808.9" cy="390.5" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="881.3" cy="393.1" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="953.8" cy="392.5" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="1026.2" cy="418.2" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="1098.7" cy="420.8" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="1171.1" cy="420.2" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="1243.6" cy="445.9" r="3" fill="#F2ECDE" opacity="0.9"/>
+<circle cx="1316.0" cy="448.6" r="3" fill="#F2ECDE" opacity="0.9"/>
+<rect x="88" y="700" width="272" height="168" rx="22" fill="#16151A" opacity="0.6"/>
+<rect x="88" y="700" width="272" height="168" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="114" y="748" font-family="Noto Sans SC" font-size="17px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">协变量一</text>
+<text id="copy" x="114" y="806" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">数值位</text>
+<text id="copy" x="114" y="846" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">说明位</text>
+<rect x="388" y="700" width="272" height="168" rx="22" fill="#16151A" opacity="0.6"/>
+<rect x="388" y="700" width="272" height="168" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="414" y="748" font-family="Noto Sans SC" font-size="17px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">协变量二</text>
+<text id="copy" x="414" y="806" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">数值位</text>
+<text id="copy" x="414" y="846" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">说明位</text>
+<rect x="688" y="700" width="272" height="168" rx="22" fill="#16151A" opacity="0.6"/>
+<rect x="688" y="700" width="272" height="168" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="714" y="748" font-family="Noto Sans SC" font-size="17px" font-weight="500" letter-spacing="1px" fill="#E9E2D4" opacity="0.7">协变量三</text>
+<text id="copy" x="714" y="806" font-family="IBM Plex Mono" font-size="34px" font-weight="500" letter-spacing="0px" fill="#F2ECDE" opacity="1.0">数值位</text>
+<text id="copy" x="714" y="846" font-family="Noto Sans SC" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.55">说明位</text>
+<text id="copy/insight" x="88" y="952" font-family="Noto Sans SC" font-size="19px" font-weight="500" letter-spacing="0.8px" fill="#8FB086" opacity="0.95">一句洞察位</text></svg>

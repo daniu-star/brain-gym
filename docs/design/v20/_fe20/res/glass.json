@@ -1,0 +1,413 @@
+{
+ "perf_headless": {
+  "live_dpr1": {
+   "static": {
+    "n": 71,
+    "p50": 16.7,
+    "p95": 17.5,
+    "max": 18.5,
+    "mean": 16.69,
+    "over17": 23,
+    "fps": 59.9
+   },
+   "backdrop_moving": {
+    "n": 95,
+    "p50": 17.6,
+    "p95": 27.6,
+    "max": 29.0,
+    "mean": 19.82,
+    "over17": 61,
+    "fps": 50.4
+   },
+   "glass_moving": {
+    "n": 96,
+    "p50": 28.2,
+    "p95": 32.5,
+    "max": 67.6,
+    "mean": 27.61,
+    "over17": 91,
+    "fps": 36.2
+   }
+  },
+  "baked_only_dpr1": {
+   "static": {
+    "n": 72,
+    "p50": 16.7,
+    "p95": 17.2,
+    "max": 18.1,
+    "mean": 16.67,
+    "over17": 21,
+    "fps": 60.0
+   },
+   "backdrop_moving": {
+    "n": 96,
+    "p50": 16.7,
+    "p95": 17.7,
+    "max": 18.4,
+    "mean": 16.66,
+    "over17": 35,
+    "fps": 60.0
+   },
+   "glass_moving": {
+    "n": 96,
+    "p50": 16.7,
+    "p95": 17.4,
+    "max": 17.9,
+    "mean": 16.68,
+    "over17": 36,
+    "fps": 59.9
+   }
+  },
+  "live_dpr2": {
+   "static": {
+    "n": 71,
+    "p50": 16.6,
+    "p95": 17.4,
+    "max": 18.0,
+    "mean": 16.66,
+    "over17": 24,
+    "fps": 60.0
+   },
+   "backdrop_moving": {
+    "n": 96,
+    "p50": 27.4,
+    "p95": 29.9,
+    "max": 33.9,
+    "mean": 26.05,
+    "over17": 91,
+    "fps": 38.4
+   },
+   "glass_moving": {
+    "n": 94,
+    "p50": 27.8,
+    "p95": 31.2,
+    "max": 55.6,
+    "mean": 27.47,
+    "over17": 90,
+    "fps": 36.4
+   }
+  },
+  "baked_only_dpr2": {
+   "static": {
+    "n": 71,
+    "p50": 16.6,
+    "p95": 17.6,
+    "max": 17.9,
+    "mean": 16.67,
+    "over17": 19,
+    "fps": 60.0
+   },
+   "backdrop_moving": {
+    "n": 96,
+    "p50": 16.7,
+    "p95": 17.8,
+    "max": 19.8,
+    "mean": 16.66,
+    "over17": 31,
+    "fps": 60.0
+   },
+   "glass_moving": {
+    "n": 96,
+    "p50": 16.7,
+    "p95": 17.7,
+    "max": 18.0,
+    "mean": 16.67,
+    "over17": 33,
+    "fps": 60.0
+   }
+  }
+ },
+ "perf_headed": {
+  "live_dpr1": {
+   "static": {
+    "n": 143,
+    "p50": 8.4,
+    "p95": 9.3,
+    "max": 10.3,
+    "mean": 8.33,
+    "over17": 0,
+    "fps": 120.1
+   },
+   "backdrop_moving": {
+    "n": 103,
+    "p50": 8.3,
+    "p95": 8.5,
+    "max": 12.5,
+    "mean": 8.33,
+    "over17": 0,
+    "fps": 120.0
+   },
+   "glass_moving": {
+    "n": 103,
+    "p50": 8.3,
+    "p95": 8.5,
+    "max": 9.5,
+    "mean": 8.34,
+    "over17": 0,
+    "fps": 120.0
+   }
+  },
+  "baked_only_dpr1": {
+   "static": {
+    "n": 144,
+    "p50": 8.3,
+    "p95": 9.1,
+    "max": 10.1,
+    "mean": 8.33,
+    "over17": 0,
+    "fps": 120.0
+   },
+   "backdrop_moving": {
+    "n": 103,
+    "p50": 8.3,
+    "p95": 8.6,
+    "max": 9.5,
+    "mean": 8.34,
+    "over17": 0,
+    "fps": 119.9
+   },
+   "glass_moving": {
+    "n": 103,
+    "p50": 8.3,
+    "p95": 8.6,
+    "max": 16.8,
+    "mean": 8.41,
+    "over17": 0,
+    "fps": 118.9
+   }
+  },
+  "live_dpr2": {
+   "static": {
+    "n": 144,
+    "p50": 8.3,
+    "p95": 9.5,
+    "max": 10.4,
+    "mean": 8.34,
+    "over17": 0,
+    "fps": 119.9
+   },
+   "backdrop_moving": {
+    "n": 104,
+    "p50": 8.3,
+    "p95": 8.9,
+    "max": 12.0,
+    "mean": 8.33,
+    "over17": 0,
+    "fps": 120.0
+   },
+   "glass_moving": {
+    "n": 102,
+    "p50": 8.3,
+    "p95": 8.7,
+    "max": 14.9,
+    "mean": 8.33,
+    "over17": 0,
+    "fps": 120.0
+   }
+  },
+  "baked_only_dpr2": {
+   "static": {
+    "n": 144,
+    "p50": 8.4,
+    "p95": 9.5,
+    "max": 10.1,
+    "mean": 8.34,
+    "over17": 0,
+    "fps": 120.0
+   },
+   "backdrop_moving": {
+    "n": 103,
+    "p50": 8.3,
+    "p95": 8.7,
+    "max": 9.7,
+    "mean": 8.34,
+    "over17": 0,
+    "fps": 119.9
+   },
+   "glass_moving": {
+    "n": 104,
+    "p50": 8.3,
+    "p95": 8.7,
+    "max": 16.9,
+    "mean": 8.33,
+    "over17": 0,
+    "fps": 120.0
+   }
+  }
+ },
+ "baked_fidelity": [
+  {
+   "src": "plate-glass-2.jpg",
+   "k": 2,
+   "mae255": 0.225,
+   "p99_255": 1.0,
+   "max255": 3.0,
+   "within2pct": 100.0
+  },
+  {
+   "src": "plate-glass-2.jpg",
+   "k": 4,
+   "mae255": 0.268,
+   "p99_255": 1.0,
+   "max255": 6.0,
+   "within2pct": 99.97
+  },
+  {
+   "src": "plate-glass-2.jpg",
+   "k": 6,
+   "mae255": 0.38,
+   "p99_255": 2.0,
+   "max255": 8.0,
+   "within2pct": 99.9
+  },
+  {
+   "src": "plate-glass-2.jpg",
+   "k": 8,
+   "mae255": 0.384,
+   "p99_255": 2.0,
+   "max255": 11.0,
+   "within2pct": 99.86
+  },
+  {
+   "src": "plate-glass-2.jpg",
+   "k": 12,
+   "mae255": 0.606,
+   "p99_255": 3.0,
+   "max255": 10.0,
+   "within2pct": 98.69
+  },
+  {
+   "src": "plate-band-3.jpg",
+   "k": 2,
+   "mae255": 0.171,
+   "p99_255": 1.0,
+   "max255": 3.0,
+   "within2pct": 100.0
+  },
+  {
+   "src": "plate-band-3.jpg",
+   "k": 4,
+   "mae255": 0.227,
+   "p99_255": 1.0,
+   "max255": 8.0,
+   "within2pct": 99.82
+  },
+  {
+   "src": "plate-band-3.jpg",
+   "k": 6,
+   "mae255": 0.332,
+   "p99_255": 2.0,
+   "max255": 11.0,
+   "within2pct": 99.55
+  },
+  {
+   "src": "plate-band-3.jpg",
+   "k": 8,
+   "mae255": 0.33,
+   "p99_255": 2.0,
+   "max255": 13.0,
+   "within2pct": 99.49
+  },
+  {
+   "src": "plate-band-3.jpg",
+   "k": 12,
+   "mae255": 0.562,
+   "p99_255": 3.0,
+   "max255": 15.0,
+   "within2pct": 98.43
+  },
+  {
+   "src": "plate-hero-1.jpg",
+   "k": 2,
+   "mae255": 0.278,
+   "p99_255": 1.0,
+   "max255": 2.0,
+   "within2pct": 100.0
+  },
+  {
+   "src": "plate-hero-1.jpg",
+   "k": 4,
+   "mae255": 0.308,
+   "p99_255": 1.0,
+   "max255": 3.0,
+   "within2pct": 100.0
+  },
+  {
+   "src": "plate-hero-1.jpg",
+   "k": 6,
+   "mae255": 0.421,
+   "p99_255": 2.0,
+   "max255": 4.0,
+   "within2pct": 99.93
+  },
+  {
+   "src": "plate-hero-1.jpg",
+   "k": 8,
+   "mae255": 0.425,
+   "p99_255": 2.0,
+   "max255": 6.0,
+   "within2pct": 99.74
+  },
+  {
+   "src": "plate-hero-1.jpg",
+   "k": 12,
+   "mae255": 0.719,
+   "p99_255": 3.0,
+   "max255": 11.0,
+   "within2pct": 97.68
+  },
+  {
+   "src": "blur-glass-2.jpg",
+   "k": 0,
+   "mae255": 0.406,
+   "p99_255": 2.0,
+   "max255": 4.0,
+   "within2pct": 99.91,
+   "note": "repo pre-blur asset vs sigma10 ref"
+  }
+ ],
+ "print": {
+  "png": {
+   "live_inside": [
+    15.99,
+    162.86
+   ],
+   "baked_inside": [
+    10.46,
+    126.93
+   ],
+   "stripes_outside": [
+    102.11,
+    127.44
+   ]
+  },
+  "pdf": {
+   "live_inside": [
+    68.33,
+    149.58
+   ],
+   "baked_inside": [
+    68.21,
+    127.64
+   ],
+   "stripes_outside": [
+    0.0,
+    0.0
+   ]
+  },
+  "print_media_png": {
+   "live_inside": [
+    15.99,
+    162.86
+   ],
+   "baked_inside": [
+    10.46,
+    126.93
+   ],
+   "stripes_outside": [
+    102.11,
+    127.44
+   ]
+  }
+ }
+}

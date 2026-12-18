@@ -1,0 +1,89 @@
+<body>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a>今天</a><a>训练</a><a>趋势</a><a class="on">依据</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hr"></div>
+
+  <div class="lead" style="position:relative">
+    <div class="lead-plate" aria-hidden="true"><img src="../assets/plate/plate-band-3.jpg" alt=""></div>
+    <div class="l">
+      <div class="k">这个产品说过的每一句话，都在这里</div>
+      <h2 class="h">哪些敢说，<br>哪些不说。</h2>
+    </div>
+    <div class="r deep-card">
+      <div class="n num">4 / 11</div>
+      <div style="margin-top:16px"><div class="chart-heat "><div class="hw"><span class="hc void"></span><span class="hc void"></span><span class="hc"></span><span class="hc void"></span><span class="hc"></span><span class="hc"></span><span class="hc void"></span><span class="hc"></span><span class="hc l2"></span><span class="hc void"></span><span class="hc"></span><span class="hc"></span><span class="hc l1"></span><span class="hc void"></span><span class="hc"></span><span class="hc l2"></span><span class="hc"></span><span class="hc void"></span><span class="hc l1"></span><span class="hc"></span><span class="hc"></span><span class="hc void"></span><span class="hc l2"></span><span class="hc now"></span><span class="hc void"></span><span class="hc"></span><span class="hc"></span><span class="hc void"></span><span class="hc"></span><span class="hc void"></span></div></div></div>
+      
+      <div class="t">11 条主张里，4 条有据</div>
+    </div>
+  </div>
+
+  <div class="tex-cloth" aria-hidden="true"></div>
+  <div class="tblwrap mid">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th style="width:52%">主张</th>
+          <th class="c" style="width:14%">等级</th>
+          <th style="width:26%">依据</th>
+          <th style="width:8%"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="claim">四周的训练能改善你正在练的这项任务</td>
+          <td class="lv a"><span class="m"><i></i><span>有据</span></span></td>
+          <td>近迁移元分析 · 已核验</td>
+          <td class="n">n=173</td>
+        </tr>
+        <tr>
+          <td class="claim">训练效果不会自动迁移到你没练的事</td>
+          <td class="lv a"><span class="m"><i></i><span>有据</span></span></td>
+          <td>远迁移证据一致为空 · 已核验</td>
+          <td class="n">n=112</td>
+        </tr>
+        <tr>
+          <td class="claim">单次变化小于 4.4 分时，读数在误差内</td>
+          <td class="lv a"><span class="m"><i></i><span>有据</span></span></td>
+          <td>测量误差 · 已核验</td>
+          <td class="n">n=86</td>
+        </tr>
+        <tr>
+          <td class="claim">每天四分钟是一个能坚持的量</td>
+          <td class="lv b"><span class="m"><i></i><span>待证</span></span></td>
+          <td>还没有四周留存数据</td>
+          <td class="n">—</td>
+        </tr>
+        <tr>
+          <td class="claim">睡得够的那几天，余额通常更高</td>
+          <td class="lv b"><span class="m"><i></i><span>待证</span></span></td>
+          <td>只在你自己的记录里看过</td>
+          <td class="n">—</td>
+        </tr>
+        <tr>
+          <td class="claim">这项训练能让你在别的事情上也更清醒</td>
+          <td class="lv d"><span class="m"><i></i><span>不做</span></span></td>
+          <td>没有证据支持，也不打算这么说</td>
+          <td class="n">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="decl">
+    <div class="l">不诊断，<br>不改分。</div>
+    <div class="r">
+      这个页面上的每一项都能查到出处。我们没有说的话，比说过的更多 ——
+      凡是标「待证」的，等有了自己的数据再说；标「不做」的，不会出现在别的页面上。
+    </div>
+  </div>
+</div>
+</body>
+</html>

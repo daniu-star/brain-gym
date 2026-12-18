@@ -1,0 +1,28 @@
+/* 健脑房 v26 —— 全局轻提示 Toast 样式 */
+
+.screen.is-training,
+.screen[data-mode="training"] {
+  transition: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 80;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  background: var(--ink-1);
+  border: 1px solid var(--border-glass);
+  color: var(--ink-on-dark);
+  font-size: var(--fs-cap);
+  box-shadow: var(--shadow-md);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

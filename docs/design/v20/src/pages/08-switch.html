@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 换挡</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   换挡 —— 一张斜切的纸盖住半个房间，任务在纸上，键在暗里。
+   斜口本身就是「规则要变」：这一半按颜色，过了那道口子就按形状。
+   ============================================================ */
+.screen{ background:var(--void); }
+.plate{ opacity:.9; }
+.plate img{ object-position:40% 50%; filter:saturate(.16) contrast(1.06) brightness(.32); }
+
+/* 纸：左上压进来，右下斜切，露出暗场 */
+.paper{
+  position:absolute; left:-40px; top:-40px; right:300px; bottom:-40px; z-index:4;
+background:
+    radial-gradient(92% 66% at 8% -10%, rgba(255,248,232,.40), rgba(255,248,232,0) 64%),
+    radial-gradient(74% 62% at 100% 108%, rgba(88,106,100,.13), rgba(148,122,86,0) 58%),
+    linear-gradient(164deg, #FDF9F1 0%, #F8F4EB 26%, #F2EDE3 54%, #E9E5DC 80%, #DFDBD2 100%);polygon(0 0, 100% 0, 100% 100%, 26% 100%);
+  box-shadow:inset 0 1px 0 rgba(255,252,244,.58), inset 0 0 96px rgba(132,106,68,.11),
+    0 0 0 1px rgba(120,96,58,.14), 40px 0 120px -20px rgba(0,0,0,.9),
+    0 0 90px -18px rgba(255,206,150,.14);
+}
+.paper::before{ content:""; position:absolute; inset:0;
+  background-image:
+    var(--tex-paper),
+    radial-gradient(86% 60% at 10% -8%, rgba(255,246,228,.34), rgba(255,246,228,0) 60%),
+    radial-gradient(70% 58% at 98% 106%, rgba(88,106,100,.13), rgba(146,120,84,0) 56%),
+    repeating-linear-gradient(90deg, rgba(146,120,84,.030) 0 .5px, transparent .5px 3.4px),
+    repeating-linear-gradient(0deg, rgba(146,120,84,.016) 0 .5px, transparent .5px 7px);
+  background-size:auto, 100% 100%, 100% 100%, auto, auto;
+  mix-blend-mode:multiply; opacity:.22; }
+.paper .edge{ position:absolute; top:0; bottom:0; left:0; width:100%; }
+
+/* 指令：压在纸上，墨色 */
+.brief{ position:absolute; left:var(--pad); top:112px; z-index:6; width:520px; }
+.brief .k{ font-size:var(--f-c); letter-spacing:.02em; color:#6B655A; }
+.brief h1{ margin-top:16px; font-family:var(--serif); font-weight:600;
+  font-size:var(--f-h1); line-height:1.2; color:#1C1916; letter-spacing:.01em; }
+.brief .rule{ margin-top:18px; padding-top:16px; border-top:1px solid rgba(58,54,48,.24);
+  font-size:var(--f-c); line-height:1.7; color:#4A453D; }
+.brief .rule b{ color:#8E3A16; font-weight:600; }
+
+/* 舞台：骑在斜口上，一半在纸上一半在暗里 —— 这是全屏唯一的「交叠」 */
+.stage{
+  position:absolute; left:596px; top:286px; width:340px; height:340px; z-index:8;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:var(--r1);
+  background:rgba(255,246,230,.055);
+  border:1px solid rgba(255,232,196,.22);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.10) inset;
+}
+.stage .glyph{
+  width:132px; height:132px; border-radius:50%;
+  background:radial-gradient(130% 130% at 32% 26%, #E0553A 0%, #C0311E 52%, #8E2416 100%);
+  box-shadow:0 0 0 1px rgba(255,214,180,.24), 0 18px 44px -14px rgba(160,48,26,.72),
+             0 0 90px rgba(200,60,30,.32), inset 0 2px 3px rgba(255,220,200,.42);
+}
+.stage .cap{ position:absolute; left:0; right:0; bottom:-34px; text-align:center;
+  font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+
+/* 右侧暗场：写清「规则从哪一刻起变」 */
+.switch{ position:absolute; right:var(--pad); top:150px; width:268px; z-index:6; }
+.switch .k{ font-size:var(--f-c); letter-spacing:.02em; color:#3C342A; }
+.switch .big{ margin-top:14px; font-family:var(--mono); font-weight:500;
+  font-size:var(--f-h2); line-height:1; color:var(--glow-hi); letter-spacing:-.03em; }
+.switch .big small{ display:block; margin-top:8px; font-family:var(--sans);
+  font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.switch .n{ margin-top:26px; font-family:var(--serif); font-size:var(--f-h2);
+  line-height:1.44; color:var(--t-2); letter-spacing:.01em; }
+
+/* 键：两个，落在暗场下沿 */
+.keys{ position:absolute; right:var(--pad); bottom:118px; z-index:8; display:flex; gap:120px; }
+.keys .k{ text-align:center; }
+.keys .k .b{ width:100px; height:88px; box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+  border-radius:var(--r1); background:rgba(16,13,10,.90); border:1px solid rgba(255,240,214,.42);
+  color:#F6EEE0; font-family:var(--mono); font-size:var(--f-h2); letter-spacing:.06em;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,248,236,.22); }
+.keys .k .b:hover{ background:rgba(255,246,230,.11); border-color:rgba(255,232,196,.44); }
+.keys .k .b:active{ background:rgba(255,238,212,.22); }
+.keys .k .l{ margin-top:10px; font-size:var(--f-c); color:#3C342A; font-weight:600; letter-spacing:.02em; }
+
+.foot{ position:absolute; left:var(--pad); right:var(--pad); bottom:22px; z-index:9;
+  display:flex; align-items:baseline; justify-content:space-between;
+  font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.exit{ position:absolute; right:var(--pad); top:26px; z-index:9; font-size:var(--f-c);
+  color:var(--t-2); text-decoration:none; min-height:44px; display:inline-flex;
+  align-items:center; gap:8px; letter-spacing:.02em; }
+.exit:hover{ color:var(--glow-1); }
+
+/* contrast fix */
+.foot,.foot *,.tip,.hint{ color:#4A4238 !important; }
+
+/* contrast fix 2 */
+.cap{ color:#3C342A !important; }
+.keys .k .l{ color:#221A12 !important; }
+.foot span,.foot{ color:#3C342A !important; }
+
+/* contrast fix 3 */
+.keys .k .l{ display:inline-block; background:rgba(16,13,10,.88); color:#F6EEE0 !important; padding:3px 9px; border-radius:2px; font-weight:500; }
+.foot,.foot *{ background:rgba(16,13,10,.72); color:#F0E6D4 !important; padding:2px 8px; }
+</style>
+</head>
+<body data-measure>
+<div class="screen">
+
+  <div class="plate">
+    <img src="../assets/plate/plate-08-switch.jpg" alt="">
+    <div class="grade"></div><div class="vig"></div>
+  </div>
+  <div class="haze"></div>
+
+  <div class="paper"></div>
+
+  <a class="exit" href="11-train.html" data-name="回到训练台">回训练台 →</a>
+
+  <div class="brief">
+    <div class="k">第 1 段 · 共 2 段 · 这段不计分</div>
+    <h1>按颜色</h1>
+    <div class="rule">看到<b>红</b>按 F，看到<b>蓝</b>按 J。<br>下一张可能换成按形状，按新规则选就行。</div>
+  </div>
+
+  <div class="stage">
+    <div class="glyph" aria-hidden="true"></div>
+    <div class="cap">第 1 段 · 记着这一条就够</div>
+  </div>
+
+  <div class="switch">
+    <div class="k">两段之间会停一下</div>
+    <div class="big">2<small>段 · 每段 32 试次</small></div>
+    <div class="n">第一段按颜色，第二段按形状，看你换规则快不快。</div>
+  </div>
+
+  <div class="keys">
+    <div class="k"><button class="b" type="button" data-name="按 F">F</button><div class="l">红</div></div>
+    <div class="k"><button class="b" type="button" data-name="按 J">J</button><div class="l">蓝</div></div>
+  </div>
+
+  <div class="foot">
+    <span>数据只存这台设备</span>
+    <span>64 试次 · 无倒计时</span>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

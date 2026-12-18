@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 依据</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   依据 —— 一张摊开的账页，压在暗桌子上。
+   整个产品的亮度都在这张纸上：它是唯一被灯照着的东西，
+   所以「我们凭什么这么说」这件事，在视觉上就该最亮。
+   ============================================================ */
+.screen{ background:var(--void); }
+.plate img{ object-position:50% 50%; filter:saturate(.30) contrast(1.10) brightness(.30) blur(1px); }
+.plate .grade{ background:radial-gradient(60% 50% at 50% 48%, rgba(255,196,140,.14), transparent 76%); }
+
+/* 桌子：一条极暗的平面，让纸有落点 */
+.desk{ position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(6,5,8,.55) 0%, transparent 30%, transparent 70%, rgba(6,5,8,.72) 100%); }
+
+/* ---- 纸：两页，中缝，纸色是唯一的高亮 ---- */
+.spread{
+  position:absolute; left:80px; right:80px; top:96px; bottom:104px; z-index:5;
+  display:grid; grid-template-columns:1fr 1fr;
+background:
+    radial-gradient(92% 66% at 8% -10%, rgba(255,248,232,.40), rgba(255,248,232,0) 64%),
+    radial-gradient(74% 62% at 100% 108%, rgba(88,106,100,.13), rgba(148,122,86,0) 58%),
+    linear-gradient(164deg, #FDF9F1 0%, #F8F4EB 26%, #F2EDE3 54%, #E9E5DC 80%, #DFDBD2 100%);
+  box-shadow:
+    0 0 0 1px rgba(120,96,58,.22),
+    0 40px 120px -30px rgba(0,0,0,.86),
+    inset 0 1px 0 rgba(255,252,244,.62),
+    inset 0 0 74px rgba(132,106,68,.10),
+    0 0 90px -18px rgba(255,206,150,.16);
+  overflow:hidden;
+}
+.spread::before{ content:""; position:absolute; inset:0; z-index:0;
+  background-image:
+    var(--tex-paper),
+    radial-gradient(86% 60% at 10% -8%, rgba(255,246,228,.34), rgba(255,246,228,0) 60%),
+    radial-gradient(70% 58% at 98% 106%, rgba(88,106,100,.13), rgba(146,120,84,0) 56%),
+    repeating-linear-gradient(90deg, rgba(146,120,84,.030) 0 .5px, transparent .5px 3.4px),
+    repeating-linear-gradient(0deg, rgba(146,120,84,.016) 0 .5px, transparent .5px 7px);
+  background-size:auto, 100% 100%, 100% 100%, auto, auto;
+  mix-blend-mode:multiply; opacity:.22;
+}
+.spread::after{ content:""; position:absolute; left:50%; top:0; bottom:0; width:26px; margin-left:-13px; z-index:3;
+  background:linear-gradient(90deg, rgba(120,96,58,0) 0%, rgba(120,96,58,.20) 42%, rgba(96,74,44,.34) 50%, rgba(120,96,58,.20) 58%, rgba(120,96,58,0) 100%);
+  pointer-events:none; }
+.page{ position:relative; z-index:2; padding:52px 56px 44px; display:flex; flex-direction:column; }
+.page.r{ padding-left:66px; }
+
+/* 页眉：一条细线 + 小字 */
+.page .ph{ display:flex; align-items:baseline; justify-content:space-between;
+  padding-bottom:14px; border-bottom:1px solid rgba(58,54,48,.24); }
+.page .ph .k{ font-size:var(--f-h2); letter-spacing:.01em; color:#2A2620; font-weight:600; }
+.page .pn .go-paper{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:198px; height:52px; padding:0 22px; box-sizing:border-box;
+  font-size:var(--f-c); letter-spacing:.02em; color:#2A2620; text-decoration:none;
+  box-shadow:inset 0 0 0 1px rgba(58,54,48,.34); border-radius:var(--r1);
+  transition:background .2s, box-shadow .2s;
+}
+.page .pn .go-paper:hover{ background:rgba(58,54,48,.06); box-shadow:inset 0 0 0 1px rgba(58,54,48,.56); }
+.page .ph .n{ font-family:var(--mono); font-size:var(--f-c); letter-spacing:.10em; color:#8A8478; }
+
+/* 巨大的 4 / 7：跨在页面上，是这个产品的说明实刻度 */
+.big{ margin-top:26px; display:flex; align-items:flex-end; gap:18px; }
+.big b{ font-family:var(--mono); font-weight:500; font-size:var(--f-d2); line-height:.82;
+  letter-spacing:-.05em; color:#1C1916; }
+.big .lab{ padding-bottom:10px; display:flex; flex-direction:column; gap:5px; }
+.big .lab i{ font-style:normal; font-size:var(--f-b); color:#332F29; letter-spacing:.01em; }
+.big.b2 b{ font-size:var(--f-h1); color:#5C564C; }
+.big .lab u{ text-decoration:none; font-size:var(--f-c); color:#6B655A; letter-spacing:.02em; }
+
+/* 条目：不用线，用「悬挂缩进 + 编号」压出账簿感 */
+.items{ margin-top:30px; }
+.it{ display:flex; gap:14px; padding:11px 0; border-top:1px solid rgba(58,54,48,.13); }
+.it:first-child{ border-top:0; }
+.it .i{ flex:0 0 22px; font-family:var(--mono); font-size:var(--f-c); color:#8A8478; letter-spacing:0; }
+.it .q{ flex:1 1 auto; font-size:var(--f-c); line-height:1.62; color:#2A2723; letter-spacing:.01em; }
+.it .q b{ font-weight:600; }
+.it .g{ flex:0 0 auto; font-size:var(--f-c); letter-spacing:.02em; }
+.it .g.a{ color:#8E3A16; }
+.it .g.w{ color:#6B655A; }
+.it .g.x{ color:#5F5445; }
+
+.page .pn{ margin-top:auto; padding-top:18px; display:flex; align-items:baseline;
+  justify-content:space-between; font-size:var(--f-c); color:#7A7468; letter-spacing:.02em; }
+.page .pn .mono{ font-family:var(--mono); letter-spacing:.12em; }
+
+/* 中缝上的骑缝印：一半在左页、一半在右页 */
+.seal{
+  position:absolute; left:50%; top:auto; bottom:150px; transform:translate(-50%,0); z-index:6;
+  width:88px; height:88px; border-radius:3px;
+  background:#8E3A16; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 10px rgba(60,20,8,.32);
+  opacity:.92;
+}
+.seal span{ font-family:var(--serif); font-weight:700; font-size:var(--f-h1);
+  color:var(--paper); letter-spacing:0; text-shadow:0 -1px 0 rgba(90,30,12,.6), 0 1px 0 rgba(255,240,224,.2); }
+.seal::before{ content:""; position:absolute; inset:7px; border:1px solid rgba(243,236,221,.42); border-radius:1px; }
+
+.foot{ position:absolute; left:var(--pad); right:var(--pad); bottom:26px; z-index:8;
+  display:flex; align-items:baseline; justify-content:space-between; font-size:var(--f-c);
+  letter-spacing:.02em; color:#5F5445; }
+
+/* contrast fix */
+.foot,.foot *{ color:#6E6455 !important; }
+.page .pn{ color:#5F5445 !important; }
+.tbl .r .n{ color:#5F5445 !important; }
+
+/* contrast fix 2 */
+.tbl .r,.tbl .r *{ color:#4A4238 !important; }
+.tbl .r.hd,.tbl .r.hd *{ color:#6E6455 !important; }
+
+/* contrast fix 3 */
+.page .r .i,.page .r .n,.tbl .r .i,.tbl .r .n{ color:#3E3629 !important; }
+.page *{ }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+
+  <div class="plate">
+    <img src="../assets/plate/plate-04-evidence.jpg" alt="">
+    <div class="grade"></div><div class="vig"></div>
+  </div>
+  <div class="desk"></div>
+  <div class="haze"></div>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+      <nav class="nav" style="margin-left:auto">
+        <a href="02-today.html" data-name="今天 · 余额与处方">今天</a>
+        <a href="11-train.html" data-name="训练 · 一次一条">训练</a>
+        <a href="03-trend.html" data-name="趋势 · 三十天">趋势</a>
+        <a href="04-evidence.html" class="on" data-name="依据 · 哪些敢说">依据</a>
+        <a href="#m-more" data-menu="m-more" data-name="更多">更多</a>
+      </nav>
+      <div class="hr"></div>
+      <div class="dropdown" id="m-more">
+        <a href="05-ai.html">AI 解读</a>
+        <a href="07-mobile.html">手机上用</a>
+        <a href="15-effects.html">交互细节</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="spread">
+    <div class="page l">
+      <div class="ph"><span class="k">敢说</span><span class="n">VERIFIED</span></div>
+      <div class="big">
+        <b>4</b>
+        <div class="lab"><i>条可外引</i><u>11 条里剩 7 条不在本页</u></div>
+      </div>
+      <div class="items">
+        <div class="it"><span class="i">01</span><span class="q"><b>训练可以迁移到</b>没练过的相近任务</span><span class="g a">有据</span></div>
+        <div class="it"><span class="i">02</span><span class="q"><b>单次训练能提升</b>当天的持续专注</span><span class="g a">有据</span></div>
+        <div class="it"><span class="i">03</span><span class="q"><b>睡眠不足会拉低</b>当天的工作记忆</span><span class="g a">有据</span></div>
+        <div class="it"><span class="i">04</span><span class="q">近迁移效应量 <b>d≈0.3</b>，样本 n=86</span><span class="g a">有据</span></div>
+      </div>
+      <div class="pn"><a class="go-paper" href="02-today.html" data-name="回今天">回今天</a><span class="mono">P.01</span></div>
+    </div>
+
+    <div class="page r">
+      <div class="ph"><span class="k">不说的</span><span class="n">NOT CLAIMED</span></div>
+      <div class="big b2">
+        <b>7</b>
+        <div class="lab"><i>条主动放弃</i><u>包括最好卖的那几条</u></div>
+      </div>
+      <div class="items">
+        <div class="it"><span class="i">05</span><span class="q">两周训练<b>提高总体智力</b></span><span class="g x">不说</span></div>
+        <div class="it"><span class="i">06</span><span class="q">训练能<b>延缓认知衰退</b></span><span class="g x">不做</span></div>
+        <div class="it"><span class="i">07</span><span class="q">能算出你的<b>认知年龄</b></span><span class="g x">不做</span></div>
+        <div class="it"><span class="i">08</span><span class="q">短期提升<b>有确定的因果证据</b></span><span class="g w">待证</span></div>
+        <div class="it"><span class="i">09</span><span class="q">能替代<b>睡眠或就医</b></span><span class="g x">不做</span></div>
+      </div>
+      <div class="pn"><span>先说清楚使用边界</span><span class="mono">P.02</span></div>
+    </div>
+
+    <div class="seal" aria-hidden="true"><span>说明</span></div>
+  </div>
+
+  <div class="foot">
+    <span>不承诺变聪明 · 不排名 · 不做医疗诊断</span>
+    <span>版本 v3 · 最后核对 2026.12.04</span>
+  </div>
+
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+{
+ "00-cover.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 856,
+  "lastLabel": "SPAN",
+  "over": -44,
+  "cut": []
+ },
+ "01-landing.html": {
+  "frame": [
+   1440,
+   3620
+  ],
+  "contentBottom": 3620,
+  "lastLabel": "band price",
+  "over": 0,
+  "cut": []
+ },
+ "02-today.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 900,
+  "lastLabel": "IMG",
+  "over": 0,
+  "cut": []
+ },
+ "03-trend.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 854,
+  "lastLabel": "h",
+  "over": -46,
+  "cut": []
+ },
+ "04-evidence.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 900,
+  "lastLabel": "ev",
+  "over": 0,
+  "cut": []
+ },
+ "05-ai.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 796,
+  "lastLabel": "hint",
+  "over": -104,
+  "cut": []
+ },
+ "07-mobile.html": {
+  "frame": [
+   390,
+   844
+  ],
+  "contentBottom": 844,
+  "lastLabel": "msafe",
+  "over": 0,
+  "cut": []
+ },
+ "08-switch.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 900,
+  "lastLabel": "IMG",
+  "over": 0,
+  "cut": []
+ },
+ "11-train.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 900,
+  "lastLabel": "foot",
+  "over": 0,
+  "cut": []
+ },
+ "12-flanker.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 824,
+  "lastLabel": "a",
+  "over": -76,
+  "cut": []
+ },
+ "13-nback.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 822,
+  "lastLabel": "key",
+  "over": -78,
+  "cut": []
+ },
+ "14-settle.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "contentBottom": 900,
+  "lastLabel": "IMG",
+  "over": 0,
+  "cut": []
+ }
+}

@@ -1,0 +1,12 @@
+== glass candidate measurement ==
+region                    inHF   outHF    ratio   meanIn  meanOut edgeLift
+05-ai:acts-btn            9.24    6.64     1.39     21.7      8.8     -0.1
+05-ai:model               7.76    7.08     1.10     73.8     70.6      0.0
+08-switch:key1            4.42    3.90     1.13     45.8     41.8      0.1
+08-switch:key2            4.02    4.86     0.83     43.7     45.9      8.9
+05-ai:chip                4.54    5.68     0.80     25.3     33.0      9.0
+
+== v18 pages declaring real glass (backdrop-filter / .glass / .glass-baked) ==
+  05-ai.html     backdrop-filter=1  .glass=0  .glass-baked=0
+  08-switch.html backdrop-filter=1  .glass=0  .glass-baked=0
+  TOTAL backdrop-filter=2  .glass-elem=0  glass-baked=0

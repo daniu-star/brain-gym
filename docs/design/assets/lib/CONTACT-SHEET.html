@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回神 Resnap · 视觉素材库 CONTACT SHEET</title>
+<style>
+:root{--paper:#F6F2E9;--raise:#FFFCF6;--night:#121114;--ink:#171512;--cin:#B0491D;--ember:#FF8F5A;--mist:#2E7A6F;--moss:#3F6550}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:14px/1.6 ui-serif,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+padding:40px clamp(16px,4vw,56px) 72px;-webkit-font-smoothing:antialiased}
+header{max-width:1360px;margin:0 auto 8px}
+.kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--cin)}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.08;margin:.3em 0 .18em;font-weight:600;letter-spacing:-.02em}
+.lede{max-width:56ch;color:#5d564b;margin:0 0 22px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none;font:12px/1 ui-monospace,monospace}
+.stats li{background:var(--raise);border:1px solid #e5ddcd;border-radius:999px;padding:8px 14px}
+.stats b{font-weight:700;color:var(--cin)}
+.pal{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 26px}
+.pal li{display:flex;align-items:center;gap:7px;background:var(--raise);border:1px solid #e5ddcd;
+border-radius:8px;padding:6px 10px;font-size:11.5px}
+.pal i{width:15px;height:15px;border-radius:4px;border:1px solid rgba(23,21,18,.14);display:block}
+.pal code{font:11px ui-monospace,monospace;color:#7b7264}
+.bar{position:sticky;top:0;z-index:9;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+padding:12px 0;margin:0 0 8px;background:linear-gradient(var(--paper) 76%,transparent)}
+.bar button{font:inherit;font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid #d8cfbd;
+background:var(--raise);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bar input{font:inherit;font-size:12.5px;padding:7px 14px;border-radius:999px;border:1px solid #d8cfbd;
+background:var(--raise);min-width:200px}
+section{max-width:1360px;margin:0 auto 54px}
+h2{font-size:15px;letter-spacing:.01em;margin:34px 0 4px;padding-bottom:10px;border-bottom:1px solid #ddd3c0}
+h2 .count{font:400 11.5px ui-monospace,monospace;color:#8a8071;margin-left:8px}
+.hint{margin:.5em 0 18px;font-size:12.5px;color:#7b7264}
+.grid{display:grid;gap:16px;align-items:start}
+.g-photo{grid-template-columns:repeat(auto-fill,minmax(258px,1fr))}
+.g-illustration{grid-template-columns:repeat(auto-fill,minmax(146px,1fr))}
+.g-texture{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}
+.g-gradient{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{position:relative;margin:0;background:var(--raise);border:1px solid #e5ddcd;border-radius:14px;
+overflow:hidden;box-shadow:0 1px 0 rgba(23,21,18,.03)}
+.thumb{background:#eee8dc;line-height:0}
+.g-photo .thumb{aspect-ratio:4/3}
+.g-illustration .thumb{aspect-ratio:1;display:grid;place-items:center;background:var(--paper)}
+.g-texture .thumb{aspect-ratio:1}
+.g-gradient .thumb{aspect-ratio:3/2}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.illu{width:66%;color:var(--ink);display:grid;place-items:center}
+.illu svg{width:100%;height:auto;display:block}
+.tex{width:100%;height:100%;background-size:180px 180px;background-repeat:repeat}
+figcaption{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+figcaption b{font-size:12.5px;font-weight:600;letter-spacing:.01em}
+figcaption code{font:10.5px ui-monospace,monospace;color:#7b7264;word-break:break-all}
+.meta{font-size:10.5px;color:#8d8374}
+.lic{font:10px ui-monospace,monospace;align-self:flex-start;padding:2px 7px;border-radius:999px;margin-top:2px}
+.lic.cc0{background:#e8efdc;color:#3b5a2c}
+.lic.ccby{background:#fde9da;color:#8a3c12}
+.lic.pexels{background:#e3edee;color:#265a55}
+.src{font-size:10.5px;color:var(--cin);text-decoration:none;margin-top:2px}
+.src:hover{text-decoration:underline}
+.star{position:absolute;top:8px;right:10px;z-index:2;font-size:13px;color:var(--raise);
+background:var(--cin);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.card[data-type=illustration] .star{color:var(--raise)}
+footer{max-width:1360px;margin:0 auto;border-top:1px solid #ddd3c0;padding-top:18px;
+font-size:12px;color:#8a8071;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hide{display:none!important}
+</style></head><body>
+<header>
+<p class="kicker">回神 Resnap · 视觉素材库</p>
+<h1>雾会散。这些是让页面「有呼吸」的材料。</h1>
+<p class="lede">四层素材：真实照片给情绪，网格渐变给空气，可平铺纹理给触感，线性插画给结构。
+★ = 最推荐的 6 个起点文件。许可证已逐个标注，CC BY 需署名，其余可商用免署名。</p>
+<ul class="stats">
+<li>photo <b>39</b></li><li>illustration <b>17</b></li>
+<li>texture <b>8</b></li><li>gradient <b>8</b></li>
+<li>合计 <b>39.4 MB</b></li><li>更新 <b>2026-12-04</b></li>
+</ul>
+<ul class="pal"><li><i style="background:#F6F2E9"></i>暖纸<code>#F6F2E9</code></li><li><i style="background:#FFFCF6"></i>抬升面<code>#FFFCF6</code></li><li><i style="background:#121114"></i>夜底<code>#121114</code></li><li><i style="background:#171512"></i>墨<code>#171512</code></li><li><i style="background:#B0491D"></i>朱砂<code>#B0491D</code></li><li><i style="background:#FF8F5A"></i>霞橙<code>#FF8F5A</code></li><li><i style="background:#D6F25F"></i>青柠<code>#D6F25F</code></li><li><i style="background:#2E7A6F"></i>雾青<code>#2E7A6F</code></li><li><i style="background:#3F6550"></i>苔绿<code>#3F6550</code></li></ul>
+</header>
+<div class="bar">
+<button data-f="all" aria-pressed="true">全部</button>
+<button data-f="photo" aria-pressed="false">照片</button>
+<button data-f="illustration" aria-pressed="false">插画</button>
+<button data-f="texture" aria-pressed="false">纹理</button>
+<button data-f="gradient" aria-pressed="false">渐变</button>
+<input id="q" type="search" placeholder="搜文件名 / 用途 / 作者，如 hero、雾、CC0">
+</div>
+<section>
+<h2>photo/ 摄影 · 情绪与光线 <span class="count">39 个 · 24.35 MB</span></h2>
+<p class="hint">真实照片只做氛围层，不承载文字；同屏最多 1 张。</p>
+<div class="grid g-photo"><figure class="card" data-type="photo" data-use="texture-overlay">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/bokeh-dark-warm.jpg" alt="暗底暖光斑，可做遮罩层"></div>
+  <figcaption>
+    <b>暗底暖光斑，可做遮罩层</b>
+    <code>bokeh-dark-warm.jpg</code>
+    <span class="meta">2400×1600 · 140 KB · texture-overlay</span>
+    <span class="meta">www.Pixel.la Free Stock Photos</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Lights-dark-abstract-bokeh_(24326849395).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="reference-only">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/bokeh-warm-teal-01.jpg" alt="暖橙+青双色光斑，反推渐变配色（含冷调，勿整屏铺）"></div>
+  <figcaption>
+    <b>暖橙+青双色光斑，反推渐变配色（含冷调，勿整屏铺）</b>
+    <code>bokeh-warm-teal-01.jpg</code>
+    <span class="meta">2400×1600 · 462 KB · reference-only</span>
+    <span class="meta">Rob N</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/abstract-bokeh-lights-in-golden-and-blue-hues-35960986/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/ceramic-clay-bowl.jpg" alt="陶土碗口，土色"></div>
+  <figcaption>
+    <b>陶土碗口，土色</b>
+    <code>ceramic-clay-bowl.jpg</code>
+    <span class="meta">2400×1826 · 520 KB · card-photo</span>
+    <span class="meta">Wikimedia Commons contributor</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Bowl,_baked_clay_-_Museo_Egizio,_Turin_S_8703_p03.jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/dew-leaf-01.jpg" alt="叶脉水珠，小尺寸点睛图"></div>
+  <figcaption>
+    <b>叶脉水珠，小尺寸点睛图</b>
+    <code>dew-leaf-01.jpg</code>
+    <span class="meta">2400×1600 · 512 KB · card-photo</span>
+    <span class="meta">Jess Loiterton</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/a-close-up-shot-of-water-droplets-on-a-leaf-6390453/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-black-forest.jpg" alt="近乎无彩的深雾，压暗可用"></div>
+  <figcaption>
+    <b>近乎无彩的深雾，压暗可用</b>
+    <code>fog-black-forest.jpg</code>
+    <span class="meta">2400×1600 · 1536 KB · hero-bg</span>
+    <span class="meta">F R</span>
+    <span class="lic cc0">Public domain</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Moody,_foggy_black_forest_-_Flickr_-_Tannenschleicher.jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-eucalyptus-forest.jpg" alt="桉树林蓝灰雾，冷静"></div>
+  <figcaption>
+    <b>桉树林蓝灰雾，冷静</b>
+    <code>fog-eucalyptus-forest.jpg</code>
+    <span class="meta">2400×3600 · 510 KB · hero-bg</span>
+    <span class="meta">Karl Forterre</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/39564916/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-forest-dawn-01.jpg" alt="首屏主视觉底层，顶部近纯白可压标题"></div>
+  <figcaption>
+    <b>首屏主视觉底层，顶部近纯白可压标题</b>
+    <code>fog-forest-dawn-01.jpg</code>
+    <span class="meta">2400×1600 · 425 KB · hero-bg</span>
+    <span class="meta">Jean-Daniel Francoeur</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/misty-forest-scene-with-pine-trees-in-haze-31737036/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="hero-bg">
+  <span class="star">★</span><div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-forest-hillside.jpg" alt="高处俯瞰雾林，留白多"></div>
+  <figcaption>
+    <b>高处俯瞰雾林，留白多</b>
+    <code>fog-forest-hillside.jpg</code>
+    <span class="meta">2400×1600 · 766 KB · hero-bg</span>
+    <span class="meta">Mar Mkrtchyan</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Foggy_forest_hillside.jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-forest-ridge-01.jpg" alt="第二屏过渡，近无彩可做擦除底"></div>
+  <figcaption>
+    <b>第二屏过渡，近无彩可做擦除底</b>
+    <code>fog-forest-ridge-01.jpg</code>
+    <span class="meta">2400×1600 · 345 KB · section-bg</span>
+    <span class="meta">Zülfü Demir</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/foggy-forest-in-rize-turkiye-s-misty-mountains-38828096/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="hero-bg">
+  <span class="star">★</span><div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-forest-silence.jpg" alt="雾会散 / 晨光穿过林隙"></div>
+  <figcaption>
+    <b>雾会散 / 晨光穿过林隙</b>
+    <code>fog-forest-silence.jpg</code>
+    <span class="meta">2400×1535 · 261 KB · hero-bg</span>
+    <span class="meta">Simon Buchou simon_buchou</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:The_silence_of_light_(Unsplash).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="share-card">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-forest-vertical-01.jpg" alt="竖版分享卡底图 2:3"></div>
+  <figcaption>
+    <b>竖版分享卡底图 2:3</b>
+    <code>fog-forest-vertical-01.jpg</code>
+    <span class="meta">2400×3600 · 593 KB · share-card</span>
+    <span class="meta">Musa Tuğrul Karataş</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/trees-covered-in-foggy-14845824/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-lake-dawn-01.jpg" alt="呼吸段落全幅背景，居中短文案"></div>
+  <figcaption>
+    <b>呼吸段落全幅背景，居中短文案</b>
+    <code>fog-lake-dawn-01.jpg</code>
+    <span class="meta">2400×1564 · 311 KB · hero-bg</span>
+    <span class="meta">Serhii Barkanov</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/misty-morning-sunrise-over-tranquil-lake-37443540/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-lake-island.jpg" alt="湖面晨雾，极简一条水平线"></div>
+  <figcaption>
+    <b>湖面晨雾，极简一条水平线</b>
+    <code>fog-lake-island.jpg</code>
+    <span class="meta">2400×1158 · 228 KB · hero-bg</span>
+    <span class="meta">John Brighenti from Rockville, MD, United Stat</span>
+    <span class="lic ccby">CC BY 2.0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Misty_Island_-_Flickr_-_John_Brighenti.jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-mountain-flow.jpg" alt="雾在山脊流动，大块留白"></div>
+  <figcaption>
+    <b>雾在山脊流动，大块留白</b>
+    <code>fog-mountain-flow.jpg</code>
+    <span class="meta">2400×3200 · 895 KB · hero-bg</span>
+    <span class="meta">Karl Forterre</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/38971694/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-mountain-green.jpg" alt="青山间的雾，绿调暖灰"></div>
+  <figcaption>
+    <b>青山间的雾，绿调暖灰</b>
+    <code>fog-mountain-green.jpg</code>
+    <span class="meta">2400×1589 · 414 KB · section-bg</span>
+    <span class="meta">Rohit Tandon rohittandon</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Morning_fog_over_green_mountains_(Unsplash).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-river-yellowstone.jpg" alt="河谷晨雾，横向大留白"></div>
+  <figcaption>
+    <b>河谷晨雾，横向大留白</b>
+    <code>fog-river-yellowstone.jpg</code>
+    <span class="meta">2400×1600 · 581 KB · hero-bg</span>
+    <span class="meta">YellowstoneNPS</span>
+    <span class="lic cc0">Public domain</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Early_morning_fog_over_the_Yellowstone_River_(52996895949).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/fog-treelines.jpg" alt="层叠树线，纵向堆叠感"></div>
+  <figcaption>
+    <b>层叠树线，纵向堆叠感</b>
+    <code>fog-treelines.jpg</code>
+    <span class="meta">2400×1350 · 505 KB · section-bg</span>
+    <span class="meta">Jorge Garcia jorgeblah</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Foggy_tree_lines_(Unsplash).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="texture-overlay">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/glass-caustics-01.jpg" alt="水面焦散光网，材质参考"></div>
+  <figcaption>
+    <b>水面焦散光网，材质参考</b>
+    <code>glass-caustics-01.jpg</code>
+    <span class="meta">1800×1196 · 657 KB · texture-overlay</span>
+    <span class="meta">wal_ 172619</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/rippling-water-surface-with-sunlight-patterns-36120669/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="texture-overlay">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/glass-caustics-02.jpg" alt="青绿水面焦散，备选材质"></div>
+  <figcaption>
+    <b>青绿水面焦散，备选材质</b>
+    <code>glass-caustics-02.jpg</code>
+    <span class="meta">2400×1350 · 678 KB · texture-overlay</span>
+    <span class="meta">Diana</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/glistening-clear-water-9866870/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <span class="star">★</span><div class="thumb"><img loading="lazy" decoding="async" src="photo/interior-bedside-lamp.jpg" alt="木床头柜与暖灯"></div>
+  <figcaption>
+    <b>木床头柜与暖灯</b>
+    <code>interior-bedside-lamp.jpg</code>
+    <span class="meta">2400×3600 · 833 KB · card-photo</span>
+    <span class="meta">Nadtochiy Photography</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/34422202/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="texture-overlay">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/interior-lace-curtain.jpg" alt="暖光下的蕾丝窗帘"></div>
+  <figcaption>
+    <b>暖光下的蕾丝窗帘</b>
+    <code>interior-lace-curtain.jpg</code>
+    <span class="meta">2368×2772 · 754 KB · texture-overlay</span>
+    <span class="meta">Orkhan Sweden</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/37521883/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/interior-lamp-table.jpg" alt="暖光台灯与沙发，客厅一角"></div>
+  <figcaption>
+    <b>暖光台灯与沙发，客厅一角</b>
+    <code>interior-lamp-table.jpg</code>
+    <span class="meta">1602×2400 · 678 KB · card-photo</span>
+    <span class="meta">Shixart1985</span>
+    <span class="lic ccby">CC BY 2.0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Elegant_lamp_on_table_near_sofas_in_a_cozy_interior_space.jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/interior-sunlit-chamber.jpg" alt="老房子阳光房，尘埃感"></div>
+  <figcaption>
+    <b>老房子阳光房，尘埃感</b>
+    <code>interior-sunlit-chamber.jpg</code>
+    <span class="meta">2400×1800 · 789 KB · section-bg</span>
+    <span class="meta">Dale Cruse - 10M views from San Francisco, CA,</span>
+    <span class="lic ccby">CC BY 4.0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Sunlit_Chamber_with_Antique_Charm_in_Sintra_(54924590605).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="texture-overlay">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/light-shaft-glow-01.jpg" alt="暖光层 + 浮尘粒，screen 叠加"></div>
+  <figcaption>
+    <b>暖光层 + 浮尘粒，screen 叠加</b>
+    <code>light-shaft-glow-01.jpg</code>
+    <span class="meta">2400×3606 · 443 KB · texture-overlay</span>
+    <span class="meta">Plato Terentev</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/golden-sunrise-with-floating-dust-particles-38239969/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="texture-overlay">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/light-shaft-rays-01.jpg" alt="林间放射光柱，可当灰度 mask"></div>
+  <figcaption>
+    <b>林间放射光柱，可当灰度 mask</b>
+    <code>light-shaft-rays-01.jpg</code>
+    <span class="meta">2400×1600 · 414 KB · texture-overlay</span>
+    <span class="meta">hejpetrpepa Pepa</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/sunlight-breaking-through-forest-trees-40992667/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/light-shaft-window-01.jpg" alt="开灯过场：厂房窗光柱"></div>
+  <figcaption>
+    <b>开灯过场：厂房窗光柱</b>
+    <code>light-shaft-window-01.jpg</code>
+    <span class="meta">1800×2400 · 654 KB · section-bg</span>
+    <span class="meta">Yusuf ÇALIK</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/sunlight-streaming-through-warehouse-window-30142157/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/night-city-lights.jpg" alt="城市夜灯，无招牌，适合压暗"></div>
+  <figcaption>
+    <b>城市夜灯，无招牌，适合压暗</b>
+    <code>night-city-lights.jpg</code>
+    <span class="meta">2400×1600 · 608 KB · section-bg</span>
+    <span class="meta">Chris Leipelt cleipelt</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:City_Night_Lights_(Unsplash).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/night-park-quebec.jpg" alt="夜色里的窗与灯，无招牌"></div>
+  <figcaption>
+    <b>夜色里的窗与灯，无招牌</b>
+    <code>night-park-quebec.jpg</code>
+    <span class="meta">2400×1600 · 1175 KB · section-bg</span>
+    <span class="meta">Wilfredo Rodríguez (Wilfredor)</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Artillery_Park_at_night,_Quebec_City.jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <span class="star">★</span><div class="thumb"><img loading="lazy" decoding="async" src="photo/person-backlit-mullion-window.jpg" alt="背对菱格窗的逆光背影"></div>
+  <figcaption>
+    <b>背对菱格窗的逆光背影</b>
+    <code>person-backlit-mullion-window.jpg</code>
+    <span class="meta">2400×1600 · 323 KB · card-photo</span>
+    <span class="meta">Karl Forterre</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/35136159/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/person-photographer-golden.jpg" alt="逆光中的背影与金色焦外"></div>
+  <figcaption>
+    <b>逆光中的背影与金色焦外</b>
+    <code>person-photographer-golden.jpg</code>
+    <span class="meta">2400×3600 · 928 KB · card-photo</span>
+    <span class="meta">Karl Forterre</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/34342138/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/person-silhouette-opening.jpg" alt="逆光剪影站在开口处，隐喻「出口」"></div>
+  <figcaption>
+    <b>逆光剪影站在开口处，隐喻「出口」</b>
+    <code>person-silhouette-opening.jpg</code>
+    <span class="meta">2400×1599 · 662 KB · card-photo</span>
+    <span class="meta">Gael Varoquaux from Paris, France</span>
+    <span class="lic ccby">CC BY 2.0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:A_silhouette,_an_opening_-_Flickr_-_Gael_Varoquaux.jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/person-silhouette-warm-room.jpg" alt="男子剪影望向暖光室内"></div>
+  <figcaption>
+    <b>男子剪影望向暖光室内</b>
+    <code>person-silhouette-warm-room.jpg</code>
+    <span class="meta">2400×3593 · 559 KB · card-photo</span>
+    <span class="meta">Josh Hild</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/28614066/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/person-silhouettes-stage.jpg" alt="人群剪影，聚与散"></div>
+  <figcaption>
+    <b>人群剪影，聚与散</b>
+    <code>person-silhouettes-stage.jpg</code>
+    <span class="meta">2400×1600 · 504 KB · section-bg</span>
+    <span class="meta">Marc-Antoine Dépelteau autumnsgrief</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Silhouettes_on_a_dark_stage_(Unsplash).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/shadow-tree-brick-autumn.jpg" alt="秋日小树的枝影落在砖墙"></div>
+  <figcaption>
+    <b>秋日小树的枝影落在砖墙</b>
+    <code>shadow-tree-brick-autumn.jpg</code>
+    <span class="meta">2400×1804 · 1468 KB · card-photo</span>
+    <span class="meta">Fons Heijnsbroek from Amsterdam, Netherlands</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Sunlight_and_shadows_of_a_tiny_tree_in_Fall_on_a_brick_wall_of_Entrepotdok-buildings,_Amsterdam_city,_along_the_canal_Entrepotdok;_on_the_border_of_the_old_city_center_of_Amsterdam;_urban_photography,_Fons_Heijnsbroek_2013_(11132531654).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="card-photo">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/shadow-tree-brick.jpg" alt="树影落在砖墙，墙上的自然"></div>
+  <figcaption>
+    <b>树影落在砖墙，墙上的自然</b>
+    <code>shadow-tree-brick.jpg</code>
+    <span class="meta">1600×2400 · 826 KB · card-photo</span>
+    <span class="meta">Pecid2180</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Shadow_of_Tree_on_Brick_Building_Facade.jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/shadow-wall-branch.jpg" alt="墙面上的枝条剪影"></div>
+  <figcaption>
+    <b>墙面上的枝条剪影</b>
+    <code>shadow-wall-branch.jpg</code>
+    <span class="meta">2400×1200 · 572 KB · section-bg</span>
+    <span class="meta">rawpixel.com rawpixel</span>
+    <span class="lic cc0">CC0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Wall_shadow_(Unsplash).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/water-ripple-glitter-01.jpg" alt="低饱和涟漪高光，慢速位移循环"></div>
+  <figcaption>
+    <b>低饱和涟漪高光，慢速位移循环</b>
+    <code>water-ripple-glitter-01.jpg</code>
+    <span class="meta">2400×1600 · 583 KB · section-bg</span>
+    <span class="meta">Sóc Năng Động</span>
+    <span class="lic pexels">Pexels License</span>
+    <a class="src" href="https://www.pexels.com/photo/rippled-water-surface-with-sunlight-reflections-37154092/" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="texture-overlay">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/water-ripples-soft.jpg" alt="柔和涟漪，可做慢速位移"></div>
+  <figcaption>
+    <b>柔和涟漪，可做慢速位移</b>
+    <code>water-ripples-soft.jpg</code>
+    <span class="meta">2400×1600 · 849 KB · texture-overlay</span>
+    <span class="meta">Georgios Orfeas Katsouris</span>
+    <span class="lic ccby">CC BY 4.0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Water_ripples.jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="photo" data-use="texture-overlay">
+  <div class="thumb"><img loading="lazy" decoding="async" src="photo/water-surface-silver.jpg" alt="银灰水面，细密波光"></div>
+  <figcaption>
+    <b>银灰水面，细密波光</b>
+    <code>water-surface-silver.jpg</code>
+    <span class="meta">2400×1600 · 964 KB · texture-overlay</span>
+    <span class="meta">XoMEoX</span>
+    <span class="lic ccby">CC BY 2.0</span>
+    <a class="src" href="https://commons.wikimedia.org/wiki/File:Water_Surface_(33236365632).jpg" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure></div>
+</section><section>
+<h2>illustration/ 线性插画 · currentColor <span class="count">17 个 · 0.01 MB</span></h2>
+<p class="hint">全部 stroke 1.75 / currentColor，改 `color` 即换色；可内联进 HTML。</p>
+<div class="grid g-illustration"><figure class="card" data-type="illustration" data-use="知识/复习卡插图">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M32 18c-4-2.6-9-3.6-15-3v30c6-.6 11 .4 15 3"/>
+  <path d="M32 18c4-2.6 9-3.6 15-3v30c-6-.6-11 .4-15 3" opacity=".85"/>
+  <path d="M32 18v33" opacity=".45"/>
+  <path d="M22 24h5M22 30h6M37 24h5M37 30h6" opacity=".3"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>书页</b>
+    <code>book-pages.svg</code>
+    <span class="meta">64×64 · 0 KB · 知识/复习卡插图</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="功能卡插图（专注/记忆）">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M32 12c-6.5 0-11 4-11.6 9.2C15 23 12 27.2 12 32.4c0 5.6 3.6 10.2 8.6 11.4C22 49 26.4 52 32 52"/>
+  <path d="M32 12c6.5 0 11 4 11.6 9.2C49 23 52 27.2 52 32.4c0 5.6-3.6 10.2-8.6 11.4C42 49 37.6 52 32 52" opacity=".8"/>
+  <path d="M32 20v26" opacity=".35"/>
+  <path d="M24 26c4 1.6 6 4.4 6 8M40 38c-4-1.6-6-4.4-6-8" opacity=".55"/>
+  <circle cx="24" cy="26" r="1.6" fill="currentColor" stroke="none" opacity=".8"/>
+  <circle cx="40" cy="38" r="1.6" fill="currentColor" stroke="none" opacity=".8"/>
+  <circle cx="32" cy="20" r="1.4" fill="currentColor" stroke="none" opacity=".5"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>脑与神经（抽象）</b>
+    <code>brain-lines.svg</code>
+    <span class="meta">64×64 · 1 KB · 功能卡插图（专注/记忆）</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="呼吸练习动效底图（可无限旋转）">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M32 15a17 17 0 1 1-12 5" opacity=".9"/>
+  <path d="M32 23a9 9 0 1 0 6.4 2.6" opacity=".5"/>
+  <circle cx="32" cy="32" r="2" fill="currentColor" stroke="none" opacity=".7"/>
+  <path d="M32 15v-3" opacity=".4"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>呼吸圈</b>
+    <code>breath-rings.svg</code>
+    <span class="meta">64×64 · 0 KB · 呼吸练习动效底图（可无限旋转）</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="「5 分钟回神」入口">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="32" cy="34" r="15"/>
+  <path d="M32 25v9l6 4" opacity=".9"/>
+  <path d="M21 15l4 4M43 15l-4 4" opacity=".7"/>
+  <path d="M27 7h10" opacity=".45"/>
+  <path d="M32 12v2M51 34h2M11 34h2" opacity=".35"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>闹钟</b>
+    <code>clock-minimal.svg</code>
+    <span class="meta">64×64 · 0 KB · 「5 分钟回神」入口</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="空状态 / 提示卡插图">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 38a7 7 0 0 1 1.2-13.9 10 10 0 0 1 19-2.6A7.4 7.4 0 0 1 50 30a7 7 0 0 1-.8 13.9z"/>
+  <path d="M20 44h18M26 50h14" opacity=".32"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>云</b>
+    <code>cloud-line.svg</code>
+    <span class="meta">64×64 · 0 KB · 空状态 / 提示卡插图</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="页面顶部雾层装饰 / 空状态插图">
+  <span class="star">★</span><div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 22c5-3.4 10-3.4 15 0s10 3.4 15 0" opacity=".95"/>
+  <path d="M13 32c5.6-3.8 11.2-3.8 16.8 0s11.2 3.8 16.8 0" opacity=".66"/>
+  <path d="M20 42c4.4-3 8.8-3 13.2 0s8.8 3 13.2 0" opacity=".40"/>
+  <path d="M26 51h12" opacity=".24"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>雾带</b>
+    <code>fog-bands.svg</code>
+    <span class="meta">64×64 · 0 KB · 页面顶部雾层装饰 / 空状态插图</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="结束页 / 收束">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M9 40h20M35 40h20" opacity=".8"/>
+  <path d="M14 32c4-3 8-3 12 0M38 32c4-3 8-3 12 0" opacity=".4"/>
+  <path d="M22 48h20" opacity=".5"/>
+  <circle cx="32" cy="22" r="4.5" opacity=".55"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>地平线</b>
+    <code>horizon-calm.svg</code>
+    <span class="meta">64×64 · 0 KB · 结束页 / 收束</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="页面边角植物装饰">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 52c10-4 18-11 22-21 2-5 2-11 0-17" opacity=".9"/>
+  <path d="M32 34c-6-1-10-4-12-9 6-1 10 2 12 9z"/>
+  <path d="M30 24c4-4 9-5 14-3-2 5-7 8-14 3z" opacity=".8"/>
+  <path d="M27 43c-5 0-9-2-11-6 5-2 9 0 11 6z" opacity=".7"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>枝叶</b>
+    <code>leaf-branch.svg</code>
+    <span class="meta">64×64 · 0 KB · 页面边角植物装饰</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="转场帧 / 卡片顶部&#x27;, &#x27;开灯&#x27; 时刻">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="10" y="8" width="20" height="26" rx="1.5" opacity=".9"/>
+  <path d="M10 21h20M20 8v26" opacity=".45"/>
+  <path d="M30 12.5 52 34M30 19.5 58 46M30 26.5 58 53" opacity=".55"/>
+  <circle cx="42" cy="40" r=".9" fill="currentColor" stroke="none" opacity=".5"/>
+  <circle cx="48" cy="47" r=".9" fill="currentColor" stroke="none" opacity=".35"/>
+  <circle cx="37" cy="47" r=".9" fill="currentColor" stroke="none" opacity=".3"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>窗光光柱</b>
+    <code>light-beam.svg</code>
+    <span class="meta">64×64 · 1 KB · 转场帧 / 卡片顶部&#x27;, &#x27;开灯&#x27; 时刻</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="叠加在照片/渐变上的粒子层">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 12 34 34" opacity=".25"/>
+  <path d="M20 10 44 34" opacity=".18"/>
+  <circle cx="26" cy="24" r="1.4" fill="currentColor" stroke="none" opacity=".8"/>
+  <circle cx="34" cy="30" r="1" fill="currentColor" stroke="none" opacity=".55"/>
+  <circle cx="31" cy="19" r=".9" fill="currentColor" stroke="none" opacity=".45"/>
+  <circle cx="40" cy="37" r="1.2" fill="currentColor" stroke="none" opacity=".5"/>
+  <circle cx="19" cy="31" r=".8" fill="currentColor" stroke="none" opacity=".35"/>
+  <circle cx="44" cy="24" r=".8" fill="currentColor" stroke="none" opacity=".3"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>光中微尘</b>
+    <code>light-motes.svg</code>
+    <span class="meta">64×64 · 1 KB · 叠加在照片/渐变上的粒子层</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="夜间模式 / 睡眠节律段落">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="16" cy="32" r="7.5"/>
+  <path d="M32 24.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none" opacity=".75"/>
+  <circle cx="32" cy="32" r="7.5"/>
+  <path d="M48 24.5a7.5 7.5 0 1 1 0 15 6 6 0 0 0 0-15z" fill="currentColor" stroke="none" opacity=".45"/>
+  <circle cx="48" cy="32" r="7.5"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>月相</b>
+    <code>moon-phases.svg</code>
+    <span class="meta">64×64 · 0 KB · 夜间模式 / 睡眠节律段落</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="「练一下」入口 / 卡片小图">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="32" cy="50" r="2.6" fill="currentColor" stroke="none" opacity=".85"/>
+  <path d="M32 47c0-9 3-14 9-18M32 47c0-8-4-12-10-15M32 42c5-1 8-4 9-8M32 40c-4-1-6-3-8-6"/>
+  <circle cx="41" cy="29" r="2" fill="currentColor" stroke="none" opacity=".7"/>
+  <circle cx="22" cy="32" r="2" fill="currentColor" stroke="none" opacity=".7"/>
+  <circle cx="41" cy="34" r="1.5" fill="currentColor" stroke="none" opacity=".45"/>
+  <circle cx="24" cy="34" r="1.5" fill="currentColor" stroke="none" opacity=".45"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>神经枝芽</b>
+    <code>neural-sprout.svg</code>
+    <span class="meta">64×64 · 1 KB · 「练一下」入口 / 卡片小图</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="空状态 / 夜间背景点缀">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 17v6M17 20h6" opacity=".9"/>
+  <path d="M44 13v8M40 17h8" opacity=".6"/>
+  <path d="M34 34v5M31.5 36.5h5" opacity=".45"/>
+  <path d="M15 41v4M13 43h4" opacity=".3"/>
+  <path d="M50 44v4M48 46h4" opacity=".35"/>
+  <circle cx="27" cy="27" r="1.1" fill="currentColor" stroke="none" opacity=".35"/>
+  <circle cx="43" cy="30" r=".9" fill="currentColor" stroke="none" opacity=".28"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>星点</b>
+    <code>star-field.svg</code>
+    <span class="meta">64×64 · 1 KB · 空状态 / 夜间背景点缀</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="呼吸动效参考 / 分隔装饰">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 24c5-4 10-4 15 0s10 4 15 0 10-4 18 0" opacity=".85"/>
+  <path d="M8 33c5-4 10-4 15 0s10 4 15 0 10-4 18 0" opacity=".55"/>
+  <path d="M8 42c5-4 10-4 15 0s10 4 15 0 10-4 18 0" opacity=".3"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>波浪</b>
+    <code>wave-lines.svg</code>
+    <span class="meta">64×64 · 0 KB · 呼吸动效参考 / 分隔装饰</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="章节页 / 空态卡片的框">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="12" y="9" width="32" height="40" rx="2"/>
+  <path d="M28 9v40M12 28h32" opacity=".55"/>
+  <path d="M19 15h14M19 21h8" opacity=".22"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>窗</b>
+    <code>window-frame.svg</code>
+    <span class="meta">64×64 · 0 KB · 章节页 / 空态卡片的框</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="角落装饰 / 「房间」段落">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="12" y="9" width="40" height="34" rx="2"/>
+  <path d="M32 9v34M12 26h40" opacity=".4"/>
+  <path d="M24 43h16l-2 12H26z"/>
+  <path d="M32 43c0-6-3-9-8-10M32 43c0-7 3-11 8-12" opacity=".85"/>
+  <path d="M24 33c-3-1-5-3-5-6 3 0 5 2 5 6z" opacity=".7"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>窗台植物</b>
+    <code>window-plant.svg</code>
+    <span class="meta">64×64 · 0 KB · 角落装饰 / 「房间」段落</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="illustration" data-use="「窗外雨雾」段落 / 情绪卡">
+  <div class="thumb"><div class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="11" y="9" width="34" height="42" rx="2"/>
+  <path d="M28 9v42" opacity=".35"/>
+  <path d="M18 17v6M22 25v4M33 14v7M38 22v5M20 34v7M36 33v6M25 46v3" opacity=".7"/>
+  <circle cx="34" cy="45" r="1.1" fill="currentColor" stroke="none" opacity=".5"/>
+  <circle cx="17" cy="43" r="1" fill="currentColor" stroke="none" opacity=".4"/>
+</svg>
+</div></div>
+  <figcaption>
+    <b>雨窗</b>
+    <code>window-rain.svg</code>
+    <span class="meta">64×64 · 0 KB · 「窗外雨雾」段落 / 情绪卡</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目原创）</span>
+    <a class="src" href="original artwork (drawn for this library)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure></div>
+</section><section>
+<h2>texture/ 可平铺纹理 <span class="count">8 个 · 10.99 MB</span></h2>
+<p class="hint">预览块按 180px 平铺显示真实接缝效果；用于 overlay 时建议 opacity 0.06–0.18。</p>
+<div class="grid g-texture"><figure class="card" data-type="texture" data-use="card-bg">
+  <div class="thumb"><div class="tex" style="background-image:url('texture/fabric-linen.png')"></div></div>
+  <figcaption>
+    <b>亚麻织物，卡片底</b>
+    <code>fabric-linen.png</code>
+    <span class="meta">1400×1400 · 1683 KB · card-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="texture" data-use="frosted-panel">
+  <div class="thumb"><div class="tex" style="background-image:url('texture/glass-frosted.png')"></div></div>
+  <figcaption>
+    <b>磨砂玻璃，模糊层</b>
+    <code>glass-frosted.png</code>
+    <span class="meta">1024×1024 · 47 KB · frosted-panel</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="texture" data-use="grain-overlay">
+  <div class="thumb"><div class="tex" style="background-image:url('texture/grain-ember.png')"></div></div>
+  <figcaption>
+    <b>暖琥珀颗粒，夜间页</b>
+    <code>grain-ember.png</code>
+    <span class="meta">1024×1024 · 1806 KB · grain-overlay</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="texture" data-use="grain-overlay">
+  <div class="thumb"><div class="tex" style="background-image:url('texture/grain-film-neutral.png')"></div></div>
+  <figcaption>
+    <b>中性胶片颗粒，加法混合</b>
+    <code>grain-film-neutral.png</code>
+    <span class="meta">1024×1024 · 840 KB · grain-overlay</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="texture" data-use="page-bg-overlay">
+  <div class="thumb"><div class="tex" style="background-image:url('texture/paper-fiber-warm.png')"></div></div>
+  <figcaption>
+    <b>暖纸纤维，接近 #F6F2E9 的底纹</b>
+    <code>paper-fiber-warm.png</code>
+    <span class="meta">1400×1400 · 1811 KB · page-bg-overlay</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="texture" data-use="page-bg-overlay">
+  <div class="thumb"><div class="tex" style="background-image:url('texture/paper-tooth-cream.png')"></div></div>
+  <figcaption>
+    <b>纸齿/颗粒，奶油底</b>
+    <code>paper-tooth-cream.png</code>
+    <span class="meta">1400×1400 · 2106 KB · page-bg-overlay</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="texture" data-use="section-bg">
+  <div class="thumb"><div class="tex" style="background-image:url('texture/plaster-wall.png')"></div></div>
+  <figcaption>
+    <b>墙面灰泥，大面背景</b>
+    <code>plaster-wall.png</code>
+    <span class="meta">1400×1400 · 2010 KB · section-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="texture" data-use="accent-overlay">
+  <div class="thumb"><div class="tex" style="background-image:url('texture/speckle-riso-paper.png')"></div></div>
+  <figcaption>
+    <b>Riso 墨点纸，印刷感</b>
+    <code>speckle-riso-paper.png</code>
+    <span class="meta">1024×1024 · 949 KB · accent-overlay</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure></div>
+</section><section>
+<h2>gradient/ 2400×1600 网格渐变 <span class="count">8 个 · 4.07 MB</span></h2>
+<p class="hint">色相只含暖橙/雾青/纸白/夜底，可直接当 hero 底图或与照片混合。</p>
+<div class="grid g-gradient"><figure class="card" data-type="gradient" data-use="hero-bg">
+  <span class="star">★</span><div class="thumb"><img loading="lazy" decoding="async" src="gradient/mesh-dawn-paper.png" alt="雾散晨光：暖纸→(极淡)霞橙，最像「雾会散」本体的底"></div>
+  <figcaption>
+    <b>雾散晨光：暖纸→(极淡)霞橙，最像「雾会散」本体的底</b>
+    <code>mesh-dawn-paper.png</code>
+    <span class="meta">2400×1600 · 619 KB · hero-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="gradient" data-use="section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="gradient/mesh-ember-wash.png" alt="霞橙晕染，热烈但压得住"></div>
+  <figcaption>
+    <b>霞橙晕染，热烈但压得住</b>
+    <code>mesh-ember-wash.png</code>
+    <span class="meta">2400×1600 · 689 KB · section-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="gradient" data-use="accent-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="gradient/mesh-lime-hint.png" alt="纸白里一丝青柠，仅作点睛"></div>
+  <figcaption>
+    <b>纸白里一丝青柠，仅作点睛</b>
+    <code>mesh-lime-hint.png</code>
+    <span class="meta">2400×1600 · 373 KB · accent-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="gradient" data-use="hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="gradient/mesh-mist-teal.png" alt="雾青漫射，清醒的中间调"></div>
+  <figcaption>
+    <b>雾青漫射，清醒的中间调</b>
+    <code>mesh-mist-teal.png</code>
+    <span class="meta">2400×1600 · 592 KB · hero-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="gradient" data-use="dark-section-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="gradient/mesh-night-ember.png" alt="夜底上的朱砂余光"></div>
+  <figcaption>
+    <b>夜底上的朱砂余光</b>
+    <code>mesh-night-ember.png</code>
+    <span class="meta">2400×1600 · 524 KB · dark-section-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="gradient" data-use="dark-hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="gradient/mesh-night-teal.png" alt="夜底上的雾青微光"></div>
+  <figcaption>
+    <b>夜底上的雾青微光</b>
+    <code>mesh-night-teal.png</code>
+    <span class="meta">2400×1600 · 446 KB · dark-hero-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="gradient" data-use="page-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="gradient/mesh-paper-cream.png" alt="近乎纯纸白，只留极轻的呼吸"></div>
+  <figcaption>
+    <b>近乎纯纸白，只留极轻的呼吸</b>
+    <code>mesh-paper-cream.png</code>
+    <span class="meta">2400×1600 · 159 KB · page-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure><figure class="card" data-type="gradient" data-use="hero-bg">
+  <div class="thumb"><img loading="lazy" decoding="async" src="gradient/mesh-teal-paper.png" alt="雾青→纸白，最克制的过渡"></div>
+  <figcaption>
+    <b>雾青→纸白，最克制的过渡</b>
+    <code>mesh-teal-paper.png</code>
+    <span class="meta">2400×1600 · 762 KB · hero-bg</span>
+    <span class="meta">Resnap design team</span>
+    <span class="lic cc0">CC0 / 公共领域（本项目自生成）</span>
+    <a class="src" href="generated locally (Python/Pillow + numpy)" target="_blank" rel="noopener">来源 ↗</a>
+  </figcaption>
+</figure></div>
+</section>
+<footer><span>生成自 <code>assets/lib/manifest.json</code> · 本页无外部依赖，双击即可打开</span>
+<span>禁止用法见 README.md：不做多图拼贴、不承载文字、不整屏铺高饱和图</span></footer>
+<script>
+const btns=[...document.querySelectorAll('.bar button')],cards=[...document.querySelectorAll('.card')],q=document.getElementById('q');
+let f='all';
+function apply(){const s=q.value.trim().toLowerCase();
+cards.forEach(c=>{const t=c.dataset.type,u=(c.dataset.use||'')+' '+(c.textContent||'').toLowerCase();
+const okF=(f==='all'||f===t),okQ=!s||u.includes(s);
+c.classList.toggle('hide',!(okF&&okQ));});
+document.querySelectorAll('section').forEach(sec=>{
+const vis=[...sec.querySelectorAll('.card')].some(c=>!c.classList.contains('hide'));
+sec.classList.toggle('hide',!vis);});}
+btns.forEach(b=>b.onclick=()=>{f=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));apply();});
+q.oninput=apply;
+</script></body></html>

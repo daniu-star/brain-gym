@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · AI 解读</title>
+<style>
+/*__BASE__*/
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.top{ height:74px; flex:0 0 auto; }
+
+/* 两栏：左是「它不做什么」，右是「它做了什么」 */
+.cols{
+  flex:1 1 auto; min-height:0;
+  display:grid; grid-template-columns:392px 1fr; column-gap:72px;
+  padding:46px 0 48px;
+}
+
+/* 左：一句陈述，压得很低，字很大 */
+.claim{ display:flex; flex-direction:column; }
+.claim .k{ font-size:var(--fs-c); color:var(--ink-4); }
+.claim .big{
+  margin-top:26px;
+  font-family:var(--serif); font-size:var(--fs-h1); font-weight:600;
+  line-height:1.2; letter-spacing:.01em;
+}
+.claim .big em{ font-style:normal; color:var(--cinnabar); }
+.claim .note{
+  margin-top:22px; font-size:var(--fs-c); color:var(--ink-3); line-height:1.7;
+}
+.claim .facts{ margin-top:auto; }
+.claim .facts .r{
+  display:grid; grid-template-columns:1fr auto;
+  padding:13px 0; border-top:.5px solid var(--rule);
+  font-size:var(--fs-c);
+}
+.claim .facts .r:last-child{ border-bottom:.5px solid var(--rule); }
+.claim .facts .k2{ color:var(--ink-4); }
+.claim .facts .v{ color:var(--ink-2); font-variant-numeric:tabular-nums; }
+
+/* 右：一张「读数回执」，不是聊天窗 */
+.panel{
+  border-left:.5px solid var(--rule-hard);
+  padding-left:48px;
+  display:flex; flex-direction:column;
+}
+.panel .head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding-bottom:18px;
+}
+.panel .head .t{ font-size:var(--fs-c); color:var(--ink-4); }
+.panel .head .m{
+  font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.12em; color:var(--ink-5); text-transform:uppercase;
+}
+
+/* 模型行：像凭证一样排，不像设置项 */
+.mrow{
+  display:flex; align-items:center; column-gap:14px;
+  padding:16px 0; border-top:.5px solid var(--rule);
+  font-size:var(--fs-c);
+}
+.mrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--mist); flex:0 0 auto; }
+.mrow .n{ color:var(--ink); }
+.mrow .s{ color:var(--ink-4); }
+.mrow .sp{ flex:1 1 auto; }
+.mrow .key{
+  font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.06em; color:var(--ink-4);
+}
+
+/* 正文：解读本身。一段话，不气泡 */
+.say{
+  margin-top:28px;
+  font-size:var(--fs-b); line-height:1.86; color:var(--ink-2);
+  max-width:640px;
+}
+.say b{ font-weight:500; color:var(--ink); }
+.say .ref{
+  font-family:var(--mono); font-size:var(--fs-m);
+  color:var(--cinnabar); vertical-align:super; line-height:0;
+  margin-left:2px;
+}
+
+/* 引文：出处行 */
+.cite{
+  margin-top:26px; padding-top:16px;
+  border-top:.5px solid var(--rule);
+  display:flex; column-gap:36px; flex-wrap:wrap; row-gap:10px;
+}
+.cite .it{ font-size:var(--fs-c); color:var(--ink-4); }
+.cite .it b{ font-weight:500; color:var(--ink-2); }
+
+.panel .acts{
+  margin-top:auto; padding-top:26px;
+  display:flex; align-items:center; column-gap:16px;
+}
+.panel .acts .hint{ font-size:var(--fs-c); color:var(--ink-4); }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="paper-tex"></div>
+  <div class="paper-light"></div>
+  <div class="paper-grain"></div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a>今天</a><a>训练</a><a>趋势</a><a class="on">依据</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+  <div class="hr"></div>
+
+  <div class="cols">
+    <div class="claim">
+      <div class="k">看完这一页，你会知道这个数是怎么来的</div>
+      <div class="big">它只解释，<br><em>不算数</em>。</div>
+      <p class="note">解读由你自己的模型生成，用的是这一局的原始记录。它不会改分，也不会编造你没做过的测量。</p>
+
+      <div class="facts">
+        <div class="r"><span class="k2">模型</span><span class="v">DeepSeek V4</span></div>
+        <div class="r"><span class="k2">密钥</span><span class="v">sk-••••3f2a</span></div>
+        <div class="r"><span class="k2">这次用的数据</span><span class="v">1 次测量 · 48 试次</span></div>
+        <div class="r"><span class="k2">能不能改分</span><span class="v">不能</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="head">
+        <span class="t">这一局的解读 · 12 月 10 日 14:10</span>
+        <span class="m">Read only</span>
+      </div>
+
+      <div class="mrow">
+        <span class="dot"></span>
+        <span class="n">DeepSeek V4 Flash</span>
+        <span class="s">已连接</span>
+        <span class="sp"></span>
+        <span class="key">sk-••••3f2a</span>
+      </div>
+
+      <p class="say">
+        这次比上次高 <b>6.1 分</b>，超过误差 4.4，按规则算一次变化<span class="ref">1</span>。
+        主要来自工作记忆：正确率从 88% 到 92%，中位反应从 642 毫秒降到 608 毫秒<span class="ref">2</span>。
+        注意控制那一项基本没动，误报两次，和上次一样<span class="ref">3</span>。
+        这只是一次记录。要连着三次同向，才谈得上「在变好」<span class="ref">4</span>。
+      </p>
+
+      <div class="cite">
+        <span class="it"><b>1</b> 测量误差 MDC 4.4</span>
+        <span class="it"><b>2</b> 本局原始记录</span>
+        <span class="it"><b>3</b> 本局原始记录</span>
+        <span class="it"><b>4</b> 变化判定规则</span>
+      </div>
+
+      <div class="acts">
+        <a class="btn btn-ghost">换一个模型</a>
+        <span class="hint">换模型只改这页的文字，不改任何分数。</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

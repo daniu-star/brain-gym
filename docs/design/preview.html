@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-mode="app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸上光 · 回神 Resnap 视觉验证稿</title>
+<style>
+/* ============================================================
+   纸上光 Light on Paper — 单文件视觉验证稿
+   零依赖。本文件的 CSS 变量是 docs/design/tokens.css 的镜像，
+   正式工程里必须从 tokens.css 引用，不得复制。
+   ============================================================ */
+
+:root{
+  /* — primitive：纸与墨 — */
+  --paper-0:#FFFCF6; --paper-1:#F9F5EC; --paper-2:#F6F2E9; --paper-3:#EFE9DC;
+  --ink-1:#171512; --ink-2:#5A554B; --ink-3:#726D60;
+  --line:#DFD8C8; --line-strong:#C4BBA8;
+  /* — primitive：彩 — */
+  --terra:#B0491D;      /* 朱砂：主行动 */
+  --glow:#FF8F5A;       /* 霞橙：只作光 */
+  --mark:#D6F25F;       /* 青柠：只作记号笔 */
+  --fog:#2E7A6F;        /* 雾青：不确定 */
+  --moss:#3F6550;       /* 深苔：恢复 */
+  /* — primitive：夜 — */
+  --night:#121114; --night-1:#1B1A1E; --night-ink:#EFE9DC;
+  --night-ink-2:#B5AEA0; --night-ink-3:#8C8577;
+
+  /* — 语义 — */
+  --bg:var(--paper-2);
+  --surface:var(--paper-0);
+  --text:var(--ink-1);
+  --text-2:var(--ink-2);
+  --text-3:var(--ink-3);
+  --border:var(--line);
+  --accent:var(--terra);
+  --acrylic-tint:rgba(255,255,255,.55);
+  --acrylic-blur:12px;
+  --elev-2:0 4px 12px rgba(23,21,18,.08);
+  --elev-3:0 12px 32px rgba(23,21,18,.10);
+
+  /* — 动效 — */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-env:ease-in-out;
+
+  /* — 排版 — */
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+
+[data-theme="night"]{
+  --bg:var(--night);
+  --surface:var(--night-1);
+  --text:var(--night-ink);
+  --text-2:var(--night-ink-2);
+  --text-3:var(--night-ink-3);
+  --border:#2C2A2F;
+  --accent:var(--glow);
+  --acrylic-tint:rgba(255,255,255,.08);
+  --elev-2:0 6px 16px rgba(0,0,0,.48);
+  --elev-3:0 16px 40px rgba(0,0,0,.55);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--sans); font-size:16px; line-height:1.65;
+  letter-spacing:0; transition:background 320ms var(--ease-out), color 320ms var(--ease-out);
+  overflow-x:hidden;
+}
+body::before{ /* 纸：纤维 + grain（G4 要求渐变必须叠 grain） */
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply; opacity:.9;
+}
+[data-theme="night"] body::before{mix-blend-mode:screen; opacity:.28}
+
+/* ============================================================ 光池（G1：光必有源，左上 35°） */
+.pool{position:absolute; inset:0; pointer-events:none; z-index:1}
+.pool::before{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(120% 90% at 18% 4%,
+    rgb(255 143 90 / .22) 0%, rgb(255 143 90 / .06) 38%, transparent 66%);
+}
+[data-theme="night"] .pool::before{
+  background:radial-gradient(120% 90% at 18% 4%,
+    rgb(255 143 90 / .16) 0%, rgb(255 143 90 / .05) 40%, transparent 68%),
+  radial-gradient(70% 55% at 78% 12%,
+    rgb(46 122 111 / .12) 0%, transparent 70%);
+}
+
+/* ============================================================ 排版 */
+.wrap{position:relative; z-index:20; max-width:1120px; margin:0 auto; padding:0 32px}
+section{position:relative; padding:96px 0}
+.rule{height:1px; background:var(--border); border:0; margin:0}
+
+.eyebrow{font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--text-3); display:flex; align-items:center; gap:12px}
+.eyebrow::after{content:''; flex:1; height:1px; background:var(--border); max-width:120px}
+
+h1.display{
+  font-family:var(--serif); font-weight:700; font-size:clamp(52px,8.6vw,120px);
+  line-height:.94; letter-spacing:-.035em; margin:.18em 0 .1em;
+}
+h2{font-size:34px; line-height:1.15; letter-spacing:-.02em; font-weight:700; margin:.2em 0 .6em}
+h3{font-size:20px; line-height:1.35; letter-spacing:-.01em; font-weight:600; margin:0 0 .5em}
+p{margin:0 0 1em; max-width:38em; color:var(--text-2)}
+p.lead{font-size:19px; line-height:1.6; color:var(--text)}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums}
+small,.micro{font-size:13px; line-height:1.5; color:var(--text-3)}
+
+/* ============================================================ 顶栏 */
+header.top{
+  position:sticky; top:0; z-index:100;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:blur(10px) saturate(1.1);
+  border-bottom:1px solid var(--border);
+}
+.top-in{max-width:1120px; margin:0 auto; padding:0 32px; height:56px;
+  display:flex; align-items:center; gap:24px}
+.brand{display:flex; align-items:baseline; gap:10px; font-weight:700; letter-spacing:-.01em}
+.brand i{font-style:normal; font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.12em}
+nav.mini{display:flex; gap:2px; margin-left:auto; flex-wrap:wrap}
+nav.mini a{font-size:13px; color:var(--text-2); text-decoration:none; padding:6px 10px; border-radius:999px}
+nav.mini a:hover{background:var(--paper-3); color:var(--text)}
+[data-theme="night"] nav.mini a:hover{background:#242128}
+.toggle{font:inherit; font-size:13px; padding:6px 14px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--border); background:transparent; color:var(--text)}
+
+/* ============================================================ 按钮 */
+.btn{font:inherit; font-size:15px; font-weight:600; letter-spacing:0;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:44px; padding:12px 22px; border-radius:999px; cursor:pointer;
+  border:1px solid transparent; background:var(--accent); color:#FFFBF4;
+  transition:background 120ms var(--ease-out), transform 80ms var(--ease-out), box-shadow 120ms var(--ease-out)}
+.btn:hover{filter:brightness(.94)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;
+  box-shadow:0 0 0 4px var(--bg)}
+[data-theme="night"] .btn{color:#121114}
+.btn.ghost{background:transparent; color:var(--text); border-color:var(--border)}
+.btn.ghost:hover{background:var(--paper-3)}
+[data-theme="night"] .btn.ghost:hover{background:#242128}
+.btn[disabled]{opacity:.4; cursor:not-allowed}
+
+/* ============================================================ 玻璃三件套（K3） */
+.acrylic{
+  position:relative; z-index:10; border-radius:18px;
+  background:var(--acrylic-tint);
+  backdrop-filter:blur(var(--acrylic-blur)) saturate(1.15);
+  -webkit-backdrop-filter:blur(var(--acrylic-blur)) saturate(1.15);
+  border:1px solid rgba(23,21,18,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65), var(--elev-3);
+  padding:28px 32px;
+}
+[data-theme="night"] .acrylic{border-color:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), var(--elev-3)}
+.acrylic::after{ /* 顶边高光：缺这件就是"AI 感玻璃" */
+  content:''; position:absolute; inset:0 0 auto 0; height:1px; border-radius:18px 18px 0 0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+  pointer-events:none;
+}
+@supports not (backdrop-filter:blur(1px)){
+  .acrylic{background:rgba(255,248,241,.92)}
+  [data-theme="night"] .acrylic{background:rgba(49,57,58,.92)}
+}
+
+/* ============================================================ Hero */
+.hero{padding:72px 0 88px}
+.hero-grid{display:grid; grid-template-columns:1fr 340px; gap:64px; align-items:end}
+.hero-sub{font-size:19px; line-height:1.55; color:var(--text-2); max-width:24em; margin:0 0 32px}
+.hero-meta{display:flex; flex-direction:column; gap:14px; padding-bottom:8px;
+  border-left:1px solid var(--border); padding-left:24px}
+.hero-meta span{font-family:var(--mono); font-size:12px; color:var(--text-3); letter-spacing:.04em}
+.hero-meta b{font-weight:600; color:var(--text); font-family:var(--sans); font-size:14px; letter-spacing:0}
+.overlap-note{position:relative; margin-top:-6px; padding-left:2px; font-size:13px;
+  color:var(--text-3); font-family:var(--mono)}
+
+/* ============================================================ 网格工具 */
+.grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:24px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px}
+.card.flat{border-radius:4px} /* A1：圆角异质化，图注类用 4 */
+.card .tag{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--text-3); display:block; margin-bottom:12px}
+.verdict{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600;
+  font-family:var(--mono); letter-spacing:.06em; padding:3px 9px; border-radius:999px; margin-top:14px}
+.ok{background:rgba(63,101,80,.14); color:var(--moss)}
+[data-theme="night"] .ok{background:rgba(143,176,134,.16); color:#8FB086}
+.no{background:rgba(163,58,34,.12); color:#A33A22}
+[data-theme="night"] .no{background:rgba(240,122,94,.16); color:#F07A5E}
+
+/* ============================================================ 材质分层演示 */
+.stack{position:relative; height:300px; border-radius:18px; overflow:hidden; border:1px solid var(--border)}
+.layer{position:absolute; inset:0; transition:opacity 240ms var(--ease-out)}
+.layer-paper{background:var(--paper-2)}
+.layer-paper::after{content:''; position:absolute; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply}
+.layer-light{background:radial-gradient(90% 80% at 22% 8%, rgb(255 143 90 / .30), rgb(255 143 90 / .08) 40%, transparent 68%)}
+.layer-fog{background:
+  radial-gradient(58% 48% at 72% 32%, rgb(46 122 111 / .16), transparent 70%),
+  radial-gradient(48% 42% at 26% 78%, rgb(46 122 111 / .12), transparent 72%);
+  filter:blur(22px)}
+.layer-glass{inset:auto; left:32px; right:32px; top:52px; bottom:52px;
+  background:rgba(255,255,255,.55); backdrop-filter:blur(12px) saturate(1.15);
+  border:1px solid rgba(23,21,18,.08); border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), var(--elev-3);
+  display:flex; flex-direction:column; justify-content:center; padding:24px 28px}
+.layer-toggles{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px}
+.chip{font:inherit; font-size:13px; padding:7px 14px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--border); background:transparent; color:var(--text-2)}
+.chip[aria-pressed="true"]{background:var(--text); color:var(--bg); border-color:transparent}
+.layer[hidden]{display:none}
+
+/* ============================================================ 玻璃矩阵 */
+.matrix-item{border:1px solid var(--border); border-radius:18px; padding:20px; background:var(--surface)}
+.demo-area{position:relative; height:140px; border-radius:12px; overflow:hidden; margin-bottom:14px}
+.demo-area .bglight{position:absolute; inset:0;
+  background:radial-gradient(80% 120% at 30% 10%, rgb(255 143 90 / .38), transparent 70%)}
+.demo-area .plain{position:absolute; inset:0; background:var(--paper-3)}
+.demo-glass{position:absolute; inset:24px; border-radius:14px; display:flex; align-items:center;
+  padding:0 18px; font-size:17px; font-weight:600;
+  background:rgba(255,255,255,.55); backdrop-filter:blur(12px) saturate(1.15);
+  border:1px solid rgba(23,21,18,.08); box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.demo-glass.nohl{box-shadow:none; border-color:transparent}
+.demo-glass.blur20{backdrop-filter:blur(20px)}
+.demo-glass.thin{font-size:13px; font-weight:400; color:var(--ink-3)}
+
+/* ============================================================ 渐变法度 */
+.grad-row{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+.grad-sample{height:170px; border-radius:14px; position:relative; overflow:hidden; border:1px solid var(--border)}
+.good-light{background:
+  radial-gradient(100% 110% at 18% 6%, rgb(255 143 90 / .34), rgb(255 143 90 / .08) 42%, transparent 70%),
+  var(--paper-1)}
+.good-light::after{content:''; position:absolute; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply}
+.source-mark{position:absolute; left:9%; top:4%; z-index:5; display:flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:#7a3e22}
+.source-mark::before{content:''; width:7px; height:7px; border-radius:50%; background:#FF8F5A;
+  box-shadow:0 0 0 4px rgba(255,143,90,.28)}
+.source-line{position:absolute; left:9%; top:8%; width:34%; height:1px; z-index:5;
+  background:linear-gradient(90deg, rgba(122,62,34,.5), transparent); transform:rotate(12deg); transform-origin:left}
+.bad-grad{background:linear-gradient(135deg,#6C5CE7 0%,#A66BFF 42%,#4FD1C5 100%);
+  display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600}
+.bad-grad::after{content:'✕'; position:absolute; inset:0; display:grid; place-items:center;
+  font-size:64px; color:rgba(255,255,255,.35)}
+
+/* ============================================================ 开灯 demo */
+.lighton{position:relative; height:320px; border-radius:18px; overflow:hidden; border:1px solid var(--border);
+  background:var(--paper-2); display:grid; place-items:center}
+.lighton .fogL{position:absolute; inset:-8%; z-index:2; pointer-events:none;
+  background:
+    radial-gradient(50% 44% at 68% 34%, rgb(46 122 111 / .18), transparent 70%),
+    radial-gradient(44% 40% at 30% 74%, rgb(46 122 111 / .13), transparent 72%);
+  filter:blur(20px); opacity:1; transition:opacity 320ms var(--ease-out)}
+.lighton .poolL{position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0;
+  background:radial-gradient(70% 70% at 18% 6%, rgba(255,143,90,.42), rgba(255,143,90,.10) 44%, transparent 72%);
+  transform:scale(.45); transform-origin:18% 6%;
+  transition:transform 720ms var(--ease-spring), opacity 480ms var(--ease-out)}
+.lighton .glassL{position:absolute; inset:56px 64px; z-index:10; border-radius:18px;
+  background:rgba(255,255,255,.55); backdrop-filter:blur(12px);
+  border:1px solid rgba(23,21,18,.08); box-shadow:inset 0 1px 0 rgba(255,255,255,.7), var(--elev-3);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  transition:opacity 280ms var(--ease-out), backdrop-filter 280ms linear}
+.lighton.running .fogL{opacity:0}
+.lighton.running .poolL{opacity:1; transform:scale(1)}
+.lighton.running .glassL{opacity:.14; backdrop-filter:blur(0px)}
+.dots{display:flex; align-items:center; justify-content:center; height:120px; position:relative; z-index:20}
+.dots i{width:8px; height:8px; border-radius:50%; background:#1F1D18; display:block}
+.kbd{font-family:var(--mono); font-size:12px; padding:2px 7px; border-radius:4px;
+  border:1px solid var(--border); color:var(--text-3)}
+
+/* ============================================================ 字体样张 */
+.type-row{display:flex; align-items:baseline; gap:20px; padding:14px 0; border-bottom:1px dashed var(--border)}
+.type-row .k{font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.08em;
+  min-width:110px; flex-shrink:0}
+.vertical{writing-mode:vertical-rl; font-family:var(--serif); font-size:15px; letter-spacing:.28em;
+  color:var(--text-3); height:200px; padding:8px 0}
+
+/* ============================================================ 色卡 */
+.swatches{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.sw{border-radius:12px; overflow:hidden; border:1px solid var(--border)}
+.sw .chip-color{height:64px}
+.sw .meta{padding:10px 12px; background:var(--surface)}
+.sw .meta b{display:block; font-size:13px; font-weight:600}
+.sw .meta span{font-family:var(--mono); font-size:11px; color:var(--text-3)}
+
+/* ============================================================ 状态词 / 度量行 */
+.statetag{display:inline-flex; align-items:center; gap:10px; font-size:18px; font-weight:600}
+.dot{width:10px; height:10px; border-radius:50%; flex-shrink:0}
+.metric{display:grid; grid-template-columns:88px 1fr 76px 22px; align-items:center; gap:14px;
+  padding:12px 0; border-bottom:1px dashed var(--border); font-size:15px}
+.metric .bar{position:relative; height:6px; border-radius:999px; background:var(--paper-3)}
+[data-theme="night"] .metric .bar{background:#242128}
+.metric .bar .ci{position:absolute; top:0; bottom:0; background:rgba(176,73,29,.28); border-radius:999px}
+.metric .bar .pt{position:absolute; top:-3px; width:2px; height:12px; background:var(--accent)}
+.metric .bar .mdc{position:absolute; top:-5px; width:0; height:16px; border-left:1px dashed var(--text-3)}
+.metric .v{font-family:var(--mono); font-size:14px; text-align:right}
+.metric .d{text-align:center; color:var(--text-3)}
+
+/* ============================================================ 提示条 */
+.notice{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; border-radius:12px;
+  border:1px solid var(--border); background:var(--surface); font-size:14px; line-height:1.55}
+.notice .g{width:16px; height:16px; flex-shrink:0; margin-top:3px; border-radius:50%;
+  border:1.5px solid currentColor}
+.notice.warn{color:#8A5A0B; border-color:rgba(138,90,11,.3); background:rgba(138,90,11,.06)}
+.notice.info{color:var(--text-2)}
+
+/* ============================================================ 记号笔 */
+.marked{position:relative; display:inline-block}
+.marked::after{content:''; position:absolute; left:-2px; right:-2px; bottom:2px; height:40%;
+  background:var(--mark); opacity:.85; z-index:-1;
+  clip-path:polygon(0 12%,100% 0,99% 88%,1% 100%); transform:rotate(-.4deg)}
+
+/* ============================================================ 检查表 */
+.check{list-style:none; padding:0; margin:0}
+.check li{display:flex; gap:12px; padding:11px 0; border-bottom:1px dashed var(--border); font-size:15px}
+.check li b{font-family:var(--mono); font-size:12px; color:var(--text-3); flex-shrink:0; padding-top:3px}
+.check li span{color:var(--text-2)}
+
+footer{padding:64px 0 96px; border-top:1px solid var(--border)}
+footer p{font-size:13px; color:var(--text-3); max-width:44em}
+
+/* ============================================================ 响应式 */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .grid3,.grid4,.swatches{grid-template-columns:repeat(2,1fr)}
+  .grad-row,.grid2{grid-template-columns:1fr}
+  .wrap,.top-in{padding:0 16px}
+  section{padding:64px 0}
+  nav.mini{display:none}
+  .metric{grid-template-columns:70px 1fr 64px 18px; gap:10px}
+}
+
+/* ============================================================ 降级 */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  .lighton.running .poolL{transform:scale(1)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">回神 <i>RESNAP</i></div>
+    <nav class="mini">
+      <a href="#fields">两光</a>
+      <a href="#materials">材质</a>
+      <a href="#glass">玻璃</a>
+      <a href="#gradient">渐变</a>
+      <a href="#motion">动效</a>
+      <a href="#components">组件</a>
+      <a href="#type">排版</a>
+      <a href="#palette">色卡</a>
+      <a href="#check">验收</a>
+    </nav>
+    <button class="toggle" id="themeBtn" type="button">切到夜光雾</button>
+  </div>
+</header>
+
+<!-- ============================================================ HERO -->
+<div class="hero wrap" id="hero">
+  <div class="pool" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">视觉验证稿 v2 · 纸上光</div>
+      <h1 class="display">先画雾<br>再画光</h1>
+      <p class="hero-sub">我们卖的不是"变聪明"，是"今天比昨天清醒一点"。所以整个界面只有两件事：一张能写字的纸，和一束从左上照进来的光。</p>
+      <button class="btn" type="button">先做一次 6 分钟基线</button>
+      <div class="overlap-note">↖ 标题故意压在光池边缘上，重叠 8px（每屏一次破格，Y4/A5）</div>
+    </div>
+    <div class="hero-meta">
+      <div><span>底色 · 纸</span><br><b>#F6F2E9</b></div>
+      <div><span>刺激 · 墨</span><br><b>#1F1D18 · 对比 16.31:1</b></div>
+      <div><span>主行动 · 朱砂</span><br><b>#B0491D · 4.92:1</b></div>
+      <div><span>光 · 霞橙</span><br><b>#FF8F5A · 只作光</b></div>
+      <div><span>记号 · 青柠</span><br><b>#D6F25F · 每屏 ≤1 处</b></div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ============================================================ 两光 -->
+<section id="fields">
+  <div class="wrap">
+    <div class="eyebrow">01 · 一屋两光</div>
+    <h2>白天用纸，夜里用雾</h2>
+    <p>不是"浅色模式/深色模式"这种开关，而是两个有名字的场。默认日光纸：干净、可测量、写字的地方。20:00 之后可选夜光雾：底是暖黑不是纯黑，亮的只有一处光池。两个场之间用一次 620ms 的「开灯」过场连接，不做淡入淡出。</p>
+
+    <div class="grid2" style="margin-top:36px">
+      <div class="card flat" style="padding:0;overflow:hidden;position:relative">
+        <div style="position:relative;height:260px;background:var(--paper-2)">
+          <div class="layer-light" style="position:absolute;inset:0;background:radial-gradient(90% 80% at 22% 8%, rgba(255,143,90,.30), rgba(255,143,90,.06) 40%, transparent 68%)"></div>
+          <div style="position:relative;z-index:10;padding:32px">
+            <div class="micro" style="margin-bottom:8px">场 A · 日光纸</div>
+            <div style="font-size:26px;font-weight:600;letter-spacing:-.01em;color:#171512">今天适合练 12 分钟</div>
+            <div style="margin-top:6px;font-size:15px;color:#5A554B">昨晚睡眠 6.2 小时，先做 90 秒恢复</div>
+            <div style="margin-top:20px;display:inline-flex;align-items:center;gap:8px;
+              font-family:var(--mono);font-size:12px;color:#B0491D">
+              ● 可训练 &nbsp;·&nbsp; 工作记忆 ▲ &nbsp;·&nbsp; 注意 —</div>
+          </div>
+        </div>
+        <div style="padding:14px 18px;border-top:1px solid var(--border);font-size:13px;color:var(--text-3)">
+          用于：基线 / 训练 / 趋势 / 笔记 / 我的
+        </div>
+      </div>
+
+      <div class="card flat" style="padding:0;overflow:hidden;position:relative">
+        <div style="position:relative;height:260px;background:#121114">
+          <div style="position:absolute;inset:0;background:
+            radial-gradient(90% 80% at 22% 8%, rgba(255,143,90,.20), transparent 66%),
+            radial-gradient(60% 50% at 80% 14%, rgba(46,122,111,.14), transparent 70%)"></div>
+          <div style="position:relative;z-index:10;padding:32px;color:#EFE9DC">
+            <div class="micro" style="margin-bottom:8px;color:#8C8577">场 B · 夜光雾</div>
+            <div style="font-size:26px;font-weight:600;letter-spacing:-.01em">今天的训练完成了</div>
+            <div style="margin-top:6px;font-size:15px;color:#B5AEA0">正确率 81%，难度 6，仍在误差范围内</div>
+            <div style="margin-top:20px;display:inline-flex;align-items:center;gap:8px;
+              font-family:var(--mono);font-size:12px;color:#FF8F5A">
+              ● 已完成 &nbsp;·&nbsp; +0.31 SD</div>
+          </div>
+        </div>
+        <div style="padding:14px 18px;border-top:1px solid #2C2A2F;font-size:13px;color:var(--text-3)">
+          用于：落地页 / 结算 / 分享卡 / 夜间首屏
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ 材质 -->
+<section id="materials">
+  <div class="wrap">
+    <div class="eyebrow">02 · 材质是 z 轴</div>
+    <h2>四层，按顺序压上去</h2>
+    <p>纸在 0，光在 1，雾在 2，亚克力在 10，内容在 20。它不是四个 CSS 类，是一条有先后关系的堆叠规则：光必须压在纸上、玻璃必须压在有光或有色的底上、内容永远是最后。下面点按钮逐层拆开看。</p>
+
+    <div class="grid2" style="margin-top:36px;align-items:start">
+      <div>
+        <div class="stack" id="stack">
+          <div class="layer layer-paper" data-layer="paper"></div>
+          <div class="layer layer-light" data-layer="light"></div>
+          <div class="layer layer-fog" data-layer="fog"></div>
+          <div class="layer layer-glass" data-layer="glass">
+            <div style="font-size:13px;color:#5A554B;margin-bottom:6px">今天的状态</div>
+            <div style="font-size:22px;font-weight:600;color:#171512">可训练</div>
+            <div style="font-size:14px;color:#5A554B;margin-top:6px">睡眠 6.2 小时 · 连续 3 天高强度</div>
+          </div>
+        </div>
+        <div class="layer-toggles">
+          <button class="chip" data-toggle="paper" aria-pressed="true" type="button">纸</button>
+          <button class="chip" data-toggle="light" aria-pressed="true" type="button">光</button>
+          <button class="chip" data-toggle="fog" aria-pressed="true" type="button">雾</button>
+          <button class="chip" data-toggle="glass" aria-pressed="true" type="button">亚克力</button>
+        </div>
+      </div>
+      <div class="card flat">
+        <span class="tag">层级表</span>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <tr style="text-align:left;color:var(--text-3);font-family:var(--mono);font-size:11px">
+            <th style="padding:6px 0">z</th><th>层</th><th>内容</th></tr>
+          <tr><td class="num" style="padding:9px 0">20</td><td>内容</td><td style="color:var(--text-2)">唯一可交互层</td></tr>
+          <tr><td class="num" style="padding:9px 0">10</td><td>亚克力</td><td style="color:var(--text-2)">全站 6 处，不嵌套</td></tr>
+          <tr><td class="num" style="padding:9px 0">2</td><td>雾</td><td style="color:var(--text-2)">表达不确定，不承载信息</td></tr>
+          <tr><td class="num" style="padding:9px 0">1</td><td>光</td><td style="color:var(--text-2)">永不作文字色</td></tr>
+          <tr><td class="num" style="padding:9px 0">0</td><td>纸</td><td style="color:var(--text-2)">测量基准，训练页唯一保留</td></tr>
+        </table>
+        <div class="notice info" style="margin-top:18px">
+          <span class="g"></span>
+          <span>把四层全关掉只剩纸的时候，界面必须仍然可用、可读、可完成一次训练。这是"能降级"的验收方式。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ 玻璃 -->
+<section id="glass">
+  <div class="wrap">
+    <div class="eyebrow">03 · 玻璃六法度</div>
+    <h2>玻璃是材质，不是皮肤</h2>
+    <p>这是会上争得最凶的一条。结论：玻璃保留，但从全站皮肤降级为局部材质，全站只在 6 处出现。下面五个样本里只有一个是对的，其余四个是真实会犯的错。</p>
+
+    <div class="grid3" style="margin-top:36px">
+      <div class="matrix-item">
+        <div class="demo-area"><div class="bglight"></div><div class="demo-glass">正确：压在光上</div></div>
+        <b style="font-size:14px">唯一正确做法</b>
+        <p style="font-size:13px;margin:6px 0 0">有光透过来、有 1px 顶边高光、有 1px 外描边。三件套齐全（K3）。</p>
+        <span class="verdict ok">✓ 通过</span>
+      </div>
+
+      <div class="matrix-item">
+        <div class="demo-area"><div class="plain"></div><div class="demo-glass">压在纯平面上</div></div>
+        <b style="font-size:14px">错误：背后没有光</b>
+        <p style="font-size:13px;margin:6px 0 0">没有可折射的信息，玻璃退化成一层灰。违反 K1。</p>
+        <span class="verdict no">✕ 打回</span>
+      </div>
+
+      <div class="matrix-item">
+        <div class="demo-area"><div class="bglight"></div><div class="demo-glass nohl">缺高光与描边</div></div>
+        <b style="font-size:14px">错误：只有 blur</b>
+        <p style="font-size:13px;margin:6px 0 0">这就是"AI 感玻璃"的成因——只有半透明模糊，没有物理边缘。违反 K3。</p>
+        <span class="verdict no">✕ 打回</span>
+      </div>
+
+      <div class="matrix-item">
+        <div class="demo-area"><div class="bglight"></div><div class="demo-glass blur20">blur 20px</div></div>
+        <b style="font-size:14px">错误：模糊过度</b>
+        <p style="font-size:13px;margin:6px 0 0">超过 14px 后中端安卓开始掉帧，且文字边缘发虚。违反 K2。</p>
+        <span class="verdict no">✕ 打回</span>
+      </div>
+
+      <div class="matrix-item">
+        <div class="demo-area"><div class="bglight"></div><div class="demo-glass thin">13px 正文放在玻璃里</div></div>
+        <b style="font-size:14px">错误：内文太小</b>
+        <p style="font-size:13px;margin:6px 0 0">玻璃的最坏场景下 13px 文字只有 4.39:1。玻璃内只允许 ≥18px/600 或等宽数字。违反 K4。</p>
+        <span class="verdict no">✕ 打回</span>
+      </div>
+
+      <div class="matrix-item">
+        <span class="tag">全站只用在这 6 处</span>
+        <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.9;color:var(--text-2)">
+          <li>今天 · 状态卡</li>
+          <li>结算 · 主数值块</li>
+          <li>趋势 · 浮层 tooltip</li>
+          <li>设置 · 模型选择抽屉</li>
+          <li>AI 解读 · 抽屉</li>
+          <li>分享卡（唯一豁免）</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ 渐变 -->
+<section id="gradient">
+  <div class="wrap">
+    <div class="eyebrow">04 · 渐变七法度</div>
+    <h2>光要有出处</h2>
+    <p>渐变只做局部光池，不做全屏三色。每一处渐变都要能回答"光从哪来"——本产品的答案永远是：左上 35°，一个看不见的窗。并且渐变上必须叠 grain，否则它看起来就是一张截图。</p>
+
+    <div class="grad-row" style="margin-top:36px">
+      <div>
+        <div class="grad-sample good-light">
+          <div class="source-mark">光从这个点来</div>
+          <div class="source-line"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <b style="font-size:14px">局部 radial 光池 + grain</b>
+          <span class="verdict ok" style="margin-top:0">✓ G1 G2 G4 通过</span>
+        </div>
+        <p style="font-size:13px;margin-top:8px">可追溯光源、面积 &lt;40%、叠了 5–6% 噪点。这一层是"层次感"的真正来源。</p>
+      </div>
+      <div>
+        <div class="grad-sample bad-grad"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <b style="font-size:14px">全屏 linear 三色 · 紫蓝到青</b>
+          <span class="verdict no" style="margin-top:0">✕ G2 G3 G7 违规</span>
+        </div>
+        <p style="font-size:13px;margin-top:8px">这就是"AI 生成感"的原型：三条色标、紫色区间、没有光源、没有材质。CI 里的 A2 扫描专门抓它。</p>
+      </div>
+    </div>
+
+    <div class="grid4" style="margin-top:32px">
+      <div class="card flat"><span class="tag">G1</span><b style="font-size:14px">光必有源</b><p style="font-size:13px;margin:6px 0 0">答不出"光从哪来"，删掉。</p></div>
+      <div class="card flat"><span class="tag">G3</span><b style="font-size:14px">单屏 ≤2 色相</b><p style="font-size:13px;margin:6px 0 0">暖橙 + 雾青。混出紫即违规。</p></div>
+      <div class="card flat"><span class="tag">G5</span><b style="font-size:14px">渐变不承载正文</b><p style="font-size:13px;margin:6px 0 0">渐变区只放 ≥18px/600。</p></div>
+      <div class="card flat"><span class="tag">G6</span><b style="font-size:14px">合成色实测</b><p style="font-size:13px;margin:6px 0 0">不许用理论色算对比度。</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ 动效 -->
+<section id="motion">
+  <div class="wrap">
+    <div class="eyebrow">05 · 三个签名时刻</div>
+    <h2>只在三处用力动</h2>
+    <p>动效分三档：响应 80–240ms、叙事 480–1200ms、环境 12–24s。全站只有三个值得记住的时刻——开灯、雾散、玻璃跟随高光。其余一切动效都应该被删掉。</p>
+
+    <div style="margin-top:36px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <b style="font-size:15px">① 开灯 · 620ms</b>
+        <span class="micro">点一下右下角按钮</span>
+      </div>
+      <div class="lighton" id="lightonBox">
+        <div class="poolL"></div>
+        <div class="fogL"></div>
+        <div class="glassL">
+          <div style="font-size:13px;color:#5A554B">今天适合练</div>
+          <div style="font-size:24px;font-weight:600;color:#171512">工作记忆 · 6 分钟</div>
+        </div>
+        <div class="dots" id="dotsWrap" aria-hidden="true">
+          <i></i>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;align-items:center">
+        <button class="btn" id="lampBtn" type="button">点亮</button>
+        <span class="micro">0ms 按压 → 200ms 光池扩开 → 320ms 雾散 → 440ms 材质退场 → 620ms 进训练</span>
+      </div>
+      <p style="margin-top:18px;font-size:14px">这不是装饰。它把「训练页必须 0 材质」这条硬约束变成了一个用户能感知的动作——不是突然变成白屏，而是"进了实验室"。同时它替 620ms 的明暗适应兜了底。</p>
+    </div>
+
+    <div class="grid3" style="margin-top:48px">
+      <div class="card flat">
+        <span class="tag">② 雾散</span>
+        <b style="font-size:15px">900ms，一次性</b>
+        <p style="font-size:13px;margin:8px 0 0">结果出现时雾从中心向外散开，用 mask 而不是 fade。雾是可被吹散的东西——这是唯一被动画化的产品隐喻。</p>
+      </div>
+      <div class="card flat">
+        <span class="tag">③ 玻璃跟随高光</span>
+        <b style="font-size:15px">200ms 延迟，≤6px</b>
+        <p style="font-size:13px;margin:8px 0 0">只做两面：今天的状态卡、结算的主数值块。做多了就成了"每个卡片都在动"的廉价交互。</p>
+      </div>
+      <div class="card flat">
+        <span class="tag">环境层预算</span>
+        <b style="font-size:15px">单屏 ≤2 个循环</b>
+        <p style="font-size:13px;margin:8px 0 0">雾 24s、光 18s，只动 transform/opacity，切后台暂停，reduced-motion 时只留明暗。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ 组件 -->
+<section id="components">
+  <div class="wrap">
+    <div class="eyebrow">06 · 组件状态墙</div>
+    <h2>状态比默认态重要</h2>
+    <p>每个组件至少给六个状态。下面的东西可以直接截图交给前端当验收基线。</p>
+
+    <div class="grid2" style="margin-top:36px">
+      <div class="card">
+        <span class="tag">Button</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" type="button">开始今日训练</button>
+          <button class="btn ghost" type="button">看看趋势</button>
+          <button class="btn" disabled type="button">已完成</button>
+        </div>
+        <div class="micro" style="margin-top:14px">按下时下沉 1px，不缩放（缩放显得轻浮）。禁用态必须解释原因，否则不给禁用。</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">StateTag · 四种脑力状态</span>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+          <span class="statetag"><span class="dot" style="background:var(--fog)"></span>低 · 先休息</span>
+          <span class="statetag"><span class="dot" style="background:var(--ink-2)"></span>中 · 轻量练</span>
+          <span class="statetag"><span class="dot" style="background:var(--terra)"></span>可训练 · 正常练</span>
+          <span class="statetag"><span class="dot" style="background:var(--ink-1);box-shadow:0 0 0 3px rgba(214,242,95,.75)"></span>高 · 可加难度</span>
+        </div>
+        <div class="micro" style="margin-top:14px">色点 + 文字 + 一句动作，三重冗余。永远不给分数，也不给"优秀/良好/差"。</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <span class="tag">MetricRow · 5 维区间（实心段 80% CI，竖线点估计，虚线 MDC）</span>
+      <div style="margin-top:6px">
+        <div class="metric">
+          <span>工作记忆</span>
+          <span class="bar"><span class="ci" style="left:38%;width:22%"></span><span class="pt" style="left:49%"></span><span class="mdc" style="left:33%"></span></span>
+          <span class="v">50</span><span class="d">▲</span>
+        </div>
+        <div class="metric">
+          <span>注意控制</span>
+          <span class="bar"><span class="ci" style="left:52%;width:26%"></span><span class="pt" style="left:64%"></span><span class="mdc" style="left:47%"></span></span>
+          <span class="v">57</span><span class="d">▲</span>
+        </div>
+        <div class="metric">
+          <span>加工速度</span>
+          <span class="bar"><span class="ci" style="left:40%;width:20%"></span><span class="pt" style="left:50%"></span><span class="mdc" style="left:35%"></span></span>
+          <span class="v">49</span><span class="d">—</span>
+        </div>
+        <div class="metric">
+          <span>认知灵活</span>
+          <span class="bar"><span class="ci" style="left:44%;width:24%"></span><span class="pt" style="left:56%"></span><span class="mdc" style="left:39%"></span></span>
+          <span class="v">53</span><span class="d">▲</span>
+        </div>
+        <div class="metric" style="border-bottom:0">
+          <span>情景记忆</span>
+          <span class="bar"><span class="ci" style="left:36%;width:18%"></span><span class="pt" style="left:45%"></span><span class="mdc" style="left:31%"></span></span>
+          <span class="v">47</span><span class="d">▼</span>
+        </div>
+      </div>
+      <div class="micro" style="margin-top:12px">趋势页必须画出 MDC 虚线带，否则用户会把噪声当趋势。这是诚实性的可视化，不是图表装饰。</div>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <span class="tag">InlineNotice · 替代弹窗与 Toast</span>
+        <div class="notice info" style="margin-bottom:10px"><span class="g"></span><span>已缓存，联网后自动同步。</span></div>
+        <div class="notice warn"><span class="g"></span><span>这次计时质量是 C 级，已记录但不会进趋势。可能因为设备在跑别的程序。</span></div>
+      </div>
+      <div class="card">
+        <span class="tag">MarkPen · 青柠的唯一合法用法</span>
+        <p style="font-size:16px;margin-top:10px">本次变化 <span class="marked num" style="font-size:22px;font-weight:600">+0.31 SD</span>，已超出误差范围。</p>
+        <div class="micro" style="margin-top:10px">自检口令：把青柠色全部去掉，信息还在吗？在，就合法。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ 排版 -->
+<section id="type">
+  <div class="wrap">
+    <div class="eyebrow">07 · 排版</div>
+    <h2>不靠字体做年轻，靠纪律</h2>
+    <p>应用内不下载任何一个中文字形——中文 webfont 会吃掉首屏 200–800ms。所以字号、字重、行高、字距、留白和破格就成了唯一的表达工具。落地页与分享卡才加载 35KB 的字重子集。</p>
+
+    <div style="margin-top:32px">
+      <div class="type-row"><span class="k">display 96–140</span><span style="font-family:var(--serif);font-size:76px;font-weight:700;line-height:.94;letter-spacing:-.035em">雾会散</span></div>
+      <div class="type-row"><span class="k">hero 48/1.06</span><span style="font-size:44px;font-weight:700;letter-spacing:-.025em">今天适合练 12 分钟</span></div>
+      <div class="type-row"><span class="k">h1 34/1.15</span><span style="font-size:32px;font-weight:700;letter-spacing:-.02em">近 7 天</span></div>
+      <div class="type-row"><span class="k">h2 26/1.25</span><span style="font-size:25px;font-weight:600;letter-spacing:-.015em">工作记忆 · 空间位置 n-back</span></div>
+      <div class="type-row"><span class="k">body 17/1.65</span><span style="font-size:17px;max-width:34em;color:var(--text-2)">中文正文控制在 32–38 字一行。字距永远是 0——给中文加字距会让它看起来散架，这是最容易犯的排版错误。</span></div>
+      <div class="type-row"><span class="k">micro 13/1.5</span><span style="font-size:13px;color:var(--text-3)">使用浏览器帧同步计时，标称误差约一帧（16.7 ms）</span></div>
+      <div class="type-row"><span class="k">num · mono 500</span><span class="num" style="font-size:34px;font-weight:500;letter-spacing:-.02em">+0.31 SD &nbsp; 81% &nbsp; 16.31:1</span></div>
+    </div>
+
+    <div style="display:flex;gap:32px;align-items:flex-start;margin-top:36px;flex-wrap:wrap">
+      <div class="card flat" style="flex:1;min-width:260px">
+        <span class="tag">竖排 · 只出现在落地页与分享卡</span>
+        <div style="display:flex;gap:24px">
+          <div class="vertical">回神 · 清醒一点的每天</div>
+          <div class="vertical" style="font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--text-3)">V2 · 2026</div>
+        </div>
+        <div class="micro" style="margin-top:12px">应用内不用竖排——会和移动端滚动方向打架。</div>
+      </div>
+      <div class="card flat" style="flex:1.4;min-width:280px">
+        <span class="tag">三条纪律</span>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.9;color:var(--text-2)">
+          <li>数字一律等宽，否则滚动计数会跳。</li>
+          <li>标题行高 0.92–1.15，但别把中文字形的上下边界裁掉。</li>
+          <li>不用英文 ALL CAPS 装饰中文标题，读起来廉价。全大写只给 ≤12 字符的微标签。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ 色卡 -->
+<section id="palette">
+  <div class="wrap">
+    <div class="eyebrow">08 · 色卡（全部合成后实测）</div>
+    <h2>十六个颜色，各有各的权限</h2>
+    <p>对比度不是理论算的，是按最坏场景合成之后实测的。玻璃最坏场景下正文还有 15.50:1，但 13px 的次要文字只有 4.39:1——所以玻璃里禁止小字。</p>
+
+    <div class="swatches" style="margin-top:32px">
+      <div class="sw"><div class="chip-color" style="background:#F6F2E9"></div><div class="meta"><b>纸 Paper</b><span>#F6F2E9 · 底</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#1F1D18"></div><div class="meta"><b>刺激 Ink</b><span>#1F1D18 · 16.31:1</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#B0491D"></div><div class="meta"><b>朱砂</b><span>#B0491D · 4.92:1</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#FF8F5A"></div><div class="meta"><b>霞橙</b><span>#FF8F5A · 只作光</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#D6F25F"></div><div class="meta"><b>青柠</b><span>#D6F25F · 记号笔</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#2E7A6F"></div><div class="meta"><b>雾青</b><span>#2E7A6F · 4.55:1</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#3F6550"></div><div class="meta"><b>深苔</b><span>#3F6550 · 恢复专用</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#121114"></div><div class="meta"><b>夜</b><span>#121114 · 不用纯黑</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#5A554B"></div><div class="meta"><b>ink-2</b><span>#5A554B · 6.63:1</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#726D60"></div><div class="meta"><b>ink-3</b><span>#726D60 · 4.62:1</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:#C4BBA8"></div><div class="meta"><b>line-strong</b><span>#C4BBA8</span></div></div>
+      <div class="sw"><div class="chip-color" style="background:linear-gradient(135deg,#6C5CE7,#A66BFF,#4FD1C5)"></div><div class="meta"><b>禁用</b><span>紫蓝区间 · CI 扫描</span></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ 验收 -->
+<section id="check">
+  <div class="wrap">
+    <div class="eyebrow">09 · 反 AI 味验收</div>
+    <h2>八条，都能跑脚本</h2>
+    <p>去掉 AI 味不是形容词，是八条可执行的验收。其中两条是脚本（A2 紫色扫描、A4 全屏渐变扫描），一条是机器审不了、只能靠盲测（A8）。</p>
+
+    <ul class="check" style="margin-top:24px">
+      <li><b>A1</b><span>圆角要异质：0 / 4 / 18 / 999 四种并存，同组件类型只用一种。全站统一 16px 是最大的 AI 指纹。</span></li>
+      <li><b>A2</b><span>构建产物里 H∈[240,290] 且 S&gt;30% 的颜色出现次数 = 0。</span></li>
+      <li><b>A3</b><span>无 emoji 图标，无"圆形图标 + 两行标题 + 两行描述"的三卡并列。</span></li>
+      <li><b>A4</b><span>无全屏 linear 三色渐变。</span></li>
+      <li><b>A5</b><span>每屏至少一处"不完美"：错版、破格、手写标注、记号笔，四选一。</span></li>
+      <li><b>A6</b><span>禁用词 = 0：赋能 / 一站式 / 沉浸式 / 重新定义 / 不仅仅是…而是… / 见证改变 / 科学证明（无出处）/ 脑龄 / 提升 IQ / N 天见效。</span></li>
+      <li><b>A7</b><span>所有数值使用等宽字体，比例 100%。</span></li>
+      <li><b>A8</b><span>盲测：6 张截图（我方 3 + AI 生成 3，打乱），5 位目标用户指认，命中率必须 &lt; 30%。这是唯一能真正证明"去 AI 味"的验收。</span></li>
+    </ul>
+
+    <div class="notice info" style="margin-top:28px">
+      <span class="g"></span>
+      <span><b style="color:var(--text)">一句提醒：</b>这份验证稿本身也接受 A8 检查。如果它看起来"像 AI 生成的"，那方案就是错的，不管文档写得多详细。</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="eyebrow">回神 Resnap · 纸上光 v2</div>
+    <p style="margin-top:16px">本文件是视觉验证稿，不是设计稿。它的作用只有一个：让你在两分钟内判断这套视觉语言是否成立，以及有没有掉进"渐变 + 玻璃 + 大圆角"的 AI 生成物陷阱。</p>
+    <p>正式工程里所有颜色、间距、时长必须从 <span class="num">docs/design/tokens.css</span> 引用；本文件为了单文件可预览，内联了一份镜像，禁止复制到业务代码。</p>
+    <p class="micro">已知局限：本机没有 Noto Serif SC / Noto Sans SC 900，标题回退到系统字体（Windows 上是 SimSun / 微软雅黑 Bold），字重上限只在落地页才争取到 900。这是"应用内 0 中文字形"策略的必然代价，不是 bug。</p>
+  </div>
+</footer>
+
+<script>
+// —— 主题切换 ——
+const root = document.documentElement;
+const btn = document.getElementById('themeBtn');
+btn.addEventListener('click', () => {
+  const next = root.dataset.theme === 'night' ? 'light' : 'night';
+  root.dataset.theme = next;
+  btn.textContent = next === 'night' ? '切回日光纸' : '切到夜光雾';
+});
+
+// —— 材质逐层拆解 ——
+document.querySelectorAll('[data-toggle]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const on = chip.getAttribute('aria-pressed') === 'true';
+    chip.setAttribute('aria-pressed', String(!on));
+    const el = document.querySelector(`.layer[data-layer="${chip.dataset.toggle}"]`);
+    if (el) el.style.opacity = on ? '0' : '1';
+  });
+});
+
+// —— 开灯过场 ——
+const box = document.getElementById('lightonBox');
+const lamp = document.getElementById('lampBtn');
+lamp.addEventListener('click', () => {
+  box.classList.remove('running');
+  void box.offsetWidth;           // 强制重排以重启动画
+  box.classList.add('running');
+  lamp.textContent = '成功进入训练页';
+  setTimeout(() => { lamp.textContent = '点亮'; }, 1400);
+});
+
+// —— 若用户偏好减少动效，跳过光池缩放 ——
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelector('.lighton .poolL').style.transition = 'opacity 120ms linear';
+}
+</script>
+</body>
+</html>

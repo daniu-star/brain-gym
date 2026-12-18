@@ -1,0 +1,15 @@
+### 00-cover rext=0 clip=0 warp=0
+### 01-landing rext=0 clip=0 warp=0
+### 02-today rext=0 clip=0 warp=0
+### 03-trend rext=1 clip=0 warp=0
+  REXT 198x18 @[200, 352] | 一个点是 1 次测量，不是 1 天。 一天量两次 <-> 回今天 →
+### 04-evidence rext=0 clip=0 warp=1
+### 05-ai rext=0 clip=0 warp=0
+### 07-mobile rext=2 clip=0 warp=0
+  REXT 39x23 @[22, 31] | 14:10 <-> 开始今天的测量 · 四分钟
+  REXT 69x23 @[299, 31] | 5G · 82% <-> 开始今天的测量 · 四分钟
+### 08-switch rext=0 clip=0 warp=0
+### 11-train rext=0 clip=0 warp=0
+### 12-flanker rext=0 clip=0 warp=0
+### 13-nback rext=0 clip=0 warp=0
+### 14-settle rext=0 clip=0 warp=0

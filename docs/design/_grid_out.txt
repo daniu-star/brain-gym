@@ -1,0 +1,138 @@
+======================================================================
+FILE 01-landing.html
+  间距数值(去重升序): [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 34, 38, 40, 56, 60, 64, 70, 80, 88]
+  间距总出现次数: 59  不同取值: 30
+  能被4整除: 19/59 = 32.2%   能被8整除: 11/59 = 18.6%
+  非4倍数取值分布: {1: 2, 2: 5, 3: 2, 5: 1, 6: 1, 7: 1, 9: 2, 10: 2, 11: 1, 14: 4, 18: 2, 22: 8, 26: 3, 30: 1, 34: 3, 38: 1, 70: 1}
+  声明 font-size 的规则: 33  其中同时声明 line-height: 7
+  缺 line-height 的选择器: ['\n.word', '\n.eng', '\n.navmid', '\n.navR .login', '\n.pill', '\n.pill.sm', '\n.eyebrow', '\n.facts', '\n.hcard .lab', '\n.hcard .say', '\n.hdim span', '\n.hdim em', '\n.hcard .tag', '\n\n/* section head */\n.shead', '\n.shot .sh', '\n.shot .t', '\n.shot .btn', '\n.shot .cap', '\n.ecard h4', '\n.grade', '\n.pcard .nm', '\n.pcard .pr', '\n.pcard .pr small', '\n.pcard ul', '\n.fcol h5', '\n.fcol a']
+  line-height 取值: ['.94', '1', '1.1', '1.6', '1.7', '1.75', '1.8']
+  border-radius 用到的数值: ['0 0 0 4px', '18px', '20px', '22px', '26px', '2px', '4px', '50%', '5px', '7px', '999px']
+  box-shadow 层数: 2
+     - 0 12px 34px rgba(255,143,90,.30)
+     - 0 40px 90px rgba(0,0,0,.45)
+  十六进制色 数: 13 {'#121114': 1, '#efe9dc': 2, '#b5aea0': 1, '#8c8577': 1, '#3a373e': 1, '#ff8f5a': 1, '#d6f25f': 2, '#7fd4c6': 1, '#8fb086': 1, '#f6f2e9': 1, '#726d60': 2, '#171512': 1, '#e6dfd0': 1}
+  rgba 色 数: 21
+  不同颜色总数: 34
+  -- 结构统计 --
+  卡片类元素(含 class card/hcard/ecard/pcard/shot/mod/glass...): 11
+  pill/胶囊(999px) 使用者数量: 4
+  em-dash/间隔号 '·' 出现: 5
+  括号/引号中文感叹号: 0
+======================================================================
+FILE 02-today.html
+  间距数值(去重升序): [2, 4, 5, 8, 11, 12, 13, 14, 16, 18, 20, 22, 24, 36, 44, 56]
+  间距总出现次数: 31  不同取值: 16
+  能被4整除: 17/31 = 54.8%   能被8整除: 9/31 = 29.0%
+  非4倍数取值分布: {2: 4, 5: 1, 11: 1, 13: 1, 14: 3, 18: 1, 22: 3}
+  声明 font-size 的规则: 21  其中同时声明 line-height: 2
+  缺 line-height 的选择器: ['\n.word', '\n.eng', '\n.streak', '\n.clock', '\n.eyebrow', '\n.sub', '\n.ring span', '\n.ring em', '\n.dim .lab', '\n.dim .lab b', '\n.planHd h3', '\n.planHd span', '\n.mod h4', '\n.mod .meta', '\n.trendHd h3', '\n.trendHd em', '\n.legend', '\n.entry span', '\n.entry em']
+  line-height 取值: ['1', '1.5']
+  border-radius 用到的数值: ['0 0 0 3px', '14px', '16px', '18px', '1px', '2px', '50%', '6px', '999px']
+  box-shadow 层数: 4
+     - 0 0 0 3px rgba(214,242,95,.25)
+     - 0 0 0 3px rgba(255,252,246,.9),0 4px 10px rgba(23,21,18,.18)
+     - 0 24px 48px rgba(23,21,18,.08)
+     - 0 8px 20px rgba(23,21,18,.06)
+  十六进制色 数: 17 {'#f6f2e9': 1, '#fffcf6': 1, '#171512': 3, '#5a554b': 1, '#726d60': 1, '#dfd8c8': 3, '#e6dfd0': 1, '#b0491d': 5, '#ff8f5a': 1, '#d6f25f': 1, '#2e7a6f': 1, '#3f6550': 1, '#e7dfcf': 1, '#d8cdb8': 1, '#efe9dc': 1, '#b5aea0': 1, '#2f4e3d': 1}
+  rgba 色 数: 24
+  不同颜色总数: 41
+  -- 结构统计 --
+  卡片类元素(含 class card/hcard/ecard/pcard/shot/mod/glass...): 9
+  pill/胶囊(999px) 使用者数量: 1
+  em-dash/间隔号 '·' 出现: 5
+  括号/引号中文感叹号: 0
+======================================================================
+FILE 04-settlement.html
+  间距数值(去重升序): [4, 5, 6, 9, 11, 12, 14, 18, 22, 24, 26, 28, 32, 34, 48, 56, 72]
+  间距总出现次数: 22  不同取值: 17
+  能被4整除: 9/22 = 40.9%   能被8整除: 5/22 = 22.7%
+  非4倍数取值分布: {5: 1, 6: 1, 9: 2, 11: 1, 14: 1, 18: 3, 22: 1, 26: 2, 34: 1}
+  声明 font-size 的规则: 14  其中同时声明 line-height: 1
+  缺 line-height 的选择器: ['\n.top .lab', '\n.sub', '\n.delta b', '\n.delta span', '\n.card h4', '\n.drow .nm', '\n.drow .v', '\n.modrow .nm', '\n.modrow .m', '\n.next p', '\n.next em', '\n.pill', '\n.honest']
+  line-height 取值: ['.95']
+  border-radius 用到的数值: ['20px', '50%', '999px']
+  box-shadow 层数: 1
+     - 0 30px 60px rgba(0,0,0,.35)
+  十六进制色 数: 9 {'#121114': 1, '#efe9dc': 1, '#b5aea0': 1, '#8c8577': 1, '#3a373e': 1, '#ff8f5a': 1, '#d6f25f': 1, '#7fd4c6': 1, '#8fb086': 1}
+  rgba 色 数: 17
+  不同颜色总数: 26
+  -- 结构统计 --
+  卡片类元素(含 class card/hcard/ecard/pcard/shot/mod/glass...): 7
+  pill/胶囊(999px) 使用者数量: 2
+  em-dash/间隔号 '·' 出现: 8
+  括号/引号中文感叹号: 0
+======================================================================
+FILE 05-trend.html
+  间距数值(去重升序): [5, 6, 10, 12, 20, 22, 24, 40, 44, 56]
+  间距总出现次数: 13  不同取值: 10
+  能被4整除: 9/13 = 69.2%   能被8整除: 3/13 = 23.1%
+  非4倍数取值分布: {5: 1, 6: 1, 10: 1, 22: 1}
+  声明 font-size 的规则: 13  其中同时声明 line-height: 4
+  缺 line-height 的选择器: ['\n.hd .sub', '\n.segbar span', '\n.kpi .delta', '\n.legend', '\n.side h4', '\n.cov .nm', '\n.cov .v', '\n.cov .t', '\n.honest']
+  line-height 取值: ['.9', '1', '1.75', '1.9']
+  border-radius 用到的数值: ['18px', '1px', '999px']
+  box-shadow 层数: 2
+     - 0 12px 26px rgba(23,21,18,.06)
+     - 0 24px 48px rgba(23,21,18,.08)
+  十六进制色 数: 15 {'#f6f2e9': 1, '#fffcf6': 2, '#171512': 5, '#5a554b': 2, '#726d60': 7, '#dfd8c8': 1, '#e6dfd0': 2, '#b0491d': 5, '#ff8f5a': 1, '#d6f25f': 1, '#2e7a6f': 1, '#3f6550': 2, '#efe9dc': 1, '#2f4e3d': 1, '#23402f': 1}
+  rgba 色 数: 15
+  不同颜色总数: 30
+  -- 结构统计 --
+  卡片类元素(含 class card/hcard/ecard/pcard/shot/mod/glass...): 4
+  pill/胶囊(999px) 使用者数量: 2
+  em-dash/间隔号 '·' 出现: 0
+  括号/引号中文感叹号: 0
+======================================================================
+FILE 08-mobile-share.html
+  间距数值(去重升序): [1, 4, 5, 6, 7, 8, 11, 12, 14, 16, 18, 20, 22, 28, 30, 42, 92]
+  间距总出现次数: 35  不同取值: 17
+  能被4整除: 18/35 = 51.4%   能被8整除: 12/35 = 34.3%
+  非4倍数取值分布: {1: 2, 5: 3, 6: 2, 7: 1, 11: 2, 14: 1, 18: 2, 22: 2, 30: 1, 42: 1}
+  声明 font-size 的规则: 24  其中同时声明 line-height: 5
+  缺 line-height 的选择器: ['\n.pstatus', '\n.pword', '\n.pstreak', '\n.plab', '\n.psub', '\n.pdim span', '\n.pdim em', '\n.pcard .hd h4', '\n.pcard .hd em', '\n.pmod .nm b', '\n.pmod .nm span', '\n\n.pcta', '\n.ptab', '\n.sword', '\n.seng', '\n.sstamp', '\n.sdate', '\n.sdim span', '\n.sdim em']
+  line-height 取值: ['1', '1.4', '1.6']
+  border-radius 用到的数值: ['0 0 0 3px', '18px', '2px', '3px', '50%', '5px', '8px', '999px']
+  box-shadow 层数: 3
+     - 0 16px 38px rgba(176,73,29,.32)
+     - 0 18px 40px rgba(23,21,18,.08)
+     - 0 6px 16px rgba(23,21,18,.06)
+  十六进制色 数: 17 {'#f6f2e9': 1, '#fffcf6': 3, '#171512': 1, '#5a554b': 1, '#726d60': 1, '#dfd8c8': 1, '#e6dfd0': 1, '#b0491d': 1, '#ff8f5a': 1, '#d6f25f': 1, '#2e7a6f': 1, '#3f6550': 1, '#121114': 1, '#efe9dc': 1, '#b5aea0': 1, '#8c8577': 1, '#dad3c4': 1}
+  rgba 色 数: 21
+  不同颜色总数: 38
+  -- 结构统计 --
+  卡片类元素(含 class card/hcard/ecard/pcard/shot/mod/glass...): 3
+  pill/胶囊(999px) 使用者数量: 3
+  em-dash/间隔号 '·' 出现: 4
+  括号/引号中文感叹号: 0
+======================================================================
+FILE 10-spec-board.html
+  间距数值(去重升序): [1, 6, 10, 11, 12, 14, 16, 18, 20, 22, 26, 28, 44, 56, 64]
+  间距总出现次数: 32  不同取值: 15
+  能被4整除: 20/32 = 62.5%   能被8整除: 8/32 = 25.0%
+  非4倍数取值分布: {1: 2, 6: 2, 10: 1, 11: 1, 14: 2, 18: 2, 22: 1, 26: 1}
+  声明 font-size 的规则: 24  其中同时声明 line-height: 2
+  缺 line-height 的选择器: ['\n.h4', '\n.sw .info b', '\n.sw .info span', '\n.trow .k', '\n.s176', '\n.s132', '\n.s72', '\n.s40', '\n.s28', '\n.s22', '\n.s18', '\n.s15', '\n.mono', '\n.bcol .cap', '\n.btn', '\n.field label', '\n.inp', '\n.bdg', '\n.glass b', '\n.glass span', '\n.tk .lbl', '\n.chartbox .cap']
+  line-height 取值: ['1', '1.05', '1.9']
+  border-radius 用到的数值: ['12px', '14px', '16px', '18px', '4px', '8px', '999px']
+  box-shadow 层数: 10
+     - 0 0 0 3px rgba(163,58,36,.10)
+     - 0 0 0 3px rgba(23,21,18,.08)
+     - 0 12px 28px rgba(176,73,29,.26)
+     - 0 16px 36px rgba(23,21,18,.12)
+     - 0 18px 36px rgba(23,21,18,.07)
+     - 0 24px 48px rgba(23,21,18,.10)
+     - 0 2px 6px rgba(23,21,18,.06)
+     - 0 40px 80px rgba(23,21,18,.14)
+     - 0 8px 20px rgba(23,21,18,.08)
+     - none
+  十六进制色 数: 23 {'#f6f2e9': 3, '#fffcf6': 6, '#171512': 8, '#5a554b': 1, '#726d60': 5, '#dfd8c8': 1, '#e6dfd0': 5, '#b0491d': 6, '#ff8f5a': 3, '#d6f25f': 3, '#2e7a6f': 3, '#3f6550': 3, '#121114': 3, '#efe9dc': 5, '#b5aea0': 3, '#8c8577': 3, '#9a3f19': 1, '#8a3612': 2, '#a39c8e': 3, '#a33a24': 2, '#2f4e3d': 1, '#2c3606': 1, '#1f1d18': 2}
+  rgba 色 数: 34
+  不同颜色总数: 57
+  -- 结构统计 --
+  卡片类元素(含 class card/hcard/ecard/pcard/shot/mod/glass...): 13
+  pill/胶囊(999px) 使用者数量: 3
+  em-dash/间隔号 '·' 出现: 38
+  括号/引号中文感叹号: 0
+
+DONE

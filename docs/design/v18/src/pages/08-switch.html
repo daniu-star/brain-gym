@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 换挡</title>
+<style>
+/*__BASE__*/
+
+.screen{
+  position:relative; width:1440px; height:900px;
+  padding:0 var(--pad);
+  display:flex; flex-direction:column;
+}
+.bar{
+  height:74px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.bar .l{ display:flex; align-items:baseline; column-gap:20px; }
+.bar .l .t{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; letter-spacing:.02em; }
+.bar .l .s{ font-size:var(--fs-c); color:var(--ink-4); }
+.bar .r{ font-size:var(--fs-c); color:var(--ink-4); font-variant-numeric:tabular-nums; }
+
+.prog{ height:2px; background:rgba(31,29,24,.10); flex:0 0 auto; }
+.prog i{ display:block; height:2px; width:18%; background:var(--ink); }
+
+/* 规则条：换挡任务的核心是"这一段的规则"，它必须是屏幕上第二重要的东西 */
+.rulebar{
+  height:92px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; column-gap:20px;
+  border-bottom:.5px solid var(--rule);
+}
+.rulebar .lb{ font-size:var(--fs-c); color:var(--ink-4); }
+.rulebar .sw{ width:11px; height:11px; background:var(--cinnabar); }
+.rulebar .now{
+  font-family:var(--serif); font-size:var(--fs-h3); font-weight:600;
+  letter-spacing:.02em;
+}
+.rulebar .next{ font-size:var(--fs-c); color:var(--ink-4); }
+
+.arena{
+  position:relative;
+  flex:1 1 auto; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.grid{ position:absolute; inset:0; }
+.grid .v{ position:absolute; top:0; bottom:0; width:.5px; background:rgba(31,29,24,.055); }
+.grid .h{ position:absolute; left:0; right:0; height:.5px; background:rgba(31,29,24,.055); }
+.grid .axis{ position:absolute; left:50%; top:0; bottom:0; width:.5px; background:var(--rule-hard); }
+
+/* 刺激：一个色块。不放字、不放图标 —— 任务只考一件事 */
+.swatch{
+  width:132px; height:132px;
+  background:var(--cinnabar);
+}
+.swatch.sq{ border-radius:0; }
+
+.keys{
+  height:150px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; column-gap:24px;
+}
+.key{
+  width:240px; height:88px;
+  border:.5px solid var(--rule-hard);
+  border-radius:var(--r1);
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  background:rgba(255,253,247,.42);
+}
+.key .k{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-4); text-transform:uppercase; }
+.key .a{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; }
+.key .pipe{ width:.5px; height:24px; background:var(--rule-hard); }
+
+.foot{
+  height:64px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:.5px solid var(--rule);
+  font-size:var(--fs-c); color:var(--ink-4);
+}
+.foot .r{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em; color:var(--ink-4); }
+
+
+.screen{ position:relative; width:1440px; height:900px; overflow:hidden;
+  background:#100E0B; }
+
+/* ---- 地：满幅暗场，只在右下一角露出来 ----
+   任务屏的第三种拓扑：纸不是"一整块"，是从左边斜插进来的一刀，
+   右边缘是斜的，暗场从斜口漏出来。 */
+.ground{ position:absolute; inset:0; z-index:0; }
+.ground img{ width:100%; height:100%; object-fit:cover; object-position:62% 42%;
+  filter:saturate(.44) contrast(1.18) brightness(.34); }
+.ground .wash{ position:absolute; inset:0;
+  background:
+    radial-gradient(66% 60% at 86% 12%, rgba(255,190,140,.26) 0%, transparent 64%),
+    radial-gradient(80% 70% at 96% 104%, rgba(58,86,76,.34) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(12,10,8,.20), rgba(12,10,8,.52)); }
+
+/* ---- 纸：斜切。clip-path 保证边缘是一条真斜线，不是圆角也不是阴影 ---- */
+.paper{
+  position:absolute; inset:0; z-index:2;
+  clip-path:polygon(0 0, 1148px 0, 962px 900px, 0 900px);
+  background:linear-gradient(174deg, #FCF9F1 0%, #F7F3E9 46%, #F0EADA 100%);
+  box-shadow:0 0 0 1px rgba(60,48,32,.06) inset;
+}
+.paper .fib{ position:absolute; inset:0; pointer-events:none;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(120,100,64,.048) 0 .5px, transparent .5px 3.6px),
+    repeating-linear-gradient(0deg, rgba(31,29,24,.020) 0 .5px, transparent .5px 108px); }
+.paper .grain{ position:absolute; inset:0; pointer-events:none; opacity:.40; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.30'/></svg>"); }
+.paper .pool{ position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(56% 44% at 2% -10%, rgba(255,212,166,.48) 0%, rgba(255,232,204,.20) 40%, transparent 72%); }
+/* 斜口上的高光：让"这一刀"有厚度 */
+.paper::after{
+  content:""; position:absolute; top:0; bottom:0; right:0; width:140px; pointer-events:none;
+  background:linear-gradient(96deg, transparent 0%, rgba(255,255,255,.34) 46%, rgba(90,72,48,.10) 100%);
+  clip-path:polygon(186px 0, 240px 0, 54px 900px, 0 900px);
+  mix-blend-mode:soft-light;
+}
+
+/* 左栏批注：写在纸上 */
+.side{ position:absolute; left:0; top:0; width:352px; height:900px; z-index:3; }
+.side .tag{ position:absolute; left:56px; top:104px;
+  font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.14em; color:var(--ink-4); }
+.side .tag b{ font-family:var(--sans); font-weight:400; letter-spacing:.01em; }
+.side h1{ position:absolute; left:56px; top:150px; width:230px;
+  font-family:var(--serif); font-weight:600; font-size:var(--fs-h1);
+  line-height:1.1; letter-spacing:.01em; color:var(--ink); }
+.side h1 em{ font-style:normal; color:var(--cinnabar); }
+.side .p{ position:absolute; left:56px; top:330px; width:236px;
+  font-size:var(--fs-b); line-height:1.76; color:var(--ink-3); }
+.side .p b{ font-weight:600; color:var(--ink); }
+.side .foot{ position:absolute; left:56px; bottom:104px; width:236px;
+  font-size:var(--fs-m); line-height:1.8; color:var(--ink-4); padding-top:18px;
+  border-top:.5px solid var(--rule); }
+
+/* 右场：舞台在纸上，中心 x=700（不居中，被斜口挤向右） */
+.axis{ position:absolute; left:700px; top:120px; bottom:120px; width:.5px; z-index:3;
+  background:rgba(31,29,24,.08); }
+.h1l{ position:absolute; left:420px; right:300px; top:352px; height:.5px; z-index:3;
+  background:rgba(31,29,24,.07); }
+.h2l{ position:absolute; left:420px; right:300px; top:596px; height:.5px; z-index:3;
+  background:rgba(31,29,24,.07); }
+
+/* 当前规则牌：压在斜口上，一半在纸、一半在暗场 */
+.nowrule{ position:absolute; left:700px; top:196px; transform:translateX(-50%); z-index:5;
+  display:flex; align-items:baseline; column-gap:14px;
+  padding:12px 22px; background:#FCFAF4;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,
+             0 10px 24px -14px rgba(40,30,18,.50),
+             0 30px 60px -30px rgba(40,30,18,.40); }
+.nowrule .k{ font-family:var(--sans); font-size:var(--fs-m); letter-spacing:.01em; color:var(--ink-4); }
+.nowrule .a{ font-family:var(--serif); font-weight:600; font-size:var(--fs-h2); color:var(--ink); }
+
+/* 刺激：色块压在纸上，投一道影 —— 它是"贴在纸上的东西" */
+.stim{ position:absolute; left:700px; top:474px; transform:translate(-50%,-50%); z-index:4;
+  width:188px; height:188px; background:var(--cinnabar);
+  box-shadow:0 2px 0 rgba(120,44,16,.22), 0 18px 34px -16px rgba(120,44,16,.52),
+             0 46px 80px -40px rgba(60,30,12,.46); }
+
+/* 键位：落在斜口外的暗场上，浅色 */
+.keys{ position:absolute; right:60px; bottom:92px; z-index:6; display:flex; column-gap:14px; }
+.key{ width:84px; height:84px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--serif); font-weight:600; font-size:var(--fs-h2);
+  color:rgba(250,246,236,.94);
+  background:rgba(246,240,228,.06);
+  border:.5px solid rgba(246,240,228,.34);
+  backdrop-filter:blur(6px) saturate(1.1); }
+.key .k{ font-family:var(--mono); font-size:var(--fs-m); color:rgba(246,240,228,.56); }
+
+/* 计数：暗场里，贴着斜口 */
+.count{ position:absolute; right:70px; bottom:268px; z-index:6;
+  font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.10em;
+  color:rgba(246,240,228,.50); font-variant-numeric:tabular-nums; text-align:right; }
+.count i{ display:inline-block; width:64px; height:2px; background:rgba(246,240,228,.18);
+  vertical-align:middle; margin-right:12px; }
+.count i b{ display:block; height:2px; width:50%; background:rgba(246,240,228,.72); }
+
+
+/* 出口：任何一屏都能回到今天（否则是死路） */
+.exit{ position:absolute; top:26px; right:120px; z-index:9; color:rgba(251,247,239,.72);
+  display:inline-flex; align-items:center; min-height:44px; padding:0 4px;
+  font-family:var(--sans); font-size:var(--fs-c); letter-spacing:.02em;
+  text-decoration:none; }
+
+
+/* 键帽是 <button>：只清掉浏览器默认，颜色/字体/边框仍由 .key 决定 */
+.key{ appearance:none; -webkit-appearance:none; padding:0; margin:0; cursor:pointer; }
+
+</style>
+</head>
+<body data-measure>
+<div class="screen" data-spot>
+  <a class="exit" href="#/today">← 回今天</a>
+  <div class="ground"><img src="../assets/plate/plate-band-3.jpg" alt=""><div class="wash"></div></div>
+  <div class="paper"><div class="fib"></div><div class="grain"></div><div class="pool"></div></div>
+
+  <aside class="side">
+    <div class="tag">SHIFTING ·<b>第 1 段</b></div>
+    <h1>规则会<em>换</em>，<br>手别停。</h1>
+    <div class="p">前半段按颜色分，后半段按形状分。<b>换的那一刻不提示</b>，只看你切换后慢了多少。</div>
+    <div class="foot">段内没有分数，<br>也没有倒计时。</div>
+  </aside>
+
+  <div class="axis"></div><div class="h1l"></div><div class="h2l"></div>
+
+  <div class="nowrule"><span class="k">现在按</span><span class="a">颜色</span></div>
+  <div class="stim"></div>
+
+  <div class="count"><i><b></b></i>16 / 32</div>
+  <div class="keys">
+    <button type="button" class="key">F</button>
+    <button type="button" class="key"><span class="k">SPACE</span></button>
+  </div>
+</div>
+</body>
+</html>

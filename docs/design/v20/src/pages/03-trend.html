@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 趋势</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   趋势 —— 一面墙，一条线从墙那头走到这头。
+   线是次要的；重要的是线上被刻了记号的三个夜晚，和墙上那句「一档」。
+   ============================================================ */
+.screen{ background:var(--void); }
+.plate img{ object-position:62% 48%; filter:saturate(.34) contrast(1.18) brightness(.44); }
+.plate .grade{
+  background:
+    linear-gradient(90deg, rgba(8,7,10,.92) 0%, rgba(8,7,10,.66) 34%, rgba(8,7,10,.30) 62%, rgba(8,7,10,.80) 100%),
+    linear-gradient(180deg, rgba(8,7,10,.86) 0%, transparent 32%, rgba(8,7,10,.86) 92%);
+}
+.plate .vig{ background:radial-gradient(120% 90% at 40% 46%, transparent 22%, rgba(6,5,8,.70) 100%); }
+
+/* ---- 顶部读数：+6.4 站在右侧的暗里，只有一个数在发光 ---- */
+.headline{ position:absolute; right:var(--pad); top:126px; z-index:6; text-align:right; }
+.headline .k{ justify-content:flex-end; }
+.headline .fig{ margin-top:16px; display:flex; align-items:flex-end; justify-content:flex-end; gap:16px; }
+.headline .fig b{
+  font-family:var(--mono); font-weight:500; font-size:var(--f-d2); line-height:.86;
+  letter-spacing:-.04em; color:var(--glow-hi);
+  text-shadow:0 0 2px rgba(255,248,232,.5), 0 0 40px rgba(255,206,150,.36), 0 0 110px rgba(240,168,104,.24);
+}
+.headline .fig span{ padding-bottom:12px; font-family:var(--serif); font-weight:600;
+  font-size:var(--f-h1); color:var(--glow-1); }
+.headline .u{ margin-top:12px; font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+
+/* ---- 左侧：竖着的三十天 ---- */
+.left{ position:absolute; left:var(--pad); top:118px; width:520px; z-index:6; }
+.left .spine{ position:absolute; right:-58px; top:6px; bottom:0; width:1px;
+  background:linear-gradient(180deg, transparent, rgba(255,232,196,.30) 12%, rgba(255,232,196,.30) 88%, transparent); }
+.left h2{ margin-top:20px; font-family:var(--serif); font-weight:600;
+  font-size:var(--f-h1); line-height:1.2; color:var(--t-1); letter-spacing:.01em; }
+.left h2 em{ font-style:normal; color:var(--glow-1); }
+.left p{ margin-top:24px; width:430px; font-size:var(--f-b); line-height:1.86; color:var(--t-2); }
+.go-now{
+  display:inline-flex; align-items:center; justify-content:center;
+  position:absolute; left:var(--pad); bottom:44px; z-index:9;
+  min-width:198px; height:52px; padding:0 26px; box-sizing:border-box;
+  font-size:var(--f-c); letter-spacing:.04em; color:var(--t-1);
+  border-radius:var(--r1); text-decoration:none;
+  box-shadow:inset 0 0 0 1px rgba(255,232,196,.32);
+  transition:background .2s, box-shadow .2s;
+}
+.go-now:hover{ background:rgba(255,232,196,.10); box-shadow:inset 0 0 0 1px rgba(255,232,196,.52); }
+.left .rule{ margin-top:30px; padding-top:22px; border-top:1px solid var(--line-2);
+  font-size:var(--f-c); line-height:1.8; color:var(--t-2); width:430px; }
+
+/* ---- 图：贴着底线，贯穿整屏，只有一根线 ---- */
+.chart{ position:absolute; left:0; right:0; bottom:96px; height:396px; z-index:5; }
+.chart svg{ position:absolute; inset:0; width:100%; height:100%;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, transparent 24%, #000 33%, #000 100%);
+  mask-image:linear-gradient(90deg, transparent 0%, transparent 24%, #000 33%, #000 100%); }
+.chart .glowline{ filter:drop-shadow(0 0 18px rgba(255,206,150,.55)) drop-shadow(0 0 46px rgba(240,168,104,.32)); }
+.chart .axis{ position:absolute; left:var(--pad); right:var(--pad); bottom:0; height:1px;
+  background:linear-gradient(90deg, rgba(255,232,196,.36), rgba(255,232,196,.10) 70%, transparent); }
+
+/* 引线批注：从线上的点拉一条细线出来，文字挂在末端 */
+.anno{ position:absolute; z-index:7; display:flex; flex-direction:column; gap:6px; }
+.anno .ln{ height:1px; background:rgba(255,206,150,.40); }
+.anno .tx{ font-size:var(--f-c); line-height:1.5; color:var(--t-2); letter-spacing:.02em; }
+.anno .tx b{ color:var(--glow-1); font-weight:500; }
+.anno.a1{ left:286px; bottom:392px; width:206px; align-items:flex-start; }
+.anno.a1 .ln{ width:100%; }
+.anno.a2{ left:604px; bottom:452px; width:182px; }
+.anno.a3{ left:892px; bottom:512px; width:210px; }
+.anno .dot{ width:5px; height:5px; border-radius:50%; background:var(--glow-1);
+  box-shadow:0 0 12px rgba(255,206,150,.9); }
+
+/* ---- 协变量：四行，压在左下角的暗处，像账本的附注 ---- */
+.cov{ position:absolute; left:var(--pad); bottom:112px; z-index:8; width:250px; }
+.cov .h{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.cov .r{ display:flex; align-items:baseline; justify-content:space-between;
+  padding:9px 0; border-bottom:1px solid rgba(255,232,196,.10); }
+.cov .r .k{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.cov .r .v{ font-family:var(--mono); font-size:var(--f-c); letter-spacing:.02em; color:var(--t-1); }
+.cov .r .v i{ font-style:normal; color:var(--t-2); }
+
+.foot{ position:absolute; left:var(--pad); right:var(--pad); bottom:22px; z-index:8;
+  display:flex; align-items:baseline; justify-content:space-between;
+  font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+
+/* nowrap */
+.anno .t,.anno span{ white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+
+  <div class="plate">
+    <img src="../assets/plate/plate-03-trend.jpg" alt="">
+    <div class="grade"></div><div class="vig"></div>
+  </div>
+  <div class="shaft"><div class="bands"></div><div class="core"></div></div>
+  <div class="haze"></div>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+      <nav class="nav" style="margin-left:auto">
+        <a href="02-today.html" data-name="今天 · 余额与处方">今天</a>
+        <a href="11-train.html" data-name="训练 · 一次一条">训练</a>
+        <a href="03-trend.html" class="on" data-name="趋势 · 三十天">趋势</a>
+        <a href="04-evidence.html" data-name="依据 · 哪些敢说">依据</a>
+        <a href="#m-more" data-menu="m-more" data-name="更多">更多</a>
+      </nav>
+      <div class="hr"></div>
+      <div class="dropdown" id="m-more">
+        <a href="05-ai.html">AI 解读</a>
+        <a href="07-mobile.html">手机上用</a>
+        <a href="15-effects.html">使用细节</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="left">
+    <div class="eyebrow"><i></i><span>最近三十天 · 12 次测量</span></div>
+    <h2>三十天<br>抬了<em>一档</em></h2>
+    <p>差值 <4.4 的点压成平的：有数据，没变化。</p>
+    <div class="rule">一个点是 1 次测量，不是 1 天。<br>一天量两次，只取第一次。</div>
+    <div class="spine"></div>
+  </div>
+
+  <div class="headline">
+    <div class="eyebrow"><i></i><span>三十天余额变化</span></div>
+    <div class="fig"><b>+6.4</b><span>一档</span></div>
+    <div class="u">门槛 4.4，这次越过了</div>
+  </div>
+
+  <div class="chart">
+    <svg viewBox="0 0 1440 396" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(255,206,150,.16)"/>
+          <stop offset="100%" stop-color="rgba(255,206,150,0)"/>
+        </linearGradient>
+        <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="rgba(255,232,196,.30)"/>
+          <stop offset="42%" stop-color="rgba(255,214,170,.72)"/>
+          <stop offset="100%" stop-color="rgba(255,242,220,.95)"/>
+        </linearGradient>
+      </defs>
+      <!-- 区带：门槛以内 -->
+      <path d="M120,296 L186,292 L252,296 L318,262 L384,266 L450,262 L516,238 L582,242 L648,214 L714,218 L780,196 L846,200 L912,178 L978,182 L1044,162 L1110,166 L1176,140 L1242,144 L1320,132 L1320,196 L120,196 Z"
+            fill="url(#band)" opacity=".55"/>
+      <!-- 主线 -->
+      <path class="glowline" d="M120,296 L186,292 L252,296 L318,262 L384,266 L450,262 L516,238 L582,242 L648,214 L714,218 L780,196 L846,200 L912,178 L978,182 L1044,162 L1110,166 L1176,140 L1242,144 L1320,132"
+            fill="none" stroke="url(#ln)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- 三个记号 -->
+      <circle cx="384" cy="262" r="3.2" fill="#FFE0B4"/>
+      <circle cx="1044" cy="162" r="3.2" fill="#FFE0B4"/>
+      <circle cx="1320" cy="132" r="4.6" fill="#D9603A"/>
+      <circle cx="1320" cy="132" r="12" fill="none" stroke="rgba(217,96,58,.42)" stroke-width="1"/>
+    </svg>
+    <div class="axis"></div>
+  </div>
+
+  <div class="anno a1"><div class="ln"></div><div class="tx"><b>11.08</b> · 睡眠第一次过 7 小时</div></div>
+  <div class="anno a2"><div class="ln"></div><div class="tx"><b>11.29 · 55</b> · 第一次看出明显变化</div></div>
+  <div class="anno a3"><div class="ln"></div><div class="tx"><b>今天 · 57</b> · 再高 1 分</div></div>
+
+  <div class="cov">
+    <div class="h">同一段时间里</div>
+    <div class="r"><span class="k">睡眠</span><span class="v">6.4 <i>→</i> 7.2 h</span></div>
+    <div class="r"><span class="k">咖啡</span><span class="v">2.5 <i>→</i> 1.6 杯</span></div>
+    <div class="r"><span class="k">训练</span><span class="v">4 <i>→</i> 5 次</span></div>
+    <div class="r"><span class="k">加班</span><span class="v">12 <i>→</i> 6 天</span></div>
+  </div>
+
+  <div class="foot">
+    <span>同向，但不足以单独归因</span>
+    <span>MDC 4.4 · 连续三次同向波动才算趋势</span>
+  </div>
+
+  <a class="go-now" href="02-today.html" data-name="回今天">回今天 →</a>
+
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

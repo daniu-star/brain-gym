@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>05 趋势</title>
+<style>
+:root{--paper:#F6F2E9;--card:#FFFCF6;--ink:#171512;--ink2:#5A554B;--ink3:#726D60;
+  --line:#DFD8C8;--bar:#E6DFD0;--terra:#B0491D;--glow:#FF8F5A;--lime:#D6F25F;--fog:#2E7A6F;--moss:#3F6550}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:1024px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);position:relative;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.mesh{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(880px 640px at 4% -8%, rgba(255,143,90,.18), rgba(255,143,90,0) 64%),
+    radial-gradient(720px 600px at 100% 10%, rgba(46,122,111,.14), rgba(46,122,111,0) 62%)}
+.wrap{position:relative;padding:44px 56px 44px;height:1024px;display:flex;flex-direction:column;gap:22px}
+
+.hd{display:flex;align-items:flex-end;justify-content:space-between}
+.hd h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:52px;letter-spacing:-2px;line-height:1}
+.hd .sub{font-size:14px;color:var(--ink3);margin-top:12px;letter-spacing:.5px}
+.segbar{display:flex;gap:6px;background:rgba(255,252,246,.8);border:1px solid rgba(255,255,255,.9);
+  border-radius:999px;padding:5px;box-shadow:0 12px 26px rgba(23,21,18,.06)}
+.segbar span{height:38px;padding:0 22px;display:flex;align-items:center;border-radius:999px;
+  font-size:13px;letter-spacing:1px;color:var(--ink3)}
+.segbar span.on{background:var(--ink);color:#EFE9DC}
+
+.body{display:flex;gap:24px;flex:1;min-height:0}
+.main{flex:1;display:flex;flex-direction:column;gap:18px}
+.card{background:rgba(255,252,246,.78);border:1px solid rgba(255,255,255,.85);border-radius:18px;
+  box-shadow:0 24px 48px rgba(23,21,18,.08);backdrop-filter:blur(12px) saturate(1.1);padding:24px 26px}
+
+.kpi{display:flex;gap:40px;align-items:flex-end}
+.kpi .n{font-family:"Noto Serif SC",serif;font-weight:900;font-size:88px;line-height:.9;letter-spacing:-3px}
+.kpi .delta{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:1px;color:var(--fog);padding-bottom:10px}
+.kpi .meta{margin-left:auto;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  letter-spacing:1.5px;color:var(--ink3);line-height:1.9}
+
+.chart{flex:1;position:relative;padding-top:6px}
+.legend{display:flex;gap:20px;font-size:11px;color:var(--ink3);letter-spacing:.5px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:2px;border-radius:1px;vertical-align:middle;margin-right:6px}
+
+.side{width:352px;display:flex;flex-direction:column;gap:16px}
+.side h4{font-size:13px;font-weight:500;letter-spacing:1.5px;color:var(--ink2);margin-bottom:14px}
+.cov{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(223,216,200,.8)}
+.cov:last-child{border-bottom:none}
+.cov .nm{font-size:13px;color:var(--ink3);flex:1;letter-spacing:.5px}
+.cov .v{font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.5px}
+.cov .t{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:1px;color:var(--ink3);width:44px;text-align:right}
+.insight{background:linear-gradient(120deg, rgba(63,101,80,.13), rgba(63,101,80,.03));
+  border:1px solid rgba(63,101,80,.20);border-radius:18px;padding:20px 22px}
+.insight p{font-size:13.5px;line-height:1.75;color:#2F4E3D;letter-spacing:.3px}
+.insight b{font-weight:500;color:#23402F}
+.honest{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:1.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="wrap">
+
+  <div class="hd">
+    <div>
+      <h1>状态与趋势</h1>
+      <div class="sub">看的是你自己跟自己的差，不是跟别人比。</div>
+    </div>
+    <div class="segbar"><span>7 天</span><span class="on">30 天</span><span>90 天</span><span>复测</span></div>
+  </div>
+
+  <div class="body">
+    <div class="main">
+      <div class="card">
+        <div class="kpi">
+          <div class="n">68</div>
+          <div class="delta">+4.2 / 30 天</div>
+          <div class="meta">14 次有效训练<br>80% 区间 62 – 74</div>
+        </div>
+      </div>
+
+      <div class="card chart">
+        <svg width="940" height="336" viewBox="0 0 940 336" fill="none">
+          <defs>
+            <linearGradient id="b30" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#B0491D" stop-opacity=".20"/>
+              <stop offset="1" stop-color="#B0491D" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- 网格 -->
+          <path d="M0 40H940M0 120H940M0 200H940M0 280H940" stroke="#E6DFD0" stroke-width="1" stroke-dasharray="2 6"/>
+          <!-- 区间带 -->
+          <path d="M0 196 L64 188 L128 178 L192 182 L256 158 L320 164 L384 146 L448 150 L512 128 L576 132 L640 112 L704 116 L768 98 L832 104 L896 88 L940 84 L940 148 L896 152 L832 164 L768 158 L704 176 L640 172 L576 190 L512 186 L448 204 L384 200 L320 212 L256 206 L192 226 L128 220 L64 232 L0 238 Z" fill="url(#b30)"/>
+          <!-- 基线 -->
+          <path d="M0 214H940" stroke="#726D60" stroke-width="1" stroke-dasharray="4 5"/>
+          <!-- 主折线 -->
+          <path d="M0 216 L64 210 L128 200 L192 204 L256 182 L320 188 L384 172 L448 176 L512 158 L576 162 L640 144 L704 148 L768 132 L832 138 L896 122 L940 118"
+                stroke="#B0491D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 复测点 -->
+          <circle cx="384" cy="172" r="5" fill="#FFFCF6" stroke="#171512" stroke-width="2"/>
+          <circle cx="940" cy="118" r="6" fill="#171512"/>
+          <circle cx="940" cy="118" r="12" fill="#171512" fill-opacity=".08"/>
+          <!-- 注释 -->
+          <path d="M640 144 L640 92 L748 92" stroke="#726D60" stroke-width="1"/>
+          <text x="668" y="84" font-family="Noto Sans SC" font-size="13" fill="#5A554B">睡够的那周，明显在抬</text>
+          <text x="0" y="322" font-family="IBM Plex Mono" font-size="11" fill="#726D60" letter-spacing="1">10-05</text>
+          <text x="440" y="322" font-family="IBM Plex Mono" font-size="11" fill="#726D60" letter-spacing="1">10-20</text>
+          <text x="886" y="322" font-family="IBM Plex Mono" font-size="11" fill="#726D60" letter-spacing="1">11-03</text>
+        </svg>
+        <div class="legend">
+          <span><i style="background:#B0491D"></i>脑力余额</span>
+          <span><i style="background:rgba(176,73,29,.25)"></i>80% 区间</span>
+          <span><i style="background:#726D60"></i>基线</span>
+          <span><i style="background:#171512;height:5px;width:5px;border-radius:50%"></i>复测</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h4>同时发生的事</h4>
+        <div class="cov"><div class="nm">睡眠</div><div class="v">6.1 h</div><div class="t">↓ 0.7</div></div>
+        <div class="cov"><div class="nm">咖啡因</div><div class="v">2 杯</div><div class="t">—</div></div>
+        <div class="cov"><div class="nm">屏幕时长</div><div class="v">9.4 h</div><div class="t">↑ 1.2</div></div>
+        <div class="cov"><div class="nm">运动</div><div class="v">1 次</div><div class="t">—</div></div>
+      </div>
+      <div class="insight">
+        <p>这段时间你的分数在涨，但<b>睡眠在掉</b>。两种可能都成立：训练有用，或者你只是在睡少的时候仍然撑住了。</p>
+        <p style="margin-top:10px;color:#3F6550">要区分它，得再稳两周。</p>
+      </div>
+      <div class="honest">区间随次数收窄；未收窄前，任何"提升"都只是噪声</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

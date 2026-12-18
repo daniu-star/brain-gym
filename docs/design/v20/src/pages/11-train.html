@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 训练台</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   训练台 —— 桌上摊着三张牌，只有一张被灯照着。
+   不做卡片网格，做「拿起来」的手感：牌有厚度、有压边、有先后的光。
+   ============================================================ */
+.screen{ background:var(--void); }
+.plate img{ object-position:44% 52%; filter:saturate(.30) contrast(1.10) brightness(.46); }
+.plate .grade{
+  background:
+    linear-gradient(180deg, rgba(8,7,10,.92) 0%, rgba(8,7,10,.60) 28%, rgba(8,7,10,.52) 62%, rgba(8,7,10,.94) 100%),
+    radial-gradient(52% 40% at 26% 30%, rgba(255,206,150,.15), transparent 74%),
+    radial-gradient(80% 60% at 50% 100%, rgba(20,26,30,.40), transparent 70%);
+}
+
+.head{ position:absolute; left:var(--pad); right:var(--pad); top:104px; z-index:6;
+  display:flex; align-items:flex-end; justify-content:space-between; gap:60px; }
+.head .l h1{ margin-top:20px; font-family:var(--serif); font-weight:600;
+  font-size:var(--f-h1); line-height:1.14; color:var(--t-1); letter-spacing:.01em; }
+.head .l p{ margin-top:16px; font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.head .r{ text-align:right; }
+.head .r b{ display:block; font-family:var(--mono); font-weight:500; font-size:var(--f-h1);
+  line-height:.9; color:var(--glow-hi); letter-spacing:-.03em; }
+.head .r span{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+
+/* 桌面：一条亮一点的台面，让牌落在光里 */
+.deskline{ position:absolute; left:0; right:0; top:468px; height:1px; z-index:4;
+  background:linear-gradient(90deg, transparent, rgba(255,226,186,.28) 16%, rgba(255,226,186,.16) 60%, transparent);
+}
+
+.cards{ position:absolute; left:var(--pad); right:var(--pad); top:400px; z-index:6;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:26px; perspective:1400px; }
+
+.card{
+  position:relative; border-radius:var(--r1); padding:30px 28px 26px; min-height:392px;
+  display:flex; flex-direction:column;
+  background:rgba(255,246,230,.045);
+  border:1px solid rgba(255,232,196,.16);
+  box-shadow:0 30px 70px -40px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.10) inset;
+  transition:transform .46s var(--ease-out), box-shadow .46s var(--ease), border-color .46s var(--ease);
+}
+.card:nth-child(1){ transform:translateY(6px); }
+.card:nth-child(2){ transform:translateY(-2px); }
+.card:nth-child(3){ transform:translateY(10px); }
+.card:hover, .card:focus-within{
+  transform:rotate(0) translateY(-6px);
+  border-color:rgba(255,232,196,.34);
+  box-shadow:0 46px 90px -40px rgba(0,0,0,.94), 0 1px 0 rgba(255,255,255,.16) inset;
+}
+
+/* 被灯照着的那张：换成暗底 + 一道青柠细线，是整屏唯一的高饱和 */
+.card.rec{
+  background:linear-gradient(168deg, rgba(38,31,24,.96), rgba(20,16,13,.98));
+  border-color:rgba(255,232,196,.30);
+  box-shadow:0 50px 110px -40px rgba(0,0,0,.96), 0 1px 0 rgba(255,240,214,.16) inset;
+}
+.card.rec::before{ content:""; position:absolute; left:28px; right:28px; top:0; height:3px;
+  background:var(--lime); box-shadow:0 0 26px rgba(214,242,95,.55); }
+
+.card .no{ font-family:var(--mono); font-size:var(--f-c); letter-spacing:.20em; color:var(--glow-2); }
+.card h3{ margin-top:16px; font-family:var(--serif); font-weight:600;
+  font-size:var(--f-h2); line-height:1.3; color:var(--t-1); letter-spacing:.01em; }
+.card p{ margin-top:12px; font-size:var(--f-c); line-height:1.72; color:var(--t-2); }
+
+.spec{ margin-top:22px; border-top:1px solid rgba(255,232,196,.12); }
+.spec .r{ display:flex; align-items:baseline; justify-content:space-between; padding:10px 0;
+  border-bottom:1px solid rgba(255,232,196,.09); }
+.spec .r .k{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+.spec .r .v{ font-size:var(--f-c); color:var(--t-1); letter-spacing:.02em; text-align:right; }
+.spec .r .v.num{ font-family:var(--mono); }
+
+.card .act{ margin-top:auto; padding-top:24px; }
+.card .act .btn{ width:100%; justify-content:center; }
+.card.rec .act .btn{ background:linear-gradient(180deg, var(--glow-hi), var(--glow-1) 46%, var(--glow-2));
+  color:#25180A; border-color:transparent;
+  box-shadow:0 0 0 1px rgba(255,240,214,.5), 0 14px 40px -12px rgba(240,168,104,.6); }
+.card.rec .act .btn:hover{ transform:translateY(-2px); box-shadow:0 0 0 1px rgba(255,248,232,.8), 0 20px 52px -12px rgba(240,168,104,.72); }
+.card .act .note{ margin-top:12px; font-size:var(--f-c); color:var(--t-2); text-align:center; letter-spacing:.02em; }
+
+.foot{ position:absolute; left:var(--pad); right:var(--pad); bottom:22px; z-index:9;
+  display:flex; align-items:baseline; justify-content:space-between; font-size:var(--f-c);
+  letter-spacing:.02em; color:var(--t-2); }
+
+/* contrast fix */
+.eyebrow,.eyebrow *{ color:#CDBFA8 !important; }
+
+/* foot lift */
+.card .act .note{ font-size:var(--f-c) !important; }
+
+/* cards up */
+.cards{ transform:translateY(-18px); }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+
+  <div class="plate">
+    <img src="../assets/plate/plate-11-train.jpg" alt="">
+    <div class="grade"></div><div class="vig"></div>
+  </div>
+  <div class="shaft"><div class="bands"></div><div class="core"></div></div>
+  <div class="haze"></div>
+  <div class="deskline"></div>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+      <nav class="nav" style="margin-left:auto">
+        <a href="02-today.html" data-name="今天 · 余额与处方">今天</a>
+        <a href="11-train.html" class="on" data-name="训练 · 一次一条">训练</a>
+        <a href="03-trend.html" data-name="趋势 · 三十天">趋势</a>
+        <a href="04-evidence.html" data-name="依据 · 哪些敢说">依据</a>
+        <a href="#m-more" data-menu="m-more" data-name="更多">更多</a>
+      </nav>
+      <div class="hr"></div>
+      <div class="dropdown" id="m-more">
+        <a href="05-ai.html">AI 解读</a>
+        <a href="07-mobile.html">手机上用</a>
+        <a href="15-effects.html">交互细节</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="head">
+    <div class="l">
+      <div class="eyebrow"><i></i><span>训练台 · 今天排一条</span></div>
+      <h1>按今天的处方来</h1>
+      <p>余额偏低，别加难度，做完这一条就可以停。</p>
+    </div>
+    <div class="r">
+      <b>1</b>
+      <span>今天的训练</span>
+    </div>
+  </div>
+
+  <div class="cards">
+    <article class="card rec cropable" data-name="工作记忆 · 今天推荐">
+      <div class="no">01 / WORKING MEMORY</div>
+      <h3>记住上一个<br>跟现在比</h3>
+      <p>每次出一个字母，和前面第二个一样就按空格</p>
+      <div class="spec">
+        <div class="r"><span class="k">时长</span><span class="v">4 分钟</span></div>
+        <div class="r"><span class="k">题数</span><span class="v num">48</span></div>
+        <div class="r"><span class="k">难度</span><span class="v">随表现调整</span></div>
+      </div>
+      <div class="act">
+        <a class="btn" href="13-nback.html" data-name="开始工作记忆 · 四分钟">开始 · 四分钟</a>
+        <div class="note">过程中不显示分数和倒计时</div>
+      </div>
+    </article>
+
+    <article class="card cropable" data-name="注意控制 · 90 秒">
+      <div class="no">02 / INHIBITION</div>
+      <h3>只看方向，<br>别管颜色。</h3>
+      <p>五个箭头中间那个朝哪边，就按哪边。</p>
+      <div class="spec">
+        <div class="r"><span class="k">时长</span><span class="v">90 秒</span></div>
+        <div class="r"><span class="k">题数</span><span class="v num">24</span></div>
+        <div class="r"><span class="k">难度</span><span class="v">固定</span></div>
+      </div>
+      <div class="act">
+        <a class="btn btn-ghost" href="12-flanker.html" data-name="开始注意控制 · 90 秒">开始 · 90 秒</a>
+      </div>
+    </article>
+
+    <article class="card cropable" data-name="加工速度 · 四分钟">
+      <div class="no">03 / SPEED</div>
+      <h3>同样题数<br>节奏更紧</h3>
+      <p>规则随时会换，注意这轮看颜色还是形状。</p>
+      <div class="spec">
+        <div class="r"><span class="k">时长</span><span class="v">4 分钟</span></div>
+        <div class="r"><span class="k">试次</span><span class="v num">64</span></div>
+        <div class="r"><span class="k">难度</span><span class="v">两段</span></div>
+      </div>
+      <div class="act">
+        <a class="btn btn-ghost" href="08-switch.html" data-name="开始加工速度 · 四分钟">开始 · 四分钟</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="foot">
+    <span>余额只按测量结果算</span>
+    <span>一次一条，做完可以停</span>
+  </div>
+
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

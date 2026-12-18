@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 · 趋势</title>
+<style>
+/*__BASE__*/
+</style>
+<style>
+.screen{ position:relative; width:1440px; height:900px; overflow:hidden; }
+
+/* 顶上一窄条实景，只有 132px，不做半个页面 */
+.rim{ position:absolute; left:0; right:0; top:0; height:132px; overflow:hidden; }
+.rim img{ width:100%; height:100%; object-fit:cover; object-position:50% 30%;
+  filter:saturate(.42) contrast(1.12) brightness(.46); }
+.rim .fade{ position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(14,12,10,.30) 0%, rgba(14,12,10,.06) 34%, rgba(246,242,233,.55) 72%, #F6F2E9 100%); }
+
+.top{ position:absolute; left:120px; right:120px; top:0; height:72px;
+  display:flex; align-items:center; gap:36px; z-index:9; }
+.top .mark .zh{ color:#FBF7EF; }
+.top .mark .en{ color:rgba(251,247,239,.60); }
+.top .nav{ margin-left:auto; display:flex; gap:32px; }
+.top .nav a{ font-size:var(--fs-c); color:rgba(251,247,239,.70); }
+.top .nav a.on{ color:#FBF7EF; }
+.top .micro{ color:rgba(251,247,239,.50); }
+
+/* ---- 左侧：一句话 + 大数 ---- */
+.say{ position:absolute; left:120px; top:196px; width:520px; z-index:6; }
+.say .k{ font-size:var(--fs-c); color:var(--ink-4); }
+.say h1{ margin-top:12px; font-family:var(--serif); font-weight:600;
+  font-size:var(--fs-h1); line-height:1.16; letter-spacing:.01em; }
+.say h1 em{ font-style:normal; color:var(--cinnabar); }
+.say .p{ margin-top:14px; width:430px; font-size:var(--fs-b); line-height:1.7; color:var(--ink-3); }
+
+.figure{ position:absolute; left:120px; top:452px; z-index:6; }
+.figure .v{ font-family:var(--sans); font-weight:600; font-size:var(--fs-d1);
+  line-height:.82; letter-spacing:-.035em; font-variant-numeric:tabular-nums; color:var(--ink); }
+.figure .row{ display:flex; align-items:baseline; gap:16px; margin-top:14px; }
+.figure .row b{ font-family:var(--serif); font-size:var(--fs-h2); font-weight:600; color:var(--cinnabar); }
+.figure .row span{ font-size:var(--fs-c); color:var(--ink-3); }
+.figure .note{ margin-top:18px; width:330px; font-size:var(--fs-c); line-height:1.6; color:var(--ink-4); }
+
+/* ---- 右半：时间纵向往下走，值横向摆 ---- */
+.spine{ position:absolute; left:1112px; top:184px; bottom:150px; width:.5px;
+  background:linear-gradient(180deg, transparent 0%, var(--rule-hard) 8%, var(--rule-hard) 92%, transparent 100%); }
+.spine .t{ position:absolute; right:14px; font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.06em; color:var(--ink-4); transform:translateY(-50%); white-space:nowrap; }
+.spine .t.zh{ font-family:var(--sans); font-size:var(--fs-c); letter-spacing:.01em; color:var(--ink-3); }
+
+.pts{ position:absolute; left:0; top:0; width:1440px; height:900px; }
+
+/* 钉在点上的批注，引线横着拉回左侧，长度各不相同 */
+.pin{ position:absolute; z-index:7; }
+.pin .lead{ position:absolute; height:.5px; background:var(--rule-hard); }
+.pin .dot{ position:absolute; width:5px; height:5px; border-radius:50%; background:var(--ink-5); }
+.pin .tx{ position:absolute; font-size:var(--fs-c); color:var(--ink-3); white-space:nowrap; text-align:right; }
+.pin .tx b{ font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums; }
+.pin.now .tx{ color:var(--cinnabar); }
+.pin.now .tx b{ color:var(--cinnabar); }
+.pin.now .dot{ width:11px; height:11px; background:var(--cinnabar);
+  box-shadow:0 0 0 4px rgba(176,73,29,.13); }
+
+.cov{ position:absolute; left:120px; right:120px; bottom:46px; z-index:8;
+  display:flex; align-items:center; gap:28px; padding-top:14px;
+  border-top:.5px solid var(--rule); font-size:var(--fs-c); color:var(--ink-4); }
+.cov .h{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.12em;
+  color:var(--ink-4); text-transform:uppercase; }
+.cov .it b{ font-weight:500; color:var(--ink-2); font-variant-numeric:tabular-nums; }
+.cov .note{ margin-left:auto; }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+  <div class="rim">
+    <img src="../assets/plate/plate-band-1.jpg" alt="">
+    <div class="fade"></div>
+  </div>
+
+  <header class="top">
+    <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+    <nav class="nav"><a href="#/today" data-name="今天 · 余额与处方">今天</a><a href="#/train" data-name="训练 · 一次一条">训练</a><a href="#/trend" class="on" data-name="趋势 · 三十天">趋势</a><a href="#/evidence" data-name="依据 · 哪些敢说">依据</a></nav>
+    <span class="micro">10 DEC · 14:10</span>
+  </header>
+
+  <div class="say">
+    <div class="k">最近 30 天 · 12 次测量</div>
+    <h1>三十天，<em>抬高 6.4</em><br>也就是一档。</h1>
+    <div class="p">差值不到 4.4 的点，画平。连续 3 次同向，才连成一段。</div>
+  </div>
+
+  <div class="figure">
+    <div class="v">+6.4</div>
+    <div class="row"><b>一格</b><span>30 天余额变化 · 门槛 4.4</span></div>
+    <div class="note">这段时间里睡得多了一点，咖啡少了一点，训练多了两次。它们和这条线同向，但都不足以单独归因。</div>
+  </div>
+
+  <div class="spine">
+    <span class="t" style="top:0%">11.01</span>
+    <span class="t" style="top:50%">11.20</span>
+    <span class="t zh" style="top:100%">今天 · 12.10</span>
+  </div>
+
+  <svg class="pts" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="fadeband" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#B0491D" stop-opacity="0"/>
+        <stop offset="1" stop-color="#B0491D" stop-opacity=".16"/>
+      </linearGradient>
+    </defs>
+    <polyline stroke="#2A2620" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"
+      points="1024,184 1009,232 1047,280 992,328 971,376 990,424 1029,472 1004,520 1042,568 995,616 1013,664 1049,712 1106,760"/>
+  </svg>
+
+  <div class="pin" style="left:1019px;top:328px">
+    <div class="lead" style="left:-619px;top:2px;width:619px"></div>
+    <div class="dot" style="left:-2.5px;top:-0.5px"></div>
+    <div class="tx" style="left:-619px;top:-10px;width:600px">11.08 · 睡眠第一次过 7 小时</div>
+  </div>
+
+  <div class="pin" style="left:1042px;top:568px">
+    <div class="lead" style="left:-462px;top:2px;width:462px"></div>
+    <div class="dot" style="left:-2.5px;top:-0.5px"></div>
+    <div class="tx" style="left:-462px;top:-10px;width:443px">11.29 · <b>55</b> 第一次越过门槛</div>
+  </div>
+
+  <div class="pin now" style="left:1106px;top:760px">
+    <div class="lead" style="left:-306px;top:4px;width:306px"></div>
+    <div class="dot" style="left:-5.5px;top:-1.5px"></div>
+    <div class="tx" style="left:-306px;top:-8px;width:287px">今天 <b>57</b> · 再高 1 分</div>
+  </div>
+
+  <div class="cov">
+    <span class="h">Same window</span>
+    <span class="it">睡眠 <b>6.4 → 7.2</b> 小时</span>
+    <span class="it">咖啡 <b>2.5 → 1.6</b> 杯</span>
+    <span class="it">训练 <b>4 → 5</b> 次</span>
+    <span class="it">加班 <b>12 → 6</b> 天</span>
+    <span class="note">一个点是一次测量，不是一天。</span>
+  </div>
+</div>
+</body>
+</html>

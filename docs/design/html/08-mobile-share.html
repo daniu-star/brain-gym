@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>08 移动今天 + 09 分享卡</title>
+<style>
+:root{--paper:#F6F2E9;--card:#FFFCF6;--ink:#171512;--ink2:#5A554B;--ink3:#726D60;
+  --line:#DFD8C8;--bar:#E6DFD0;--terra:#B0491D;--glow:#FF8F5A;--lime:#D6F25F;--fog:#2E7A6F;--moss:#3F6550;
+  --night:#121114;--nink:#EFE9DC;--nink2:#B5AEA0;--nink3:#8C8577}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:800px;height:860px;overflow:hidden}
+body{background:#DAD3C4;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;display:flex;gap:42px;align-items:flex-start;padding:8px}
+
+/* ---------- 移动端 ---------- */
+.phone{width:390px;height:844px;background:var(--paper);position:relative;overflow:hidden;border-radius:2px}
+.pmesh{position:absolute;inset:0;
+  background:
+    radial-gradient(420px 340px at 10% -6%, rgba(255,143,90,.22), rgba(255,143,90,0) 66%),
+    radial-gradient(360px 300px at 100% 12%, rgba(46,122,111,.13), rgba(46,122,111,0) 64%)}
+.pstatus{position:relative;height:52px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 22px 6px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink2)}
+.pnav{position:relative;display:flex;align-items:center;justify-content:space-between;padding:10px 20px 0}
+.pbrand{display:flex;align-items:center;gap:9px}
+.pmark{width:20px;height:20px;border:1.8px solid var(--ink);border-radius:5px;position:relative}
+.pmark:after{content:"";position:absolute;right:-1.8px;top:-1.8px;width:8px;height:8px;background:var(--paper);
+  border-left:1.8px solid var(--ink);border-bottom:1.8px solid var(--ink);border-radius:0 0 0 3px}
+.pword{font-family:"Noto Serif SC",serif;font-weight:900;font-size:17px;letter-spacing:2px}
+.pstreak{height:28px;padding:0 11px;border-radius:999px;background:rgba(255,252,246,.8);
+  border:1px solid rgba(255,255,255,.9);display:flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--ink2);box-shadow:0 6px 16px rgba(23,21,18,.06)}
+.pstreak i{width:6px;height:6px;border-radius:50%;background:var(--lime)}
+
+.pstate{position:relative;padding:22px 20px 0}
+.plab{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:3px;color:var(--ink3)}
+.pbig{font-family:"Noto Serif SC",serif;font-weight:900;font-size:74px;line-height:1;letter-spacing:-2px;margin:8px 0 6px}
+.psub{font-size:14px;color:var(--ink2);letter-spacing:.3px}
+.pdims{margin-top:18px;display:flex;flex-direction:column;gap:11px}
+.pdim{display:flex;align-items:center;gap:10px}
+.pdim span{width:60px;font-size:11px;color:var(--ink3);letter-spacing:.5px}
+.pdim .bar{flex:1;height:5px;border-radius:3px;background:var(--bar);position:relative}
+.pdim .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink)}
+.pdim em{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:10px;color:var(--ink2)}
+
+.pcard{position:relative;margin:20px 16px 0;background:rgba(255,252,246,.82);
+  border:1px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 18px 40px rgba(23,21,18,.08);
+  backdrop-filter:blur(12px) saturate(1.1);padding:18px 18px 16px}
+.pcard .hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.pcard .hd h4{font-size:13px;font-weight:500;letter-spacing:1px}
+.pcard .hd em{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:10px;letter-spacing:1px;color:var(--ink3)}
+.pmod{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(223,216,200,.75)}
+.pmod:last-child{border-bottom:none;padding-bottom:0}
+.pmod .ic{width:22px;height:22px;stroke:var(--ink2);fill:none;stroke-width:1.6;stroke-linecap:round}
+.pmod .nm{flex:1}
+.pmod .nm b{display:block;font-size:13px;font-weight:500;letter-spacing:.3px}
+.pmod .nm span{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink3);letter-spacing:.5px}
+.pmod .go{width:30px;height:30px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.pmod .go:after{content:"";width:0;height:0;border-left:7px solid #FFFCF6;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+
+.pcta{position:absolute;left:16px;right:16px;bottom:92px;height:56px;border-radius:999px;background:var(--terra);
+  color:#FFFCF6;display:flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:1px;
+  box-shadow:0 16px 38px rgba(176,73,29,.32)}
+.ptabs{position:absolute;left:0;right:0;bottom:0;height:78px;display:flex;align-items:center;justify-content:space-around;
+  background:rgba(255,252,246,.86);backdrop-filter:blur(16px) saturate(1.2);border-top:1px solid rgba(223,216,200,.8);
+  padding-bottom:12px}
+.ptab{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--ink3);letter-spacing:1px}
+.ptab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+.ptab.on{color:var(--terra)}
+.phome{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:120px;height:4px;border-radius:2px;background:rgba(23,21,18,.18)}
+
+/* ---------- 分享卡 ---------- */
+.share{width:368px;height:640px;background:var(--night);position:relative;overflow:hidden;color:var(--nink)}
+.smesh{position:absolute;inset:0;
+  background:
+    radial-gradient(420px 340px at 8% -10%, rgba(255,143,90,.34), rgba(255,143,90,0) 64%),
+    radial-gradient(380px 320px at 104% 22%, rgba(46,122,111,.30), rgba(46,122,111,0) 62%),
+    radial-gradient(320px 280px at 46% 108%, rgba(214,242,95,.10), rgba(214,242,95,0) 66%)}
+.sinner{position:relative;padding:30px 28px;height:100%;display:flex;flex-direction:column}
+.sbrand{display:flex;align-items:center;justify-content:space-between}
+.sbrand .l{display:flex;align-items:center;gap:9px}
+.smark{width:20px;height:20px;border:1.8px solid var(--nink);border-radius:5px;position:relative}
+.smark:after{content:"";position:absolute;right:-1.8px;top:-1.8px;width:8px;height:8px;background:var(--night);
+  border-left:1.8px solid var(--nink);border-bottom:1.8px solid var(--nink);border-radius:0 0 0 3px}
+.sword{font-family:"Noto Serif SC",serif;font-weight:900;font-size:16px;letter-spacing:2px}
+.seng{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:3px;color:var(--nink3)}
+.sstamp{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:2px;color:var(--night);
+  background:var(--lime);padding:4px 8px;border-radius:999px;transform:rotate(-6deg)}
+.sdate{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:2px;color:var(--nink3);margin-top:26px}
+.sbig{font-family:"Noto Serif SC",serif;font-weight:900;font-size:88px;line-height:1;letter-spacing:-4px;margin-top:10px}
+.ssub{font-size:13px;color:var(--nink2);margin-top:14px;line-height:1.6;letter-spacing:.3px}
+.sdims{margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;gap:9px}
+.sdim{display:flex;align-items:center;gap:10px}
+.sdim span{width:62px;font-size:10px;color:var(--nink3)}
+.sdim .bar{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.12);position:relative}
+.sdim .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--glow)}
+.sdim em{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:9px;color:var(--nink2)}
+.sfoot{margin-top:20px;display:flex;align-items:flex-end;justify-content:space-between}
+.sfoot p{font-size:11px;color:var(--nink3);line-height:1.6;letter-spacing:.3px}
+.sfoot .qr{width:52px;height:52px;border:1px solid rgba(255,255,255,.18);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;
+  font-size:7px;letter-spacing:1px;color:var(--nink3);text-align:center;line-height:1.4}
+</style>
+</head>
+<body>
+
+<!-- 移动端：今天 -->
+<div class="phone">
+  <div class="pmesh"></div>
+  <div class="pstatus"><span>14:10</span><span>5G ▮▮▮</span></div>
+  <div class="pnav">
+    <div class="pbrand"><div class="pmark"></div><div class="pword">回神</div></div>
+    <div class="pstreak"><i></i>连续 12 天</div>
+  </div>
+
+  <div class="pstate">
+    <div class="plab">脑力余额</div>
+    <div class="pbig">偏涩</div>
+    <div class="psub">比平时低一点，今天练短一点。</div>
+    <div class="pdims">
+      <div class="pdim"><span>工作记忆</span><div class="bar"><i style="width:72%"></i></div><em>72</em></div>
+      <div class="pdim"><span>注意控制</span><div class="bar"><i style="width:58%"></i></div><em>58</em></div>
+      <div class="pdim"><span>加工速度</span><div class="bar"><i style="width:64%"></i></div><em>64</em></div>
+      <div class="pdim"><span>认知灵活</span><div class="bar"><i style="width:46%"></i></div><em>46</em></div>
+      <div class="pdim"><span>情景记忆</span><div class="bar"><i style="width:51%"></i></div><em>51</em></div>
+    </div>
+  </div>
+
+  <div class="pcard">
+    <div class="hd"><h4>今日处方</h4><em>4 分 10 秒</em></div>
+    <div class="pmod">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="6" height="10" rx="1.5"/><rect x="12" y="4" width="6" height="16" rx="1.5"/></svg>
+      <div class="nm"><b>空间 n-back</b><span>120 秒 · 2-back</span></div>
+      <div class="go"></div>
+    </div>
+    <div class="pmod">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/></svg>
+      <div class="nm"><b>持续注意</b><span>90 秒 · SART</span></div>
+      <div class="go"></div>
+    </div>
+  </div>
+
+  <div class="pcta">开始今日训练</div>
+
+  <div class="ptabs">
+    <div class="ptab on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>今天</div>
+    <div class="ptab"><svg viewBox="0 0 24 24"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>状态</div>
+    <div class="ptab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4"/></svg>我的</div>
+  </div>
+  <div class="phome"></div>
+</div>
+
+<!-- 分享卡 -->
+<div class="share">
+  <div class="smesh"></div>
+  <div class="sinner">
+    <div class="sbrand">
+      <div class="l"><div class="smark"></div><div class="sword">回神</div><div class="seng">RESNAP</div></div>
+      <div class="sstamp">今日</div>
+    </div>
+    <div class="sdate">11 · 03 · 第 12 天</div>
+    <div class="sbig">偏涩</div>
+    <div class="ssub">比平时低一点。<br>今天练短一点，早点睡。</div>
+
+    <div class="sdims">
+      <div class="sdim"><span>工作记忆</span><div class="bar"><i style="width:72%"></i></div><em>72</em></div>
+      <div class="sdim"><span>注意控制</span><div class="bar"><i style="width:58%"></i></div><em>58</em></div>
+      <div class="sdim"><span>加工速度</span><div class="bar"><i style="width:64%"></i></div><em>64</em></div>
+      <div class="sdim"><span>认知灵活</span><div class="bar"><i style="width:46%"></i></div><em>46</em></div>
+      <div class="sdim"><span>情景记忆</span><div class="bar"><i style="width:51%"></i></div><em>51</em></div>
+    </div>
+
+    <div class="sfoot">
+      <p>不承诺变聪明<br>只承诺今天比昨天清醒一点</p>
+      <div class="qr">扫码<br>测一次</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+ "raster_css_scale": 1.5,
+ "regions": {
+  "screen_png": {
+   "live_inside": [
+    16.14,
+    162.14
+   ],
+   "baked_inside": [
+    10.46,
+    126.92
+   ],
+   "stripes_outside": [
+    102.12,
+    127.87
+   ]
+  },
+  "print_media_png": {
+   "live_inside": [
+    16.14,
+    162.14
+   ],
+   "baked_inside": [
+    10.46,
+    126.92
+   ],
+   "stripes_outside": [
+    102.12,
+    127.87
+   ]
+  },
+  "pdf_raster": {
+   "live_inside": [
+    55.2,
+    158.03
+   ],
+   "baked_inside": [
+    10.46,
+    126.92
+   ],
+   "stripes_outside": [
+    78.96,
+    124.16
+   ]
+  }
+ }
+}

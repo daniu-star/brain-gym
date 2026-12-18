@@ -1,0 +1,374 @@
+{
+ "snapshot": "v20/out/02-today.html built 10:46",
+ "jsErrors": [],
+ "title": "回神 Resnap · 今天",
+ "docH": 900,
+ "canvas": [
+  1440,
+  900
+ ],
+ "layers": [
+  {
+   "c": "plate",
+   "z": "0",
+   "op": "1",
+   "blend": "normal"
+  },
+  {
+   "c": "shaft",
+   "z": "2",
+   "op": "1",
+   "blend": "normal"
+  },
+  {
+   "c": "haze",
+   "z": "3",
+   "op": "1",
+   "blend": "normal"
+  },
+  {
+   "c": "glass",
+   "z": "5",
+   "op": "0.99187",
+   "blend": "normal"
+  },
+  {
+   "c": "grain",
+   "z": "9",
+   "op": "0.34",
+   "blend": "overlay"
+  }
+ ],
+ "clipped": [
+  {
+   "cls": "",
+   "b": 918,
+   "r": 1469,
+   "t": -18
+  },
+  {
+   "cls": "bands",
+   "b": 1696,
+   "r": 2055,
+   "t": -598
+  },
+  {
+   "cls": "core",
+   "b": 1467,
+   "r": 1551,
+   "t": -477
+  },
+  {
+   "cls": "nameplate",
+   "b": 918,
+   "r": 24,
+   "t": 904
+  }
+ ],
+ "texts": {
+  "count": 16,
+  "fail": 4,
+  "worst": [
+   {
+    "txt": "/ 100 · 余额",
+    "cls": "u",
+    "fs": 13,
+    "fg": "rgb(142, 132, 116)",
+    "bg": [
+     91,
+     79,
+     66
+    ],
+    "bgNoGrain": [
+     91,
+     79,
+     66
+    ],
+    "ratio": 2.16,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": false,
+    "rect": [
+     293,
+     267,
+     90,
+     23
+    ]
+   },
+   {
+    "txt": "RESNAP",
+    "cls": "en",
+    "fs": 13,
+    "fg": "rgb(142, 132, 116)",
+    "bg": [
+     246,
+     238,
+     224
+    ],
+    "bgNoGrain": [
+     246,
+     238,
+     224
+    ],
+    "ratio": 3.2,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": false,
+    "rect": [
+     164,
+     33,
+     65,
+     23
+    ]
+   },
+   {
+    "txt": "W42",
+    "cls": "k",
+    "fs": 13,
+    "fg": "rgb(142, 132, 116)",
+    "bg": [
+     43,
+     38,
+     36
+    ],
+    "bgNoGrain": [
+     44,
+     38,
+     36
+    ],
+    "ratio": 4.06,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": true,
+    "rect": [
+     1312,
+     367,
+     26,
+     23
+    ]
+   },
+   {
+    "txt": "差值不到 4.4 的格子画成一条线。连着三次同向，才",
+    "cls": "note",
+    "fs": 13,
+    "fg": "rgb(142, 132, 116)",
+    "bg": [
+     36,
+     31,
+     27
+    ],
+    "bgNoGrain": [
+     37,
+     31,
+     27
+    ],
+    "ratio": 4.43,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": true,
+    "rect": [
+     826,
+     752,
+     390,
+     22
+    ]
+   },
+   {
+    "txt": "14:10",
+    "cls": "mono c",
+    "fs": 13,
+    "fg": "rgb(142, 132, 116)",
+    "bg": [
+     36,
+     18,
+     15
+    ],
+    "bgNoGrain": [
+     28,
+     15,
+     14
+    ],
+    "ratio": 4.88,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": false,
+    "rect": [
+     1302,
+     26,
+     38,
+     21
+    ]
+   },
+   {
+    "txt": "不做医疗诊断",
+    "cls": "",
+    "fs": 13,
+    "fg": "rgb(142, 132, 116)",
+    "bg": [
+     16,
+     14,
+     16
+    ],
+    "bgNoGrain": [
+     16,
+     14,
+     16
+    ],
+    "ratio": 5.22,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": false,
+    "rect": [
+     271,
+     855,
+     80,
+     23
+    ]
+   },
+   {
+    "txt": "不排名",
+    "cls": "",
+    "fs": 13,
+    "fg": "rgb(142, 132, 116)",
+    "bg": [
+     15,
+     13,
+     15
+    ],
+    "bgNoGrain": [
+     15,
+     13,
+     15
+    ],
+    "ratio": 5.26,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": false,
+    "rect": [
+     206,
+     855,
+     40,
+     23
+    ]
+   },
+   {
+    "txt": "不承诺变聪明",
+    "cls": "",
+    "fs": 13,
+    "fg": "rgb(142, 132, 116)",
+    "bg": [
+     7,
+     6,
+     9
+    ],
+    "bgNoGrain": [
+     7,
+     6,
+     9
+    ],
+    "ratio": 5.49,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": false,
+    "rect": [
+     100,
+     855,
+     80,
+     23
+    ]
+   }
+  ],
+  "best": [
+   {
+    "txt": "情景记忆",
+    "cls": "k",
+    "fs": 13,
+    "fg": "rgb(196, 185, 168)",
+    "bg": [
+     26,
+     22,
+     21
+    ],
+    "bgNoGrain": [
+     25,
+     20,
+     19
+    ],
+    "ratio": 9.28,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": true,
+    "rect": [
+     826,
+     718,
+     388,
+     23
+    ]
+   },
+   {
+    "txt": "认知灵活性",
+    "cls": "k",
+    "fs": 13,
+    "fg": "rgb(196, 185, 168)",
+    "bg": [
+     20,
+     17,
+     18
+    ],
+    "bgNoGrain": [
+     23,
+     20,
+     21
+    ],
+    "ratio": 9.7,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": true,
+    "rect": [
+     826,
+     671,
+     388,
+     23
+    ]
+   },
+   {
+    "txt": "4:00",
+    "cls": "b",
+    "fs": 13,
+    "fg": "rgb(196, 185, 168)",
+    "bg": [
+     5,
+     6,
+     7
+    ],
+    "bgNoGrain": [
+     5,
+     6,
+     8
+    ],
+    "ratio": 10.48,
+    "need": 4.5,
+    "vert": "horizontal-tb",
+    "onGlass": true,
+    "rect": [
+     1329,
+     779,
+     33,
+     23
+    ]
+   }
+  ]
+ },
+ "grain": {
+  "patch(1200,120,200,120)": {
+   "on": [
+    14.2,
+    1.5
+   ],
+   "off": [
+    14.2,
+    1.5
+   ]
+  }
+ }
+}

@@ -1,0 +1,90 @@
+# 回神 Resnap · 生产反代样例（nginx）
+#
+# 三条转发不可合并：
+#   /api/    → 后端（保留前缀，FastAPI 的路由里没有 /api）
+#   /s/      → 后端（分享卡的可抓取落地页，爬虫要看到 meta）
+#   /og/     → 后端（1200×630 SVG 社交预览图）
+#   其余      → 静态前端（apps/web）
+#
+# 用之前改三处：server_name、证书路径、root 路径。
+
+upstream resnap_api {
+    server 127.0.0.1:8000;
+    keepalive 32;
+}
+
+server {
+    listen 80;
+    server_name huishen.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name huishen.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/huishen.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/huishen.example.com/privkey.pem;
+
+    # 安全响应头与 gzip
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+
+    # 前端静态文件
+    root /srv/resnap/apps/web;
+    index index.html;
+
+    # 前端产物缓存策略：无内容哈希的 ESM / CSS 必须强回源验证（ETag + no-cache），杜绝发版混版
+    location = /index.html { add_header Cache-Control "no-store"; }
+    location ^~ /src/ {
+        etag on;
+        add_header Cache-Control "no-cache, must-revalidate";
+        try_files $uri =404;
+    }
+    location ^~ /styles/ {
+        etag on;
+        add_header Cache-Control "no-cache, must-revalidate";
+        try_files $uri =404;
+    }
+    location /assets/ {
+        expires 7d;
+        add_header Cache-Control "public, max-age=604800";
+        try_files $uri =404;
+    }
+
+    # 运维与实验分析接口禁止公网暴露
+    location ^~ /api/admin/ { deny all; return 403; }
+    location = /api/ab/analyze { deny all; return 403; }
+
+    location /api/ {
+        proxy_pass http://resnap_api/;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+
+    location /s/ {
+        proxy_pass http://resnap_api/s/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /og/ {
+        proxy_pass http://resnap_api/og/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        expires 1d;
+    }
+
+    # 其余路径都交给前端（hash 路由，服务端只需要 index.html）
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

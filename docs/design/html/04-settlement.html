@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>04 结算</title>
+<style>
+:root{--night:#121114;--ink:#EFE9DC;--ink2:#B5AEA0;--ink3:#8C8577;--line:#3A373E;
+  --glow:#FF8F5A;--lime:#D6F25F;--fog:#7FD4C6;--moss:#8FB086}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:1024px;overflow:hidden}
+body{background:var(--night);color:var(--ink);position:relative;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.mesh{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(900px 640px at 12% -10%, rgba(255,143,90,.26), rgba(255,143,90,0) 64%),
+    radial-gradient(760px 620px at 98% 88%, rgba(46,122,111,.26), rgba(46,122,111,0) 62%),
+    radial-gradient(600px 480px at 62% 40%, rgba(214,242,95,.07), rgba(214,242,95,0) 62%);
+}
+.wrap{position:relative;padding:48px 72px 56px;display:flex;flex-direction:column;height:1024px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top .lab{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:5px;color:var(--ink3)}
+.top .acts{display:flex;gap:10px}
+.icobtn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.icobtn svg{width:20px;height:20px;stroke:var(--ink2);fill:none;stroke-width:1.6;stroke-linecap:round}
+
+.hero{margin-top:34px;display:flex;align-items:flex-end;justify-content:space-between}
+.big{font-family:"Noto Serif SC",serif;font-weight:900;font-size:132px;line-height:.95;letter-spacing:-5px}
+.sub{font-size:19px;color:var(--ink2);margin-top:18px;letter-spacing:.5px}
+.delta{text-align:right}
+.delta b{font-family:"Noto Serif SC",serif;font-weight:900;font-size:76px;letter-spacing:-2px;color:var(--lime)}
+.delta span{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:2px;color:var(--ink3);margin-top:6px}
+
+.mid{display:flex;gap:24px;margin-top:44px}
+.card{border-radius:20px;padding:26px 28px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.10);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.card h4{font-size:14px;font-weight:500;letter-spacing:1.5px;color:var(--ink2)}
+.dims{flex:1}
+.drow{display:flex;align-items:center;gap:18px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.drow:last-child{border-bottom:none}
+.drow .nm{width:88px;font-size:13px;color:var(--ink3);letter-spacing:1px}
+.track{flex:1;position:relative;height:20px}
+.track .rail{position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,255,255,.12)}
+.track .now{position:absolute;top:4px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.track .prev{position:absolute;top:6px;width:2px;height:8px;background:rgba(239,233,220,.4)}
+.track .band{position:absolute;top:9px;height:2px;background:rgba(255,143,90,.55)}
+.drow .v{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink);width:34px;text-align:right}
+.side{width:376px;display:flex;flex-direction:column;gap:18px}
+.modrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.modrow:last-child{border-bottom:none}
+.modrow .nm{flex:1;font-size:13px;color:var(--ink2);letter-spacing:.5px}
+.modrow .m{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:1px;color:var(--ink3)}
+
+.bottom{margin-top:auto;display:flex;align-items:center;gap:16px}
+.next{flex:1;display:flex;align-items:center;gap:18px;border-radius:20px;padding:22px 26px;
+  background:linear-gradient(120deg, rgba(255,143,90,.16), rgba(255,143,90,.03));
+  border:1px solid rgba(255,143,90,.30)}
+.next .ico{width:40px;height:40px;border-radius:50%;background:rgba(255,143,90,.18);display:flex;align-items:center;justify-content:center}
+.next .ico svg{width:19px;height:19px;stroke:var(--glow);fill:none;stroke-width:1.7;stroke-linecap:round}
+.next p{font-size:14px;color:var(--ink);letter-spacing:.5px}
+.next em{display:block;font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:11px;color:var(--ink3);margin-top:5px;letter-spacing:1px}
+.pill{height:56px;padding:0 32px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;letter-spacing:1px}
+.pill.pri{background:var(--glow);color:var(--night)}
+.pill.gho{border:1px solid var(--line);color:var(--ink)}
+.honest{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:1.5px;color:var(--ink3);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="wrap">
+
+  <div class="top">
+    <div class="lab">第 12 天 · 结算</div>
+    <div class="acts">
+      <div class="icobtn"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+      <div class="icobtn"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="big">清了一次</div>
+      <div class="sub">比上次高 0.3，还在误差里。别急着高兴。</div>
+    </div>
+    <div class="delta">
+      <b>+0.3</b>
+      <span>80% 区间 ±0.9</span>
+    </div>
+  </div>
+
+  <div class="mid">
+    <div class="card dims">
+      <h4>五维 · 本次 vs 上次</h4>
+      <div class="drow"><div class="nm">工作记忆</div><div class="track"><div class="rail"></div><div class="band" style="left:44%;width:26%"></div><div class="prev" style="left:64%"></div><div class="now" style="left:70%"></div></div><div class="v">72</div></div>
+      <div class="drow"><div class="nm">注意控制</div><div class="track"><div class="rail"></div><div class="band" style="left:36%;width:22%"></div><div class="prev" style="left:58%"></div><div class="now" style="left:56%"></div></div><div class="v">58</div></div>
+      <div class="drow"><div class="nm">加工速度</div><div class="track"><div class="rail"></div><div class="band" style="left:46%;width:24%"></div><div class="prev" style="left:61%"></div><div class="now" style="left:64%"></div></div><div class="v">64</div></div>
+      <div class="drow"><div class="nm">认知灵活</div><div class="track"><div class="rail"></div><div class="band" style="left:32%;width:18%"></div><div class="prev" style="left:50%"></div><div class="now" style="left:44%"></div></div><div class="v">46</div></div>
+      <div class="drow"><div class="nm">情景记忆</div><div class="track"><div class="rail"></div><div class="band" style="left:38%;width:20%"></div><div class="prev" style="left:54%"></div><div class="now" style="left:51%"></div></div><div class="v">51</div></div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h4>今天练了什么</h4>
+        <div class="modrow"><div class="nm">空间 n-back · 2-back</div><div class="m">120s · 81%</div></div>
+        <div class="modrow"><div class="nm">持续注意 SART</div><div class="m">90s · 76%</div></div>
+        <div class="modrow"><div class="nm">任务切换 · 轻量</div><div class="m">70s · 79%</div></div>
+      </div>
+      <div class="card">
+        <h4>一次一个结论</h4>
+        <div style="font-size:14px;line-height:1.7;color:var(--ink2);margin-top:12px;letter-spacing:.3px">
+          今天状态偏低，正确率却没掉。<br>这说明你在低电时也能撑住，但别天天这么干。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="next">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div>
+        <p>明天 08:30 提醒你</p>
+        <em>按今天的恢复情况，建议练 3 分钟就够</em>
+      </div>
+    </div>
+    <div class="pill gho">看依据</div>
+    <div class="pill pri">看趋势</div>
+  </div>
+  <div class="honest">分数只在同一个人身上跟自己比，跨人不可比 · 非医疗用途</div>
+</div>
+</body>
+</html>

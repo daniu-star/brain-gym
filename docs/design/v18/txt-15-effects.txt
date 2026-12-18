@@ -1,0 +1,38 @@
+回神 Resnap · 六种手上的反应
+六种手上的反应。
+都只在指针或焦点到达时发生；离开就退回去。测量屏一件不装。
+Interaction Spec · 6 items · 1440 × 900
+01 / POINT
+指向痕迹
+可点对象在四角长出 14px 墨线，不是换光标。
+开始今天的测量
+INSET -7PX · LINE 14PX · OPACITY .16S
+02 / NAME
+悬停显名
+名字锚在对象外侧，不跟着指针跑。
+12 月 10 日 · 14:10
+账本行 · 12 月 10 日
+ANCHOR R.RIGHT+12 · OUT 120MS
+03 / MENU
+下拉滑出
+收起时是隐藏的，不留可聚焦的空壳。
+更多
+关于测量口径
+数据与设备
+怎么读这张图
+IN 0MS · OUT 200MS · 12PX SEAM
+04 / SPOT
+光标聚光灯
+只压暗远场 30%，被指向物本身不压暗。
+R 480PX · FAR ALPHA .30 · TAU 180MS
+05 / REVEAL
+滚动渐显
+一屏最多六件，320ms 走完；不滚也看得见。
+Y +16PX · 320MS · FALLBACK 1.2S
+06 / TILT &amp; MAGNET
+倾斜与磁吸
+1.8° 上限；磁吸只动内层，命中框不动。
+再来一局
+MAX 1.8° · R 72PX · MAGNET 5PX
+六件都可用键盘退出；减少动态时全部降级为静止。
+MEASURE SCREENS: 0 OF 6

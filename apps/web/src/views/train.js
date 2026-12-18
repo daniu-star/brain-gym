@@ -1,0 +1,214 @@
+// 健脑房 v27 —— 极简雕塑训练场（1 焦点房去卡中卡 + 6 栅格无孤儿 5 雕塑房 + 悬停显脑区）
+
+import { editorialShell, h } from './shell.js';
+import { playKeyClick } from '../fx/audio.js';
+import { gameMiniSvg, dimGlyphSvg } from './visuals.js';
+
+const GAMES = [
+  {
+    id: 'nback',
+    moods: ['all', 'work'],
+    role: '工作记忆',
+    brain: '背外侧前额叶 · 工作记忆',
+    time: '1–2 分',
+    title: '记图形',
+    desc: '短时记忆刷新，切窗不易忘。',
+    href: '#/train/nback',
+  },
+  {
+    id: 'flanker',
+    moods: ['all', 'sleepy', 'work'],
+    role: '抗干扰',
+    brain: '前扣带回 ACC · 抗干扰',
+    time: '40 秒',
+    title: '看箭头',
+    desc: '滤除四周干扰，锁定中心方向。',
+    href: '#/train/flanker',
+  },
+  {
+    id: 'switch',
+    moods: ['all', 'meeting', 'work'],
+    role: '规则切换',
+    brain: '前额—顶叶网络 · 任务切换',
+    time: '50 秒',
+    title: '切规则',
+    desc: '清掉上件事余韵，顺滑换挡。',
+    href: '#/train/switch',
+  },
+  {
+    id: 'breath',
+    moods: ['all', 'meeting'],
+    role: '自主放松',
+    brain: '迷走神经 · 脑岛自主放松',
+    time: '45 秒',
+    title: '深呼吸',
+    desc: '吸 4 秒、呼 6 秒，松下紧绷。',
+    href: '#/train/breath',
+  },
+  {
+    id: 'stroop',
+    moods: ['all', 'sleepy'],
+    role: '冲动抑制',
+    brain: '前额叶 · 冲动抑制',
+    time: '40 秒',
+    title: '认颜色',
+    desc: '别念字、选墨色，午后提神。',
+    href: '#/train/stroop',
+  },
+  {
+    id: 'trail',
+    moods: ['all', 'sleepy', 'meeting'],
+    role: '空间扫描',
+    brain: '顶叶—视觉皮层 · 视空间扫描',
+    time: '45 秒',
+    title: '连连看',
+    desc: '交替连线，散一散盯屏的累。',
+    href: '#/train/trail',
+  },
+];
+
+const FILTERS = [
+  ['all', '全部'],
+  ['meeting', '刚散会'],
+  ['sleepy', '犯困中'],
+  ['work', '开工前'],
+];
+
+function defaultSpotlightId() {
+  const hr = new Date().getHours();
+  if (hr >= 13 && hr < 17) return 'stroop';
+  if (hr >= 18 || hr < 6) return 'breath';
+  return 'nback';
+}
+
+export default function trainView() {
+  let mood = 'all';
+  const stage = h('div', { class: 'tr-stage' });
+
+  const renderStage = () => {
+    stage.innerHTML = '';
+    const pool = GAMES.filter((g) => g.moods.includes(mood));
+    const pickId = mood === 'all' ? defaultSpotlightId() : pool[0]?.id;
+    const hero = pool.find((g) => g.id === pickId) || pool[0] || GAMES[0];
+    const rest = pool.filter((g) => g.id !== hero.id);
+
+    const spotlight = h(
+      'section',
+      {
+        class: 'tr-spot',
+        'data-fx': 'tilt',
+        'data-fx-spot': '1',
+        'data-reveal': 'up',
+      },
+      h(
+        'div',
+        { class: 'tr-spot__left' },
+        h('div', { class: 'tr-spot__kicker' }, '此刻最宜'),
+        h('h2', { class: 'tr-spot__title' }, hero.title),
+        h('p', { class: 'tr-spot__desc' }, hero.desc),
+        h(
+          'div',
+          { class: 'tr-spot__acts' },
+          h(
+            'a',
+            {
+              class: 'rs-btn rs-btn--primary',
+              href: hero.href,
+              'data-fx': 'magnet',
+              'data-fx-label': hero.title,
+              'data-fx-sub': `${hero.brain} · 约 ${hero.time}`,
+            },
+            h('span', { class: 'rs-btn__label' }, '开始一局 →'),
+          ),
+        ),
+      ),
+      h(
+        'a',
+        {
+          class: 'tr-spot__visual',
+          href: hero.href,
+          'data-fx-label': `${hero.title} · ${hero.role}`,
+          'data-fx-sub': `${hero.brain} · 约 ${hero.time}`,
+          'aria-label': `开始${hero.title}（${hero.brain}）`,
+        },
+        gameMiniSvg(hero.id),
+      ),
+    );
+
+    // 6 栅格无孤儿雕塑房（5 项时上 2 大 + 下 3 均，彻底消灭右下角空洞）
+    const directory = h(
+      'section',
+      {
+        class: `tr-dir tr-dir--n${rest.length}`,
+        'data-fx-spot-group': '1',
+        'data-reveal-group': '1',
+      },
+      ...rest.map((g, i) => h(
+        'a',
+        {
+          class: 'tr-room',
+          href: g.href,
+          'data-fx': 'tilt',
+          'data-tilt-scale': 'subtle',
+          'data-fx-spot': '1',
+          'data-reveal': 'up',
+          'data-reveal-delay': String(i * 44),
+          'data-fx-label': g.title,
+          'data-fx-sub': `${g.brain} · ${g.desc}`,
+          'aria-label': `${g.title}，${g.brain}，${g.time}`,
+        },
+        h(
+          'div',
+          { class: 'tr-room__top' },
+          dimGlyphSvg(g.id, 40),
+          h('span', { class: 'tr-room__time' }, g.time),
+        ),
+        h(
+          'div',
+          { class: 'tr-room__foot' },
+          h('strong', { class: 'tr-room__title' }, g.title),
+          h('span', { class: 'tr-room__role' }, g.role),
+          h('span', { class: 'tr-room__arrow', 'aria-hidden': 'true' }, '→'),
+        ),
+      )),
+    );
+
+    stage.append(spotlight, directory);
+  };
+
+  const filterBar = h(
+    'div',
+    { class: 'tr-filters', role: 'tablist', 'aria-label': '按场景筛选训练' },
+    ...FILTERS.map(([code, label]) => h(
+      'button',
+      {
+        type: 'button',
+        role: 'tab',
+        'aria-selected': code === mood ? 'true' : 'false',
+        class: `tr-filter${code === mood ? ' is-on' : ''}`,
+        onClick: (e) => {
+          playKeyClick();
+          mood = code;
+          filterBar.querySelectorAll('.tr-filter').forEach((b) => {
+            b.classList.remove('is-on');
+            b.setAttribute('aria-selected', 'false');
+          });
+          e.currentTarget.classList.add('is-on');
+          e.currentTarget.setAttribute('aria-selected', 'true');
+          renderStage();
+        },
+      },
+      label,
+    )),
+  );
+
+  const head = h(
+    'header',
+    { class: 'tr-head', 'data-reveal': 'down' },
+    h('h1', { class: 'tr-h1' }, '挑一局，换换脑子'),
+    filterBar,
+  );
+
+  renderStage();
+  return editorialShell('/train', [head, stage]);
+}

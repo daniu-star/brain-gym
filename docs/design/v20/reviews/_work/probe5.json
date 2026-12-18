@@ -1,0 +1,138 @@
+{
+ "03-trend": [
+  {
+   "rect": [
+    120,
+    452,
+    344,
+    144
+   ],
+   "fg": "rgb(30, 27, 21)",
+   "fs": "176px",
+   "bgpx": [
+    244,
+    239,
+    228
+   ],
+   "bgFrom": "left",
+   "ratio": 14.98,
+   "chain": [
+    {
+     "tag": "DIV",
+     "cls": "v",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgi": "none"
+    },
+    {
+     "tag": "DIV",
+     "cls": "figure",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgi": "none"
+    },
+    {
+     "tag": "DIV",
+     "cls": "screen",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgi": "none"
+    },
+    {
+     "tag": "BODY",
+     "cls": "",
+     "bg": "rgb(246, 242, 233)",
+     "bgi": "radial-gradient(74% 62% at 2% -8%, rgba("
+    }
+   ]
+  }
+ ],
+ "11-train": [
+  null
+ ],
+ "13-nback": [
+  {
+   "rect": [
+    1276,
+    736,
+    44,
+    15
+   ],
+   "fg": "rgba(246, 242, 233, 0.38)",
+   "fs": "13px",
+   "bgpx": [
+    59,
+    59,
+    59
+   ],
+   "bgFrom": "left",
+   "ratio": 2.86,
+   "chain": [
+    {
+     "tag": "SPAN",
+     "cls": "k",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgi": "none"
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "key",
+     "bg": "rgb(240, 240, 240)",
+     "bgi": "none"
+    },
+    {
+     "tag": "DIV",
+     "cls": "keys",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgi": "none"
+    },
+    {
+     "tag": "DIV",
+     "cls": "screen",
+     "bg": "rgb(16, 14, 11)",
+     "bgi": "none"
+    }
+   ]
+  },
+  {
+   "rect": [
+    1276,
+    800,
+    78,
+    20
+   ],
+   "fg": "rgba(246, 242, 233, 0.4)",
+   "fs": "13px",
+   "bgpx": [
+    5,
+    5,
+    3
+   ],
+   "bgFrom": "left",
+   "ratio": 3.44,
+   "chain": [
+    {
+     "tag": "SPAN",
+     "cls": "cap",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgi": "none"
+    },
+    {
+     "tag": "BUTTON",
+     "cls": "key",
+     "bg": "rgb(240, 240, 240)",
+     "bgi": "none"
+    },
+    {
+     "tag": "DIV",
+     "cls": "keys",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgi": "none"
+    },
+    {
+     "tag": "DIV",
+     "cls": "screen",
+     "bg": "rgb(16, 14, 11)",
+     "bgi": "none"
+    }
+   ]
+  }
+ ]
+}

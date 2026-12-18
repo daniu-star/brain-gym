@@ -1,0 +1,1264 @@
+{
+ "pages": {
+  "00-cover.html": {
+   "url": "00-cover.html",
+   "aria": 4,
+   "ariaAttrs": {
+    "aria-hidden": 4
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 1,
+   "smallTargets": 1,
+   "minTargetBox": 30,
+   "worst": [
+    {
+     "t": "RESNAP PAPER E",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.42)",
+     "bg": "68,62,56",
+     "cr": 3.15,
+     "tag": "DIV",
+     "cls": ""
+    },
+    {
+     "t": "发闷",
+     "fs": 30,
+     "color": "rgb(168, 69, 24)",
+     "bg": "246,242,233",
+     "cr": 5.33,
+     "tag": "SPAN",
+     "cls": ""
+    },
+    {
+     "t": "回 神",
+     "fs": 20,
+     "color": "rgba(251, 247, 239, 0.74)",
+     "bg": "70,63,56",
+     "cr": 6.17,
+     "tag": "DIV",
+     "cls": ""
+    },
+    {
+     "t": "INDEX · 11 SCR",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "246,242,233",
+     "cr": 6.99,
+     "tag": "SPAN",
+     "cls": ""
+    },
+    {
+     "t": "2026.12",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "246,242,233",
+     "cr": 6.99,
+     "tag": "SPAN",
+     "cls": ""
+    },
+    {
+     "t": "TODAY",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "246,242,233",
+     "cr": 6.99,
+     "tag": "DIV",
+     "cls": ""
+    },
+    {
+     "t": "LAST 30 DAYS",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "246,242,233",
+     "cr": 6.99,
+     "tag": "DIV",
+     "cls": ""
+    },
+    {
+     "t": "INSIDE",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "246,242,233",
+     "cr": 6.99,
+     "tag": "DIV",
+     "cls": ""
+    }
+   ],
+   "totalTextEls": 32
+  },
+  "01-landing.html": {
+   "url": "01-landing.html",
+   "aria": 18,
+   "ariaAttrs": {
+    "aria-label": 4,
+    "aria-hidden": 14
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 8,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "/",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.26)",
+     "bg": "15,18,20",
+     "cr": 2.23,
+     "tag": "SPAN",
+     "cls": "it sep"
+    },
+    {
+     "t": "/",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.26)",
+     "bg": "30,36,38",
+     "cr": 2.28,
+     "tag": "SPAN",
+     "cls": "it sep"
+    },
+    {
+     "t": "TODAY",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.5)",
+     "bg": "59,63,64",
+     "cr": 3.82,
+     "tag": "B",
+     "cls": ""
+    },
+    {
+     "t": "EST. 2026 · WU",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.44)",
+     "bg": "11,11,11",
+     "cr": 4.15,
+     "tag": "SPAN",
+     "cls": "en"
+    },
+    {
+     "t": "NEXT",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.5)",
+     "bg": "48,50,52",
+     "cr": 4.27,
+     "tag": "B",
+     "cls": ""
+    },
+    {
+     "t": "/ 100 余额",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.62)",
+     "bg": "70,71,68",
+     "cr": 4.52,
+     "tag": "SPAN",
+     "cls": "of"
+    },
+    {
+     "t": "RESNAP · PAPER",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.6)",
+     "bg": "64,63,62",
+     "cr": 4.72,
+     "tag": "SPAN",
+     "cls": "en"
+    },
+    {
+     "t": "RULE",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.5)",
+     "bg": "18,20,23",
+     "cr": 5.04,
+     "tag": "B",
+     "cls": ""
+    }
+   ],
+   "totalTextEls": 105
+  },
+  "02-today.html": {
+   "url": "02-today.html",
+   "aria": 22,
+   "ariaAttrs": {
+    "aria-hidden": 13,
+    "aria-label": 9
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 6,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "10 DEC · THU ·",
+     "fs": 13,
+     "color": "rgba(255, 244, 228, 0.46)",
+     "bg": "82,83,85",
+     "cr": 2.86,
+     "tag": "SPAN",
+     "cls": ""
+    },
+    {
+     "t": "发闷",
+     "fs": 48,
+     "color": "rgb(168, 69, 24)",
+     "bg": "244,241,232",
+     "cr": 5.27,
+     "tag": "DIV",
+     "cls": "w"
+    },
+    {
+     "t": "数据只存在这台设备上 · 随",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "235,230,216",
+     "cr": 6.27,
+     "tag": "SPAN",
+     "cls": ""
+    },
+    {
+     "t": "INDEX 0–100 · ",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "236,231,217",
+     "cr": 6.32,
+     "tag": "SPAN",
+     "cls": "r"
+    },
+    {
+     "t": "余额偏低，先稳住，再提速。",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "238,233,220",
+     "cr": 6.44,
+     "tag": "DIV",
+     "cls": "p"
+    },
+    {
+     "t": "Today's Prescr",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "240,234,222",
+     "cr": 6.52,
+     "tag": "DIV",
+     "cls": "k"
+    },
+    {
+     "t": "LAST NIGHT",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "241,236,227",
+     "cr": 6.64,
+     "tag": "SPAN",
+     "cls": "n"
+    },
+    {
+     "t": "练完不加，明天再测。",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "242,239,229",
+     "cr": 6.79,
+     "tag": "DIV",
+     "cls": "rule is-in"
+    }
+   ],
+   "totalTextEls": 56
+  },
+  "03-trend.html": {
+   "url": "03-trend.html",
+   "aria": 10,
+   "ariaAttrs": {
+    "aria-label": 4,
+    "aria-hidden": 6
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 4,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "训练",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.7)",
+     "bg": "100,100,100",
+     "cr": 3.65,
+     "tag": "A",
+     "cls": ""
+    },
+    {
+     "t": "今天",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.7)",
+     "bg": "98,95,87",
+     "cr": 3.88,
+     "tag": "A",
+     "cls": ""
+    },
+    {
+     "t": "57",
+     "fs": 13,
+     "color": "rgb(168, 69, 24)",
+     "bg": "232,227,211",
+     "cr": 4.64,
+     "tag": "B",
+     "cls": ""
+    },
+    {
+     "t": "今天  · 再高 1 分",
+     "fs": 13,
+     "color": "rgb(168, 69, 24)",
+     "bg": "236,229,215",
+     "cr": 4.75,
+     "tag": "DIV",
+     "cls": "tx"
+    },
+    {
+     "t": "一个点是一次测量，不是一天。",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "210,207,191",
+     "cr": 4.99,
+     "tag": "SPAN",
+     "cls": "note"
+    },
+    {
+     "t": "10 DEC · 14:10",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.5)",
+     "bg": "6,6,6",
+     "cr": 5.04,
+     "tag": "SPAN",
+     "cls": "micro"
+    },
+    {
+     "t": "一格",
+     "fs": 30,
+     "color": "rgb(168, 69, 24)",
+     "bg": "242,236,222",
+     "cr": 5.05,
+     "tag": "B",
+     "cls": ""
+    },
+    {
+     "t": "抬高 6.4",
+     "fs": 48,
+     "color": "rgb(168, 69, 24)",
+     "bg": "247,243,234",
+     "cr": 5.37,
+     "tag": "EM",
+     "cls": ""
+    }
+   ],
+   "totalTextEls": 33
+  },
+  "04-evidence.html": {
+   "url": "04-evidence.html",
+   "aria": 11,
+   "ariaAttrs": {
+    "aria-label": 4,
+    "aria-hidden": 7
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 4,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "标「待证」的，是我们在自己身",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.6)",
+     "bg": "117,114,105",
+     "cr": 2.7,
+     "tag": "DIV",
+     "cls": "r"
+    },
+    {
+     "t": "宁可不标，也不往上凑。",
+     "fs": 20,
+     "color": "rgba(251, 247, 239, 0.94)",
+     "bg": "123,119,111",
+     "cr": 3.9,
+     "tag": "DIV",
+     "cls": "l"
+    },
+    {
+     "t": "10 DEC · 14:10",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.52)",
+     "bg": "31,30,28",
+     "cr": 5.15,
+     "tag": "SPAN",
+     "cls": "micro"
+    },
+    {
+     "t": "RESNAP",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.58)",
+     "bg": "31,29,26",
+     "cr": 6.1,
+     "tag": "SPAN",
+     "cls": "en"
+    },
+    {
+     "t": "每条都能查到出处：主张 / ",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "232,226,213",
+     "cr": 6.25,
+     "tag": "DIV",
+     "cls": "e"
+    },
+    {
+     "t": "自证",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "239,234,221",
+     "cr": 6.5,
+     "tag": "B",
+     "cls": "j"
+    },
+    {
+     "t": "— · 口径",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "240,234,222",
+     "cr": 6.52,
+     "tag": "DIV",
+     "cls": "n"
+    },
+    {
+     "t": "04 · 用量",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "240,235,223",
+     "cr": 6.57,
+     "tag": "DIV",
+     "cls": "n"
+    }
+   ],
+   "totalTextEls": 43
+  },
+  "05-ai.html": {
+   "url": "05-ai.html",
+   "aria": 11,
+   "ariaAttrs": {
+    "aria-label": 4,
+    "aria-hidden": 7
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 6,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "Read only",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.32)",
+     "bg": "73,70,68",
+     "cr": 2.27,
+     "tag": "SPAN",
+     "cls": "l"
+    },
+    {
+     "t": "10 DEC · 14:10",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.38)",
+     "bg": "79,72,66",
+     "cr": 2.56,
+     "tag": "SPAN",
+     "cls": "micro"
+    },
+    {
+     "t": "换模型只改这页的文字，不改任",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.34)",
+     "bg": "17,18,21",
+     "cr": 2.87,
+     "tag": "SPAN",
+     "cls": "hint"
+    },
+    {
+     "t": "它读的是这一局的原始试次，不",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.44)",
+     "bg": "56,56,55",
+     "cr": 3.36,
+     "tag": "DIV",
+     "cls": "note"
+    },
+    {
+     "t": "RESNAP",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.44)",
+     "bg": "55,54,53",
+     "cr": 3.41,
+     "tag": "SPAN",
+     "cls": "en"
+    },
+    {
+     "t": "神",
+     "fs": 48,
+     "color": "rgb(251, 244, 228)",
+     "bg": "184,114,81",
+     "cr": 3.44,
+     "tag": "SPAN",
+     "cls": "cv"
+    },
+    {
+     "t": "已连接 · 密钥只在这台设备",
+     "fs": 13,
+     "color": "rgba(150, 196, 170, 0.72)",
+     "bg": "63,63,63",
+     "cr": 3.61,
+     "tag": "SPAN",
+     "cls": "s"
+    },
+    {
+     "t": "1",
+     "fs": 13,
+     "color": "rgba(233, 162, 121, 0.72)",
+     "bg": "43,48,48",
+     "cr": 4.03,
+     "tag": "B",
+     "cls": ""
+    }
+   ],
+   "totalTextEls": 37
+  },
+  "07-mobile.html": {
+   "url": "07-mobile.html",
+   "aria": 5,
+   "ariaAttrs": {
+    "aria-hidden": 5
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 4,
+   "smallTargets": 4,
+   "minTargetBox": 30,
+   "worst": [
+    {
+     "t": "发闷",
+     "fs": 30,
+     "color": "rgb(168, 69, 24)",
+     "bg": "244,238,228",
+     "cr": 5.16,
+     "tag": "DIV",
+     "cls": "w"
+    },
+    {
+     "t": "+1",
+     "fs": 13,
+     "color": "rgb(39, 106, 96)",
+     "bg": "238,234,223",
+     "cr": 5.27,
+     "tag": "I",
+     "cls": ""
+    },
+    {
+     "t": "数据只存在这台设备上。随时可",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "232,226,214",
+     "cr": 6.06,
+     "tag": "DIV",
+     "cls": "t"
+    },
+    {
+     "t": "四分钟",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "233,227,214",
+     "cr": 6.31,
+     "tag": "SPAN",
+     "cls": "it"
+    },
+    {
+     "t": "趋势",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "237,234,226",
+     "cr": 6.5,
+     "tag": "A",
+     "cls": ""
+    },
+    {
+     "t": "注意控制",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "236,231,219",
+     "cr": 6.54,
+     "tag": "SPAN",
+     "cls": "k"
+    },
+    {
+     "t": "依据",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "241,236,228",
+     "cr": 6.64,
+     "tag": "A",
+     "cls": ""
+    },
+    {
+     "t": "工作记忆",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "238,233,222",
+     "cr": 6.67,
+     "tag": "SPAN",
+     "cls": "k"
+    }
+   ],
+   "totalTextEls": 23
+  },
+  "08-switch.html": {
+   "url": "08-switch.html",
+   "aria": 0,
+   "ariaAttrs": {},
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 3,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "← 回今天",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.72)",
+     "bg": "108,93,81",
+     "cr": 3.97,
+     "tag": "A",
+     "cls": "exit"
+    },
+    {
+     "t": "16 / 32",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.5)",
+     "bg": "51,46,39",
+     "cr": 4.19,
+     "tag": "DIV",
+     "cls": "count"
+    },
+    {
+     "t": "SPACE",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.56)",
+     "bg": "58,57,48",
+     "cr": 4.42,
+     "tag": "SPAN",
+     "cls": "k"
+    },
+    {
+     "t": "换",
+     "fs": 48,
+     "color": "rgb(168, 69, 24)",
+     "bg": "244,241,232",
+     "cr": 5.27,
+     "tag": "EM",
+     "cls": ""
+    },
+    {
+     "t": "段内没有分数，也没有倒计时。",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "239,233,220",
+     "cr": 6.46,
+     "tag": "DIV",
+     "cls": "foot"
+    },
+    {
+     "t": "第 1 段",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "246,240,230",
+     "cr": 6.89,
+     "tag": "B",
+     "cls": ""
+    },
+    {
+     "t": "SHIFTING ·",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "247,241,230",
+     "cr": 6.95,
+     "tag": "DIV",
+     "cls": "tag"
+    },
+    {
+     "t": "前半段按颜色分，后半段按形状",
+     "fs": 16,
+     "color": "rgb(87, 79, 66)",
+     "bg": "243,239,229",
+     "cr": 7.03,
+     "tag": "DIV",
+     "cls": "p"
+    }
+   ],
+   "totalTextEls": 13
+  },
+  "11-train.html": {
+   "url": "11-train.html",
+   "aria": 16,
+   "ariaAttrs": {
+    "aria-label": 4,
+    "aria-hidden": 12
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 7,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "Today · Recomm",
+     "fs": 13,
+     "color": "rgba(246, 242, 233, 0.42)",
+     "bg": "30,27,21",
+     "cr": 3.76,
+     "tag": "DIV",
+     "cls": "no"
+    },
+    {
+     "t": "ONE TASK A DAY",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "197,192,176",
+     "cr": 4.29,
+     "tag": "SPAN",
+     "cls": "r"
+    },
+    {
+     "t": "练完不加余额，明天再测。",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "212,205,190",
+     "cr": 5.1,
+     "tag": "SPAN",
+     "cls": ""
+    },
+    {
+     "t": "RESNAP",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "236,216,193",
+     "cr": 5.64,
+     "tag": "SPAN",
+     "cls": "en"
+    },
+    {
+     "t": "可选，今天只排一条",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "231,227,218",
+     "cr": 6.1,
+     "tag": "DIV",
+     "cls": "l"
+    },
+    {
+     "t": "10 DEC · 14:10",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "233,228,218",
+     "cr": 6.17,
+     "tag": "SPAN",
+     "cls": "micro"
+    },
+    {
+     "t": "空格开始",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "229,225,216",
+     "cr": 6.18,
+     "tag": "SPAN",
+     "cls": "it"
+    },
+    {
+     "t": "做完才出数",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "230,226,217",
+     "cr": 6.24,
+     "tag": "SPAN",
+     "cls": "it"
+    }
+   ],
+   "totalTextEls": 46
+  },
+  "12-flanker.html": {
+   "url": "12-flanker.html",
+   "aria": 0,
+   "ariaAttrs": {},
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 3,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "24 试次，段内没有分数。做",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.44)",
+     "bg": "54,54,53",
+     "cr": 3.41,
+     "tag": "DIV",
+     "cls": "disc"
+    },
+    {
+     "t": "F",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.62)",
+     "bg": "88,86,83",
+     "cr": 3.6,
+     "tag": "SPAN",
+     "cls": "k"
+    },
+    {
+     "t": "J",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.62)",
+     "bg": "79,79,76",
+     "cr": 3.92,
+     "tag": "SPAN",
+     "cls": "k"
+    },
+    {
+     "t": "箭头",
+     "fs": 48,
+     "color": "rgb(168, 69, 24)",
+     "bg": "240,235,226",
+     "cr": 5.01,
+     "tag": "EM",
+     "cls": ""
+    },
+    {
+     "t": "INHIBITION · F",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "242,233,219",
+     "cr": 6.49,
+     "tag": "DIV",
+     "cls": "tag"
+    },
+    {
+     "t": "← 回今天",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "240,236,227",
+     "cr": 6.63,
+     "tag": "A",
+     "cls": "exit"
+    },
+    {
+     "t": "两边箭头方向相反。中间朝左就",
+     "fs": 16,
+     "color": "rgb(87, 79, 66)",
+     "bg": "240,236,227",
+     "cr": 6.84,
+     "tag": "DIV",
+     "cls": "sub"
+    },
+    {
+     "t": "左方向键",
+     "fs": 13,
+     "color": "rgba(246, 240, 228, 0.94)",
+     "bg": "76,75,72",
+     "cr": 7.02,
+     "tag": "SPAN",
+     "cls": "h"
+    }
+   ],
+   "totalTextEls": 17
+  },
+  "13-nback.html": {
+   "url": "13-nback.html",
+   "aria": 0,
+   "ariaAttrs": {},
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 2,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "段内没有分数，也没有倒计时。",
+     "fs": 13,
+     "color": "rgba(246, 242, 233, 0.34)",
+     "bg": "5,5,5",
+     "cr": 2.76,
+     "tag": "DIV",
+     "cls": "disc"
+    },
+    {
+     "t": "工作记忆 · 第 1 段 /",
+     "fs": 13,
+     "color": "rgba(246, 242, 233, 0.5)",
+     "bg": "78,78,78",
+     "cr": 3.19,
+     "tag": "DIV",
+     "cls": "rlabel"
+    },
+    {
+     "t": "Space",
+     "fs": 13,
+     "color": "rgba(246, 242, 233, 0.38)",
+     "bg": "12,11,11",
+     "cr": 3.27,
+     "tag": "SPAN",
+     "cls": "k"
+    },
+    {
+     "t": "别的都不用按",
+     "fs": 13,
+     "color": "rgba(246, 242, 233, 0.4)",
+     "bg": "3,3,3",
+     "cr": 3.42,
+     "tag": "SPAN",
+     "cls": "cap"
+    },
+    {
+     "t": "和两步前一样，就按空格。",
+     "fs": 13,
+     "color": "rgba(246, 242, 233, 0.56)",
+     "bg": "79,79,78",
+     "cr": 3.55,
+     "tag": "DIV",
+     "cls": "ask"
+    },
+    {
+     "t": "← 回今天",
+     "fs": 13,
+     "color": "rgba(251, 247, 239, 0.72)",
+     "bg": "69,69,68",
+     "cr": 5.58,
+     "tag": "A",
+     "cls": "exit"
+    },
+    {
+     "t": "12 / 48",
+     "fs": 13,
+     "color": "rgba(246, 242, 233, 0.62)",
+     "bg": "5,5,3",
+     "cr": 7.07,
+     "tag": "DIV",
+     "cls": "rnum"
+    },
+    {
+     "t": "K",
+     "fs": 176,
+     "color": "rgb(251, 247, 239)",
+     "bg": "61,58,54",
+     "cr": 10.58,
+     "tag": "DIV",
+     "cls": "stim"
+    }
+   ],
+   "totalTextEls": 9
+  },
+  "14-settle.html": {
+   "url": "14-settle.html",
+   "aria": 4,
+   "ariaAttrs": {
+    "aria-hidden": 4
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 2,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "10 DEC · THU ·",
+     "fs": 13,
+     "color": "rgba(250, 246, 236, 0.4)",
+     "bg": "65,65,65",
+     "cr": 2.94,
+     "tag": "DIV",
+     "cls": "edge"
+    },
+    {
+     "t": "1",
+     "fs": 48,
+     "color": "rgb(168, 69, 24)",
+     "bg": "246,241,231",
+     "cr": 5.29,
+     "tag": "EM",
+     "cls": ""
+    },
+    {
+     "t": "这一局的原始记录，不是分数。",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "233,227,212",
+     "cr": 6.1,
+     "tag": "DIV",
+     "cls": "note"
+    },
+    {
+     "t": "两次都落在 ±2.2 的误差",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "238,232,219",
+     "cr": 6.4,
+     "tag": "DIV",
+     "cls": "ex"
+    },
+    {
+     "t": "SAME RULER",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "240,235,222",
+     "cr": 6.56,
+     "tag": "SPAN",
+     "cls": "m"
+    },
+    {
+     "t": "This session",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "240,235,224",
+     "cr": 6.57,
+     "tag": "DIV",
+     "cls": "h"
+    },
+    {
+     "t": "中位反应",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "239,233,220",
+     "cr": 6.67,
+     "tag": "SPAN",
+     "cls": "k"
+    },
+    {
+     "t": "计时质量",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "239,233,219",
+     "cr": 6.67,
+     "tag": "SPAN",
+     "cls": "k"
+    }
+   ],
+   "totalTextEls": 27
+  },
+  "15-effects.html": {
+   "url": "15-effects.html",
+   "aria": 3,
+   "ariaAttrs": {
+    "role": 1,
+    "aria-hidden": 1,
+    "aria-label": 1
+   },
+   "focusRules": 0,
+   "rmBlocks": 0,
+   "cursorRules": 0,
+   "outlineNone": 0,
+   "smallCJK": 0,
+   "targets": 1,
+   "smallTargets": 0,
+   "minTargetBox": 44,
+   "worst": [
+    {
+     "t": "MEASURE SCREEN",
+     "fs": 13,
+     "color": "rgb(88, 81, 73)",
+     "bg": "203,201,185",
+     "cr": 4.69,
+     "tag": "DIV",
+     "cls": "r"
+    },
+    {
+     "t": "06 / TILT & MA",
+     "fs": 13,
+     "color": "rgb(168, 69, 24)",
+     "bg": "246,242,234",
+     "cr": 5.33,
+     "tag": "DIV",
+     "cls": "no"
+    },
+    {
+     "t": "04 / SPOT",
+     "fs": 13,
+     "color": "rgb(168, 69, 24)",
+     "bg": "246,243,234",
+     "cr": 5.36,
+     "tag": "DIV",
+     "cls": "no"
+    },
+    {
+     "t": "05 / REVEAL",
+     "fs": 13,
+     "color": "rgb(168, 69, 24)",
+     "bg": "245,243,235",
+     "cr": 5.36,
+     "tag": "DIV",
+     "cls": "no"
+    },
+    {
+     "t": "02 / NAME",
+     "fs": 13,
+     "color": "rgb(168, 69, 24)",
+     "bg": "247,244,237",
+     "cr": 5.42,
+     "tag": "DIV",
+     "cls": "no"
+    },
+    {
+     "t": "03 / MENU",
+     "fs": 13,
+     "color": "rgb(168, 69, 24)",
+     "bg": "247,244,237",
+     "cr": 5.42,
+     "tag": "DIV",
+     "cls": "no"
+    },
+    {
+     "t": "01 / POINT",
+     "fs": 13,
+     "color": "rgb(168, 69, 24)",
+     "bg": "248,244,237",
+     "cr": 5.43,
+     "tag": "DIV",
+     "cls": "no"
+    },
+    {
+     "t": "六件都可用键盘退出；减少动态",
+     "fs": 13,
+     "color": "rgb(87, 79, 66)",
+     "bg": "222,217,201",
+     "cr": 5.72,
+     "tag": "DIV",
+     "cls": "l"
+    }
+   ],
+   "totalTextEls": 37
+  }
+ },
+ "css_src": {
+  "src/base.css": {
+   "cursor:": 1,
+   "backdrop-filter": 3,
+   "prefers-reduced-motion": 3,
+   ":focus": 6,
+   ":focus-visible": 6,
+   "outline:none": 1,
+   "will-change": 1,
+   "aria": 0,
+   "getBoundingClientRect": 0,
+   "requestAnimationFrame": 0
+  },
+  "src/v18.css": {
+   "cursor:": 0,
+   "backdrop-filter": 0,
+   "prefers-reduced-motion": 1,
+   ":focus": 2,
+   ":focus-visible": 1,
+   "outline:none": 0,
+   "will-change": 0,
+   "aria": 0,
+   "getBoundingClientRect": 0,
+   "requestAnimationFrame": 0
+  },
+  "src/extra.css": {
+   "cursor:": 0,
+   "backdrop-filter": 0,
+   "prefers-reduced-motion": 0,
+   ":focus": 0,
+   ":focus-visible": 0,
+   "outline:none": 0,
+   "will-change": 0,
+   "aria": 0,
+   "getBoundingClientRect": 0,
+   "requestAnimationFrame": 0
+  },
+  "src/motion.js": {
+   "cursor:": 0,
+   "backdrop-filter": 0,
+   "prefers-reduced-motion": 1,
+   ":focus": 0,
+   ":focus-visible": 0,
+   "outline:none": 0,
+   "will-change": 0,
+   "aria": 5,
+   "getBoundingClientRect": 6,
+   "requestAnimationFrame": 1
+  }
+ },
+ "web": {
+  "index.html": {
+   "cursor:": 5,
+   "cursor:none": 0,
+   "backdrop-filter": 3,
+   "prefers-reduced-motion": 0,
+   "aria": 12,
+   "will-change": 0,
+   "lines": 298
+  },
+  "app.js": {
+   "cursor:": 0,
+   "cursor:none": 0,
+   "backdrop-filter": 0,
+   "prefers-reduced-motion": 0,
+   "aria": 9,
+   "will-change": 0,
+   "lines": 771
+  },
+  "motion.css": {
+   "cursor:": 4,
+   "cursor:none": 1,
+   "backdrop-filter": 4,
+   "prefers-reduced-motion": 4,
+   "aria": 1,
+   "will-change": 2,
+   "lines": 195
+  },
+  "motion.js": {
+   "cursor:": 0,
+   "cursor:none": 0,
+   "backdrop-filter": 0,
+   "prefers-reduced-motion": 1,
+   "aria": 4,
+   "will-change": 0,
+   "lines": 297
+  }
+ }
+}

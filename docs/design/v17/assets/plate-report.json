@@ -1,0 +1,218 @@
+[
+ {
+  "jpg_bytes": 162729,
+  "q": 76,
+  "over": false,
+  "w": 2400,
+  "h": 1350,
+  "webp_bytes": 24682,
+  "webp_q": 76,
+  "webp_size": [
+   1500,
+   844
+  ],
+  "blur_bytes": 7276,
+  "name": "plate-hero-1",
+  "role": "hero",
+  "src_id": 113,
+  "note": "cup rim + backlit steam, upper 2/3 empty, cold blue-grey"
+ },
+ {
+  "jpg_bytes": 178974,
+  "q": 64,
+  "over": false,
+  "w": 2400,
+  "h": 1350,
+  "webp_bytes": 39360,
+  "webp_q": 64,
+  "webp_size": [
+   1500,
+   844
+  ],
+  "blur_bytes": 6683,
+  "name": "plate-hero-2",
+  "role": "hero",
+  "src_id": 1060,
+  "note": "pour-over: glass dripper, paper filter, thin water stream"
+ },
+ {
+  "jpg_bytes": 131910,
+  "q": 82,
+  "over": false,
+  "w": 2400,
+  "h": 1600,
+  "webp_bytes": 14480,
+  "webp_q": 76,
+  "webp_size": [
+   1200,
+   800
+  ],
+  "blur_bytes": 6055,
+  "name": "plate-glass-1",
+  "role": "glass",
+  "src_id": 172,
+  "note": "foggy boardwalk, grey-blue, 90% flat pixels"
+ },
+ {
+  "jpg_bytes": 136527,
+  "q": 82,
+  "over": false,
+  "w": 2400,
+  "h": 1600,
+  "webp_bytes": 12922,
+  "webp_q": 76,
+  "webp_size": [
+   1200,
+   800
+  ],
+  "blur_bytes": 8703,
+  "name": "plate-glass-2",
+  "role": "glass",
+  "src_id": 160,
+  "note": "shallow-dof desk macro, bokeh field, 94% flat pixels"
+ },
+ {
+  "jpg_bytes": 159922,
+  "q": 28,
+  "over": false,
+  "w": 2400,
+  "h": 1600,
+  "webp_bytes": 31576,
+  "webp_q": 32,
+  "webp_size": [
+   1200,
+   800
+  ],
+  "blur_bytes": 9061,
+  "name": "plate-glass-3",
+  "role": "glass",
+  "src_id": 177,
+  "note": "hiker silhouette in a V of dark rock, backlit mist valley"
+ },
+ {
+  "jpg_bytes": 131536,
+  "q": 82,
+  "over": false,
+  "w": 2400,
+  "h": 900,
+  "webp_bytes": 23506,
+  "webp_q": 76,
+  "webp_size": [
+   1400,
+   525
+  ],
+  "blur_bytes": 5109,
+  "name": "plate-band-1",
+  "role": "band",
+  "src_id": 181,
+  "note": "dark structure framing a bright gap, strong backlight"
+ },
+ {
+  "jpg_bytes": 137773,
+  "q": 79,
+  "over": false,
+  "w": 2400,
+  "h": 900,
+  "webp_bytes": 29266,
+  "webp_q": 76,
+  "webp_size": [
+   1400,
+   525
+  ],
+  "blur_bytes": 5509,
+  "name": "plate-band-2",
+  "role": "band",
+  "src_id": 192,
+  "note": "b&w architecture, silhouetted people, window grid"
+ },
+ {
+  "jpg_bytes": 107260,
+  "q": 82,
+  "over": false,
+  "w": 2400,
+  "h": 900,
+  "webp_bytes": 20916,
+  "webp_q": 76,
+  "webp_size": [
+   1400,
+   525
+  ],
+  "blur_bytes": 5552,
+  "name": "plate-band-3",
+  "role": "band",
+  "src_id": 173,
+  "note": "figure running in haze, warm sky, city skyline band, huge void"
+ },
+ {
+  "jpg_bytes": 52560,
+  "q": 82,
+  "over": false,
+  "w": 1200,
+  "h": 1200,
+  "webp_bytes": 8582,
+  "webp_q": 76,
+  "webp_size": [
+   800,
+   800
+  ],
+  "blur_bytes": 0,
+  "name": "plate-card-1",
+  "role": "card",
+  "src_id": 119,
+  "note": "b&w desk still life: books, bottle, calendar, notebook"
+ },
+ {
+  "jpg_bytes": 116717,
+  "q": 55,
+  "over": false,
+  "w": 1200,
+  "h": 1200,
+  "webp_bytes": 27614,
+  "webp_q": 28,
+  "webp_size": [
+   800,
+   800
+  ],
+  "blur_bytes": 0,
+  "name": "plate-card-2",
+  "role": "card",
+  "src_id": 1074,
+  "note": "lion portrait, centre-symmetric, dark blurred ground"
+ },
+ {
+  "jpg_bytes": 107605,
+  "q": 82,
+  "over": false,
+  "w": 1200,
+  "h": 1200,
+  "webp_bytes": 24904,
+  "webp_q": 76,
+  "webp_size": [
+   800,
+   800
+  ],
+  "blur_bytes": 0,
+  "name": "plate-card-3",
+  "role": "card",
+  "src_id": 1062,
+  "note": "pug wrapped in a blanket, face framed by fabric, warm grey"
+ },
+ {
+  "jpg_bytes": 279438,
+  "q": 34,
+  "over": false,
+  "w": 1600,
+  "h": 1067,
+  "webp_bytes": 70780,
+  "webp_q": 28,
+  "webp_size": [
+   800,
+   534
+  ],
+  "blur_bytes": 0,
+  "name": "plate-texture-1",
+  "role": "texture",
+  "src_id": 143,
+  "note": "weathered wood floor flat-lay with scattered leaves"
+ }
+]

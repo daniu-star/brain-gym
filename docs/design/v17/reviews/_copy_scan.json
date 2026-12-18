@@ -1,0 +1,5920 @@
+{
+ "screens": [
+  {
+   "file": "00-cover.html",
+   "nodes": [
+    {
+     "text": "回神",
+     "tag": "span",
+     "cls": "zh",
+     "fs": "22px",
+     "top": 19,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "RESNAP",
+     "tag": "span",
+     "cls": "en",
+     "fs": "12px",
+     "top": 33,
+     "left": 176,
+     "line": 327
+    },
+    {
+     "text": "Paper Edition · 2026.12",
+     "tag": "span",
+     "cls": "micro",
+     "fs": "12px",
+     "top": 28,
+     "left": 1143,
+     "line": 328
+    },
+    {
+     "text": "纸上一页",
+     "tag": "div",
+     "cls": "vtext v num",
+     "fs": "176px",
+     "top": 83,
+     "left": 766,
+     "line": 334
+    },
+    {
+     "text": "每天四分钟",
+     "tag": "div",
+     "cls": "vsub",
+     "fs": "13px",
+     "top": 227,
+     "left": 624,
+     "line": 335
+    },
+    {
+     "text": "量一次今天的脑力",
+     "tag": "div",
+     "cls": "vsub",
+     "fs": "13px",
+     "top": 227,
+     "left": 624,
+     "line": 335
+    },
+    {
+     "text": "只跟昨天的你比",
+     "tag": "div",
+     "cls": "vsub",
+     "fs": "13px",
+     "top": 227,
+     "left": 624,
+     "line": 335
+    },
+    {
+     "text": "Resnap",
+     "tag": "div",
+     "cls": "en",
+     "fs": "12px",
+     "top": 535,
+     "left": 1035,
+     "line": 5
+    },
+    {
+     "text": "回神",
+     "tag": "div",
+     "cls": "zh",
+     "fs": "48px",
+     "top": 569,
+     "left": 1035,
+     "line": 5
+    },
+    {
+     "text": "一个只做测量的产品。",
+     "tag": "div",
+     "cls": "meta",
+     "fs": "13px",
+     "top": 671,
+     "left": 1035,
+     "line": 342
+    },
+    {
+     "text": "不排名、不承诺变聪明、不做医疗诊断。",
+     "tag": "div",
+     "cls": "meta",
+     "fs": "13px",
+     "top": 671,
+     "left": 1035,
+     "line": 343
+    },
+    {
+     "text": "所有数字都能追到一次具体的测量。",
+     "tag": "div",
+     "cls": "meta",
+     "fs": "13px",
+     "top": 671,
+     "left": 1035,
+     "line": 344
+    },
+    {
+     "text": "v16",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 788,
+     "left": 1035,
+     "line": 8
+    },
+    {
+     "text": "· 纸本",
+     "tag": "div",
+     "cls": "ver",
+     "fs": "13px",
+     "top": 767,
+     "left": 1035,
+     "line": 347
+    },
+    {
+     "text": "12 屏 · 1440 × 900 · 8 档字阶",
+     "tag": "div",
+     "cls": "ver",
+     "fs": "13px",
+     "top": 767,
+     "left": 1035,
+     "line": 348
+    },
+    {
+     "text": "这一稿替换 v10.2 的全部 18 帧",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 857,
+     "left": 120,
+     "line": 354
+    },
+    {
+     "text": "DRAFT · NOT FOR RELEASE",
+     "tag": "span",
+     "cls": "r",
+     "fs": "13px",
+     "top": 857,
+     "left": 1116,
+     "line": 355
+    }
+   ],
+   "chars": 162,
+   "cjk": 82,
+   "n_sent": 4,
+   "max_sent": 69,
+   "max_sent_text": "回神RESNAPPaper Edition · 2026.12纸上一页每天四分钟量一次今天的脑力只跟昨天的你比Resnap回神一个只做测量的产品",
+   "sents": [
+    "回神RESNAPPaper Edition · 2026.12纸上一页每天四分钟量一次今天的脑力只跟昨天的你比Resnap回神一个只做测量的产品",
+    "不排名、不承诺变聪明、不做医疗诊断",
+    "所有数字都能追到一次具体的测量",
+    "v16· 纸本12 屏 · 1440 × 900 · 8 档字阶这一稿替换 v10.2 的全部 18 帧DRAFT · NOT FOR RELEASE"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "01-landing.html",
+   "nodes": [
+    {
+     "text": "回神",
+     "tag": "span",
+     "cls": "zh",
+     "fs": "22px",
+     "top": 19,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "RESNAP",
+     "tag": "span",
+     "cls": "en",
+     "fs": "12px",
+     "top": 33,
+     "left": 176,
+     "line": 558
+    },
+    {
+     "text": "今天",
+     "tag": "a",
+     "cls": "on",
+     "fs": "13px",
+     "top": 27,
+     "left": 622,
+     "line": 38
+    },
+    {
+     "text": "训练",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 27,
+     "left": 680,
+     "line": 561
+    },
+    {
+     "text": "趋势",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 27,
+     "left": 738,
+     "line": 561
+    },
+    {
+     "text": "依据",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 27,
+     "left": 796,
+     "line": 561
+    },
+    {
+     "text": "开始测量",
+     "tag": "a",
+     "cls": "btn btn-ghost",
+     "fs": "13px",
+     "top": 16,
+     "left": 1223,
+     "line": 563
+    },
+    {
+     "text": "雾在退。",
+     "tag": "div",
+     "cls": "vtext",
+     "fs": "176px",
+     "top": 76,
+     "left": 628,
+     "line": 569
+    },
+    {
+     "text": "每天四分钟",
+     "tag": "div",
+     "cls": "vsub",
+     "fs": "13px",
+     "top": 194,
+     "left": 546,
+     "line": 570
+    },
+    {
+     "text": "量一次",
+     "tag": "div",
+     "cls": "vsub",
+     "fs": "13px",
+     "top": 194,
+     "left": 546,
+     "line": 570
+    },
+    {
+     "text": "今天的脑力",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 235,
+     "left": 577,
+     "line": 570
+    },
+    {
+     "text": "只跟昨天的你比",
+     "tag": "div",
+     "cls": "vsub",
+     "fs": "13px",
+     "top": 194,
+     "left": 546,
+     "line": 570
+    },
+    {
+     "text": "4′00″",
+     "tag": "div",
+     "cls": "num-big",
+     "fs": "48px",
+     "top": 525,
+     "left": 120,
+     "line": 573
+    },
+    {
+     "text": "一次测量。48 个字母，3 段。",
+     "tag": "p",
+     "cls": "",
+     "fs": "16px",
+     "top": 585,
+     "left": 120,
+     "line": 574
+    },
+    {
+     "text": "做完你得到一个 0–100 的数，和一个状态词。",
+     "tag": "p",
+     "cls": "",
+     "fs": "16px",
+     "top": 585,
+     "left": 120,
+     "line": 574
+    },
+    {
+     "text": "神",
+     "tag": "div",
+     "cls": "carve",
+     "fs": "78px",
+     "top": 699,
+     "left": 117,
+     "line": null
+    },
+    {
+     "text": "Last Reading",
+     "tag": "span",
+     "cls": "micro",
+     "fs": "12px",
+     "top": 84,
+     "left": 871,
+     "line": 586
+    },
+    {
+     "text": "12 月 10 日 · 14:10",
+     "tag": "span",
+     "cls": "label",
+     "fs": "13px",
+     "top": 82,
+     "left": 1201,
+     "line": 587
+    },
+    {
+     "text": "68",
+     "tag": "span",
+     "cls": "val num",
+     "fs": "132px",
+     "top": 150,
+     "left": 871,
+     "line": 115
+    },
+    {
+     "text": "偏涩",
+     "tag": "span",
+     "cls": "state",
+     "fs": "30px",
+     "top": 215,
+     "left": 1036,
+     "line": 592
+    },
+    {
+     "text": "/100",
+     "tag": "span",
+     "cls": "of",
+     "fs": "12px",
+     "top": 223,
+     "left": 1114,
+     "line": 593
+    },
+    {
+     "text": "工作记忆",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 307,
+     "left": 871,
+     "line": 598
+    },
+    {
+     "text": "72",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "22px",
+     "top": 307,
+     "left": 1196,
+     "line": 144
+    },
+    {
+     "text": "+4",
+     "tag": "span",
+     "cls": "d up",
+     "fs": "12px",
+     "top": 312,
+     "left": 1272,
+     "line": 600
+    },
+    {
+     "text": "注意控制",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 355,
+     "left": 871,
+     "line": 603
+    },
+    {
+     "text": "58",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "22px",
+     "top": 355,
+     "left": 1196,
+     "line": 111
+    },
+    {
+     "text": "−2",
+     "tag": "span",
+     "cls": "d down",
+     "fs": "12px",
+     "top": 360,
+     "left": 1272,
+     "line": 605
+    },
+    {
+     "text": "加工速度",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 403,
+     "left": 871,
+     "line": 608
+    },
+    {
+     "text": "64",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "22px",
+     "top": 403,
+     "left": 1196,
+     "line": 61
+    },
+    {
+     "text": "0",
+     "tag": "span",
+     "cls": "d",
+     "fs": "12px",
+     "top": 408,
+     "left": 1272,
+     "line": null
+    },
+    {
+     "text": "比上次高 4 分。单次变化要超过 4.4 才算数，",
+     "tag": "p",
+     "cls": "note",
+     "fs": "13px",
+     "top": 458,
+     "left": 871,
+     "line": 614
+    },
+    {
+     "text": "所以这次算打平。",
+     "tag": "p",
+     "cls": "note",
+     "fs": "13px",
+     "top": 458,
+     "left": 871,
+     "line": 614
+    },
+    {
+     "text": "开始今天的测量 · 6 分钟",
+     "tag": "a",
+     "cls": "btn btn-primary",
+     "fs": "16px",
+     "top": 745,
+     "left": 871,
+     "line": 617
+    },
+    {
+     "text": "不用注册 · 随时退出 · 数据只存在你的浏览器里",
+     "tag": "div",
+     "cls": "under",
+     "fs": "13px",
+     "top": 814,
+     "left": 871,
+     "line": 618
+    },
+    {
+     "text": "不承诺变聪明 · 不排名 · 不卖记忆课",
+     "tag": "span",
+     "cls": "zh",
+     "fs": "13px",
+     "top": 857,
+     "left": 120,
+     "line": 624
+    },
+    {
+     "text": "EST. 2026 · WUHAN",
+     "tag": "span",
+     "cls": "en",
+     "fs": "12px",
+     "top": 858,
+     "left": 1188,
+     "line": 625
+    },
+    {
+     "text": "三步，四分钟。",
+     "tag": "h2",
+     "cls": "t",
+     "fs": "48px",
+     "top": 1048,
+     "left": 0,
+     "line": 635
+    },
+    {
+     "text": "01 / How it works",
+     "tag": "span",
+     "cls": "n",
+     "fs": "12px",
+     "top": 1079,
+     "left": 1074,
+     "line": 636
+    },
+    {
+     "text": "Step 01",
+     "tag": "div",
+     "cls": "idx",
+     "fs": "12px",
+     "top": 1199,
+     "left": 0,
+     "line": 641
+    },
+    {
+     "text": "测一次",
+     "tag": "h3",
+     "cls": "",
+     "fs": "30px",
+     "top": 1245,
+     "left": 0,
+     "line": 642
+    },
+    {
+     "text": "48 个字母，一次一个。和前面第二个一样就按空格。3 段，每段之间可以停。",
+     "tag": "p",
+     "cls": "",
+     "fs": "16px",
+     "top": 1298,
+     "left": 0,
+     "line": 643
+    },
+    {
+     "text": "6 min · 3 blocks",
+     "tag": "div",
+     "cls": "meta",
+     "fs": "12px",
+     "top": 1379,
+     "left": 0,
+     "line": 644
+    },
+    {
+     "text": "Step 02",
+     "tag": "div",
+     "cls": "idx",
+     "fs": "12px",
+     "top": 1199,
+     "left": 445,
+     "line": 647
+    },
+    {
+     "text": "拿一个数",
+     "tag": "h3",
+     "cls": "",
+     "fs": "30px",
+     "top": 1245,
+     "left": 445,
+     "line": 648
+    },
+    {
+     "text": "一个 0–100 的余额，加一个状态词。它不是智商，也不是排名，只是今天的你。",
+     "tag": "p",
+     "cls": "",
+     "fs": "16px",
+     "top": 1298,
+     "left": 445,
+     "line": 649
+    },
+    {
+     "text": "Index 0–100 · MDC 4.4",
+     "tag": "div",
+     "cls": "meta",
+     "fs": "12px",
+     "top": 1379,
+     "left": 445,
+     "line": 650
+    },
+    {
+     "text": "Step 03",
+     "tag": "div",
+     "cls": "idx",
+     "fs": "12px",
+     "top": 1199,
+     "left": 845,
+     "line": 653
+    },
+    {
+     "text": "照着练",
+     "tag": "h3",
+     "cls": "",
+     "fs": "30px",
+     "top": 1245,
+     "left": 845,
+     "line": 654
+    },
+    {
+     "text": "系统给你今天的处方：练什么、多久、多难。难度跟着你走，打到刚好，不是打到最高。",
+     "tag": "p",
+     "cls": "",
+     "fs": "16px",
+     "top": 1298,
+     "left": 845,
+     "line": 655
+    },
+    {
+     "text": "Target acc 80%",
+     "tag": "div",
+     "cls": "meta",
+     "fs": "12px",
+     "top": 1407,
+     "left": 845,
+     "line": 656
+    },
+    {
+     "text": "哪些敢说，哪些不说。",
+     "tag": "h2",
+     "cls": "t",
+     "fs": "48px",
+     "top": 1628,
+     "left": 0,
+     "line": 668
+    },
+    {
+     "text": "02 / Evidence",
+     "tag": "span",
+     "cls": "n",
+     "fs": "12px",
+     "top": 1660,
+     "left": 1103,
+     "line": 669
+    },
+    {
+     "text": "每一条结论都挂着出处。我们说「有据」，是因为真的读到了；说「待证」，是因为还没读够。",
+     "tag": "p",
+     "cls": "",
+     "fs": "16px",
+     "top": 1726,
+     "left": 0,
+     "line": 674
+    },
+    {
+     "text": "你随时可以点开看原始条目。",
+     "tag": "p",
+     "cls": "",
+     "fs": "16px",
+     "top": 1726,
+     "left": 0,
+     "line": 674
+    },
+    {
+     "text": "4 / 11",
+     "tag": "b",
+     "cls": "num",
+     "fs": "48px",
+     "top": 1898,
+     "left": 0,
+     "line": 676
+    },
+    {
+     "text": "已核验成立的主张",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 1958,
+     "left": 0,
+     "line": 677
+    },
+    {
+     "text": "其余标「待证」或直接不说",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 1958,
+     "left": 0,
+     "line": 677
+    },
+    {
+     "text": "主张",
+     "tag": "th",
+     "cls": "",
+     "fs": "13px",
+     "top": 1726,
+     "left": 462,
+     "line": 677
+    },
+    {
+     "text": "等级",
+     "tag": "th",
+     "cls": "",
+     "fs": "13px",
+     "top": 1726,
+     "left": 831,
+     "line": 683
+    },
+    {
+     "text": "依据",
+     "tag": "th",
+     "cls": "",
+     "fs": "13px",
+     "top": 1726,
+     "left": 964,
+     "line": 561
+    },
+    {
+     "text": "训练可以迁移到未训练过的相近任务",
+     "tag": "td",
+     "cls": "q",
+     "fs": "16px",
+     "top": 1762,
+     "left": 462,
+     "line": 686
+    },
+    {
+     "text": "有据",
+     "tag": "span",
+     "cls": "tag a",
+     "fs": "13px",
+     "top": 1780,
+     "left": 831,
+     "line": 674
+    },
+    {
+     "text": "近迁移效应量 d≈0.3，样本 n=86",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 1762,
+     "left": 964,
+     "line": 688
+    },
+    {
+     "text": "单次训练能提升当天的持续注意",
+     "tag": "td",
+     "cls": "q",
+     "fs": "16px",
+     "top": 1825,
+     "left": 462,
+     "line": 691
+    },
+    {
+     "text": "有据",
+     "tag": "span",
+     "cls": "tag a",
+     "fs": "13px",
+     "top": 1843,
+     "left": 831,
+     "line": 674
+    },
+    {
+     "text": "Flanker 一致性效应稳定复现",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 1825,
+     "left": 964,
+     "line": 693
+    },
+    {
+     "text": "两周训练能提高总体智力",
+     "tag": "td",
+     "cls": "q",
+     "fs": "16px",
+     "top": 1888,
+     "left": 462,
+     "line": 696
+    },
+    {
+     "text": "不说",
+     "tag": "span",
+     "cls": "tag n",
+     "fs": "13px",
+     "top": 1906,
+     "left": 831,
+     "line": 668
+    },
+    {
+     "text": "现有证据不支持，我们不宣称",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 1888,
+     "left": 964,
+     "line": 698
+    },
+    {
+     "text": "本产品能延缓认知衰退",
+     "tag": "td",
+     "cls": "q",
+     "fs": "16px",
+     "top": 1951,
+     "left": 462,
+     "line": 701
+    },
+    {
+     "text": "不做",
+     "tag": "span",
+     "cls": "tag n",
+     "fs": "13px",
+     "top": 1969,
+     "left": 831,
+     "line": 313
+    },
+    {
+     "text": "这是医疗声明，超出产品边界",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 1951,
+     "left": 964,
+     "line": 703
+    },
+    {
+     "text": "睡眠不足会拉低当天的工作记忆",
+     "tag": "td",
+     "cls": "q",
+     "fs": "16px",
+     "top": 2014,
+     "left": 462,
+     "line": 706
+    },
+    {
+     "text": "待证",
+     "tag": "span",
+     "cls": "tag c",
+     "fs": "13px",
+     "top": 2033,
+     "left": 831,
+     "line": 674
+    },
+    {
+     "text": "有方向一致的观察，但样本太短",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 2014,
+     "left": 964,
+     "line": 708
+    },
+    {
+     "text": "先测，再决定。",
+     "tag": "h2",
+     "cls": "t",
+     "fs": "48px",
+     "top": 2275,
+     "left": 120,
+     "line": 721
+    },
+    {
+     "text": "03 / Pricing",
+     "tag": "span",
+     "cls": "n",
+     "fs": "12px",
+     "top": 2306,
+     "left": 1231,
+     "line": 722
+    },
+    {
+     "text": "自己用",
+     "tag": "div",
+     "cls": "name",
+     "fs": "22px",
+     "top": 2403,
+     "left": 120,
+     "line": 727
+    },
+    {
+     "text": "¥",
+     "tag": "span",
+     "cls": "cur",
+     "fs": "22px",
+     "top": 2546,
+     "left": 120,
+     "line": null
+    },
+    {
+     "text": "0",
+     "tag": "span",
+     "cls": "n num",
+     "fs": "132px",
+     "top": 2462,
+     "left": 139,
+     "line": null
+    },
+    {
+     "text": "永久",
+     "tag": "span",
+     "cls": "per",
+     "fs": "13px",
+     "top": 2558,
+     "left": 220,
+     "line": 728
+    },
+    {
+     "text": "无限次测量与训练",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2609,
+     "left": 120,
+     "line": 730
+    },
+    {
+     "text": "五维明细与趋势",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2637,
+     "left": 120,
+     "line": 731
+    },
+    {
+     "text": "证据台账可查",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2664,
+     "left": 120,
+     "line": 732
+    },
+    {
+     "text": "数据只存本地",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2691,
+     "left": 120,
+     "line": 733
+    },
+    {
+     "text": "现在开始",
+     "tag": "a",
+     "cls": "btn btn-primary",
+     "fs": "16px",
+     "top": 2749,
+     "left": 120,
+     "line": 735
+    },
+    {
+     "text": "认真用",
+     "tag": "div",
+     "cls": "name",
+     "fs": "22px",
+     "top": 2403,
+     "left": 602,
+     "line": 739
+    },
+    {
+     "text": "¥",
+     "tag": "span",
+     "cls": "cur",
+     "fs": "22px",
+     "top": 2546,
+     "left": 602,
+     "line": null
+    },
+    {
+     "text": "18",
+     "tag": "span",
+     "cls": "n num",
+     "fs": "132px",
+     "top": 2462,
+     "left": 621,
+     "line": 114
+    },
+    {
+     "text": "/ 月",
+     "tag": "span",
+     "cls": "per",
+     "fs": "13px",
+     "top": 2558,
+     "left": 776,
+     "line": 740
+    },
+    {
+     "text": "包含「自己用」全部",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2609,
+     "left": 602,
+     "line": 742
+    },
+    {
+     "text": "AI 解读：用你自己的模型解释你的数",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2637,
+     "left": 602,
+     "line": 743
+    },
+    {
+     "text": "A4 报告导出，可带给医生",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2664,
+     "left": 602,
+     "line": 744
+    },
+    {
+     "text": "跨设备同步",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2691,
+     "left": 602,
+     "line": 745
+    },
+    {
+     "text": "按月订",
+     "tag": "a",
+     "cls": "btn btn-ghost",
+     "fs": "16px",
+     "top": 2749,
+     "left": 602,
+     "line": 747
+    },
+    {
+     "text": "不卖",
+     "tag": "div",
+     "cls": "q",
+     "fs": "30px",
+     "top": 2691,
+     "left": 1037,
+     "line": 624
+    },
+    {
+     "text": "记忆课。",
+     "tag": "div",
+     "cls": "q",
+     "fs": "30px",
+     "top": 2691,
+     "left": 1037,
+     "line": 751
+    },
+    {
+     "text": "训练内容全部来自已发表的范式，不做付费解锁，不做连续天数，不给你加速包。",
+     "tag": "p",
+     "cls": "",
+     "fs": "13px",
+     "top": 2790,
+     "left": 1037,
+     "line": 752
+    },
+    {
+     "text": "回神 Resnap",
+     "tag": "span",
+     "cls": "m",
+     "fs": "22px",
+     "top": 2964,
+     "left": 240,
+     "line": 5
+    },
+    {
+     "text": "不承诺变聪明，只承诺今天清醒一点。",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 3012,
+     "left": 240,
+     "line": 760
+    },
+    {
+     "text": "隐私",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2964,
+     "left": 912,
+     "line": 763
+    },
+    {
+     "text": "证据台账",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2964,
+     "left": 982,
+     "line": 732
+    },
+    {
+     "text": "致谢文献",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2964,
+     "left": 1078,
+     "line": 763
+    },
+    {
+     "text": "联系",
+     "tag": "li",
+     "cls": "",
+     "fs": "13px",
+     "top": 2964,
+     "left": 1174,
+     "line": 763
+    }
+   ],
+   "chars": 874,
+   "cjk": 597,
+   "n_sent": 24,
+   "max_sent": 185,
+   "max_sent_text": "4 / 11已核验成立的主张其余标「待证」或直接不说主张等级依据训练可以迁移到未训练过的相近任务有据近迁移效应量 d≈0.3，样本 n=86单次训练能提升当天的持续注意有据Flanker 一致性效应稳定复现两周训练能提高总体智力不说现有证据不支持，我们不宣称本产品能延缓认知衰退不做这是医疗声明，超出产品边界睡眠不足会拉低当天的工作记忆待证有方向一致的观察，但样本太短先测，再决定",
+   "sents": [
+    "回神RESNAP今天训练趋势依据开始测量雾在退",
+    "每天四分钟量一次今天的脑力只跟昨天的你比4′00″一次测量",
+    "48 个字母，3 段",
+    "做完你得到一个 0–100 的数，和一个状态词",
+    "神Last Reading12 月 10 日 · 14:1068偏涩/100工作记忆72+4注意控制58−2加工速度640比上次高 4 分",
+    "单次变化要超过 4.4 才算数，所以这次算打平",
+    "开始今天的测量 · 6 分钟不用注册 · 随时退出 · 数据只存在你的浏览器里不承诺变聪明 · 不排名 · 不卖记忆课EST. 2026 · WUHAN三步，四分钟",
+    "01 / How it worksStep 01测一次48 个字母，一次一个",
+    "和前面第二个一样就按空格",
+    "3 段，每段之间可以停",
+    "6 min · 3 blocksStep 02拿一个数一个 0–100 的余额，加一个状态词",
+    "它不是智商，也不是排名，只是今天的你",
+    "Index 0–100 · MDC 4.4Step 03照着练系统给你今天的处方：练什么、多久、多难",
+    "难度跟着你走，打到刚好，不是打到最高",
+    "Target acc 80%哪些敢说，哪些不说",
+    "02 / Evidence每一条结论都挂着出处",
+    "我们说「有据」，是因为真的读到了",
+    "说「待证」，是因为还没读够",
+    "你随时可以点开看原始条目",
+    "4 / 11已核验成立的主张其余标「待证」或直接不说主张等级依据训练可以迁移到未训练过的相近任务有据近迁移效应量 d≈0.3，样本 n=86单次训练能提升当天的持续注意有据Flanker 一致性效应稳定复现两周训练能提高总体智力不说现有证据不支持，我们不宣称本产品能延缓认知衰退不做这是医疗声明，超出产品边界睡眠不足会拉低当天的工作记忆待证有方向一致的观察，但样本太短先测，再决定",
+    "03 / Pricing自己用¥0永久无限次测量与训练五维明细与趋势证据台账可查数据只存本地现在开始认真用¥18/ 月包含「自己用」全部AI 解读：用你自己的模型解释你的数A4 报告导出，可带给医生跨设备同步按月订不卖记忆课",
+    "训练内容全部来自已发表的范式，不做付费解锁，不做连续天数，不给你加速包",
+    "回神 Resnap不承诺变聪明，只承诺今天清醒一点",
+    "隐私证据台账致谢文献联系"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "02-today.html",
+   "nodes": [
+    {
+     "text": "回神",
+     "tag": "span",
+     "cls": "zh",
+     "fs": "22px",
+     "top": 18,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "RESNAP",
+     "tag": "span",
+     "cls": "en",
+     "fs": "12px",
+     "top": 32,
+     "left": 176,
+     "line": 426
+    },
+    {
+     "text": "今天",
+     "tag": "a",
+     "cls": "on",
+     "fs": "13px",
+     "top": 26,
+     "left": 616,
+     "line": 5
+    },
+    {
+     "text": "训练",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 674,
+     "line": 429
+    },
+    {
+     "text": "趋势",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 732,
+     "line": 429
+    },
+    {
+     "text": "依据",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 790,
+     "line": 429
+    },
+    {
+     "text": "10 DEC · 14:10",
+     "tag": "span",
+     "cls": "micro",
+     "fs": "12px",
+     "top": 27,
+     "left": 1210,
+     "line": 431
+    },
+    {
+     "text": "今天量过了 · 比上次高 1 分",
+     "tag": "span",
+     "cls": "t",
+     "fs": "13px",
+     "top": 77,
+     "left": 144,
+     "line": 440
+    },
+    {
+     "text": "57",
+     "tag": "span",
+     "cls": "val num",
+     "fs": "264px",
+     "top": 223,
+     "left": 120,
+     "line": 444
+    },
+    {
+     "text": "发闷",
+     "tag": "div",
+     "cls": "state",
+     "fs": "48px",
+     "top": 314,
+     "left": 434,
+     "line": 446
+    },
+    {
+     "text": "/ 100 余额",
+     "tag": "div",
+     "cls": "of",
+     "fs": "13px",
+     "top": 376,
+     "left": 434,
+     "line": 447
+    },
+    {
+     "text": "今天切活会慢半拍。",
+     "tag": "p",
+     "cls": "say",
+     "fs": "22px",
+     "top": 462,
+     "left": 120,
+     "line": 451
+    },
+    {
+     "text": "练完不加，明天再测。",
+     "tag": "p",
+     "cls": "rule",
+     "fs": "13px",
+     "top": 509,
+     "left": 120,
+     "line": 452
+    },
+    {
+     "text": "Today's Prescription",
+     "tag": "div",
+     "cls": "k",
+     "fs": "12px",
+     "top": 700,
+     "left": 120,
+     "line": 456
+    },
+    {
+     "text": "工作记忆，四分钟。",
+     "tag": "div",
+     "cls": "h",
+     "fs": "22px",
+     "top": 730,
+     "left": 120,
+     "line": 457
+    },
+    {
+     "text": "余额偏低，先稳住再提速。",
+     "tag": "div",
+     "cls": "s",
+     "fs": "13px",
+     "top": 768,
+     "left": 120,
+     "line": 458
+    },
+    {
+     "text": "开始",
+     "tag": "span",
+     "cls": "a",
+     "fs": "22px",
+     "top": 715,
+     "left": 708,
+     "line": 461
+    },
+    {
+     "text": "4′00″",
+     "tag": "span",
+     "cls": "b",
+     "fs": "12px",
+     "top": 755,
+     "left": 705,
+     "line": 462
+    },
+    {
+     "text": "七天走势",
+     "tag": "span",
+     "cls": "t",
+     "fs": "13px",
+     "top": 97,
+     "left": 844,
+     "line": 471
+    },
+    {
+     "text": "7D",
+     "tag": "span",
+     "cls": "n",
+     "fs": "12px",
+     "top": 99,
+     "left": 1306,
+     "line": 16
+    },
+    {
+     "text": "04",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "12px",
+     "top": 226,
+     "left": 867,
+     "line": 32
+    },
+    {
+     "text": "05",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "12px",
+     "top": 226,
+     "left": 936,
+     "line": 29
+    },
+    {
+     "text": "06",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "12px",
+     "top": 226,
+     "left": 1006,
+     "line": 372
+    },
+    {
+     "text": "07",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "12px",
+     "top": 226,
+     "left": 1075,
+     "line": 111
+    },
+    {
+     "text": "08",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "12px",
+     "top": 226,
+     "left": 1145,
+     "line": 54
+    },
+    {
+     "text": "09",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "12px",
+     "top": 226,
+     "left": 1214,
+     "line": 478
+    },
+    {
+     "text": "10",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "12px",
+     "top": 226,
+     "left": 1284,
+     "line": 27
+    },
+    {
+     "text": "差值不到 4.4 的点，画平。",
+     "tag": "p",
+     "cls": "week-note",
+     "fs": "13px",
+     "top": 260,
+     "left": 844,
+     "line": 481
+    },
+    {
+     "text": "连续 3 次同向，才连成一段。",
+     "tag": "p",
+     "cls": "week-note",
+     "fs": "13px",
+     "top": 260,
+     "left": 844,
+     "line": 481
+    },
+    {
+     "text": "五维",
+     "tag": "span",
+     "cls": "t",
+     "fs": "13px",
+     "top": 350,
+     "left": 844,
+     "line": 377
+    },
+    {
+     "text": "DIMS",
+     "tag": "span",
+     "cls": "n",
+     "fs": "12px",
+     "top": 352,
+     "left": 1291,
+     "line": 486
+    },
+    {
+     "text": "工作记忆",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 412,
+     "left": 844,
+     "line": 457
+    },
+    {
+     "text": "61",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "22px",
+     "top": 412,
+     "left": 1190,
+     "line": 488
+    },
+    {
+     "text": "中",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 412,
+     "left": 1258,
+     "line": null
+    },
+    {
+     "text": "注意控制",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 456,
+     "left": 844,
+     "line": 489
+    },
+    {
+     "text": "54",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "22px",
+     "top": 456,
+     "left": 1190,
+     "line": 380
+    },
+    {
+     "text": "低",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 456,
+     "left": 1258,
+     "line": null
+    },
+    {
+     "text": "加工速度",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 500,
+     "left": 844,
+     "line": 490
+    },
+    {
+     "text": "58",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "22px",
+     "top": 500,
+     "left": 1190,
+     "line": 111
+    },
+    {
+     "text": "中",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 500,
+     "left": 1258,
+     "line": null
+    },
+    {
+     "text": "认知灵活性",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 544,
+     "left": 844,
+     "line": 491
+    },
+    {
+     "text": "—",
+     "tag": "span",
+     "cls": "v",
+     "fs": "22px",
+     "top": 544,
+     "left": 1190,
+     "line": null
+    },
+    {
+     "text": "未测",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 544,
+     "left": 1258,
+     "line": 491
+    },
+    {
+     "text": "情景记忆",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 588,
+     "left": 844,
+     "line": 492
+    },
+    {
+     "text": "—",
+     "tag": "span",
+     "cls": "v",
+     "fs": "22px",
+     "top": 588,
+     "left": 1190,
+     "line": null
+    },
+    {
+     "text": "未测",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 588,
+     "left": 1258,
+     "line": 491
+    },
+    {
+     "text": "后两项还没有测量任务。",
+     "tag": "p",
+     "cls": "dims-note",
+     "fs": "13px",
+     "top": 635,
+     "left": 844,
+     "line": 494
+    },
+    {
+     "text": "昨夜",
+     "tag": "span",
+     "cls": "t",
+     "fs": "13px",
+     "top": 704,
+     "left": 844,
+     "line": 396
+    },
+    {
+     "text": "LAST NIGHT",
+     "tag": "span",
+     "cls": "n",
+     "fs": "12px",
+     "top": 706,
+     "left": 1248,
+     "line": 499
+    },
+    {
+     "text": "睡眠",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 764,
+     "left": 844,
+     "line": 39
+    },
+    {
+     "text": "6.4 小时",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "13px",
+     "top": 764,
+     "left": 1273,
+     "line": 501
+    },
+    {
+     "text": "咖啡",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 805,
+     "left": 844,
+     "line": 502
+    },
+    {
+     "text": "2 杯",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "13px",
+     "top": 805,
+     "left": 1297,
+     "line": 502
+    },
+    {
+     "text": "数据只存在这台设备上 · 随时可以导出或删掉",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 860,
+     "left": 120,
+     "line": 509
+    },
+    {
+     "text": "INDEX 0–100 · MDC 4.4",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 860,
+     "left": 1176,
+     "line": 510
+    }
+   ],
+   "chars": 273,
+   "cjk": 149,
+   "n_sent": 8,
+   "max_sent": 59,
+   "max_sent_text": "昨夜LAST NIGHT睡眠6.4 小时咖啡2 杯数据只存在这台设备上 · 随时可以导出或删掉INDEX 0–100 · MDC 4.4",
+   "sents": [
+    "回神RESNAP今天训练趋势依据10 DEC · 14:10今天量过了 · 比上次高 1 分57发闷/ 100 余额今天切活会慢半拍",
+    "练完不加，明天再测",
+    "Today's Prescription工作记忆，四分钟",
+    "余额偏低，先稳住再提速",
+    "开始4′00″七天走势7D04050607080910差值不到 4.4 的点，画平",
+    "连续 3 次同向，才连成一段",
+    "五维DIMS工作记忆61中注意控制54低加工速度58中认知灵活性—未测情景记忆—未测后两项还没有测量任务",
+    "昨夜LAST NIGHT睡眠6.4 小时咖啡2 杯数据只存在这台设备上 · 随时可以导出或删掉INDEX 0–100 · MDC 4.4"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "03-trend.html",
+   "nodes": [
+    {
+     "text": "回神",
+     "tag": "span",
+     "cls": "zh",
+     "fs": "22px",
+     "top": 18,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "RESNAP",
+     "tag": "span",
+     "cls": "en",
+     "fs": "12px",
+     "top": 32,
+     "left": 176,
+     "line": 365
+    },
+    {
+     "text": "今天",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 616,
+     "line": 38
+    },
+    {
+     "text": "训练",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 674,
+     "line": 366
+    },
+    {
+     "text": "趋势",
+     "tag": "a",
+     "cls": "on",
+     "fs": "13px",
+     "top": 26,
+     "left": 732,
+     "line": 5
+    },
+    {
+     "text": "依据",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 790,
+     "line": 366
+    },
+    {
+     "text": "10 DEC · 14:10",
+     "tag": "span",
+     "cls": "micro",
+     "fs": "12px",
+     "top": 27,
+     "left": 1210,
+     "line": 367
+    },
+    {
+     "text": "最近 30 天，12 次测量",
+     "tag": "div",
+     "cls": "k",
+     "fs": "13px",
+     "top": 121,
+     "left": 120,
+     "line": 373
+    },
+    {
+     "text": "在慢慢抬，",
+     "tag": "h2",
+     "cls": "h",
+     "fs": "48px",
+     "top": 163,
+     "left": 120,
+     "line": 374
+    },
+    {
+     "text": "但只抬了",
+     "tag": "h2",
+     "cls": "h",
+     "fs": "48px",
+     "top": 163,
+     "left": 120,
+     "line": 374
+    },
+    {
+     "text": "一格",
+     "tag": "em",
+     "cls": "",
+     "fs": "48px",
+     "top": 211,
+     "left": 314,
+     "line": 374
+    },
+    {
+     "text": "。",
+     "tag": "h2",
+     "cls": "h",
+     "fs": "48px",
+     "top": 163,
+     "left": 120,
+     "line": null
+    },
+    {
+     "text": "+6.4",
+     "tag": "div",
+     "cls": "v num",
+     "fs": "132px",
+     "top": 132,
+     "left": 1013,
+     "line": 377
+    },
+    {
+     "text": "30 天内的余额变化 · 误差 ±4.4",
+     "tag": "div",
+     "cls": "u",
+     "fs": "13px",
+     "top": 252,
+     "left": 1013,
+     "line": 378
+    },
+    {
+     "text": "80",
+     "tag": "span",
+     "cls": "",
+     "fs": "12px",
+     "top": 382,
+     "left": 120,
+     "line": 126
+    },
+    {
+     "text": "60",
+     "tag": "span",
+     "cls": "",
+     "fs": "12px",
+     "top": 472,
+     "left": 120,
+     "line": 149
+    },
+    {
+     "text": "40",
+     "tag": "span",
+     "cls": "",
+     "fs": "12px",
+     "top": 562,
+     "left": 120,
+     "line": 125
+    },
+    {
+     "text": "11.01",
+     "tag": "span",
+     "cls": "",
+     "fs": "12px",
+     "top": 640,
+     "left": 120,
+     "line": 413
+    },
+    {
+     "text": "11.10",
+     "tag": "span",
+     "cls": "",
+     "fs": "12px",
+     "top": 640,
+     "left": 413,
+     "line": 413
+    },
+    {
+     "text": "11.20",
+     "tag": "span",
+     "cls": "",
+     "fs": "12px",
+     "top": 640,
+     "left": 705,
+     "line": 413
+    },
+    {
+     "text": "11.30",
+     "tag": "span",
+     "cls": "",
+     "fs": "12px",
+     "top": 640,
+     "left": 998,
+     "line": 413
+    },
+    {
+     "text": "12.10",
+     "tag": "span",
+     "cls": "",
+     "fs": "12px",
+     "top": 640,
+     "left": 1290,
+     "line": 413
+    },
+    {
+     "text": "实心点：这一次数了",
+     "tag": "div",
+     "cls": "t",
+     "fs": "13px",
+     "top": 715,
+     "left": 120,
+     "line": 417
+    },
+    {
+     "text": "差值超过 4.4，才算真的动过。",
+     "tag": "div",
+     "cls": "d",
+     "fs": "13px",
+     "top": 744,
+     "left": 120,
+     "line": 418
+    },
+    {
+     "text": "空心点：画平",
+     "tag": "div",
+     "cls": "t",
+     "fs": "13px",
+     "top": 715,
+     "left": 536,
+     "line": 421
+    },
+    {
+     "text": "差值不到 4.4，落在误差里，画平不画动。",
+     "tag": "div",
+     "cls": "d",
+     "fs": "13px",
+     "top": 744,
+     "left": 536,
+     "line": 422
+    },
+    {
+     "text": "今天",
+     "tag": "div",
+     "cls": "t",
+     "fs": "13px",
+     "top": 715,
+     "left": 952,
+     "line": 38
+    },
+    {
+     "text": "连着三次同向，才在这里连成一段。",
+     "tag": "div",
+     "cls": "d",
+     "fs": "13px",
+     "top": 744,
+     "left": 952,
+     "line": 426
+    },
+    {
+     "text": "Same window",
+     "tag": "span",
+     "cls": "h",
+     "fs": "12px",
+     "top": 869,
+     "left": 120,
+     "line": 431
+    },
+    {
+     "text": "睡眠",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 868,
+     "left": 240,
+     "line": 39
+    },
+    {
+     "text": "6.4 → 7.2",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 869,
+     "left": 269,
+     "line": 432
+    },
+    {
+     "text": "小时",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 868,
+     "left": 240,
+     "line": 432
+    },
+    {
+     "text": "咖啡",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 868,
+     "left": 392,
+     "line": 433
+    },
+    {
+     "text": "2.5 → 1.6",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 869,
+     "left": 421,
+     "line": 433
+    },
+    {
+     "text": "杯",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 868,
+     "left": 392,
+     "line": null
+    },
+    {
+     "text": "训练",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 868,
+     "left": 531,
+     "line": 366
+    },
+    {
+     "text": "4 → 5",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 869,
+     "left": 560,
+     "line": 434
+    },
+    {
+     "text": "次",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 868,
+     "left": 531,
+     "line": null
+    },
+    {
+     "text": "加班",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 868,
+     "left": 648,
+     "line": 435
+    },
+    {
+     "text": "12 → 6",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 869,
+     "left": 676,
+     "line": 435
+    },
+    {
+     "text": "天",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 868,
+     "left": 648,
+     "line": null
+    }
+   ],
+   "chars": 213,
+   "cjk": 101,
+   "n_sent": 5,
+   "max_sent": 74,
+   "max_sent_text": "+6.430 天内的余额变化 · 误差 ±4.480604011.0111.1011.2011.3012.10实心点：这一次数了差值超过 4.4，才算真的动过",
+   "sents": [
+    "回神RESNAP今天训练趋势依据10 DEC · 14:10最近 30 天，12 次测量在慢慢抬，但只抬了一格",
+    "+6.430 天内的余额变化 · 误差 ±4.480604011.0111.1011.2011.3012.10实心点：这一次数了差值超过 4.4，才算真的动过",
+    "空心点：画平差值不到 4.4，落在误差里，画平不画动",
+    "今天连着三次同向，才在这里连成一段",
+    "Same window睡眠6.4 → 7.2小时咖啡2.5 → 1.6杯训练4 → 5次加班12 → 6天"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "04-evidence.html",
+   "nodes": [
+    {
+     "text": "回神",
+     "tag": "span",
+     "cls": "zh",
+     "fs": "22px",
+     "top": 18,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "RESNAP",
+     "tag": "span",
+     "cls": "en",
+     "fs": "12px",
+     "top": 32,
+     "left": 176,
+     "line": 336
+    },
+    {
+     "text": "今天",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 616,
+     "line": 38
+    },
+    {
+     "text": "训练",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 674,
+     "line": 337
+    },
+    {
+     "text": "趋势",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 732,
+     "line": 337
+    },
+    {
+     "text": "依据",
+     "tag": "a",
+     "cls": "on",
+     "fs": "13px",
+     "top": 26,
+     "left": 790,
+     "line": 5
+    },
+    {
+     "text": "10 DEC · 14:10",
+     "tag": "span",
+     "cls": "micro",
+     "fs": "12px",
+     "top": 27,
+     "left": 1210,
+     "line": 338
+    },
+    {
+     "text": "这个产品说过的每一句话，都在这里",
+     "tag": "div",
+     "cls": "k",
+     "fs": "13px",
+     "top": 123,
+     "left": 120,
+     "line": 344
+    },
+    {
+     "text": "哪些敢说，",
+     "tag": "h2",
+     "cls": "h",
+     "fs": "48px",
+     "top": 163,
+     "left": 120,
+     "line": 345
+    },
+    {
+     "text": "哪些不说。",
+     "tag": "h2",
+     "cls": "h",
+     "fs": "48px",
+     "top": 163,
+     "left": 120,
+     "line": 345
+    },
+    {
+     "text": "4 / 11",
+     "tag": "div",
+     "cls": "n num",
+     "fs": "48px",
+     "top": 188,
+     "left": 1189,
+     "line": 348
+    },
+    {
+     "text": "11 条主张里，4 条有据",
+     "tag": "div",
+     "cls": "t",
+     "fs": "13px",
+     "top": 246,
+     "left": 1189,
+     "line": 349
+    },
+    {
+     "text": "主张",
+     "tag": "th",
+     "cls": "",
+     "fs": "13px",
+     "top": 318,
+     "left": 120,
+     "line": 349
+    },
+    {
+     "text": "等级",
+     "tag": "th",
+     "cls": "c",
+     "fs": "13px",
+     "top": 318,
+     "left": 744,
+     "line": 358
+    },
+    {
+     "text": "依据",
+     "tag": "th",
+     "cls": "",
+     "fs": "13px",
+     "top": 318,
+     "left": 912,
+     "line": 5
+    },
+    {
+     "text": "四周的训练能改善你正在练的这项任务",
+     "tag": "td",
+     "cls": "claim",
+     "fs": "16px",
+     "top": 355,
+     "left": 120,
+     "line": 365
+    },
+    {
+     "text": "有据",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 370,
+     "left": 776,
+     "line": 349
+    },
+    {
+     "text": "近迁移元分析 · 已核验",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 355,
+     "left": 912,
+     "line": 367
+    },
+    {
+     "text": "n=173",
+     "tag": "td",
+     "cls": "n",
+     "fs": "13px",
+     "top": 355,
+     "left": 1224,
+     "line": 368
+    },
+    {
+     "text": "训练效果不会自动迁移到你没练的事",
+     "tag": "td",
+     "cls": "claim",
+     "fs": "16px",
+     "top": 410,
+     "left": 120,
+     "line": 371
+    },
+    {
+     "text": "有据",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 425,
+     "left": 776,
+     "line": 349
+    },
+    {
+     "text": "远迁移证据一致为空 · 已核验",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 410,
+     "left": 912,
+     "line": 373
+    },
+    {
+     "text": "n=112",
+     "tag": "td",
+     "cls": "n",
+     "fs": "13px",
+     "top": 410,
+     "left": 1224,
+     "line": 374
+    },
+    {
+     "text": "单次变化小于 4.4 分时，读数在误差内",
+     "tag": "td",
+     "cls": "claim",
+     "fs": "16px",
+     "top": 465,
+     "left": 120,
+     "line": 377
+    },
+    {
+     "text": "有据",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 480,
+     "left": 776,
+     "line": 349
+    },
+    {
+     "text": "测量误差 · 已核验",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 465,
+     "left": 912,
+     "line": 379
+    },
+    {
+     "text": "n=86",
+     "tag": "td",
+     "cls": "n",
+     "fs": "13px",
+     "top": 465,
+     "left": 1224,
+     "line": 380
+    },
+    {
+     "text": "每天四分钟是一个能坚持的量",
+     "tag": "td",
+     "cls": "claim",
+     "fs": "16px",
+     "top": 520,
+     "left": 120,
+     "line": 383
+    },
+    {
+     "text": "待证",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 535,
+     "left": 769,
+     "line": 384
+    },
+    {
+     "text": "还没有四周留存数据",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 520,
+     "left": 912,
+     "line": 385
+    },
+    {
+     "text": "—",
+     "tag": "td",
+     "cls": "n",
+     "fs": "13px",
+     "top": 520,
+     "left": 1224,
+     "line": null
+    },
+    {
+     "text": "睡得够的那几天，余额通常更高",
+     "tag": "td",
+     "cls": "claim",
+     "fs": "16px",
+     "top": 575,
+     "left": 120,
+     "line": 389
+    },
+    {
+     "text": "待证",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 590,
+     "left": 769,
+     "line": 384
+    },
+    {
+     "text": "只在你自己的记录里看过",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 575,
+     "left": 912,
+     "line": 391
+    },
+    {
+     "text": "—",
+     "tag": "td",
+     "cls": "n",
+     "fs": "13px",
+     "top": 575,
+     "left": 1224,
+     "line": null
+    },
+    {
+     "text": "这项训练能让你在别的事情上也更清醒",
+     "tag": "td",
+     "cls": "claim",
+     "fs": "16px",
+     "top": 630,
+     "left": 120,
+     "line": 395
+    },
+    {
+     "text": "不做",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 645,
+     "left": 758,
+     "line": 396
+    },
+    {
+     "text": "没有证据支持，也不打算这么说",
+     "tag": "td",
+     "cls": "",
+     "fs": "13px",
+     "top": 630,
+     "left": 912,
+     "line": 397
+    },
+    {
+     "text": "—",
+     "tag": "td",
+     "cls": "n",
+     "fs": "13px",
+     "top": 630,
+     "left": 1224,
+     "line": null
+    },
+    {
+     "text": "不诊断，",
+     "tag": "div",
+     "cls": "l",
+     "fs": "30px",
+     "top": 788,
+     "left": 120,
+     "line": 405
+    },
+    {
+     "text": "不改分。",
+     "tag": "div",
+     "cls": "l",
+     "fs": "30px",
+     "top": 788,
+     "left": 120,
+     "line": 405
+    },
+    {
+     "text": "这个页面上的每一项都能查到出处。我们没有说的话，比说过的更多 —— 凡是标「待证」的，等有了自己的数据再说；标「不做」的，不会出现在别的页面上。",
+     "tag": "div",
+     "cls": "r",
+     "fs": "13px",
+     "top": 788,
+     "left": 900,
+     "line": 407
+    }
+   ],
+   "chars": 341,
+   "cjk": 273,
+   "n_sent": 5,
+   "max_sent": 217,
+   "max_sent_text": "4 / 1111 条主张里，4 条有据主张等级依据四周的训练能改善你正在练的这项任务有据近迁移元分析 · 已核验n=173训练效果不会自动迁移到你没练的事有据远迁移证据一致为空 · 已核验n=112单次变化小于 4.4 分时，读数在误差内有据测量误差 · 已核验n=86每天四分钟是一个能坚持的量待证还没有四周留存数据—睡得够的那几天，余额通常更高待证只在你自己的记录里看过—这项训练能让你在别的事情上也更清醒不做没有证据支持，也不打算这么说—不诊断，不改分",
+   "sents": [
+    "回神RESNAP今天训练趋势依据10 DEC · 14:10这个产品说过的每一句话，都在这里哪些敢说，哪些不说",
+    "4 / 1111 条主张里，4 条有据主张等级依据四周的训练能改善你正在练的这项任务有据近迁移元分析 · 已核验n=173训练效果不会自动迁移到你没练的事有据远迁移证据一致为空 · 已核验n=112单次变化小于 4.4 分时，读数在误差内有据测量误差 · 已核验n=86每天四分钟是一个能坚持的量待证还没有四周留存数据—睡得够的那几天，余额通常更高待证只在你自己的记录里看过—这项训练能让你在别的事情上也更清醒不做没有证据支持，也不打算这么说—不诊断，不改分",
+    "这个页面上的每一项都能查到出处",
+    "我们没有说的话，比说过的更多 —— 凡是标「待证」的，等有了自己的数据再说",
+    "标「不做」的，不会出现在别的页面上"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "05-ai.html",
+   "nodes": [
+    {
+     "text": "回神",
+     "tag": "span",
+     "cls": "zh",
+     "fs": "22px",
+     "top": 18,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "RESNAP",
+     "tag": "span",
+     "cls": "en",
+     "fs": "12px",
+     "top": 32,
+     "left": 176,
+     "line": 363
+    },
+    {
+     "text": "今天",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 616,
+     "line": 38
+    },
+    {
+     "text": "训练",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 674,
+     "line": 364
+    },
+    {
+     "text": "趋势",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 732,
+     "line": 364
+    },
+    {
+     "text": "依据",
+     "tag": "a",
+     "cls": "on",
+     "fs": "13px",
+     "top": 26,
+     "left": 790,
+     "line": 364
+    },
+    {
+     "text": "10 DEC · 14:10",
+     "tag": "span",
+     "cls": "micro",
+     "fs": "12px",
+     "top": 27,
+     "left": 1210,
+     "line": 365
+    },
+    {
+     "text": "看完这一页，你会知道这个数是怎么来的",
+     "tag": "div",
+     "cls": "k",
+     "fs": "13px",
+     "top": 121,
+     "left": 120,
+     "line": 371
+    },
+    {
+     "text": "它只解释，",
+     "tag": "div",
+     "cls": "big",
+     "fs": "48px",
+     "top": 169,
+     "left": 120,
+     "line": 372
+    },
+    {
+     "text": "不算数",
+     "tag": "em",
+     "cls": "",
+     "fs": "48px",
+     "top": 220,
+     "left": 120,
+     "line": 372
+    },
+    {
+     "text": "。",
+     "tag": "div",
+     "cls": "big",
+     "fs": "48px",
+     "top": 169,
+     "left": 120,
+     "line": null
+    },
+    {
+     "text": "解读由你自己的模型生成，用的是这一局的原始记录。它不会改分，也不会编造你没做过的测量。",
+     "tag": "p",
+     "cls": "note",
+     "fs": "13px",
+     "top": 306,
+     "left": 120,
+     "line": 373
+    },
+    {
+     "text": "模型",
+     "tag": "span",
+     "cls": "k2",
+     "fs": "13px",
+     "top": 669,
+     "left": 120,
+     "line": 312
+    },
+    {
+     "text": "DeepSeek V4",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 669,
+     "left": 434,
+     "line": 376
+    },
+    {
+     "text": "密钥",
+     "tag": "span",
+     "cls": "k2",
+     "fs": "13px",
+     "top": 718,
+     "left": 120,
+     "line": 377
+    },
+    {
+     "text": "sk-••••3f2a",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 718,
+     "left": 417,
+     "line": 377
+    },
+    {
+     "text": "这次用的数据",
+     "tag": "span",
+     "cls": "k2",
+     "fs": "13px",
+     "top": 767,
+     "left": 120,
+     "line": 378
+    },
+    {
+     "text": "1 次测量 · 48 试次",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 767,
+     "left": 401,
+     "line": 378
+    },
+    {
+     "text": "能不能改分",
+     "tag": "span",
+     "cls": "k2",
+     "fs": "13px",
+     "top": 816,
+     "left": 120,
+     "line": 379
+    },
+    {
+     "text": "不能",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 816,
+     "left": 486,
+     "line": 191
+    },
+    {
+     "text": "这一局的解读 · 12 月 10 日 14:10",
+     "tag": "span",
+     "cls": "t",
+     "fs": "13px",
+     "top": 121,
+     "left": 633,
+     "line": 385
+    },
+    {
+     "text": "Read only",
+     "tag": "span",
+     "cls": "m",
+     "fs": "12px",
+     "top": 123,
+     "left": 1253,
+     "line": 386
+    },
+    {
+     "text": "DeepSeek V4 Flash",
+     "tag": "span",
+     "cls": "n",
+     "fs": "13px",
+     "top": 178,
+     "left": 653,
+     "line": 391
+    },
+    {
+     "text": "已连接",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 178,
+     "left": 780,
+     "line": 392
+    },
+    {
+     "text": "sk-••••3f2a",
+     "tag": "span",
+     "cls": "key",
+     "fs": "12px",
+     "top": 179,
+     "left": 1246,
+     "line": 377
+    },
+    {
+     "text": "这次比上次高",
+     "tag": "p",
+     "cls": "say",
+     "fs": "16px",
+     "top": 244,
+     "left": 633,
+     "line": 398
+    },
+    {
+     "text": "6.1 分",
+     "tag": "b",
+     "cls": "",
+     "fs": "16px",
+     "top": 246,
+     "left": 733,
+     "line": 398
+    },
+    {
+     "text": "，超过误差 4.4，按规则算一次变化",
+     "tag": "p",
+     "cls": "say",
+     "fs": "16px",
+     "top": 244,
+     "left": 633,
+     "line": 398
+    },
+    {
+     "text": "1",
+     "tag": "span",
+     "cls": "ref",
+     "fs": "12px",
+     "top": 249,
+     "left": 1027,
+     "line": null
+    },
+    {
+     "text": "。 主要来自工作记忆：正确率从 88% 到 92%，中位反应从 642 毫秒降到 608 毫秒",
+     "tag": "p",
+     "cls": "say",
+     "fs": "16px",
+     "top": 244,
+     "left": 633,
+     "line": null
+    },
+    {
+     "text": "2",
+     "tag": "span",
+     "cls": "ref",
+     "fs": "12px",
+     "top": 278,
+     "left": 983,
+     "line": null
+    },
+    {
+     "text": "。 注意控制那一项基本没动，误报两次，和上次一样",
+     "tag": "p",
+     "cls": "say",
+     "fs": "16px",
+     "top": 244,
+     "left": 633,
+     "line": null
+    },
+    {
+     "text": "3",
+     "tag": "span",
+     "cls": "ref",
+     "fs": "12px",
+     "top": 308,
+     "left": 747,
+     "line": null
+    },
+    {
+     "text": "。 这只是一次记录。要连着三次同向，才谈得上「在变好」",
+     "tag": "p",
+     "cls": "say",
+     "fs": "16px",
+     "top": 244,
+     "left": 633,
+     "line": null
+    },
+    {
+     "text": "4",
+     "tag": "span",
+     "cls": "ref",
+     "fs": "12px",
+     "top": 308,
+     "left": 1175,
+     "line": null
+    },
+    {
+     "text": "。",
+     "tag": "p",
+     "cls": "say",
+     "fs": "16px",
+     "top": 244,
+     "left": 633,
+     "line": null
+    },
+    {
+     "text": "1",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 377,
+     "left": 633,
+     "line": null
+    },
+    {
+     "text": "测量误差 MDC 4.4",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 376,
+     "left": 633,
+     "line": 405
+    },
+    {
+     "text": "2",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 377,
+     "left": 783,
+     "line": null
+    },
+    {
+     "text": "本局原始记录",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 376,
+     "left": 783,
+     "line": 406
+    },
+    {
+     "text": "3",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 377,
+     "left": 907,
+     "line": null
+    },
+    {
+     "text": "本局原始记录",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 376,
+     "left": 907,
+     "line": 406
+    },
+    {
+     "text": "4",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 377,
+     "left": 1032,
+     "line": null
+    },
+    {
+     "text": "变化判定规则",
+     "tag": "span",
+     "cls": "it",
+     "fs": "13px",
+     "top": 376,
+     "left": 1032,
+     "line": 408
+    },
+    {
+     "text": "换一个模型",
+     "tag": "a",
+     "cls": "btn btn-ghost",
+     "fs": "16px",
+     "top": 800,
+     "left": 633,
+     "line": 412
+    },
+    {
+     "text": "换模型只改这页的文字，不改任何分数。",
+     "tag": "span",
+     "cls": "hint",
+     "fs": "13px",
+     "top": 815,
+     "left": 791,
+     "line": 413
+    }
+   ],
+   "chars": 374,
+   "cjk": 233,
+   "n_sent": 9,
+   "max_sent": 130,
+   "max_sent_text": "模型DeepSeek V4密钥sk-••••3f2a这次用的数据1 次测量 · 48 试次能不能改分不能这一局的解读 · 12 月 10 日 14:10Read onlyDeepSeek V4 Flash已连接sk-••••3f2a这次比上次高6.1 分，超过误差 4.4，按规则算一次变化1",
+   "sents": [
+    "回神RESNAP今天训练趋势依据10 DEC · 14:10看完这一页，你会知道这个数是怎么来的它只解释，不算数",
+    "解读由你自己的模型生成，用的是这一局的原始记录",
+    "它不会改分，也不会编造你没做过的测量",
+    "模型DeepSeek V4密钥sk-••••3f2a这次用的数据1 次测量 · 48 试次能不能改分不能这一局的解读 · 12 月 10 日 14:10Read onlyDeepSeek V4 Flash已连接sk-••••3f2a这次比上次高6.1 分，超过误差 4.4，按规则算一次变化1",
+    "主要来自工作记忆：正确率从 88% 到 92%，中位反应从 642 毫秒降到 608 毫秒2",
+    "注意控制那一项基本没动，误报两次，和上次一样3",
+    "这只是一次记录",
+    "要连着三次同向，才谈得上「在变好」4",
+    "1测量误差 MDC 4.42本局原始记录3本局原始记录4变化判定规则换一个模型换模型只改这页的文字，不改任何分数"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "07-mobile.html",
+   "nodes": [
+    {
+     "text": "回神",
+     "tag": "span",
+     "cls": "mk",
+     "fs": "22px",
+     "top": 44,
+     "left": 22,
+     "line": 5
+    },
+    {
+     "text": "14:10",
+     "tag": "span",
+     "cls": "t",
+     "fs": "12px",
+     "top": 53,
+     "left": 331,
+     "line": 344
+    },
+    {
+     "text": "今天量过了 · 比上次高 1 分",
+     "tag": "div",
+     "cls": "mline",
+     "fs": "13px",
+     "top": 111,
+     "left": 22,
+     "line": 348
+    },
+    {
+     "text": "57",
+     "tag": "div",
+     "cls": "n",
+     "fs": "132px",
+     "top": 147,
+     "left": 22,
+     "line": 351
+    },
+    {
+     "text": "发闷",
+     "tag": "div",
+     "cls": "w",
+     "fs": "30px",
+     "top": 173,
+     "left": 156,
+     "line": 352
+    },
+    {
+     "text": "/ 100",
+     "tag": "div",
+     "cls": "u",
+     "fs": "12px",
+     "top": 228,
+     "left": 156,
+     "line": 352
+    },
+    {
+     "text": "今天切活会慢半拍。",
+     "tag": "div",
+     "cls": "msay",
+     "fs": "22px",
+     "top": 284,
+     "left": 22,
+     "line": 355
+    },
+    {
+     "text": "练完不加，明天再测。",
+     "tag": "div",
+     "cls": "mrule",
+     "fs": "13px",
+     "top": 328,
+     "left": 22,
+     "line": 356
+    },
+    {
+     "text": "工作记忆，四分钟",
+     "tag": "span",
+     "cls": "l",
+     "fs": "16px",
+     "top": 393,
+     "left": 42,
+     "line": 359
+    },
+    {
+     "text": "START",
+     "tag": "span",
+     "cls": "r",
+     "fs": "12px",
+     "top": 397,
+     "left": 312,
+     "line": 360
+    },
+    {
+     "text": "七天",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 488,
+     "left": 22,
+     "line": 364
+    },
+    {
+     "text": "57",
+     "tag": "span",
+     "cls": "v",
+     "fs": "16px",
+     "top": 485,
+     "left": 334,
+     "line": 351
+    },
+    {
+     "text": "+1",
+     "tag": "i",
+     "cls": "",
+     "fs": "12px",
+     "top": 494,
+     "left": 356,
+     "line": 364
+    },
+    {
+     "text": "工作记忆",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 546,
+     "left": 22,
+     "line": 359
+    },
+    {
+     "text": "61",
+     "tag": "span",
+     "cls": "v",
+     "fs": "16px",
+     "top": 543,
+     "left": 352,
+     "line": 365
+    },
+    {
+     "text": "注意控制",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 604,
+     "left": 22,
+     "line": 366
+    },
+    {
+     "text": "54",
+     "tag": "span",
+     "cls": "v",
+     "fs": "16px",
+     "top": 601,
+     "left": 352,
+     "line": 366
+    },
+    {
+     "text": "数据只存在这台设备上。",
+     "tag": "div",
+     "cls": "t",
+     "fs": "12px",
+     "top": 718,
+     "left": 44,
+     "line": 370
+    },
+    {
+     "text": "随时可以导出或删掉。",
+     "tag": "div",
+     "cls": "t",
+     "fs": "12px",
+     "top": 718,
+     "left": 44,
+     "line": 370
+    },
+    {
+     "text": "今天",
+     "tag": "a",
+     "cls": "on",
+     "fs": "12px",
+     "top": 757,
+     "left": 0,
+     "line": 38
+    },
+    {
+     "text": "趋势",
+     "tag": "a",
+     "cls": "",
+     "fs": "12px",
+     "top": 757,
+     "left": 130,
+     "line": 376
+    },
+    {
+     "text": "依据",
+     "tag": "a",
+     "cls": "",
+     "fs": "12px",
+     "top": 757,
+     "left": 260,
+     "line": 377
+    }
+   ],
+   "chars": 104,
+   "cjk": 72,
+   "n_sent": 5,
+   "max_sent": 41,
+   "max_sent_text": "工作记忆，四分钟START七天57+1工作记忆61注意控制54数据只存在这台设备上",
+   "sents": [
+    "回神14:10今天量过了 · 比上次高 1 分57发闷/ 100今天切活会慢半拍",
+    "练完不加，明天再测",
+    "工作记忆，四分钟START七天57+1工作记忆61注意控制54数据只存在这台设备上",
+    "随时可以导出或删掉",
+    "今天趋势依据"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "08-switch.html",
+   "nodes": [
+    {
+     "text": "换挡",
+     "tag": "span",
+     "cls": "t",
+     "fs": "22px",
+     "top": 18,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "第 1 段，共 2 段",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 30,
+     "left": 185,
+     "line": 339
+    },
+    {
+     "text": "11 / 64",
+     "tag": "div",
+     "cls": "r",
+     "fs": "13px",
+     "top": 26,
+     "left": 1280,
+     "line": 340
+    },
+    {
+     "text": "这一段",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "13px",
+     "top": 110,
+     "left": 566,
+     "line": 277
+    },
+    {
+     "text": "按颜色",
+     "tag": "span",
+     "cls": "now",
+     "fs": "22px",
+     "top": 103,
+     "left": 656,
+     "line": 348
+    },
+    {
+     "text": "下一张可能换成按形状",
+     "tag": "span",
+     "cls": "next",
+     "fs": "13px",
+     "top": 110,
+     "left": 744,
+     "line": 349
+    },
+    {
+     "text": "F",
+     "tag": "span",
+     "cls": "k",
+     "fs": "12px",
+     "top": 751,
+     "left": 526,
+     "line": null
+    },
+    {
+     "text": "也是朱砂",
+     "tag": "span",
+     "cls": "a",
+     "fs": "22px",
+     "top": 742,
+     "left": 562,
+     "line": 365
+    },
+    {
+     "text": "J",
+     "tag": "span",
+     "cls": "k",
+     "fs": "12px",
+     "top": 751,
+     "left": 790,
+     "line": null
+    },
+    {
+     "text": "不是朱砂",
+     "tag": "span",
+     "cls": "a",
+     "fs": "22px",
+     "top": 742,
+     "left": 826,
+     "line": 366
+    },
+    {
+     "text": "段内没有分数，也没有倒计时。",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 857,
+     "left": 120,
+     "line": 370
+    },
+    {
+     "text": "SWITCHING · 64 TRIALS",
+     "tag": "span",
+     "cls": "r",
+     "fs": "12px",
+     "top": 858,
+     "left": 1163,
+     "line": 371
+    }
+   ],
+   "chars": 72,
+   "cjk": 42,
+   "n_sent": 2,
+   "max_sent": 53,
+   "max_sent_text": "换挡第 1 段，共 2 段11 / 64这一段按颜色下一张可能换成按形状F也是朱砂J不是朱砂段内没有分数，也没有倒计时",
+   "sents": [
+    "换挡第 1 段，共 2 段11 / 64这一段按颜色下一张可能换成按形状F也是朱砂J不是朱砂段内没有分数，也没有倒计时",
+    "SWITCHING · 64 TRIALS"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "11-train.html",
+   "nodes": [
+    {
+     "text": "回神",
+     "tag": "span",
+     "cls": "zh",
+     "fs": "22px",
+     "top": 18,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "RESNAP",
+     "tag": "span",
+     "cls": "en",
+     "fs": "12px",
+     "top": 32,
+     "left": 176,
+     "line": 362
+    },
+    {
+     "text": "今天",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 616,
+     "line": 38
+    },
+    {
+     "text": "训练",
+     "tag": "a",
+     "cls": "on",
+     "fs": "13px",
+     "top": 26,
+     "left": 674,
+     "line": 5
+    },
+    {
+     "text": "趋势",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 732,
+     "line": 363
+    },
+    {
+     "text": "依据",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 790,
+     "line": 363
+    },
+    {
+     "text": "10 DEC · 14:10",
+     "tag": "span",
+     "cls": "micro",
+     "fs": "12px",
+     "top": 27,
+     "left": 1210,
+     "line": 364
+    },
+    {
+     "text": "按今天的处方来。",
+     "tag": "h1",
+     "cls": "t",
+     "fs": "48px",
+     "top": 105,
+     "left": 120,
+     "line": 370
+    },
+    {
+     "text": "一次做一条，做完可以停。",
+     "tag": "p",
+     "cls": "s",
+     "fs": "16px",
+     "top": 169,
+     "left": 120,
+     "line": 371
+    },
+    {
+     "text": "3",
+     "tag": "div",
+     "cls": "n num",
+     "fs": "30px",
+     "top": 136,
+     "left": 1203,
+     "line": null
+    },
+    {
+     "text": "可选，今天只排一条",
+     "tag": "div",
+     "cls": "l",
+     "fs": "13px",
+     "top": 174,
+     "left": 1203,
+     "line": 375
+    },
+    {
+     "text": "Today · Recommended",
+     "tag": "div",
+     "cls": "no",
+     "fs": "12px",
+     "top": 306,
+     "left": 153,
+     "line": 385
+    },
+    {
+     "text": "工作记忆",
+     "tag": "h3",
+     "cls": "",
+     "fs": "30px",
+     "top": 348,
+     "left": 153,
+     "line": 386
+    },
+    {
+     "text": "记住上一个，和现在比。",
+     "tag": "p",
+     "cls": "desc",
+     "fs": "16px",
+     "top": 400,
+     "left": 153,
+     "line": 387
+    },
+    {
+     "text": "时长",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 566,
+     "left": 153,
+     "line": 389
+    },
+    {
+     "text": "四分钟",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 566,
+     "left": 432,
+     "line": 389
+    },
+    {
+     "text": "试次",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 611,
+     "left": 153,
+     "line": 390
+    },
+    {
+     "text": "48",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "13px",
+     "top": 611,
+     "left": 456,
+     "line": 47
+    },
+    {
+     "text": "难度",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 656,
+     "left": 153,
+     "line": 391
+    },
+    {
+     "text": "跟着你走",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 656,
+     "left": 419,
+     "line": 391
+    },
+    {
+     "text": "开始",
+     "tag": "a",
+     "cls": "btn btn-primary",
+     "fs": "16px",
+     "top": 715,
+     "left": 153,
+     "line": 393
+    },
+    {
+     "text": "Also available",
+     "tag": "div",
+     "cls": "no",
+     "fs": "12px",
+     "top": 306,
+     "left": 561,
+     "line": 398
+    },
+    {
+     "text": "注意控制",
+     "tag": "h3",
+     "cls": "",
+     "fs": "30px",
+     "top": 348,
+     "left": 561,
+     "line": 399
+    },
+    {
+     "text": "只看方向，别管颜色。",
+     "tag": "p",
+     "cls": "desc",
+     "fs": "16px",
+     "top": 400,
+     "left": 561,
+     "line": 400
+    },
+    {
+     "text": "时长",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 566,
+     "left": 561,
+     "line": 389
+    },
+    {
+     "text": "90 秒",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 566,
+     "left": 848,
+     "line": 402
+    },
+    {
+     "text": "试次",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 611,
+     "left": 561,
+     "line": 390
+    },
+    {
+     "text": "24",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "13px",
+     "top": 611,
+     "left": 864,
+     "line": 27
+    },
+    {
+     "text": "难度",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 656,
+     "left": 561,
+     "line": 391
+    },
+    {
+     "text": "跟着你走",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 656,
+     "left": 827,
+     "line": 391
+    },
+    {
+     "text": "开始",
+     "tag": "a",
+     "cls": "btn btn-ghost",
+     "fs": "16px",
+     "top": 715,
+     "left": 561,
+     "line": 393
+    },
+    {
+     "text": "Also available",
+     "tag": "div",
+     "cls": "no",
+     "fs": "12px",
+     "top": 306,
+     "left": 969,
+     "line": 398
+    },
+    {
+     "text": "加工速度",
+     "tag": "h3",
+     "cls": "",
+     "fs": "30px",
+     "top": 348,
+     "left": 969,
+     "line": 411
+    },
+    {
+     "text": "同样的试次，节奏更紧。",
+     "tag": "p",
+     "cls": "desc",
+     "fs": "16px",
+     "top": 400,
+     "left": 969,
+     "line": 412
+    },
+    {
+     "text": "时长",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 566,
+     "left": 969,
+     "line": 389
+    },
+    {
+     "text": "四分钟",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 566,
+     "left": 1248,
+     "line": 389
+    },
+    {
+     "text": "试次",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 611,
+     "left": 969,
+     "line": 390
+    },
+    {
+     "text": "64",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "13px",
+     "top": 611,
+     "left": 1272,
+     "line": 61
+    },
+    {
+     "text": "难度",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 656,
+     "left": 969,
+     "line": 391
+    },
+    {
+     "text": "跟着你走",
+     "tag": "span",
+     "cls": "v",
+     "fs": "13px",
+     "top": 656,
+     "left": 1235,
+     "line": 391
+    },
+    {
+     "text": "开始",
+     "tag": "a",
+     "cls": "btn btn-ghost",
+     "fs": "16px",
+     "top": 715,
+     "left": 969,
+     "line": 393
+    },
+    {
+     "text": "练完不加余额，明天再测。",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 856,
+     "left": 120,
+     "line": 423
+    },
+    {
+     "text": "ONE TASK A DAY · NO TIMER INSIDE",
+     "tag": "span",
+     "cls": "r",
+     "fs": "12px",
+     "top": 857,
+     "left": 1084,
+     "line": 424
+    }
+   ],
+   "chars": 232,
+   "cjk": 126,
+   "n_sent": 7,
+   "max_sent": 44,
+   "max_sent_text": "时长90 秒试次24难度跟着你走开始Also available加工速度同样的试次，节奏更紧",
+   "sents": [
+    "回神RESNAP今天训练趋势依据10 DEC · 14:10按今天的处方来",
+    "一次做一条，做完可以停",
+    "3可选，今天只排一条Today · Recommended工作记忆记住上一个，和现在比",
+    "时长四分钟试次48难度跟着你走开始Also available注意控制只看方向，别管颜色",
+    "时长90 秒试次24难度跟着你走开始Also available加工速度同样的试次，节奏更紧",
+    "时长四分钟试次64难度跟着你走开始练完不加余额，明天再测",
+    "ONE TASK A DAY · NO TIMER INSIDE"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "12-flanker.html",
+   "nodes": [
+    {
+     "text": "注意控制",
+     "tag": "span",
+     "cls": "t",
+     "fs": "22px",
+     "top": 18,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "第 1 段，共 2 段",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 30,
+     "left": 230,
+     "line": 336
+    },
+    {
+     "text": "10 / 24",
+     "tag": "div",
+     "cls": "r",
+     "fs": "13px",
+     "top": 26,
+     "left": 1280,
+     "line": 337
+    },
+    {
+     "text": "只看中间那个，别管两边的。",
+     "tag": "div",
+     "cls": "ask",
+     "fs": "16px",
+     "top": 76,
+     "left": 120,
+     "line": 342
+    },
+    {
+     "text": "←",
+     "tag": "span",
+     "cls": "",
+     "fs": "132px",
+     "top": 361,
+     "left": 338,
+     "line": null
+    },
+    {
+     "text": "←",
+     "tag": "span",
+     "cls": "",
+     "fs": "132px",
+     "top": 361,
+     "left": 496,
+     "line": null
+    },
+    {
+     "text": "→",
+     "tag": "span",
+     "cls": "mid",
+     "fs": "132px",
+     "top": 361,
+     "left": 654,
+     "line": null
+    },
+    {
+     "text": "←",
+     "tag": "span",
+     "cls": "",
+     "fs": "132px",
+     "top": 361,
+     "left": 812,
+     "line": null
+    },
+    {
+     "text": "←",
+     "tag": "span",
+     "cls": "",
+     "fs": "132px",
+     "top": 361,
+     "left": 970,
+     "line": null
+    },
+    {
+     "text": "F",
+     "tag": "span",
+     "cls": "k",
+     "fs": "12px",
+     "top": 751,
+     "left": 548,
+     "line": null
+    },
+    {
+     "text": "向左",
+     "tag": "span",
+     "cls": "a",
+     "fs": "22px",
+     "top": 742,
+     "left": 584,
+     "line": 359
+    },
+    {
+     "text": "J",
+     "tag": "span",
+     "cls": "k",
+     "fs": "12px",
+     "top": 751,
+     "left": 812,
+     "line": null
+    },
+    {
+     "text": "向右",
+     "tag": "span",
+     "cls": "a",
+     "fs": "22px",
+     "top": 742,
+     "left": 848,
+     "line": 360
+    },
+    {
+     "text": "段内没有分数，也没有倒计时。",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 857,
+     "left": 120,
+     "line": 364
+    },
+    {
+     "text": "FLANKER · 24 TRIALS",
+     "tag": "span",
+     "cls": "r",
+     "fs": "12px",
+     "top": 858,
+     "left": 1177,
+     "line": 365
+    }
+   ],
+   "chars": 70,
+   "cjk": 35,
+   "n_sent": 3,
+   "max_sent": 28,
+   "max_sent_text": "注意控制第 1 段，共 2 段10 / 24只看中间那个，别管两边的",
+   "sents": [
+    "注意控制第 1 段，共 2 段10 / 24只看中间那个，别管两边的",
+    "←←→←←F向左J向右段内没有分数，也没有倒计时",
+    "FLANKER · 24 TRIALS"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "13-nback.html",
+   "nodes": [
+    {
+     "text": "工作记忆",
+     "tag": "span",
+     "cls": "t",
+     "fs": "22px",
+     "top": 18,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "第 1 段，共 4 段",
+     "tag": "span",
+     "cls": "s",
+     "fs": "13px",
+     "top": 30,
+     "left": 230,
+     "line": 353
+    },
+    {
+     "text": "12 / 48",
+     "tag": "div",
+     "cls": "r",
+     "fs": "13px",
+     "top": 26,
+     "left": 1280,
+     "line": 354
+    },
+    {
+     "text": "和两步前一样，就按空格。",
+     "tag": "div",
+     "cls": "ask",
+     "fs": "16px",
+     "top": 76,
+     "left": 120,
+     "line": 359
+    },
+    {
+     "text": "K",
+     "tag": "div",
+     "cls": "stim",
+     "fs": "176px",
+     "top": 339,
+     "left": 654,
+     "line": null
+    },
+    {
+     "text": "Space",
+     "tag": "span",
+     "cls": "k",
+     "fs": "12px",
+     "top": 751,
+     "left": 666,
+     "line": 374
+    },
+    {
+     "text": "一样",
+     "tag": "span",
+     "cls": "a",
+     "fs": "22px",
+     "top": 742,
+     "left": 730,
+     "line": 359
+    },
+    {
+     "text": "段内没有分数，也没有倒计时。",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 857,
+     "left": 120,
+     "line": 378
+    },
+    {
+     "text": "N-BACK · 2 BACK",
+     "tag": "span",
+     "cls": "r",
+     "fs": "12px",
+     "top": 858,
+     "left": 1206,
+     "line": 379
+    }
+   ],
+   "chars": 62,
+   "cjk": 32,
+   "n_sent": 3,
+   "max_sent": 27,
+   "max_sent_text": "工作记忆第 1 段，共 4 段12 / 48和两步前一样，就按空格",
+   "sents": [
+    "工作记忆第 1 段，共 4 段12 / 48和两步前一样，就按空格",
+    "KSpace一样段内没有分数，也没有倒计时",
+    "N-BACK · 2 BACK"
+   ],
+   "excl": 0,
+   "ques": 0
+  },
+  {
+   "file": "14-settle.html",
+   "nodes": [
+    {
+     "text": "回神",
+     "tag": "span",
+     "cls": "zh",
+     "fs": "22px",
+     "top": 18,
+     "left": 120,
+     "line": 5
+    },
+    {
+     "text": "RESNAP",
+     "tag": "span",
+     "cls": "en",
+     "fs": "12px",
+     "top": 32,
+     "left": 176,
+     "line": 384
+    },
+    {
+     "text": "今天",
+     "tag": "a",
+     "cls": "on",
+     "fs": "13px",
+     "top": 26,
+     "left": 616,
+     "line": 5
+    },
+    {
+     "text": "训练",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 674,
+     "line": 385
+    },
+    {
+     "text": "趋势",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 732,
+     "line": 385
+    },
+    {
+     "text": "依据",
+     "tag": "a",
+     "cls": "",
+     "fs": "13px",
+     "top": 26,
+     "left": 790,
+     "line": 385
+    },
+    {
+     "text": "10 DEC · 14:10",
+     "tag": "span",
+     "cls": "micro",
+     "fs": "12px",
+     "top": 27,
+     "left": 1210,
+     "line": 386
+    },
+    {
+     "text": "今天量到的数 · 第 12 次记录",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 129,
+     "left": 142,
+     "line": 391
+    },
+    {
+     "text": "比上次高",
+     "tag": "h2",
+     "cls": "h",
+     "fs": "48px",
+     "top": 177,
+     "left": 120,
+     "line": 392
+    },
+    {
+     "text": "6.1",
+     "tag": "em",
+     "cls": "",
+     "fs": "48px",
+     "top": 170,
+     "left": 327,
+     "line": 392
+    },
+    {
+     "text": "，",
+     "tag": "h2",
+     "cls": "h",
+     "fs": "48px",
+     "top": 177,
+     "left": 120,
+     "line": null
+    },
+    {
+     "text": "算变化。",
+     "tag": "h2",
+     "cls": "h",
+     "fs": "48px",
+     "top": 177,
+     "left": 120,
+     "line": 392
+    },
+    {
+     "text": "57",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "132px",
+     "top": 328,
+     "left": 120,
+     "line": 396
+    },
+    {
+     "text": "/ 100",
+     "tag": "span",
+     "cls": "u",
+     "fs": "22px",
+     "top": 411,
+     "left": 294,
+     "line": 397
+    },
+    {
+     "text": "上一次",
+     "tag": "span",
+     "cls": "cmp",
+     "fs": "13px",
+     "top": 423,
+     "left": 370,
+     "line": 398
+    },
+    {
+     "text": "50.9",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 424,
+     "left": 412,
+     "line": 398
+    },
+    {
+     "text": "· 差值超过",
+     "tag": "span",
+     "cls": "cmp",
+     "fs": "13px",
+     "top": 423,
+     "left": 370,
+     "line": 398
+    },
+    {
+     "text": "4.4",
+     "tag": "b",
+     "cls": "",
+     "fs": "13px",
+     "top": 424,
+     "left": 512,
+     "line": 398
+    },
+    {
+     "text": "才算变化",
+     "tag": "span",
+     "cls": "cmp",
+     "fs": "13px",
+     "top": 423,
+     "left": 370,
+     "line": 398
+    },
+    {
+     "text": "今天的余额，够做完一件事。",
+     "tag": "span",
+     "cls": "t",
+     "fs": "22px",
+     "top": 489,
+     "left": 202,
+     "line": 403
+    },
+    {
+     "text": "上次",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "13px",
+     "top": 595,
+     "left": 120,
+     "line": 392
+    },
+    {
+     "text": "50.9",
+     "tag": "span",
+     "cls": "n num",
+     "fs": "13px",
+     "top": 595,
+     "left": 610,
+     "line": 398
+    },
+    {
+     "text": "误差 ±2.2",
+     "tag": "span",
+     "cls": "sc",
+     "fs": "13px",
+     "top": 595,
+     "left": 684,
+     "line": 411
+    },
+    {
+     "text": "这次",
+     "tag": "span",
+     "cls": "lb",
+     "fs": "13px",
+     "top": 651,
+     "left": 120,
+     "line": 414
+    },
+    {
+     "text": "57.0",
+     "tag": "span",
+     "cls": "n num",
+     "fs": "13px",
+     "top": 651,
+     "left": 610,
+     "line": 416
+    },
+    {
+     "text": "误差 ±2.2",
+     "tag": "span",
+     "cls": "sc",
+     "fs": "13px",
+     "top": 651,
+     "left": 684,
+     "line": 411
+    },
+    {
+     "text": "余额 0 到 100，只由测量得出。",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 816,
+     "left": 120,
+     "line": 422
+    },
+    {
+     "text": "一次变化不叫趋势，连着三次同向才算。",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 844,
+     "left": 120,
+     "line": 423
+    },
+    {
+     "text": "认知灵活性与情景记忆尚未测量，不入这个数。",
+     "tag": "span",
+     "cls": "",
+     "fs": "13px",
+     "top": 873,
+     "left": 120,
+     "line": 424
+    },
+    {
+     "text": "This session",
+     "tag": "div",
+     "cls": "h",
+     "fs": "12px",
+     "top": 112,
+     "left": 965,
+     "line": 428
+    },
+    {
+     "text": "正确率",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 161,
+     "left": 965,
+     "line": 429
+    },
+    {
+     "text": "92%",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "22px",
+     "top": 149,
+     "left": 1258,
+     "line": 429
+    },
+    {
+     "text": "试次",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 207,
+     "left": 965,
+     "line": 430
+    },
+    {
+     "text": "48",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "22px",
+     "top": 195,
+     "left": 1258,
+     "line": 47
+    },
+    {
+     "text": "中位反应",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 253,
+     "left": 965,
+     "line": 431
+    },
+    {
+     "text": "608",
+     "tag": "span",
+     "cls": "v num",
+     "fs": "22px",
+     "top": 241,
+     "left": 1258,
+     "line": 431
+    },
+    {
+     "text": "计时质量",
+     "tag": "span",
+     "cls": "k",
+     "fs": "13px",
+     "top": 299,
+     "left": 965,
+     "line": 432
+    },
+    {
+     "text": "A",
+     "tag": "span",
+     "cls": "v",
+     "fs": "22px",
+     "top": 287,
+     "left": 1258,
+     "line": null
+    },
+    {
+     "text": "这些是这一局的原始记录，不是分数。",
+     "tag": "div",
+     "cls": "note",
+     "fs": "13px",
+     "top": 351,
+     "left": 965,
+     "line": 433
+    },
+    {
+     "text": "它们只用来算上面那个数。",
+     "tag": "div",
+     "cls": "note",
+     "fs": "13px",
+     "top": 351,
+     "left": 965,
+     "line": 433
+    },
+    {
+     "text": "看趋势",
+     "tag": "a",
+     "cls": "btn btn-primary",
+     "fs": "16px",
+     "top": 420,
+     "left": 965,
+     "line": 435
+    },
+    {
+     "text": "回今天",
+     "tag": "a",
+     "cls": "btn btn-ghost",
+     "fs": "16px",
+     "top": 484,
+     "left": 965,
+     "line": 436
+    }
+   ],
+   "chars": 236,
+   "cjk": 146,
+   "n_sent": 8,
+   "max_sent": 51,
+   "max_sent_text": "回神RESNAP今天训练趋势依据10 DEC · 14:10今天量到的数 · 第 12 次记录比上次高6.1，算变化",
+   "sents": [
+    "回神RESNAP今天训练趋势依据10 DEC · 14:10今天量到的数 · 第 12 次记录比上次高6.1，算变化",
+    "57/ 100上一次50.9· 差值超过4.4才算变化今天的余额，够做完一件事",
+    "上次50.9误差 ±2.2这次57.0误差 ±2.2余额 0 到 100，只由测量得出",
+    "一次变化不叫趋势，连着三次同向才算",
+    "认知灵活性与情景记忆尚未测量，不入这个数",
+    "This session正确率92%试次48中位反应608计时质量A这些是这一局的原始记录，不是分数",
+    "它们只用来算上面那个数",
+    "看趋势回今天"
+   ],
+   "excl": 0,
+   "ques": 0
+  }
+ ],
+ "corpus": "回神RESNAPPaper Edition · 2026.12纸上一页每天四分钟量一次今天的脑力只跟昨天的你比Resnap回神一个只做测量的产品。不排名、不承诺变聪明、不做医疗诊断。所有数字都能追到一次具体的测量。v16· 纸本12 屏 · 1440 × 900 · 8 档字阶这一稿替换 v10.2 的全部 18 帧DRAFT · NOT FOR RELEASE回神RESNAP今天训练趋势依据开始测量雾在退。每天四分钟量一次今天的脑力只跟昨天的你比4′00″一次测量。48 个字母，3 段。做完你得到一个 0–100 的数，和一个状态词。神Last Reading12 月 10 日 · 14:1068偏涩/100工作记忆72+4注意控制58−2加工速度640比上次高 4 分。单次变化要超过 4.4 才算数，所以这次算打平。开始今天的测量 · 6 分钟不用注册 · 随时退出 · 数据只存在你的浏览器里不承诺变聪明 · 不排名 · 不卖记忆课EST. 2026 · WUHAN三步，四分钟。01 / How it worksStep 01测一次48 个字母，一次一个。和前面第二个一样就按空格。3 段，每段之间可以停。6 min · 3 blocksStep 02拿一个数一个 0–100 的余额，加一个状态词。它不是智商，也不是排名，只是今天的你。Index 0–100 · MDC 4.4Step 03照着练系统给你今天的处方：练什么、多久、多难。难度跟着你走，打到刚好，不是打到最高。Target acc 80%哪些敢说，哪些不说。02 / Evidence每一条结论都挂着出处。我们说「有据」，是因为真的读到了；说「待证」，是因为还没读够。你随时可以点开看原始条目。4 / 11已核验成立的主张其余标「待证」或直接不说主张等级依据训练可以迁移到未训练过的相近任务有据近迁移效应量 d≈0.3，样本 n=86单次训练能提升当天的持续注意有据Flanker 一致性效应稳定复现两周训练能提高总体智力不说现有证据不支持，我们不宣称本产品能延缓认知衰退不做这是医疗声明，超出产品边界睡眠不足会拉低当天的工作记忆待证有方向一致的观察，但样本太短先测，再决定。03 / Pricing自己用¥0永久无限次测量与训练五维明细与趋势证据台账可查数据只存本地现在开始认真用¥18/ 月包含「自己用」全部AI 解读：用你自己的模型解释你的数A4 报告导出，可带给医生跨设备同步按月订不卖记忆课。训练内容全部来自已发表的范式，不做付费解锁，不做连续天数，不给你加速包。回神 Resnap不承诺变聪明，只承诺今天清醒一点。隐私证据台账致谢文献联系回神RESNAP今天训练趋势依据10 DEC · 14:10今天量过了 · 比上次高 1 分57发闷/ 100 余额今天切活会慢半拍。练完不加，明天再测。Today's Prescription工作记忆，四分钟。余额偏低，先稳住再提速。开始4′00″七天走势7D04050607080910差值不到 4.4 的点，画平。连续 3 次同向，才连成一段。五维DIMS工作记忆61中注意控制54低加工速度58中认知灵活性—未测情景记忆—未测后两项还没有测量任务。昨夜LAST NIGHT睡眠6.4 小时咖啡2 杯数据只存在这台设备上 · 随时可以导出或删掉INDEX 0–100 · MDC 4.4回神RESNAP今天训练趋势依据10 DEC · 14:10最近 30 天，12 次测量在慢慢抬，但只抬了一格。+6.430 天内的余额变化 · 误差 ±4.480604011.0111.1011.2011.3012.10实心点：这一次数了差值超过 4.4，才算真的动过。空心点：画平差值不到 4.4，落在误差里，画平不画动。今天连着三次同向，才在这里连成一段。Same window睡眠6.4 → 7.2小时咖啡2.5 → 1.6杯训练4 → 5次加班12 → 6天回神RESNAP今天训练趋势依据10 DEC · 14:10这个产品说过的每一句话，都在这里哪些敢说，哪些不说。4 / 1111 条主张里，4 条有据主张等级依据四周的训练能改善你正在练的这项任务有据近迁移元分析 · 已核验n=173训练效果不会自动迁移到你没练的事有据远迁移证据一致为空 · 已核验n=112单次变化小于 4.4 分时，读数在误差内有据测量误差 · 已核验n=86每天四分钟是一个能坚持的量待证还没有四周留存数据—睡得够的那几天，余额通常更高待证只在你自己的记录里看过—这项训练能让你在别的事情上也更清醒不做没有证据支持，也不打算这么说—不诊断，不改分。这个页面上的每一项都能查到出处。我们没有说的话，比说过的更多 —— 凡是标「待证」的，等有了自己的数据再说；标「不做」的，不会出现在别的页面上。回神RESNAP今天训练趋势依据10 DEC · 14:10看完这一页，你会知道这个数是怎么来的它只解释，不算数。解读由你自己的模型生成，用的是这一局的原始记录。它不会改分，也不会编造你没做过的测量。模型DeepSeek V4密钥sk-••••3f2a这次用的数据1 次测量 · 48 试次能不能改分不能这一局的解读 · 12 月 10 日 14:10Read onlyDeepSeek V4 Flash已连接sk-••••3f2a这次比上次高6.1 分，超过误差 4.4，按规则算一次变化1。 主要来自工作记忆：正确率从 88% 到 92%，中位反应从 642 毫秒降到 608 毫秒2。 注意控制那一项基本没动，误报两次，和上次一样3。 这只是一次记录。要连着三次同向，才谈得上「在变好」4。1测量误差 MDC 4.42本局原始记录3本局原始记录4变化判定规则换一个模型换模型只改这页的文字，不改任何分数。回神14:10今天量过了 · 比上次高 1 分57发闷/ 100今天切活会慢半拍。练完不加，明天再测。工作记忆，四分钟START七天57+1工作记忆61注意控制54数据只存在这台设备上。随时可以导出或删掉。今天趋势依据换挡第 1 段，共 2 段11 / 64这一段按颜色下一张可能换成按形状F也是朱砂J不是朱砂段内没有分数，也没有倒计时。SWITCHING · 64 TRIALS回神RESNAP今天训练趋势依据10 DEC · 14:10按今天的处方来。一次做一条，做完可以停。3可选，今天只排一条Today · Recommended工作记忆记住上一个，和现在比。时长四分钟试次48难度跟着你走开始Also available注意控制只看方向，别管颜色。时长90 秒试次24难度跟着你走开始Also available加工速度同样的试次，节奏更紧。时长四分钟试次64难度跟着你走开始练完不加余额，明天再测。ONE TASK A DAY · NO TIMER INSIDE注意控制第 1 段，共 2 段10 / 24只看中间那个，别管两边的。←←→←←F向左J向右段内没有分数，也没有倒计时。FLANKER · 24 TRIALS工作记忆第 1 段，共 4 段12 / 48和两步前一样，就按空格。KSpace一样段内没有分数，也没有倒计时。N-BACK · 2 BACK回神RESNAP今天训练趋势依据10 DEC · 14:10今天量到的数 · 第 12 次记录比上次高6.1，算变化。57/ 100上一次50.9· 差值超过4.4才算变化今天的余额，够做完一件事。上次50.9误差 ±2.2这次57.0误差 ±2.2余额 0 到 100，只由测量得出。一次变化不叫趋势，连着三次同向才算。认知灵活性与情景记忆尚未测量，不入这个数。This session正确率92%试次48中位反应608计时质量A这些是这一局的原始记录，不是分数。它们只用来算上面那个数。看趋势回今天",
+ "patterns": [
+  {
+   "name": "P01 不是在X而是在Y",
+   "rx": "不是[^。！]{1,14}而是",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P02 不只是/不仅是/不止是",
+   "rx": "不只[是于]|不仅[是]?|不止是",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P03 让每一个/每个人",
+   "rx": "让每[一个位个]|每一个",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P04 每一次/每一格/每一天",
+   "rx": "每一次|每一格|每一天|每一屏",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P05 重新定义/重新发明",
+   "rx": "重新定义|重新发明|重新想象",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P06 前所未有/从未有过",
+   "rx": "前所未有|从未有过|史无前例",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P07 赋能/闭环/底层/心智/颗粒度",
+   "rx": "赋能|闭环|底层|心智|颗粒度",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P08 沉浸式/无缝/一站式/为你而生",
+   "rx": "沉浸式|无缝|一站式|为你而生",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P09 在……的路上/把……还给",
+   "rx": "的路上|还给",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P10 三段同构连排(，…，…，)",
+   "rx": "[^，。；]{2,8}，[^，。；]{2,8}，[^，。；]{2,8}。",
+   "total": 7,
+   "per": [
+    0,
+    4,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P11 破折号或冒号总结句",
+   "rx": "——|^[^：]{1,12}：",
+   "total": 1,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "P12 转折连接词开头(而/但/其实)",
+   "rx": "(?:^|[。；])(?:而|但|其实|然而)",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "suspect": [
+  {
+   "sent": "雾在退。",
+   "hits": [
+    {
+     "file": "01-landing.html",
+     "line": 569,
+     "text": "雾在退。"
+    }
+   ]
+  },
+  {
+   "sent": "三步，四分钟。",
+   "hits": [
+    {
+     "file": "01-landing.html",
+     "line": 635,
+     "text": "三步，四分钟。"
+    }
+   ]
+  },
+  {
+   "sent": "哪些敢说，哪些不说。",
+   "hits": [
+    {
+     "file": "01-landing.html",
+     "line": 668,
+     "text": "哪些敢说，哪些不说。"
+    }
+   ]
+  },
+  {
+   "sent": "只解释，不算数。",
+   "hits": []
+  },
+  {
+   "sent": "按今天的处方来。",
+   "hits": [
+    {
+     "file": "11-train.html",
+     "line": 370,
+     "text": "按今天的处方来。"
+    }
+   ]
+  },
+  {
+   "sent": "今天只做一件。",
+   "hits": []
+  },
+  {
+   "sent": "在慢慢抬，但只抬了一格。",
+   "hits": []
+  },
+  {
+   "sent": "算变化。",
+   "hits": [
+    {
+     "file": "14-settle.html",
+     "line": 392,
+     "text": "算变化。"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "余额",
+   "total": 8,
+   "per": [
+    0,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "term": "分数",
+   "total": 5,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "term": "指数",
+   "total": 0,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "term": "读数",
+   "total": 1,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "term": "记录",
+   "total": 7,
+   "per": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "term": "测量",
+   "total": 14,
+   "per": [
+    2,
+    4,
+    1,
+    1,
+    1,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+   ]
+  }
+ ],
+ "nums": [
+  {
+   "file": "00-cover.html",
+   "line": 328,
+   "val": "2026.12",
+   "ctx": "per Edition · 2026.12"
+  },
+  {
+   "file": "00-cover.html",
+   "line": 8,
+   "val": "16",
+   "ctx": "v16"
+  },
+  {
+   "file": "00-cover.html",
+   "line": 348,
+   "val": "12",
+   "ctx": "12 屏 · 1440 × 90"
+  },
+  {
+   "file": "00-cover.html",
+   "line": 348,
+   "val": "1440",
+   "ctx": "12 屏 · 1440 × 900 · 8 档字阶"
+  },
+  {
+   "file": "00-cover.html",
+   "line": 348,
+   "val": "900",
+   "ctx": "12 屏 · 1440 × 900 · 8 档字阶"
+  },
+  {
+   "file": "00-cover.html",
+   "line": 348,
+   "val": "8",
+   "ctx": " 1440 × 900 · 8 档字阶"
+  },
+  {
+   "file": "00-cover.html",
+   "line": 354,
+   "val": "10.2",
+   "ctx": "这一稿替换 v10.2 的全部 18 帧"
+  },
+  {
+   "file": "00-cover.html",
+   "line": 354,
+   "val": "18",
+   "ctx": "稿替换 v10.2 的全部 18 帧"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 573,
+   "val": "4",
+   "ctx": "4′00″"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 573,
+   "val": "00",
+   "ctx": "4′00″"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 574,
+   "val": "48",
+   "ctx": "一次测量。48 个字母，3 段。"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 574,
+   "val": "3",
+   "ctx": "一次测量。48 个字母，3 段。"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 574,
+   "val": "0",
+   "ctx": "做完你得到一个 0–100 的数，和一个状态词"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 574,
+   "val": "100",
+   "ctx": "做完你得到一个 0–100 的数，和一个状态词。"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 587,
+   "val": "12",
+   "ctx": "12 月 10 日 · 14:1"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 587,
+   "val": "10",
+   "ctx": "12 月 10 日 · 14:10"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 587,
+   "val": "14",
+   "ctx": "12 月 10 日 · 14:10"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 587,
+   "val": "10",
+   "ctx": "2 月 10 日 · 14:10"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 115,
+   "val": "68",
+   "ctx": "68"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 593,
+   "val": "100",
+   "ctx": "/100"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 144,
+   "val": "72",
+   "ctx": "72"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 600,
+   "val": "4",
+   "ctx": "+4"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 111,
+   "val": "58",
+   "ctx": "58"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 605,
+   "val": "2",
+   "ctx": "−2"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 61,
+   "val": "64",
+   "ctx": "64"
+  },
+  {
+   "file": "01-landing.html",
+   "line": null,
+   "val": "0",
+   "ctx": "0"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 614,
+   "val": "4",
+   "ctx": "比上次高 4 分。单次变化要超过 4.4"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 614,
+   "val": "4.4",
+   "ctx": "高 4 分。单次变化要超过 4.4 才算数，"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 617,
+   "val": "6",
+   "ctx": "开始今天的测量 · 6 分钟"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 625,
+   "val": "2026",
+   "ctx": "EST. 2026 · WUHAN"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 636,
+   "val": "01",
+   "ctx": "01 / How it work"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 641,
+   "val": "01",
+   "ctx": "Step 01"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 643,
+   "val": "48",
+   "ctx": "48 个字母，一次一个。和前面第"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 643,
+   "val": "3",
+   "ctx": "。和前面第二个一样就按空格。3 段，每段之间可以停。"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 644,
+   "val": "6",
+   "ctx": "6 min · 3 block"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 644,
+   "val": "3",
+   "ctx": "6 min · 3 blocks"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 647,
+   "val": "02",
+   "ctx": "Step 02"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 649,
+   "val": "0",
+   "ctx": "一个 0–100 的余额，加一个状态"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 649,
+   "val": "100",
+   "ctx": "一个 0–100 的余额，加一个状态词。它不"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 650,
+   "val": "0",
+   "ctx": "Index 0–100 · MDC 4.4"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 650,
+   "val": "100",
+   "ctx": "Index 0–100 · MDC 4.4"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 650,
+   "val": "4.4",
+   "ctx": "x 0–100 · MDC 4.4"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 653,
+   "val": "03",
+   "ctx": "Step 03"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 656,
+   "val": "80",
+   "ctx": "Target acc 80%"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 669,
+   "val": "02",
+   "ctx": "02 / Evidence"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 676,
+   "val": "4",
+   "ctx": "4 / 11"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 676,
+   "val": "11",
+   "ctx": "4 / 11"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 688,
+   "val": "0.3",
+   "ctx": "近迁移效应量 d≈0.3，样本 n=86"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 688,
+   "val": "86",
+   "ctx": "应量 d≈0.3，样本 n=86"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 722,
+   "val": "03",
+   "ctx": "03 / Pricing"
+  },
+  {
+   "file": "01-landing.html",
+   "line": null,
+   "val": "0",
+   "ctx": "0"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 114,
+   "val": "18",
+   "ctx": "18"
+  },
+  {
+   "file": "01-landing.html",
+   "line": 744,
+   "val": "4",
+   "ctx": "A4 报告导出，可带给医生"
+  },
+  {
+   "file": "02-today.html",
+   "line": 431,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "02-today.html",
+   "line": 431,
+   "val": "14",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "02-today.html",
+   "line": 431,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "02-today.html",
+   "line": 440,
+   "val": "1",
+   "ctx": "今天量过了 · 比上次高 1 分"
+  },
+  {
+   "file": "02-today.html",
+   "line": 444,
+   "val": "57",
+   "ctx": "57"
+  },
+  {
+   "file": "02-today.html",
+   "line": 447,
+   "val": "100",
+   "ctx": "/ 100 余额"
+  },
+  {
+   "file": "02-today.html",
+   "line": 462,
+   "val": "4",
+   "ctx": "4′00″"
+  },
+  {
+   "file": "02-today.html",
+   "line": 462,
+   "val": "00",
+   "ctx": "4′00″"
+  },
+  {
+   "file": "02-today.html",
+   "line": 16,
+   "val": "7",
+   "ctx": "7D"
+  },
+  {
+   "file": "02-today.html",
+   "line": 32,
+   "val": "04",
+   "ctx": "04"
+  },
+  {
+   "file": "02-today.html",
+   "line": 29,
+   "val": "05",
+   "ctx": "05"
+  },
+  {
+   "file": "02-today.html",
+   "line": 372,
+   "val": "06",
+   "ctx": "06"
+  },
+  {
+   "file": "02-today.html",
+   "line": 111,
+   "val": "07",
+   "ctx": "07"
+  },
+  {
+   "file": "02-today.html",
+   "line": 54,
+   "val": "08",
+   "ctx": "08"
+  },
+  {
+   "file": "02-today.html",
+   "line": 478,
+   "val": "09",
+   "ctx": "09"
+  },
+  {
+   "file": "02-today.html",
+   "line": 27,
+   "val": "10",
+   "ctx": "10"
+  },
+  {
+   "file": "02-today.html",
+   "line": 481,
+   "val": "4.4",
+   "ctx": "差值不到 4.4 的点，画平。"
+  },
+  {
+   "file": "02-today.html",
+   "line": 481,
+   "val": "3",
+   "ctx": "连续 3 次同向，才连成一段。"
+  },
+  {
+   "file": "02-today.html",
+   "line": 488,
+   "val": "61",
+   "ctx": "61"
+  },
+  {
+   "file": "02-today.html",
+   "line": 380,
+   "val": "54",
+   "ctx": "54"
+  },
+  {
+   "file": "02-today.html",
+   "line": 111,
+   "val": "58",
+   "ctx": "58"
+  },
+  {
+   "file": "02-today.html",
+   "line": 501,
+   "val": "6.4",
+   "ctx": "6.4 小时"
+  },
+  {
+   "file": "02-today.html",
+   "line": 502,
+   "val": "2",
+   "ctx": "2 杯"
+  },
+  {
+   "file": "02-today.html",
+   "line": 510,
+   "val": "0",
+   "ctx": "INDEX 0–100 · MDC 4.4"
+  },
+  {
+   "file": "02-today.html",
+   "line": 510,
+   "val": "100",
+   "ctx": "INDEX 0–100 · MDC 4.4"
+  },
+  {
+   "file": "02-today.html",
+   "line": 510,
+   "val": "4.4",
+   "ctx": "X 0–100 · MDC 4.4"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 367,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 367,
+   "val": "14",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 367,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 373,
+   "val": "30",
+   "ctx": "最近 30 天，12 次测量"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 373,
+   "val": "12",
+   "ctx": "最近 30 天，12 次测量"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 377,
+   "val": "6.4",
+   "ctx": "+6.4"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 378,
+   "val": "30",
+   "ctx": "30 天内的余额变化 · 误差 "
+  },
+  {
+   "file": "03-trend.html",
+   "line": 378,
+   "val": "4.4",
+   "ctx": "天内的余额变化 · 误差 ±4.4"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 126,
+   "val": "80",
+   "ctx": "80"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 149,
+   "val": "60",
+   "ctx": "60"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 125,
+   "val": "40",
+   "ctx": "40"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 413,
+   "val": "11.01",
+   "ctx": "11.01"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 413,
+   "val": "11.10",
+   "ctx": "11.10"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 413,
+   "val": "11.20",
+   "ctx": "11.20"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 413,
+   "val": "11.30",
+   "ctx": "11.30"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 413,
+   "val": "12.10",
+   "ctx": "12.10"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 418,
+   "val": "4.4",
+   "ctx": "差值超过 4.4，才算真的动过。"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 422,
+   "val": "4.4",
+   "ctx": "差值不到 4.4，落在误差里，画平不画动。"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 432,
+   "val": "6.4",
+   "ctx": "6.4 → 7.2"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 432,
+   "val": "7.2",
+   "ctx": "6.4 → 7.2"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 433,
+   "val": "2.5",
+   "ctx": "2.5 → 1.6"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 433,
+   "val": "1.6",
+   "ctx": "2.5 → 1.6"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 434,
+   "val": "4",
+   "ctx": "4 → 5"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 434,
+   "val": "5",
+   "ctx": "4 → 5"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 435,
+   "val": "12",
+   "ctx": "12 → 6"
+  },
+  {
+   "file": "03-trend.html",
+   "line": 435,
+   "val": "6",
+   "ctx": "12 → 6"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 338,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 338,
+   "val": "14",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 338,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 348,
+   "val": "4",
+   "ctx": "4 / 11"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 348,
+   "val": "11",
+   "ctx": "4 / 11"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 349,
+   "val": "11",
+   "ctx": "11 条主张里，4 条有据"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 349,
+   "val": "4",
+   "ctx": "11 条主张里，4 条有据"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 368,
+   "val": "173",
+   "ctx": "n=173"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 374,
+   "val": "112",
+   "ctx": "n=112"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 377,
+   "val": "4.4",
+   "ctx": "单次变化小于 4.4 分时，读数在误差内"
+  },
+  {
+   "file": "04-evidence.html",
+   "line": 380,
+   "val": "86",
+   "ctx": "n=86"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 365,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 365,
+   "val": "14",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 365,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 376,
+   "val": "4",
+   "ctx": "DeepSeek V4"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 377,
+   "val": "3",
+   "ctx": "sk-••••3f2a"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 377,
+   "val": "2",
+   "ctx": "sk-••••3f2a"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 378,
+   "val": "1",
+   "ctx": "1 次测量 · 48 试次"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 378,
+   "val": "48",
+   "ctx": "1 次测量 · 48 试次"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 385,
+   "val": "12",
+   "ctx": "这一局的解读 · 12 月 10 日 14:10"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 385,
+   "val": "10",
+   "ctx": "这一局的解读 · 12 月 10 日 14:10"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 385,
+   "val": "14",
+   "ctx": "读 · 12 月 10 日 14:10"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 385,
+   "val": "10",
+   "ctx": " 12 月 10 日 14:10"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 391,
+   "val": "4",
+   "ctx": "DeepSeek V4 Flash"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 377,
+   "val": "3",
+   "ctx": "sk-••••3f2a"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 377,
+   "val": "2",
+   "ctx": "sk-••••3f2a"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 398,
+   "val": "6.1",
+   "ctx": "6.1 分"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 398,
+   "val": "4.4",
+   "ctx": "，超过误差 4.4，按规则算一次变化"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "1",
+   "ctx": "1"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "88",
+   "ctx": "主要来自工作记忆：正确率从 88% 到 92%，中位反应从 "
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "92",
+   "ctx": "记忆：正确率从 88% 到 92%，中位反应从 642 毫秒"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "642",
+   "ctx": "% 到 92%，中位反应从 642 毫秒降到 608 毫秒"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "608",
+   "ctx": "位反应从 642 毫秒降到 608 毫秒"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "2",
+   "ctx": "2"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "3",
+   "ctx": "3"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "4",
+   "ctx": "4"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "1",
+   "ctx": "1"
+  },
+  {
+   "file": "05-ai.html",
+   "line": 405,
+   "val": "4.4",
+   "ctx": "测量误差 MDC 4.4"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "2",
+   "ctx": "2"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "3",
+   "ctx": "3"
+  },
+  {
+   "file": "05-ai.html",
+   "line": null,
+   "val": "4",
+   "ctx": "4"
+  },
+  {
+   "file": "07-mobile.html",
+   "line": 344,
+   "val": "14",
+   "ctx": "14:10"
+  },
+  {
+   "file": "07-mobile.html",
+   "line": 344,
+   "val": "10",
+   "ctx": "14:10"
+  },
+  {
+   "file": "07-mobile.html",
+   "line": 348,
+   "val": "1",
+   "ctx": "今天量过了 · 比上次高 1 分"
+  },
+  {
+   "file": "07-mobile.html",
+   "line": 351,
+   "val": "57",
+   "ctx": "57"
+  },
+  {
+   "file": "07-mobile.html",
+   "line": 352,
+   "val": "100",
+   "ctx": "/ 100"
+  },
+  {
+   "file": "07-mobile.html",
+   "line": 351,
+   "val": "57",
+   "ctx": "57"
+  },
+  {
+   "file": "07-mobile.html",
+   "line": 364,
+   "val": "1",
+   "ctx": "+1"
+  },
+  {
+   "file": "07-mobile.html",
+   "line": 365,
+   "val": "61",
+   "ctx": "61"
+  },
+  {
+   "file": "07-mobile.html",
+   "line": 366,
+   "val": "54",
+   "ctx": "54"
+  },
+  {
+   "file": "08-switch.html",
+   "line": 339,
+   "val": "1",
+   "ctx": "第 1 段，共 2 段"
+  },
+  {
+   "file": "08-switch.html",
+   "line": 339,
+   "val": "2",
+   "ctx": "第 1 段，共 2 段"
+  },
+  {
+   "file": "08-switch.html",
+   "line": 340,
+   "val": "11",
+   "ctx": "11 / 64"
+  },
+  {
+   "file": "08-switch.html",
+   "line": 340,
+   "val": "64",
+   "ctx": "11 / 64"
+  },
+  {
+   "file": "08-switch.html",
+   "line": 371,
+   "val": "64",
+   "ctx": "SWITCHING · 64 TRIALS"
+  },
+  {
+   "file": "11-train.html",
+   "line": 364,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "11-train.html",
+   "line": 364,
+   "val": "14",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "11-train.html",
+   "line": 364,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "11-train.html",
+   "line": null,
+   "val": "3",
+   "ctx": "3"
+  },
+  {
+   "file": "11-train.html",
+   "line": 47,
+   "val": "48",
+   "ctx": "48"
+  },
+  {
+   "file": "11-train.html",
+   "line": 402,
+   "val": "90",
+   "ctx": "90 秒"
+  },
+  {
+   "file": "11-train.html",
+   "line": 27,
+   "val": "24",
+   "ctx": "24"
+  },
+  {
+   "file": "11-train.html",
+   "line": 61,
+   "val": "64",
+   "ctx": "64"
+  },
+  {
+   "file": "12-flanker.html",
+   "line": 336,
+   "val": "1",
+   "ctx": "第 1 段，共 2 段"
+  },
+  {
+   "file": "12-flanker.html",
+   "line": 336,
+   "val": "2",
+   "ctx": "第 1 段，共 2 段"
+  },
+  {
+   "file": "12-flanker.html",
+   "line": 337,
+   "val": "10",
+   "ctx": "10 / 24"
+  },
+  {
+   "file": "12-flanker.html",
+   "line": 337,
+   "val": "24",
+   "ctx": "10 / 24"
+  },
+  {
+   "file": "12-flanker.html",
+   "line": 365,
+   "val": "24",
+   "ctx": "FLANKER · 24 TRIALS"
+  },
+  {
+   "file": "13-nback.html",
+   "line": 353,
+   "val": "1",
+   "ctx": "第 1 段，共 4 段"
+  },
+  {
+   "file": "13-nback.html",
+   "line": 353,
+   "val": "4",
+   "ctx": "第 1 段，共 4 段"
+  },
+  {
+   "file": "13-nback.html",
+   "line": 354,
+   "val": "12",
+   "ctx": "12 / 48"
+  },
+  {
+   "file": "13-nback.html",
+   "line": 354,
+   "val": "48",
+   "ctx": "12 / 48"
+  },
+  {
+   "file": "13-nback.html",
+   "line": 379,
+   "val": "2",
+   "ctx": "N-BACK · 2 BACK"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 386,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 386,
+   "val": "14",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 386,
+   "val": "10",
+   "ctx": "10 DEC · 14:10"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 391,
+   "val": "12",
+   "ctx": "今天量到的数 · 第 12 次记录"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 392,
+   "val": "6.1",
+   "ctx": "6.1"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 396,
+   "val": "57",
+   "ctx": "57"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 397,
+   "val": "100",
+   "ctx": "/ 100"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 398,
+   "val": "50.9",
+   "ctx": "50.9"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 398,
+   "val": "4.4",
+   "ctx": "4.4"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 398,
+   "val": "50.9",
+   "ctx": "50.9"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 411,
+   "val": "2.2",
+   "ctx": "误差 ±2.2"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 416,
+   "val": "57.0",
+   "ctx": "57.0"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 411,
+   "val": "2.2",
+   "ctx": "误差 ±2.2"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 422,
+   "val": "0",
+   "ctx": "余额 0 到 100，只由测量得出。"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 422,
+   "val": "100",
+   "ctx": "余额 0 到 100，只由测量得出。"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 429,
+   "val": "92",
+   "ctx": "92%"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 47,
+   "val": "48",
+   "ctx": "48"
+  },
+  {
+   "file": "14-settle.html",
+   "line": 431,
+   "val": "608",
+   "ctx": "608"
+  }
+ ],
+ "thr44": [
+  {
+   "file": "00-cover.html",
+   "cnt": 0
+  },
+  {
+   "file": "01-landing.html",
+   "cnt": 2
+  },
+  {
+   "file": "02-today.html",
+   "cnt": 2
+  },
+  {
+   "file": "03-trend.html",
+   "cnt": 3
+  },
+  {
+   "file": "04-evidence.html",
+   "cnt": 1
+  },
+  {
+   "file": "05-ai.html",
+   "cnt": 2
+  },
+  {
+   "file": "07-mobile.html",
+   "cnt": 0
+  },
+  {
+   "file": "08-switch.html",
+   "cnt": 0
+  },
+  {
+   "file": "11-train.html",
+   "cnt": 0
+  },
+  {
+   "file": "12-flanker.html",
+   "cnt": 0
+  },
+  {
+   "file": "13-nback.html",
+   "cnt": 0
+  },
+  {
+   "file": "14-settle.html",
+   "cnt": 1
+  }
+ ]
+}

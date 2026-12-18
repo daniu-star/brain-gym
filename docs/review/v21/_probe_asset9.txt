@@ -1,0 +1,10 @@
+plex-mono-400-sub : 64 codepoints, 6364 bytes
+   chars: ' %+-./0123456789:<=>ABCDEFGHIJKLMNOPRSTUVWYabcdehklnoprsvx¥·×–—…'
+plex-mono-500-sub : 64 codepoints, 6416 bytes
+   chars: ' %+-./0123456789:<=>ABCDEFGHIJKLMNOPRSTUVWYabcdehklnoprsvx¥·×–—…'
+plex-mono-600-sub : 64 codepoints, 7128 bytes
+   chars: ' %+-./0123456789:<=>ABCDEFGHIJKLMNOPRSTUVWYabcdehklnoprsvx¥·×–—…'
+full 400 : 230 codepoints, 14812 bytes
+
+mono node texts (0):
+distinct chars used by mono nodes: ''

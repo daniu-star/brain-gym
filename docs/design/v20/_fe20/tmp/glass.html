@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#111}
+#bd{position:absolute;inset:-12%;width:124%;height:124%;
+  background:repeating-linear-gradient(90deg,#f4ead6 0 8px,#221c14 8px 16px);}
+#bd2{position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 20% 10%,rgba(255,180,120,.55),transparent 60%),
+  radial-gradient(50% 45% at 85% 90%,rgba(80,120,110,.5),transparent 65%);}
+.card{position:absolute;width:400px;height:250px;border-radius:18px;
+  border:.5px solid rgba(255,255,255,.8);background:rgba(255,255,255,.22);
+  backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -30px rgba(0,0,0,.6)}
+.card.baked{backdrop-filter:none;-webkit-backdrop-filter:none;background-image:url("baked_stripes.png");
+  background-size:cover;background-position:center}
+.c0{left:40px;top:40px}.c1{left:460px;top:40px}.c2{left:40px;top:320px}.c3{left:460px;top:320px}
+</style></head><body>
+<div id="bd"></div><div id="bd2"></div>
+<div class="card c0"></div><div class="card c1"></div><div class="card c2"></div>
+<div class="card baked c3" id="baked"></div>
+<script>window.__f = [];(function t(){window.__f.push(performance.now());requestAnimationFrame(t);})();</script>
+</body></html>

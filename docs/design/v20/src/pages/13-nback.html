@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · n-back</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   n-back —— 全暗。整屏只有一个字母在亮。
+   没有进度条、没有分数、没有倒计时：唯一的反馈是字母换了一个。
+   左边缘一条竖轨记录「第几段 / 第几个」，它不说话，只数。
+   ============================================================ */
+.screen{ background:var(--void); }
+.plate{ opacity:.30; }
+.plate img{ object-position:50% 52%; filter:saturate(.10) contrast(1.05) brightness(.24) blur(3px); }
+.plate .grade{ background:radial-gradient(58% 52% at 52% 48%, rgba(255,196,140,.10), transparent 76%); }
+.vig{ background:radial-gradient(76% 66% at 52% 48%, transparent 18%, rgba(4,3,6,.92) 84%); }
+
+/* 左轨：竖着数，从上往下 */
+.rail{ position:absolute; left:64px; top:0; bottom:0; width:76px; z-index:6;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; }
+.rail .ln{ position:absolute; left:50%; top:96px; bottom:96px; width:1px; margin-left:-.5px;
+  background:linear-gradient(180deg, transparent, rgba(255,232,196,.20) 14%, rgba(255,232,196,.20) 86%, transparent); }
+.rail .lbl{ writing-mode:vertical-rl; font-size:var(--f-c); letter-spacing:.02em;
+  color:var(--t-2);  }
+.rail .seg{ margin:22px 0; }
+.rail .seg b{ display:block; writing-mode:vertical-rl; 
+  font-family:var(--serif); font-weight:600; font-size:var(--f-h2); color:var(--t-2); }
+.rail .seg.on b{ color:var(--cinnabar); text-shadow:0 0 22px rgba(217,96,58,.7); }
+
+/* 中：舞台。只有一个字母，和它脚下极短的说明 */
+.stage{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:5;
+  display:flex; align-items:center; justify-content:center; }
+.stage .stim{
+  font-family:var(--mono); font-weight:500; font-size:176px; line-height:.9;
+  letter-spacing:-.02em; color:var(--glow-hi);
+  text-shadow:0 0 2px rgba(255,248,232,.85), 0 0 40px rgba(255,206,150,.55),
+             0 0 120px rgba(240,168,104,.34), 0 0 260px rgba(240,168,104,.18);
+  transform:translateY(-24px);
+}
+
+/* 顶部指令：一行，压在暗处，不用框 */
+.brief{ position:absolute; left:0; right:0; top:104px; z-index:6; text-align:center; }
+.brief .t{ font-family:var(--serif); font-weight:400; font-size:var(--f-h2);
+  line-height:1.4; color:var(--t-2); letter-spacing:.01em; }
+.brief .s{ margin-top:10px; font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+
+/* 底部：一个键。它是全屏唯一的实体 */
+.key{ position:absolute; left:0; right:0; bottom:96px; z-index:7;
+  display:flex; align-items:center; justify-content:center; gap:16px; }
+.key .b{
+  width:248px; height:76px; border-radius:var(--r1);
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(255,246,230,.055); border:1px solid rgba(255,232,196,.26);
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 22px 50px -30px rgba(0,0,0,.9);
+  font-family:var(--mono); font-size:var(--f-h2); letter-spacing:.16em; color:var(--t-1);
+  cursor:pointer; transition:background .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease);
+}
+.key .b:hover{ background:rgba(255,246,230,.10); border-color:rgba(255,232,196,.42); }
+.key .b:active{ transform:translateY(1px); background:rgba(255,238,212,.20); }
+.key .b .zh{ font-family:var(--sans); font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); margin-left:14px; }
+
+/* 底部：跑马的点阵，代替「第几个」的数字 */
+.dots{ position:absolute; left:50%; bottom:56px; transform:translateX(-50%); z-index:6;
+  display:flex; gap:7px; }
+.dots i{ width:4px; height:4px; border-radius:50%; background:rgba(255,232,196,.22); }
+.dots i.d{ background:rgba(255,238,212,.62); }
+.dots i.n{ background:var(--cinnabar); box-shadow:0 0 12px rgba(217,96,58,.7); }
+
+.foot{ position:absolute; left:var(--pad); right:var(--pad); bottom:20px; z-index:8;
+  display:flex; align-items:baseline; justify-content:space-between;
+  font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.exit{ position:absolute; left:var(--pad); top:26px; z-index:8;
+  font-size:var(--f-c); color:var(--t-2); text-decoration:none; letter-spacing:.02em;
+  min-height:44px; display:inline-flex; align-items:center; gap:8px; }
+.exit:hover{ color:var(--glow-1); }
+</style>
+</head>
+<body data-measure>
+<div class="screen">
+
+  <div class="plate">
+    <img src="../assets/plate/plate-13-nback.jpg" alt="">
+    <div class="grade"></div><div class="vig"></div>
+  </div>
+  <div class="haze"></div>
+
+  <a class="exit" href="11-train.html" data-name="回到训练台">← 回训练台</a>
+
+  <div class="rail" aria-hidden="true">
+    <span class="ln"></span>
+    <div class="seg on"><b>一</b></div>
+    <div class="seg"><b>二</b></div>
+    <div class="seg"><b>三</b></div>
+  </div>
+
+  <div class="brief">
+    <div class="t">和两步前一样就按</div>
+    <div class="s">第 1 段 · 12 / 48 · 暂不出分</div>
+  </div>
+
+  <div class="stage">
+    <div class="stim" aria-live="polite">K</div>
+  </div>
+
+  <div class="key">
+    <button class="b" type="button" data-name="一样 · 按空格">空格<span class="zh">一样</span></button>
+  </div>
+
+  <div class="dots" aria-hidden="true">
+    <i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i>
+    <i class="n"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="foot">
+    <span>数据只存这台设备</span>
+    <span>第 1 段 / 共 3 段</span>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

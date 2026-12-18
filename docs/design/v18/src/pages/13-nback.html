@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 工作记忆</title>
+<style>
+/*__BASE__*/
+
+
+/* 满幅暗场：不再切成六条 1200 宽的带 */
+html,body{ background:#100E0B; }
+.screen{
+  position:relative; width:1440px; height:900px;
+  background:#100E0B; overflow:hidden;
+}
+.deep-plate{ position:absolute; inset:0; background-size:cover; background-position:50% 50%;
+  filter:saturate(.56) contrast(1.30) brightness(.30); }
+.deep-wash{ position:absolute; inset:0;
+  background:
+    radial-gradient(46% 40% at 50% 48%, rgba(10,9,7,.58) 0%, rgba(10,9,7,.28) 46%, transparent 72%),
+    radial-gradient(62% 54% at 50% 46%, rgba(255,196,140,.08) 0%, transparent 62%),
+    radial-gradient(120% 90% at 50% 50%, transparent 34%, rgba(8,7,5,.72) 100%); }
+.deep-grain{ position:absolute; inset:0; opacity:.42; mix-blend-mode:overlay;
+  background-image:url("../assets/tex/tex-grain.png"); background-size:190px; }
+.tex-glass{ position:absolute; inset:0; opacity:.22; mix-blend-mode:soft-light;
+  background-image:url("../assets/tex/tex-glass.png"); background-size:520px; }
+
+/* 左侧竖轨：段与进度都竖着写，取代横贯页头的条 */
+.rail{ position:absolute; left:84px; top:96px; bottom:96px; width:2px;
+  background:rgba(246,242,233,.14); }
+.rail i{ position:absolute; left:0; top:0; width:2px; height:25%; background:rgba(246,242,233,.86); }
+.rail .tick{ position:absolute; left:-7px; width:16px; height:.5px; background:rgba(246,242,233,.30); }
+.rlabel{ position:absolute; left:104px; top:96px;
+  writing-mode:vertical-rl; font-family:var(--serif); font-weight:600;
+  font-size:var(--fs-c); letter-spacing:.04em; color:rgba(246,242,233,.50); }
+.rnum{ position:absolute; left:104px; bottom:96px;
+  writing-mode:vertical-rl; font-family:var(--mono); font-size:var(--fs-m);
+  letter-spacing:.18em; color:rgba(246,242,233,.62); font-variant-numeric:tabular-nums; }
+
+/* 指令：贴在左上，不横贯居中 */
+.ask{ position:absolute; left:200px; top:118px;
+  font-size:var(--fs-c); color:rgba(246,242,233,.56); letter-spacing:.02em; }
+
+/* 界格：只有中轴与一条近水平线，十字少而长 */
+.axis{ position:absolute; left:50%; top:0; bottom:0; width:.5px; background:rgba(246,242,233,.10); }
+.horizon{ position:absolute; left:200px; right:200px; top:452px; height:.5px; background:rgba(246,242,233,.07); }
+
+/* 刺激：唯一亮点，居中偏左上（不占正中，避开"居中大字母"的模板感） */
+.stim{ position:absolute; left:720px; top:430px; transform:translate(-50%,-50%);
+  font-family:var(--serif); font-weight:600; font-size:var(--fs-d1);
+  line-height:1; letter-spacing:0; color:#FBF7EF; }
+
+/* 键位：右下角，两行并排，不是全宽带 */
+.keys{ position:absolute; right:84px; bottom:78px;
+  display:flex; align-items:flex-end; column-gap:28px; }
+.key{ display:flex; flex-direction:column; row-gap:10px; align-items:flex-start; }
+.key .k{ font-family:var(--mono); font-size:var(--fs-m); letter-spacing:.14em;
+  color:rgba(246,242,233,.38); text-transform:uppercase; }
+.key .a{ font-family:var(--serif); font-size:var(--fs-h3); font-weight:600; color:#FBF7EF; }
+.key .cap{ font-size:var(--fs-m); color:rgba(246,242,233,.40); }
+
+/* 左下：一句纪律，竖排贴边 */
+.disc{ position:absolute; left:200px; bottom:78px; width:300px;
+  font-size:var(--fs-m); line-height:1.8; color:rgba(246,242,233,.34); }
+/* 出口：任何一屏都能回到今天（否则是死路） */
+.exit{ position:absolute; top:26px; right:120px; z-index:9; color:rgba(251,247,239,.72);
+  display:inline-flex; align-items:center; min-height:44px; padding:0 4px;
+  font-family:var(--sans); font-size:var(--fs-c); letter-spacing:.02em;
+  text-decoration:none; }
+
+
+/* 键帽是 <button>：只清掉浏览器默认，颜色/字体/边框仍由 .key 决定 */
+.key{ appearance:none; -webkit-appearance:none; padding:0; margin:0; cursor:pointer; }
+
+</style>
+</head>
+<body data-measure>
+<div class="screen" data-spot>
+  <a class="exit" href="#/today">← 回今天</a>
+  <div class="deep-plate" style="background-image:url('../assets/slot/nback.jpg')"></div>
+  <div class="deep-wash"></div>
+  <div class="deep-grain"></div>
+  <div class="tex-glass"></div>
+
+  <div class="rail"><i></i>
+    <span class="tick" style="top:25%"></span><span class="tick" style="top:50%"></span><span class="tick" style="top:75%"></span>
+  </div>
+  <div class="rlabel">工作记忆 · 第 1 段 / 共 4 段</div>
+  <div class="rnum">12 / 48</div>
+
+  <div class="ask">和两步前一样，就按空格。</div>
+
+  <div class="axis"></div>
+  <div class="horizon"></div>
+
+  <div class="stim">K</div>
+
+  <div class="keys">
+    <button type="button" class="key"><span class="k">Space</span><span class="a">一样</span><span class="cap">别的都不用按</span></button>
+  </div>
+
+  <div class="disc">段内没有分数，也没有倒计时。<br>做完这一段，才看得到结果。</div>
+</div>
+</body>
+</html>

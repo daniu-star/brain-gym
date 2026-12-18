@@ -1,0 +1,69 @@
+== AI-TELL 8 CHECKS (v18, 13 screens) ==
+page        splitLR splitTB grid  radN eyeb shortT 3line grad(l/r)  imgs dark%   uniq
+00-cover        Y     -    0     2    5     2     0    1/2     0  43.7    663
+01-landing      Y     -    2     4   15     6     3   11/3     0  26.1    183
+02-today        -     -    1     3    8     5     0    6/6     1  15.7    564
+03-trend        -     -    1     0    3     2     1    1/2     1   8.6    759
+04-evidence     -     -    1     2    7     6     0   10/3     1  21.0    579
+05-ai           -     -    2     2    3     5     0    1/4     0  96.8    140
+07-mobile       -     -    1     1    1     3     0    2/2     0   7.0     86
+08-switch       -     -    1     2    2     2     0    4/3     1  25.6    101
+11-train        -     -    4     2    6     6     0    4/4     0  15.6    186
+12-flanker      -     -    1     1    3     2     0    4/3     1  26.2     85
+13-nback        -     -    0     0    1     1     0    0/3     0  97.6     46
+14-settle       -     -    0     2    3     3     1    3/6     1  52.9    280
+15-effects      -     -    2     7    8     6     0   10/3     0   1.8    829
+
+  H1 1 split-screen                   hit  2/13  (15%)
+  H2 2 equal card grid                hit 10/13  (77%)
+  H3 3 uniform radius                 hit 10/13  (77%)
+  H4 4 per-screen eyebrow             hit 13/13  (100%)
+  H5 5 period-ending short title      hit 13/13  (100%)
+  H6 6 exactly-3-line data card       hit  3/13  (23%)
+  H7 7 single linear gradient         hit  0/13  (0%)
+  H8 8 no identifiable photo subject  hit 10/13  (77%)
+
+== evidence: short titles ending with 。 ==
+  00-cover    每天四分钟，量一次今天的脑力。 | 雾在退之前，先知道它在。
+  01-landing  每天四分钟，量一次。 | 长了就做不完，做不完就明天再测。 | 三步，四分钟。 | 哪些敢说，哪些不说。 | 先测，再决定。
+  02-today    今天切活会慢半拍。 | 练完不加，明天再测。 | 工作记忆，四分钟。 | 余额偏低，先稳住，再提速。 | 后两项还没有测量任务。
+  03-trend    三十天，也就是一档。 | 一个点是一次测量，不是一天。
+  04-evidence 敢说的四条。 | 四周的训练，能改善你正在练的这项任务。 | 训练效果不会自动迁移到你没练的事。 | 单次变化小于 4.4 分时，读数还在误差里。 | 四分钟是一个能坚持的量。
+  05-ai       它只解释，。 | 这次比上次高，没到误差门槛 4.4，按规则。 | 注意控制那项基本没动，误报两次，和上次一样。 | 解读用的是你自己的模型。 | 换模型只改这页的文字，不改任何分数。
+  07-mobile   今天切活会慢半拍。 | 练完不加，明天再测。 | 数据只存在这台设备上。随时可以导出或删掉。
+  08-switch   规则会，手别停。 | 段内没有分数，也没有倒计时。
+  11-train    按今天的处方来。 | 一次做一条，做完可以停。 | 记住上一个，和现在比。 | 只看方向，别管颜色。 | 同样的试次，节奏更紧。
+  12-flanker  只看中间那个。 | 24 试次，段内没有分数。做完才给结果。
+  13-nback    和两步前一样，就按空格。
+  14-settle   比上次高，还在误差里。 | 今天的余额，够做完一件事。 | 这一局的原始记录，不是分数。它们只用来算左边那个数。
+  15-effects  六种手上的反应。 | 可点对象在四角长出 14px 墨线，不是换光标。 | 名字锚在对象外侧，不跟着指针跑。 | 收起时是隐藏的，不留可聚焦的空壳。 | 只压暗远场 30%，被指向物本身不压暗。
+
+== evidence: eyebrow samples ==
+  00-cover    n=5  RESNAP PAPER EDITION | INDEX · 11 SCREENS | TODAY | LAST 30 DAYS
+  01-landing  n=15  RESNAP · PAPER EDITION | TODAY | NEXT | RULE
+  02-today    n=8  10 DEC · THU · 14:10 | RESNAP | 14:10 | Today's Prescription
+  03-trend    n=3  RESNAP | 10 DEC · 14:10 | Same window
+  04-evidence n=7  RESNAP | 10 DEC · 14:10 | What we claim | n=173
+  05-ai       n=3  RESNAP | 10 DEC · 14:10 | Read only
+  07-mobile   n=1  START
+  08-switch   n=2  SHIFTING · | SPACE
+  11-train    n=6  RESNAP | 10 DEC · 14:10 | Today · Recommended | Also available
+  12-flanker  n=3  INHIBITION · FLANKER | F | J
+  13-nback    n=1  Space
+  14-settle   n=3  10 DEC · THU · 20:41 | SAME RULER | This session
+  15-effects  n=8  Interaction Spec · 6 i | 01 / POINT | 02 / NAME | 03 / MENU
+
+== photo subject metrics (skin% / dark% / unique16 / entropy) ==
+  00-cover    skin= 1.46 dark= 43.7 lowsat= 20.0 uniq=  663 ent=2.88
+  01-landing  skin= 0.73 dark= 26.1 lowsat= 39.5 uniq=  183 ent=4.02
+  02-today    skin= 1.76 dark= 15.7 lowsat= 25.6 uniq=  564 ent=3.39
+  03-trend    skin= 1.13 dark=  8.6 lowsat= 22.6 uniq=  759 ent=3.55
+  04-evidence skin= 0.17 dark= 21.0 lowsat= 33.3 uniq=  579 ent=3.95
+  05-ai       skin= 0.92 dark= 96.8 lowsat= 62.4 uniq=  140 ent=3.48
+  07-mobile   skin= 6.02 dark=  7.0 lowsat= 13.6 uniq=   86 ent=3.07
+  08-switch   skin=11.52 dark= 25.6 lowsat= 10.3 uniq=  101 ent=3.55
+  11-train    skin= 7.99 dark= 15.6 lowsat= 37.1 uniq=  186 ent=3.80
+  12-flanker  skin= 5.87 dark= 26.2 lowsat= 24.7 uniq=   85 ent=3.41
+  13-nback    skin= 0.00 dark= 97.6 lowsat= 64.6 uniq=   46 ent=2.61
+  14-settle   skin= 1.63 dark= 52.9 lowsat= 36.6 uniq=  280 ent=3.52
+  15-effects  skin= 7.71 dark=  1.8 lowsat= 19.5 uniq=  829 ent=3.28

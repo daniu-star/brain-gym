@@ -1,0 +1,59 @@
+== GRADIENT vs html-v10 (same position) ==
+v18                v10                 hue18  hue10 grad18% grad10%  Lsp18  Lsp10
+v18:00-cover       v10:01-landing      320.9  328.5    38.4    46.7  231.0  155.0
+v18:01-landing     v10:01-landing      173.4  328.5    53.1    46.7  227.0  155.0
+v18:02-today       v10:02-today        341.3  357.4    36.3    63.9  213.0  107.0
+v18:03-trend       v10:04-trend        304.2  223.6    31.8    47.6  194.0  131.0
+v18:04-evidence    v10:05-evidence     353.8  357.8    42.3    56.1  215.0  139.0
+v18:05-ai          v10:06-ai           167.5  332.1    46.1    69.5   72.0  150.0
+v18:07-mobile      v10:07-mobile       357.6  270.1    15.3    23.6  238.0   87.0
+v18:08-switch      v10:09-switch       313.9  329.2    27.9     6.9  197.0   15.0
+v18:11-train       v10:11-games        349.9  342.1    44.3    18.7  220.0  232.0
+v18:12-flanker     v10:12-flanker      298.4  299.1    44.5     8.6  229.0   12.0
+v18:13-nback       v10:13-nback        198.1  281.8    55.6     5.4   85.0   11.0
+v18:14-settle      v10:03-settlement   346.9  355.4    42.7    51.9  233.0   85.0
+v18:15-effects     v10:18-interaction  333.7  280.6    33.8    21.2   50.0   26.0
+
+  mean hue span   v18=320.9 deg  v10=315.2 deg   (delta +5.7)
+  mean grad area  v18=39.4%      v10=37.3%       (delta +2.1 pp)
+  mean L span     v18=184.9        v10=111.9         (delta +73.0)
+
+== BAKED GLASS PANEL (PIL recipe, measured) ==
+  source: plate-glass-1.jpg  2400x1600
+  fsize 189569 bytes  @2x 296382 bytes
+  hf-energy after blur18*0.5 -> upsample: 0.01  (source 0.81)
+  mean L lift: edge2rows +78.1   inner +25.4
+  transmission proxy (mean L panel / source): 1.010
+  output: audit/bake/glass-panel-1200x800.png (+@2x)
+
+== v20 CONTRAST MATH (WCAG 2.1) ==
+  dark ground x warm text (target >=7.0 for 15px body):
+    #0E0C0A/#F6F2E9=17.47  #0E0C0A/#FBF7EF=18.27  #0E0C0A/#E8DFCC=14.74  #0E0C0A/#C9BFAC=10.72
+    #141110/#F6F2E9=16.82  #141110/#FBF7EF=17.59  #141110/#E8DFCC=14.19  #141110/#C9BFAC=10.32
+    #1A1512/#F6F2E9=16.20  #1A1512/#FBF7EF=16.94  #1A1512/#E8DFCC=13.67  #1A1512/#C9BFAC=9.94
+    #201915/#F6F2E9=15.52  #201915/#FBF7EF=16.22  #201915/#E8DFCC=13.09  #201915/#C9BFAC=9.52
+  alpha-blended body text on #141110 (15px needs >=4.5, 13px needs >=4.5 too):
+    alpha 0.62 -> #A09C97  CR=6.89
+    alpha 0.70 -> #B2AEA8  CR=8.51
+    alpha 0.76 -> #C0BCB5  CR=9.94
+    alpha 0.82 -> #CDCAC2  CR=11.48
+    alpha 0.92 -> #E4E0D8  CR=14.28
+    alpha 1.00 -> #F6F2E9  CR=16.82
+  text ON glass: glass over photo, effective bg = photo * transmission + panel
+    tr=0.18 photo=#1E1A16 -> glass=#D6CFC5  CR(text #1E1B15)=11.11  CR(text #FBF7EF)=1.45
+    tr=0.18 photo=#3A2E22 -> glass=#DBD3C8  CR(text #1E1B15)=11.58  CR(text #FBF7EF)=1.39
+    tr=0.18 photo=#5A4632 -> glass=#E1D7CB  CR(text #1E1B15)=12.09  CR(text #FBF7EF)=1.33
+    tr=0.24 photo=#1E1A16 -> glass=#C9C2B8  CR(text #1E1B15)=9.73  CR(text #FBF7EF)=1.65
+    tr=0.24 photo=#3A2E22 -> glass=#CFC7BB  CR(text #1E1B15)=10.26  CR(text #FBF7EF)=1.57
+    tr=0.24 photo=#5A4632 -> glass=#D7CCBF  CR(text #1E1B15)=10.86  CR(text #FBF7EF)=1.48
+    tr=0.30 photo=#1E1A16 -> glass=#BBB4AB  CR(text #1E1B15)=8.37  CR(text #FBF7EF)=1.92
+    tr=0.30 photo=#3A2E22 -> glass=#C3BAAF  CR(text #1E1B15)=8.97  CR(text #FBF7EF)=1.79
+    tr=0.30 photo=#5A4632 -> glass=#CDC2B4  CR(text #1E1B15)=9.79  CR(text #FBF7EF)=1.64
+    tr=0.36 photo=#1E1A16 -> glass=#ADA79E  CR(text #1E1B15)=7.19  CR(text #FBF7EF)=2.23
+    tr=0.36 photo=#3A2E22 -> glass=#B7AEA3  CR(text #1E1B15)=7.85  CR(text #FBF7EF)=2.05
+    tr=0.36 photo=#5A4632 -> glass=#C3B7A9  CR(text #1E1B15)=8.72  CR(text #FBF7EF)=1.84
+    tr=0.42 photo=#1E1A16 -> glass=#A09992  CR(text #1E1B15)=6.11  CR(text #FBF7EF)=2.63
+    tr=0.42 photo=#3A2E22 -> glass=#ACA297  CR(text #1E1B15)=6.84  CR(text #FBF7EF)=2.35
+    tr=0.42 photo=#5A4632 -> glass=#B9AC9E  CR(text #1E1B15)=7.73  CR(text #FBF7EF)=2.08
+  vertical serif 176px on 900px height: 176*0.95*5 chars = 836 px
+  band count/layout: 1440/18deg -> band period p=120px gives 7.5 bands across 900px height

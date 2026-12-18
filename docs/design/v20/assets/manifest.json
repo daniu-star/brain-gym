@@ -1,0 +1,411 @@
+{
+  "product": "resnap-v20",
+  "art_direction": "morning light through blinds; dim warm interior, one slanted beam, real materials, glass overlay",
+  "generated_utc": "2026-12-11T02:43:08Z",
+  "generator": "docs/design/v20/assets/fetch.py",
+  "source_notes": {
+    "commons_api": "https://commons.wikimedia.org/w/api.php",
+    "direct_host": "upload.wikimedia.org only (thumb.wikimedia.org never used)",
+    "user_agent": "ResnapDesign/1.0 (local design study)",
+    "video": {
+      "used": 0,
+      "note_cn": "视频：未采用（无法通过内容确认画面内容，不下载）"
+    }
+  },
+  "admission": {
+    "licenses_allowed": [
+      "CC0",
+      "Public domain",
+      "CC BY*",
+      "CC BY-SA*"
+    ],
+    "rules_cn": [
+      "1 授权可举证到摄影师与原始页（Commons 文件页 + Artist + LicenseUrl）",
+      "2 crop_ratio <= 0.35",
+      "3 jpg <= 400KB",
+      "4 源图长边 >= 1600（成品按版位尺寸导出：长边 <= 2400）",
+      "5 非纯渐变 / 纯色 / 插画 / 3D 渲染",
+      "6 不含正脸人脸、文字招牌、品牌 logo",
+      "7 单版位通过率 < 40% 时换关键词，不放宽标准"
+    ],
+    "crop_rule_cn": "转 160x160 灰度 -> numpy.gradient 取梯度幅值 -> 滑窗求窗口内梯度总和最大处 -> 在该处裁切；窗口取该宽高比下最大面积",
+    "has_subject_rule_cn": "flat_frac<0.35 且 p95-p5>90 -> C（可辨认主体）；flat_frac>=0.35 -> A（装饰/材质）；其余 -> B",
+    "metrics_scale_cn": "lum_* 与 flat_frac 基于 0-255 亮度；sat_mean 为 HSV S 均值 0-1；unique_colors 为 5bit/通道量化后的去重数"
+  },
+  "slots": {
+    "hero": {
+      "w": 1440,
+      "h": 900,
+      "role_cn": "首页主视觉底图：压暗做地，压大字与 0-100 余额",
+      "role_en": "Home hero bed image: darkened to ground, carries the big type and the 0-100 balance"
+    },
+    "today-win": {
+      "w": 720,
+      "h": 900,
+      "role_cn": "今天页窗：逆光玻璃杯，置于玻璃面板内",
+      "role_en": "Today page window: backlit glass of water / steam, sits inside the glass panel"
+    },
+    "today-card": {
+      "w": 560,
+      "h": 760,
+      "role_cn": "账本卡底：俯拍纸面，垫在数字下面",
+      "role_en": "Ledger card base: paper / notebook seen from above, shallow depth, low contrast for data"
+    },
+    "train": {
+      "w": 1440,
+      "h": 620,
+      "role_cn": "训练台通栏：桌面 / 台灯 / 手，暗示做一件事",
+      "role_en": "Train bench band: desk, keys, hand under a lamp -- implies 'do one thing now'"
+    },
+    "settle": {
+      "w": 900,
+      "h": 900,
+      "role_cn": "结算页：纸与笔压在桌上，记录感底图",
+      "role_en": "Settlement: one sheet / one record pressed on the desk with a pen, square crop"
+    },
+    "band": {
+      "w": 1440,
+      "h": 320,
+      "role_cn": "通栏材质带：只取明暗与纹理",
+      "role_en": "Full-bleed material band: texture and light only, no recognisable subject"
+    }
+  },
+  "assets": [],
+  "textures": [
+    {
+      "file": "tex-grain.png",
+      "w": 512,
+      "h": 512,
+      "bytes": 164025,
+      "note_cn": "双极性颗粒，均值 128 sigma≈6，整页覆盖用"
+    },
+    {
+      "file": "tex-paper.png",
+      "w": 512,
+      "h": 512,
+      "bytes": 145916,
+      "note_cn": "纸纤维 + 帘纹，无缝，卡片 / 卡片底噪"
+    },
+    {
+      "file": "tex-glass.png",
+      "w": 512,
+      "h": 512,
+      "bytes": 49609,
+      "note_cn": "水汽结露细密点，玻璃面板内部"
+    },
+    {
+      "file": "tex-ink.png",
+      "w": 512,
+      "h": 512,
+      "bytes": 88985,
+      "note_cn": "墨点飞白，分隔与印记"
+    }
+  ],
+  "rejected": [
+    {
+      "slot": "hero",
+      "title": "File:Vertical blinds at noon.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Autumn-foliage-morning-fog - Virginia - ForestWander.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Okanogan-Wenatchee National Forest, morning fog shrouds trees (37171636495).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog over Keravanjoki river in Vantaa, Finland, 2021 October - 5.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog at some trees by Keravanjoki river in Vantaa, Finland, 2021 October.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog on the Firehole River (53118750375).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog at Rice Lake National Wildlife Refuge.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Blinding Sun Light in Shivapuri Nagarjun National Park.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:DFC 1144 Sunlight shimmers on calm water as palm fronds frame a peaceful seaside view with boats dotting the horizon.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Backplate – Old Room DSC 4445 RAW-Export (Sergej Majboroda via Poly Haven).png",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Backplate – Old Room DSC 4450 RAW-Export (Sergej Majboroda via Poly Haven).png",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Backplate – Old Room DSC 4523 RAW-Export (Sergej Majboroda via Poly Haven).png",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Backplate – Old Room DSC 4528 RAW-Export (Sergej Majboroda via Poly Haven).png",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Backplate – Old Room DSC 4533 RAW-Export (Sergej Majboroda via Poly Haven).png",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Backplate – Old Room DSC 4538 RAW-Export (Sergej Majboroda via Poly Haven).png",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Backplate – Old Room DSC 4543 RAW-Export (Sergej Majboroda via Poly Haven).png",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Backplate – Old Room DSC 4548 RAW-Export (Sergej Majboroda via Poly Haven).png",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Dülmen, Umland, Sonnenaufgang -- 2012 -- 8069.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Dülmen, Umland -- 2014 -- 7056.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Hot and fog in the Thai countryside.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Dülmen, Merfeld, Dülmener Wildpferde in der Wildbahn -- 2016 -- 4740.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog filters through the forest as hikers walk along the Black Butte Trail (53527536291).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Early morning in fog on Cheow Lan Lake, Surat Thani.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:MORNING FOG IN THE FOREST (2011-10-22 11-13) - panoramio.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog - Flickr - tmoravec.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog (51636862816).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Hommikune udu Kakerdaja rabas.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Genova`s Fortresss, Sudak, Crimea, Ukraine (4).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog over Keravanjoki river in Vantaa, Finland, 2021 October - 4.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Palm forest in the fog (52605945446).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Wandelen over de Planken Wambuis vanuit Mossel 069 A.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog over Keravanjoki river in Vantaa, Finland, 2021 October - 2.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Clearing mist over Bark Lake 2 (41939772521).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Bohemia - Morning fog (52392410261).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Clearing mist over Bark Lake 1 (41939723031).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog over Keravanjoki river in Vantaa, Finland, 2021 October - 3.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Pieter Brueghel the Elder - The Dutch Proverbs - Google Art Project.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog over Keravanjoki river in Vantaa, Finland, 2021 October.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Good morning - Flickr - Stiller Beobachter.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Duck-autumn-forest-morning-reflection-lake - Virginia - ForestWander.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Morning fog from the Beta Doris road (49895254177).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:GD 廣東 Guangdong ZS 中山 Zhongshan 古鎮 Guzhen 燈都時代酒店 Light Era Hotel room window white curtain 晨早 morning November 2024 R12S 01.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:GD 廣東 Guangdong ZS 中山 Zhongshan 古鎮 Guzhen 燈都時代酒店 Light Era Hotel room window white curtain 晨早 morning November 2024 R12S 03.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:GD 廣東 Guangdong ZS 中山 Zhongshan 古鎮 Guzhen 燈都時代酒店 Light Era Hotel room window view outdoor swimming pool 晨早 morning November 2024 R12S 22.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:GD 廣東 Guangdong ZS 中山 Zhongshan 古鎮 Guzhen 燈都時代酒店 Light Era Hotel room window view outdoor swimming pool 晨早 morning November 2024 R12S 21.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:GD 廣東 Guangdong ZS 中山 Zhongshan 古鎮 Guzhen 燈都時代酒店 Light Era Hotel room window view outdoor swimming pool 晨早 morning November 2024 R12S 23.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Shiokari Station in Morning Mist.png",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:GD 廣東 Guangdong ZS 中山 Zhongshan 古鎮 Guzhen 燈都時代酒店 Light Era Hotel room window view outdoor swimming pool 晨早 morning November 2024 R12S.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:GD 廣東 Guangdong ZS 中山 Zhongshan 古鎮 Guzhen 燈都時代酒店 Light Era Hotel room window view outdoor swimming pool 晨早 morning November 2024 R12S 20.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Liberty Bay in Poulsbo, morning fog clearing over calm water - panoramio.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Mortimer Forest morning fog - geograph.org.uk - 3911418.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "hero",
+      "title": "File:Old room – Panorama (Sergej Majboroda via Poly Haven).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "today-win",
+      "title": "File:Glass of water with sunlight reflection - 2021 - 001.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "today-win",
+      "title": "File:Sunlight dispersed by glass of water.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "today-win",
+      "title": "File:Gabriel waiting for a glass of water, Balaouro Restaurant, Agios Ioannis Beach, Tinos, Greece julesvernex2.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "today-card",
+      "title": "File:Train the Trainer 2026 Swag Kit and Participant Merchandise by OKI at IIIT Hyderabad.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "today-card",
+      "title": "File:Exhausted from work and exhausted from reading.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "today-card",
+      "title": "File:A.A. Bezborodko after Lampi (ca. 1800, Hillwood).jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "today-card",
+      "title": "File:Doctor talking on the phone while sitting at a desk with a notebook and pen.jpg",
+      "reason": "download/open/crop gate"
+    },
+    {
+      "slot": "today-card",
+      "title": "File:Paneer with Chapati - Sister made, Kolkata - West bengal (P-5).jpg",
+      "reason": "download/open/crop gate"
+    }
+  ],
+  "totals": {
+    "plates": 0,
+    "slots_covered": [],
+    "bytes_all": 448535
+  }
+}

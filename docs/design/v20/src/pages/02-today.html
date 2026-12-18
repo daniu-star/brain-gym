@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 今天</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   今天 —— 一间没开灯的屋子，晨光斜切进来。
+   光是主角：它照亮数字、照亮一张玻璃、照亮桌上的一小片纸。
+   其余的地方沉在暗里，什么都不放。
+   ============================================================ */
+.screen{ background:var(--void); }
+
+/* 桌面：画面下 1/4 是一条更暗的平面，让东西「落」在上面 */
+.desk{
+  position:absolute; left:0; right:0; bottom:0; height:290px; z-index:1;
+  background:linear-gradient(180deg, transparent 0%, rgba(6,5,8,.30) 18%, rgba(6,5,8,.62) 100%);
+}
+.desk .pool{
+  position:absolute; left:8%; bottom:6%; width:74%; height:210px;
+  background:radial-gradient(closest-side, rgba(255,214,164,.20) 0%, rgba(255,198,140,.075) 46%, transparent 76%);
+  filter:blur(6px); mix-blend-mode:screen;
+}
+
+.wrap{ justify-content:flex-start; }
+
+/* ---- 顶部：一行导航压在暗处，右侧只有时间 ---- */
+.top{ position:relative; }
+.top .clock{ display:flex; align-items:center; gap:10px; }
+.top .clock .live i{ animation:pulse 3.2s ease-in-out infinite; }
+@keyframes pulse{ 0%,100%{ box-shadow:0 0 0 4px rgba(217,96,58,.14), 0 0 18px rgba(217,96,58,.42); }
+                  50%{ box-shadow:0 0 0 7px rgba(217,96,58,.05), 0 0 26px rgba(217,96,58,.62); } }
+
+/* ---- 读数区：数字直接站在光里，没有卡片托着 ---- */
+.read{
+  position:relative; margin-top:88px;
+  display:flex; align-items:flex-end; gap:36px;
+}
+.read .n{
+  font-family:var(--mono); font-weight:500;
+  font-size:var(--f-d1); line-height:.80; letter-spacing:-.055em;
+  color:var(--glow-hi);
+  text-shadow:
+    0 0 2px rgba(255,248,232,.6),
+    0 0 30px rgba(255,206,150,.42),
+    0 0 88px rgba(240,168,104,.30),
+    0 30px 90px rgba(240,168,104,.18);
+}
+.read .st{ padding-bottom:14px; display:flex; flex-direction:column; gap:12px; }
+.read .st .w{
+  font-family:var(--serif); font-weight:600; font-size:var(--f-h1);
+  line-height:1; letter-spacing:.02em; color:var(--cinnabar);
+  text-shadow:0 0 34px rgba(217,96,58,.42);
+}
+.read .st .u{ font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+
+/* 读数下面一句人话。它横穿光柱，所以右侧渐隐掉字，让光透出来 */
+.say{
+  position:relative; margin-top:42px; width:690px;
+  font-family:var(--serif); font-weight:500; font-size:var(--f-h2);
+  line-height:1.62; letter-spacing:.01em; color:var(--t-1);
+  text-shadow:0 2px 30px rgba(0,0,0,.55);
+}
+.say em{ font-style:normal; color:var(--glow-1); }
+.say::after{
+  content:""; position:absolute; right:-50px; top:0; bottom:0; width:130px;
+  background:linear-gradient(90deg, transparent, rgba(8,7,10,.55));
+}
+
+/* ---- 一条极细的横线：这是「桌沿」，也是版面的腰 ---- */
+.ledge{
+  position:absolute; left:var(--pad); right:var(--pad); top:552px; height:1px; z-index:4;
+  background:linear-gradient(90deg, rgba(255,226,186,.34) 0%, rgba(255,226,186,.14) 46%, transparent 88%);
+}
+.ledge .nub{
+  position:absolute; left:0; top:-2px; width:1px; height:5px;
+  background:rgba(255,232,196,.55);
+}
+
+/* ---- 玻璃：搭在桌沿右边，一半被光打亮，一半沉下去 ---- */
+.panel{
+  position:absolute; z-index:5;
+  left:796px; top:340px; width:572px; height:452px;
+  --scrim:linear-gradient(178deg, rgba(14,12,10,.30) 0%, rgba(14,12,10,.52) 42%, rgba(10,9,8,.62) 100%);
+  background-color:rgba(16,13,10,.50);
+  border-radius:var(--r2);
+  padding:26px 30px 24px;
+  display:flex; flex-direction:column;
+  --bake:url("../assets/glass/plate-02-today-glass.jpg");
+}
+.panel.glass{
+  box-shadow:
+    inset 0 0 0 999px rgba(12,10,8,.52),
+    inset 0 1px 0 rgba(255,248,236,.34),
+    inset 0 0 0 1px rgba(255,240,214,.18),
+    0 40px 90px -30px rgba(0,0,0,.62),
+    0 0 90px -20px rgba(255,206,150,.14);
+}
+.panel .catch{ left:auto; right:-140px; bottom:-130px; width:340px; height:240px; }
+
+.panel .ph{ display:flex; align-items:baseline; justify-content:space-between; }
+.panel .ph .t{ font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.panel .ph .k{ font-family:var(--mono); font-size:var(--f-c); letter-spacing:.14em; color:var(--t-2); }
+
+/* 七日：竖条。差值不到门槛的条，画成一条横线 —— 不是没有数据，是「没变化」 */
+.week{ margin-top:18px; display:flex; align-items:flex-end; gap:14px; height:88px; }
+.week .d{ flex:1 1 0; position:relative; height:100%;
+          display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:8px; }
+.week .d .bar{ width:100%; border-radius:1px 1px 0 0;
+  background:linear-gradient(180deg, rgba(255,238,212,.52), rgba(255,226,186,.16)); }
+.week .d.flat .bar{ height:1px !important; background:rgba(255,238,212,.30); border-radius:0; }
+.week .d.today .bar{
+  background:linear-gradient(180deg, var(--cinnabar) 0%, var(--cinnabar-dim) 100%);
+  box-shadow:0 0 26px rgba(217,96,58,.62), 0 0 6px rgba(217,96,58,.9); }
+.week .d .lb{ font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.week .d.today .lb{ color:var(--cinnabar); }
+
+/* 五维：只读，不做进度条 —— 进度条会把「未测」画成 0 */
+.dims{ margin-top:20px; }
+.dims .r{ display:flex; align-items:baseline; gap:12px;
+          padding:8px 0; border-bottom:1px solid rgba(255,232,196,.09); }
+.dims .r:first-child{ border-top:1px solid rgba(255,232,196,.09); }
+.dims .k{ flex:1 1 auto; font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2); }
+.dims .v{ font-family:var(--mono); font-size:var(--f-b); font-variant-numeric:tabular-nums;
+          letter-spacing:-.02em; color:var(--t-1); min-width:44px; text-align:right; }
+.dims .s{ font-size:var(--f-c); color:var(--t-2); min-width:56px; text-align:right; }
+.dims .r.void .v{ color:var(--t-2); }
+
+/* 面板底下那行注释，单独占一行，把圆钮挤到面板外面去 */
+.pf{ margin-top:auto; }
+.pf .note{ font-size:var(--f-c); line-height:1.66; color:var(--t-2); max-width:390px; }
+
+/* 圆钮：压在面板右下角之外，是整屏唯一「可以按」的暖光 */
+.orb{
+  position:absolute; left:1300px; top:752px; z-index:7;
+  width:104px; height:104px; display:flex; align-items:center; justify-content:center;
+  text-decoration:none;
+}
+.orb .disc{
+  position:absolute; inset:0; border-radius:50%;
+  background:radial-gradient(120% 120% at 30% 18%, var(--glow-hi) 0%, var(--glow-1) 34%, var(--glow-2) 72%, var(--glow-3) 100%);
+  box-shadow:
+    0 0 0 1px rgba(255,240,214,.5),
+    0 0 44px rgba(240,168,104,.55),
+    0 14px 40px -8px rgba(240,168,104,.6),
+    inset 0 2px 3px rgba(255,255,255,.65),
+    inset 0 -6px 14px rgba(140,70,24,.34);
+  transition:transform .40s cubic-bezier(.34,1.5,.64,1), box-shadow .40s var(--ease);
+}
+.orb .tx{ position:relative; display:flex; flex-direction:column; align-items:center; gap:2px;
+          color:#25180A; }
+.orb .tx .a{ font-size:var(--f-b); font-weight:600; letter-spacing:.02em; }
+.orb .tx .b{ font-family:var(--mono); font-size:var(--f-c); letter-spacing:.10em; opacity:.72; }
+.orb:hover .disc{ transform:scale(1.06);
+  box-shadow:0 0 0 1px rgba(255,248,232,.8), 0 0 64px rgba(240,168,104,.72),
+    0 20px 52px -8px rgba(240,168,104,.7), inset 0 2px 3px rgba(255,255,255,.8),
+    inset 0 -6px 14px rgba(140,70,24,.4); }
+.orb:focus-visible{ outline:2px solid var(--glow-hi); outline-offset:5px; border-radius:50%; }
+
+/* ---- 页脚：一行字沉在最底下 ---- */
+.foot{
+  position:absolute; left:var(--pad); right:var(--pad); bottom:22px; z-index:6;
+  display:flex; align-items:baseline; justify-content:space-between;
+  font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2);
+}
+.foot .l{ display:flex; gap:26px; }
+.foot .r{ font-family:var(--mono); letter-spacing:.14em; }
+
+/* ---- 下拉：挂在「更多」下面 ---- */
+.dropdown{ left:1076px; top:70px; }
+
+/* ---- 左侧一条竖排的日期，压在画框外的暗处 ---- */
+.side-date{
+  position:absolute; left:26px; top:0; bottom:0; width:56px; z-index:6;
+  display:flex; align-items:center; justify-content:center;
+}
+.side-date span{
+  writing-mode:vertical-rl; font-family:var(--mono); font-size:var(--f-c);
+  letter-spacing:.20em; color:rgba(255,226,186,.30);
+}
+
+@media (prefers-reduced-motion: reduce){ .top .clock .live i{ animation:none; } }
+
+/* contrast fix */
+.read .st .w{ color:#F07A4E; }
+.panel .ph,.panel .dims .k{ color:var(--t-1); }
+
+/* contrast fix 2 */
+.panel .week .lb{ color:var(--t-1) !important; }
+.panel .dims .v{ color:var(--t-1) !important; }
+.panel .note{ color:var(--t-1) !important; }
+
+/* contrast fix 3 */
+.top .mark .en{ color:#EDE0C8 !important; }
+.top .clock{ color:#F0E4CE !important; }
+.panel .ph .r{ color:#F3E8D2 !important; }
+
+/* panel head on own ground */
+.panel .ph{ padding:6px 12px; background:rgba(12,10,8,.42); border-radius:2px; display:inline-flex; align-items:center; gap:10px; }
+.panel .ph *{ color:#F1E6D0 !important; }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+
+  <div class="plate">
+    <img src="../assets/plate/plate-02-today.jpg" alt="">
+    <div class="grade"></div>
+    <div class="vig"></div>
+  </div>
+
+  <div class="shaft"><div class="bands"></div><div class="core"></div></div>
+  <div class="haze"></div>
+  <div class="desk"><div class="pool"></div></div>
+
+  <div class="side-date" aria-hidden="true"><span>10 DEC 2026 · THU</span></div>
+
+  <div class="wrap">
+
+    <header class="top">
+      <div class="mark"><span class="zh">回神</span><span class="en">RESNAP</span></div>
+      <nav class="nav">
+        <a href="#/today" class="on" data-name="今天 · 余额与处方">今天</a>
+        <a href="#/train" data-name="训练 · 一次一条">训练</a>
+        <a href="#/trend" data-name="趋势 · 三十天">趋势</a>
+        <a href="#/evidence" data-name="依据 · 哪些敢说">依据</a>
+        <a href="#/more" data-menu="m-more" data-name="更多 · 设置与导出">更多</a>
+      </nav>
+      <div class="clock"><span class="live"><i></i></span><span class="mono c">14:10</span></div>
+    </header>
+    <div class="hr"></div>
+
+    <div class="dropdown" id="m-more">
+      <a href="#/report">导出 90 天记录</a>
+      <a href="#/ai">换一个模型解读</a>
+      <a href="#/today">设备与数据</a>
+      <a href="#/evidence">怎么算的</a>
+    </div>
+
+    <div class="read" data-reveal>
+      <div class="n">57</div>
+      <div class="st">
+        <div class="w">发闷</div>
+        <div class="u">/ 100 · 余额</div>
+      </div>
+    </div>
+
+    <div class="say" data-reveal data-delay="80">
+      先练<em>记位</em>，别硬做切换
+    </div>
+
+  </div>
+
+  <div class="ledge" aria-hidden="true"><span class="nub"></span></div>
+
+  <section class="panel glass cropable" data-reveal data-delay="160"
+           data-tilt data-name="七天与五维 · 只读，不做进度条">
+    <div class="catch"></div>
+
+    <div class="ph">
+      <span class="t">近七天</span>
+      <span class="k">W42</span>
+    </div>
+
+    <div class="week">
+      <div class="d"><div class="bar" style="height:38px"></div><div class="lb">四</div></div>
+      <div class="d flat"><div class="bar" style="height:1px"></div><div class="lb">五</div></div>
+      <div class="d"><div class="bar" style="height:54px"></div><div class="lb">六</div></div>
+      <div class="d"><div class="bar" style="height:62px"></div><div class="lb">日</div></div>
+      <div class="d flat"><div class="bar" style="height:1px"></div><div class="lb">一</div></div>
+      <div class="d"><div class="bar" style="height:70px"></div><div class="lb">二</div></div>
+      <div class="d today"><div class="bar" style="height:57px"></div><div class="lb">今天</div></div>
+    </div>
+
+    <div class="dims">
+      <div class="r"><span class="k">工作记忆</span><span class="v">61</span><span class="s">中</span></div>
+      <div class="r"><span class="k">注意控制</span><span class="v">54</span><span class="s">偏弱</span></div>
+      <div class="r"><span class="k">加工速度</span><span class="v">58</span><span class="s">中</span></div>
+      <div class="r void"><span class="k">认知灵活性</span><span class="v">—</span><span class="s">未测</span></div>
+      <div class="r void"><span class="k">情景记忆</span><span class="v">—</span><span class="s">未测</span></div>
+    </div>
+
+    <div class="pf">
+      <p class="note">差值 <4.4 画平。连续 3 次同向才算动。</p>
+    </div>
+
+  </section>
+
+  <a class="orb magnet" href="11-train.html" data-name="开始今天的训练 · 四分钟">
+    <span class="disc"></span>
+    <span class="tx magnet-inner"><span class="a">开始</span><span class="b">4:00</span></span>
+  </a>
+
+  <footer class="foot">
+    <div class="l">
+      <span>看清每天的脑力状态</span>
+      <span>只和自己比</span>
+      <span>不做医疗诊断</span>
+      <span class="r">MDC 4.4</span>
+    </div>
+  </footer>
+
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

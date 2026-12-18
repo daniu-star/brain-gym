@@ -1,0 +1,260 @@
+{
+  "generated_at": "2026-12-09T08:33:10",
+  "constants": {
+    "SE_SINGLE": {
+      "value": "1.6",
+      "scale": "tscore",
+      "nature": "derived",
+      "formula_ref": "SE = SD_TIMES_SCORE / sqrt(k)?  待定：当前按五维 T 分（mean50/SD10）估计",
+      "note": "尺度必须显式声明；d′ 尺度下约 0.4–0.6"
+    },
+    "MDC95": {
+      "value": "4.4",
+      "scale": "tscore",
+      "nature": "derived",
+      "formula_ref": "MDC95 = 1.96 * sqrt(2) * SEM ；SEM = SD * sqrt(1 - ICC)",
+      "note": "按 SE=1.6 尺度算出；与 LAMBDA 所用 se=0.5 冲突，待 A 方案重算为 1.39"
+    },
+    "LAMBDA": {
+      "value": "0.71",
+      "scale": "ratio",
+      "nature": "derived",
+      "formula_ref": "lambda = tau^2 / (tau^2 + se^2)，tau^2=0.6，se=0.5",
+      "note": "按 se=0.5 尺度；与 MDC95 尺度冲突"
+    },
+    "Z80": {
+      "value": "1.28",
+      "scale": "none",
+      "nature": "derived",
+      "formula_ref": "中央 80% 区间 = ±1.2816 sigma（双侧，正态）",
+      "note": "这是展示用 80% CI 的 z 值，不是 80% power（后者约 2.8）"
+    },
+    "TARGET_ACCURACY": {
+      "value": "0.80",
+      "scale": "ratio",
+      "nature": "product_choice",
+      "formula_ref": "p(1-p) 在 p=0.8 时为 0.16，为最大值的 64%",
+      "note": "仅作 n-back / 任务切换的难度锚点；SART 需约 0.9 GO，SDMT 不可自适应，PAL 有天花板"
+    },
+    "TIMING_BUDGET_MS": {
+      "value": "16.7",
+      "scale": "ms",
+      "nature": "engineering",
+      "formula_ref": "1000 / 60",
+      "note": "60Hz 下单帧量化步长，不是端到端误差上限（真实另含显示/输入延迟 10–30ms）"
+    },
+    "WEIGHTS": {
+      "value": "wm.25,att.25,speed.20,flex.15,epi.15",
+      "scale": "ratio",
+      "nature": "product_choice",
+      "formula_ref": "",
+      "note": "文献无「认知权重」定论，属产品自定；不得引外部文献作支撑"
+    }
+  },
+  "claims": [
+    {
+      "id": "C-DIAGNOSIS",
+      "const_key": null,
+      "statement": "",
+      "forbidden": "诊断 / 治疗 / 预防 / 阿尔茨海默 / ADHD / 抑郁 / 治愈",
+      "scope": "全部",
+      "status": "unsupported",
+      "strength": "D",
+      "layer": "public",
+      "sources": []
+    },
+    {
+      "id": "C-FAR-TRANSFER",
+      "const_key": null,
+      "statement": "远迁移（到未训练能力或日常智力表现）目前证据不一致，我们不作为承诺。",
+      "forbidden": "训练后智力提升 / 记忆力全面增强",
+      "scope": "健康成年人",
+      "status": "supported",
+      "strength": "A",
+      "layer": "public",
+      "sources": [
+        {
+          "chunk_uid": "01M9590TG9NW858G66FP",
+          "relation": "direct",
+          "quote": "Previous syntheses characterized these effects as predominantly task- or domain-specific, with limited evidence of far transfer",
+          "title": "Cognitive and neural outcomes of executive function training in healthy adults: a systematic review.",
+          "doi": "10.1007/s11682-026-01225-8",
+          "year": 2026,
+          "journal": "Brain imaging and behavior",
+          "page": null,
+          "sec_path": "Introduction > Discussion > Cognitive outcomes",
+          "license_rank": 1,
+          "level": "A"
+        }
+      ]
+    },
+    {
+      "id": "C-LAMBDA",
+      "const_key": "LAMBDA",
+      "statement": "个体内可靠度收缩系数按 tau^2/(tau^2+se^2) 估计。",
+      "forbidden": "",
+      "scope": "内部",
+      "status": "assumed",
+      "strength": "D",
+      "layer": "internal",
+      "sources": []
+    },
+    {
+      "id": "C-MDC",
+      "const_key": "MDC95",
+      "statement": "SEM 与 MDC 可用于区分真实变化与随机测量误差。",
+      "forbidden": "涨 1 分就是进步",
+      "scope": "全部用户",
+      "status": "supported",
+      "strength": "C",
+      "layer": "public",
+      "sources": [
+        {
+          "chunk_uid": "01M956EC26BSTB1YVDEK",
+          "relation": "direct",
+          "quote": "One way of differentiating between real change and random measurement error is through the utilization of the statistics of standard error of measurement (SEM) and minimal detectable change (MDC).",
+          "title": "The Applicability of Standard Error of Measurement and Minimal Detectable Change to Motor Learning Research—A Behavioral Study",
+          "doi": "10.3389/fnhum.2018.00095",
+          "year": 2018,
+          "journal": "Frontiers in Human Neuroscience",
+          "page": null,
+          "sec_path": null,
+          "license_rank": 1,
+          "level": "C"
+        }
+      ]
+    },
+    {
+      "id": "C-NBACK-FAR",
+      "const_key": null,
+      "statement": "n-back 训练可以提升 n-back 成绩并近迁移到相似工作记忆任务。",
+      "forbidden": "n-back 提升流体智力",
+      "scope": "健康成年人",
+      "status": "supported",
+      "strength": "C",
+      "layer": "public",
+      "sources": [
+        {
+          "chunk_uid": "01M954KN2S8J0PT0HQ84",
+          "relation": "direct",
+          "quote": "Studies reporting performance gains in tasks such as digit span and reading span [6–8, 10,12] after dual n-back training suggest that training increases ability not only on the trained task (i.e., practice effects), but also on untrained, closely related tasks (near transfer effects).",
+          "title": "Dual N-Back Working Memory Training in Healthy Adults: A Randomized Comparison to Processing Speed Training",
+          "doi": "10.1371/journal.pone.0151817",
+          "year": 2016,
+          "journal": "PLoS ONE",
+          "page": null,
+          "sec_path": "Introduction",
+          "license_rank": 1,
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "id": "C-NEAR-TRANSFER",
+      "const_key": null,
+      "statement": "工作记忆训练对近迁移（短时记忆与工作记忆成分）有即时且持续的效果。",
+      "forbidden": "能提升智力 / 能变聪明 / 全脑开发",
+      "scope": "健康成年人 · 本类任务及相似任务",
+      "status": "supported",
+      "strength": "C",
+      "layer": "public",
+      "sources": [
+        {
+          "chunk_uid": "01M95ABV4ZDHMZ6T8T1H",
+          "relation": "direct",
+          "quote": "A meta-analysis (Schwaighofer et al. 2015) showed that training of working memory yielded both immediate and sustained near-transfer effects to both short-term memory and working memory components.",
+          "title": "Motor timing training improves sustained attention performance but not fluid intelligence: near but not far transfer",
+          "doi": "10.1007/s00221-020-05780-4",
+          "year": 2020,
+          "journal": "Experimental Brain Research",
+          "page": null,
+          "sec_path": "Introduction > Discussion",
+          "license_rank": 1,
+          "level": "C"
+        }
+      ]
+    },
+    {
+      "id": "C-PRACTICE-EFFECT",
+      "const_key": null,
+      "statement": "重复做同一测评会有练习效应，所以复测间隔与平行版本是必要的。",
+      "forbidden": "分数涨了就是变强了",
+      "scope": "全部用户",
+      "status": "assumed",
+      "strength": "C",
+      "layer": "public",
+      "sources": []
+    },
+    {
+      "id": "C-RECOVERY",
+      "const_key": null,
+      "statement": "睡眠与休息影响当天的认知表现，但个体差异大，我们只把它当作状态提示，不据此判断能力变化。",
+      "forbidden": "睡少了所以变笨 / 熬夜导致记忆力下降 / 睡眠不足造成认知衰退 / 早起能提高智力",
+      "scope": "全部用户",
+      "status": "assumed",
+      "strength": "C",
+      "layer": "public",
+      "sources": []
+    },
+    {
+      "id": "C-SART-INDEX",
+      "const_key": null,
+      "statement": "持续注意任务的主要指标是漏抑制试次比例，且受速度—准确性权衡影响。",
+      "forbidden": "SART 分数等于专注力",
+      "scope": "健康成年人",
+      "status": "assumed",
+      "strength": "C",
+      "layer": "public",
+      "sources": [
+        {
+          "chunk_uid": "01M953X37GMK20V5HMDW",
+          "relation": "partial",
+          "quote": "As Go-stimuli proportion increased, reaction times decreased while both commission errors and self-reported task-related thoughts increased.",
+          "title": "Go-stimuli proportion influences response strategy in a sustained attention to response task",
+          "doi": "10.1007/s00221-016-4701-x",
+          "year": 2016,
+          "journal": "Experimental Brain Research",
+          "page": null,
+          "sec_path": "Abstract",
+          "license_rank": 1,
+          "level": "C"
+        },
+        {
+          "chunk_uid": "01M9576T2RV2R4F0VH5H",
+          "relation": "partial",
+          "quote": "A threshold may exist where the prepotent motor response becomes more pronounced, leading to the disproportionate increase in response speed and commission errors.",
+          "title": "Go-stimuli proportion influences response strategy in a sustained attention to response task",
+          "doi": "10.1007/s00221-016-4701-x",
+          "year": 2016,
+          "journal": "Experimental Brain Research",
+          "page": null,
+          "sec_path": null,
+          "license_rank": 1,
+          "level": "C"
+        }
+      ]
+    },
+    {
+      "id": "C-TIMING",
+      "const_key": "TIMING_BUDGET_MS",
+      "statement": "反应时测量受浏览器渲染节拍限制，单帧量化步长约 16.7ms（60Hz）。",
+      "forbidden": "毫秒级精确 / 医疗级精度",
+      "scope": "Web 端",
+      "status": "assumed",
+      "strength": "C",
+      "layer": "public",
+      "sources": []
+    },
+    {
+      "id": "C-WEIGHTS",
+      "const_key": "WEIGHTS",
+      "statement": "五维权重是本产品的设计选择，用于合成脑力余额的展示口径。",
+      "forbidden": "科学证明工作记忆占认知 25%",
+      "scope": "内部",
+      "status": "assumed",
+      "strength": "D",
+      "layer": "internal",
+      "sources": []
+    }
+  ]
+}

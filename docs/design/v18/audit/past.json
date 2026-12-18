@@ -1,0 +1,162 @@
+{
+ "00-cover.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 900,
+  "deepEl": "deep",
+  "bad": []
+ },
+ "01-landing.html": {
+  "frame": [
+   221,
+   34
+  ],
+  "deepest": 0,
+  "deepEl": "",
+  "bad": []
+ },
+ "02-today.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 900,
+  "deepEl": "ground",
+  "bad": [
+   {
+    "tag": "div",
+    "cls": "ground",
+    "txt": "",
+    "overB": 7,
+    "overR": 0,
+    "overL": 0
+   }
+  ]
+ },
+ "03-trend.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 900,
+  "deepEl": "[object SVGAnimatedS",
+  "bad": []
+ },
+ "04-evidence.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 920,
+  "deepEl": "sheet",
+  "bad": [
+   {
+    "tag": "div",
+    "cls": "sheet",
+    "txt": "",
+    "overB": 20,
+    "overR": 8,
+    "overL": 8
+   },
+   {
+    "tag": "div",
+    "cls": "ev",
+    "txt": "回神RESNAP\n    今天训练趋势依",
+    "overB": 7,
+    "overR": 0,
+    "overL": 0
+   },
+   {
+    "tag": "div",
+    "cls": "ground",
+    "txt": "",
+    "overB": 7,
+    "overR": 0,
+    "overL": 0
+   }
+  ]
+ },
+ "05-ai.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 900,
+  "deepEl": "ground",
+  "bad": []
+ },
+ "07-mobile.html": {
+  "frame": [
+   390,
+   844
+  ],
+  "deepest": 844,
+  "deepEl": "msafe",
+  "bad": []
+ },
+ "08-switch.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 900,
+  "deepEl": "ground",
+  "bad": [
+   {
+    "tag": "div",
+    "cls": "ground",
+    "txt": "",
+    "overB": 7,
+    "overR": 0,
+    "overL": 0
+   }
+  ]
+ },
+ "11-train.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 900,
+  "deepEl": "foot",
+  "bad": []
+ },
+ "12-flanker.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 900,
+  "deepEl": "deck",
+  "bad": []
+ },
+ "13-nback.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 822,
+  "deepEl": "keys",
+  "bad": []
+ },
+ "14-settle.html": {
+  "frame": [
+   1440,
+   900
+  ],
+  "deepest": 900,
+  "deepEl": "desk",
+  "bad": [
+   {
+    "tag": "div",
+    "cls": "desk",
+    "txt": "",
+    "overB": 7,
+    "overR": 0,
+    "overL": 0
+   }
+  ]
+ }
+}

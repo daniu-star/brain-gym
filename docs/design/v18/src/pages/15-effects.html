@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 六种手上的反应</title>
+<style>/*__BASE__*/</style>
+<style>
+/* 15-effects：六种交互的实物样张（一屏看懂「加了什么、参数多少」） */
+.screen{ background:transparent; }
+.arena{ width:1440px; height:900px; padding:0 120px; display:flex; flex-direction:column; }
+
+.head{ padding-top:48px; }
+.head .t{ font-family:var(--serif); font-weight:600; font-size:var(--fs-h1); line-height:1.04; letter-spacing:0;
+         color:var(--ink); }
+.head .s{ margin-top:14px; font-size:var(--fs-b); color:var(--ink-3); }
+.head .r{ margin-top:10px; font-family:var(--mono); font-size:var(--fs-c); letter-spacing:.12em;
+          text-transform:uppercase; color:var(--ink-4); }
+
+.grid{ margin-top:34px; display:grid; grid-template-columns:repeat(3,1fr); column-gap:24px; row-gap:18px; }
+
+.pane{ position:relative; border:.5px solid var(--rule-hard); border-radius:var(--r-card);
+       padding:16px 20px 14px; background:linear-gradient(178deg,rgba(255,253,247,.72),rgba(252,249,242,.52));
+       box-shadow: inset 0 1px 0 rgba(255,255,255,.46), 0 2px 3px rgba(40,32,22,.06), 0 16px 30px -22px rgba(40,32,22,.30); }
+.pane .no{ font-family:var(--mono); font-size:var(--fs-c); letter-spacing:.10em; color:var(--cinnabar); }
+.pane .nm{ margin-top:6px; font-family:var(--serif); font-weight:600; font-size:var(--fs-h3); color:var(--ink); }
+.pane .sp{ margin-top:4px; font-size:var(--fs-c); color:var(--ink-3); }
+
+.plate{ position:relative; margin-top:12px; height:116px; border-radius:12px;
+        background:#F1EBDE; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 .5px var(--rule-hard);
+        overflow:hidden; display:flex; align-items:center; justify-content:center; }
+
+.params{ margin-top:10px; font-family:var(--mono); font-size:var(--fs-c); letter-spacing:.06em;
+         color:var(--ink-4); text-transform:uppercase; }
+
+/* ① 指向痕迹 */
+.demo-btn{ position:relative; display:inline-flex; align-items:center; height:44px; padding:0 22px;
+           border-radius:var(--r-soft); background:var(--ink); color:#F6F2E9; font-size:var(--fs-c); }
+.demo-btn .crop{ opacity:1; }
+.crop{ position:absolute; inset:-7px; pointer-events:none; }
+
+/* ② 显名 */
+.demo-chip{ position:relative; display:inline-flex; align-items:center; height:40px; padding:0 18px;
+            border-radius:var(--r-sheet); border:.5px solid var(--rule-hard); background:rgba(255,253,247,.9);
+            font-size:var(--fs-c); color:var(--ink-2); }
+.demo-name{ position:absolute; left:50%; top:-34px; transform:translateX(-50%);
+            padding:6px 10px; border-radius:8px; background:rgba(23,21,18,.90); color:#F6F2E9;
+            font-size:var(--fs-c); white-space:nowrap; }
+
+/* ③ 下拉 */
+.demo-more{ position:relative; display:inline-flex; align-items:center; height:40px; padding:0 16px;
+            border:.5px solid var(--rule-hard); border-radius:var(--r-sheet); font-size:var(--fs-c); color:var(--ink-2); }
+.demo-menu{ position:absolute; left:calc(100% + 14px); top:0; width:166px;
+            background:linear-gradient(176deg,#FDFBF5,#F8F4EA); border:.5px solid var(--rule-hard);
+            border-radius:var(--r-sheet); padding:6px 10px;
+            box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 10px 20px -10px rgba(40,32,22,.34);
+            }
+.demo-menu i{ display:block; height:32px; line-height:32px; border-top:.5px solid var(--rule);
+              font-size:var(--fs-c); color:var(--ink-3); font-style:normal; }
+.demo-menu i:first-child{ border-top:0; }
+
+/* ④ 聚光灯 */
+.demo-spot{ position:absolute; inset:0; background:radial-gradient(circle 130px at 52% 54%,
+             rgba(255,150,96,.11) 0%, rgba(255,150,96,.05) 42%, rgba(255,150,96,0) 72%); }
+.demo-obj{ position:relative; width:56px; height:56px; border-radius:14px;
+           background:linear-gradient(150deg,#2E4B44,#16241F); }
+
+/* ⑤ 渐显 */
+.demo-rev{ display:flex; flex-direction:column; gap:10px; align-items:center; }
+.demo-rev b{ display:block; height:10px; border-radius:6px; background:var(--ink); }
+.demo-rev b:nth-child(1){ width:150px; opacity:1; }
+.demo-rev b:nth-child(2){ width:118px; opacity:.55; }
+.demo-rev b:nth-child(3){ width:88px; opacity:.26; }
+
+/* ⑥ 倾斜 + 磁吸 */
+.demo-tilt{ width:118px; height:96px; border-radius:14px; background:#FFFCF4;
+            border:.5px solid var(--rule-hard);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 3px rgba(40,32,22,.10), 0 18px 26px -16px rgba(40,32,22,.34);
+            transform:perspective(1100px) rotateY(-1.8deg) rotateX(1.2deg); }
+.demo-ghost{ position:absolute; width:118px; height:96px; border-radius:14px;
+             border:.5px dashed rgba(23,21,18,.28); transform:translate(-16px,10px); }
+.demo-mag{ position:relative; display:inline-flex; align-items:center; height:40px; padding:0 18px;
+           border-radius:var(--r-soft); border:.5px solid var(--rule-hard); font-size:var(--fs-c); color:var(--ink-2);
+           transform:translate(5px,-3px); }
+.demo-mag-ghost{ position:absolute; width:96px; height:40px; border-radius:var(--r-soft);
+                 border:.5px dashed rgba(23,21,18,.26); transform:translate(-6px,4px); }
+
+.foot{ margin-top:auto; padding-bottom:40px; border-top:.5px solid var(--rule); padding-top:16px;
+       display:flex; justify-content:space-between; align-items:baseline; }
+.foot .l{ font-size:var(--fs-c); color:var(--ink-3); }
+.foot .r{ font-family:var(--mono); font-size:var(--fs-c); letter-spacing:.10em; color:var(--ink-4); }
+</style>
+</head>
+<body>
+
+<div class="screen">
+<div class="tex paper-tex"></div>
+<div class="paper-light"></div>
+<div class="paper-grain"></div>
+
+<div class="arena">
+
+  <div class="head">
+    <div class="t">六种手上的反应。</div>
+    <div class="s">都只在指针或焦点到达时发生；离开就退回去。测量屏一件不装。</div>
+    <div class="r">Interaction Spec · 6 items · 1440 × 900</div>
+  </div>
+
+  <div class="grid">
+
+    <div class="pane">
+      <div class="no">01 / POINT</div>
+      <div class="nm">指向痕迹</div>
+      <div class="sp">可点对象在四角长出 14px 墨线，不是换光标。</div>
+      <div class="plate">
+        <a class="demo-btn" href="#" role="button">开始今天的测量<span class="crop" aria-hidden="true"></span></a>
+      </div>
+      <div class="params">INSET -7PX · LINE 14PX · OPACITY .16S</div>
+    </div>
+
+    <div class="pane">
+      <div class="no">02 / NAME</div>
+      <div class="nm">悬停显名</div>
+      <div class="sp">名字锚在对象外侧，不跟着指针跑。</div>
+      <div class="plate">
+        <div class="demo-chip" data-name="账本行 · 12 月 10 日">12 月 10 日 · 14:10
+          <span class="demo-name">账本行 · 12 月 10 日</span></div>
+      </div>
+      <div class="params">ANCHOR R.RIGHT+12 · OUT 120MS</div>
+    </div>
+
+    <div class="pane">
+      <div class="no">03 / MENU</div>
+      <div class="nm">下拉滑出</div>
+      <div class="sp">收起时是隐藏的，不留可聚焦的空壳。</div>
+      <div class="plate" style="align-items:flex-start; height:116px;">
+        <div class="demo-more">更多
+          <div class="demo-menu"><i>关于测量口径</i><i>数据与设备</i><i>怎么读这张图</i></div>
+        </div>
+      </div>
+      <div class="params">IN 0MS · OUT 200MS · 12PX SEAM</div>
+    </div>
+
+    <div class="pane">
+      <div class="no">04 / SPOT</div>
+      <div class="nm">光标聚光灯</div>
+      <div class="sp">只压暗远场 30%，被指向物本身不压暗。</div>
+      <div class="plate">
+        <div class="demo-spot"></div>
+        <div class="demo-obj"></div>
+      </div>
+      <div class="params">R 480PX · FAR ALPHA .30 · TAU 180MS</div>
+    </div>
+
+    <div class="pane">
+      <div class="no">05 / REVEAL</div>
+      <div class="nm">滚动渐显</div>
+      <div class="sp">一屏最多六件，320ms 走完；不滚也看得见。</div>
+      <div class="plate">
+        <div class="demo-rev"><b></b><b></b><b></b></div>
+      </div>
+      <div class="params">Y +16PX · 320MS · FALLBACK 1.2S</div>
+    </div>
+
+    <div class="pane">
+      <div class="no">06 / TILT &amp; MAGNET</div>
+      <div class="nm">倾斜与磁吸</div>
+      <div class="sp">1.8° 上限；磁吸只动内层，命中框不动。</div>
+      <div class="plate">
+        <div class="demo-ghost"></div>
+        <div class="demo-tilt"></div>
+        <div class="demo-mag-ghost"></div>
+        <div class="demo-mag">再来一局</div>
+      </div>
+      <div class="params">MAX 1.8° · R 72PX · MAGNET 5PX</div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <div class="l">六件都可用键盘退出；减少动态时全部降级为静止。</div>
+    <div class="r">MEASURE SCREENS: 0 OF 6</div>
+  </div>
+
+</div>
+</div>
+
+</body>
+</html>

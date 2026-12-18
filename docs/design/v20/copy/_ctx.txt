@@ -1,0 +1,18 @@
+ <span class="hint">不用注册 · 随时退出 · 数据只存这台设备</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 二 · 三步 ================= -->
+  <section class="sec">
+    <div class="head">
+      <h2>四分钟，就是一次测量</h2>
+      <p class="aside">48 个试次是有效剂量。再往后，正确率掉进噪声，数就不能用。</p>
+    </div>
+    <div class="steps">
+      <div class="s">
+        <div class="no">01 / MEASURE</div>
+        <h3>量一次<br>48 个字母</h3>
+        <p>一次一个字母，和前面第二个一样就按空格。三段，段间可以停。</p>
+        <div class="m"><span>6 MIN</span><span>3 BLOCKS<

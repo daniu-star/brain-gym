@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>回神 Resnap · 封面</title>
+<style>
+/*__BASE__*/
+
+/* ============================================================
+   封面 —— 一个人站在门口，里面还没开灯，光从里面透出来。
+   一屏只做三件事：说清这是什么、给一个数、把门指出来。
+   ============================================================ */
+.screen{ background:var(--void); }
+
+/* 照片：中间那道亮谷是整张图的「门」，所有文字绕开它 */
+.plate img{ object-position:50% 54%; filter:saturate(.46) contrast(1.22) brightness(.52); }
+.plate .grade{
+  background:
+    radial-gradient(46% 58% at 52% 46%, rgba(255,190,126,.34) 0%, rgba(255,170,104,.13) 42%, transparent 72%),
+    linear-gradient(90deg, rgba(6,5,8,.92) 0%, rgba(6,5,8,.62) 26%, rgba(6,5,8,.20) 48%, rgba(6,5,8,.42) 74%, rgba(6,5,8,.86) 100%),
+    linear-gradient(180deg, rgba(6,5,8,.72) 0%, transparent 26%, transparent 66%, rgba(6,5,8,.88) 100%);
+}
+.plate .vig{ background:radial-gradient(118% 96% at 50% 50%, transparent 26%, rgba(6,5,8,.62) 100%); }
+
+/* 光柱：从左上来，落到中景那道亮谷上 */
+.shaft .bands{
+  background:repeating-linear-gradient(108deg,
+    rgba(255,236,206,0) 0px, rgba(255,236,206,0) 26px,
+    rgba(255,232,196,.10) 34px, rgba(255,224,180,.20) 46px,
+    rgba(255,232,196,.07) 58px, rgba(255,236,206,0) 70px);
+  -webkit-mask-image:radial-gradient(64% 78% at 46% 34%, #000 0%, rgba(0,0,0,.55) 44%, transparent 82%);
+          mask-image:radial-gradient(64% 78% at 46% 34%, #000 0%, rgba(0,0,0,.55) 44%, transparent 82%);
+  filter:blur(13px); opacity:.86;
+}
+
+/* ---- 竖排大字：贴着左边缘站，像门框上的字 ---- */
+.vtitle{
+  position:absolute; left:96px; top:126px; bottom:230px; z-index:6;
+  display:flex; flex-direction:row-reverse; gap:22px; align-items:flex-start;
+}
+.vtitle .col{
+  writing-mode:vertical-rl; font-family:var(--serif); font-weight:600;
+  font-size:var(--f-d2); line-height:1.06; letter-spacing:.02em;
+  color:var(--glow-hi);
+  text-shadow:0 0 2px rgba(255,248,232,.35), 0 0 44px rgba(255,196,140,.30), 0 0 120px rgba(240,168,104,.22);
+}
+.vtitle .col.dim{
+  font-size:var(--f-h2); font-weight:400; color:rgba(243,236,221,.62);
+  text-shadow:0 2px 26px rgba(0,0,0,.72); letter-spacing:.04em;
+}
+.vtitle .rule{ width:1px; align-self:stretch; background:linear-gradient(180deg, rgba(255,232,196,.44), rgba(255,232,196,.04)); }
+
+/* ---- 右上：一个数，压在暗处，只有数字是亮的 ---- */
+.reading{
+  position:absolute; right:96px; top:118px; z-index:6; text-align:right;
+}
+.reading .eyebrow{ justify-content:flex-end; letter-spacing:.02em; font-family:var(--sans); }
+.reading .n{
+  display:block; margin-top:14px; font-family:var(--mono); font-weight:500;
+  font-size:176px; line-height:.82; letter-spacing:-.06em; color:var(--glow-hi);
+  text-shadow:0 0 2px rgba(255,248,232,.5), 0 0 34px rgba(255,206,150,.36), 0 0 96px rgba(240,168,104,.24);
+}
+.reading .st{
+  display:flex; align-items:baseline; justify-content:flex-end; gap:14px; margin-top:12px;
+}
+.reading .st .w{ font-family:var(--serif); font-weight:600; font-size:var(--f-h1);
+  color:var(--cinnabar); text-shadow:0 0 30px rgba(217,96,58,.40); }
+.reading .st .u{ font-size:var(--f-c); color:var(--t-2); letter-spacing:.02em; }
+
+/* ---- 底：一条横线 + 目录 + 出口 ---- */
+.ledge{
+  position:absolute; left:var(--pad); right:var(--pad); bottom:150px; height:1px; z-index:6;
+  background:linear-gradient(90deg, rgba(255,226,186,.40) 0%, rgba(255,226,186,.12) 54%, rgba(255,226,186,.30) 100%);
+}
+.index{
+  position:absolute; left:var(--pad); bottom:44px; z-index:6;
+  display:flex; align-items:flex-end; gap:64px;
+}
+.index .grp{ display:flex; flex-direction:column; gap:7px; }
+.index .grp .k{
+  font-family:var(--mono); font-size:var(--f-c); letter-spacing:.24em;
+  color:var(--glow-2); text-transform:uppercase;
+}
+.index .grp a{
+  font-size:var(--f-c); letter-spacing:.02em; color:var(--t-2);
+  text-decoration:none; padding:2px 0; min-height:0;
+  transition:color .28s var(--ease);
+}
+.index .grp a:hover, .index .grp a:focus-visible{ color:var(--glow-hi); }
+
+.enter{
+  position:absolute; right:var(--pad); bottom:30px; z-index:7;
+  min-width:198px; height:52px; padding:0 22px; box-sizing:border-box;
+  display:inline-flex; align-items:center; justify-content:space-between; gap:18px;
+  font-family:var(--serif); font-size:var(--f-h2); font-weight:600;
+  color:var(--glow-hi); text-decoration:none; letter-spacing:.02em;
+}
+.enter .arrow{
+  display:flex; align-items:center; justify-content:center;
+  width:52px; height:52px; border-radius:50%;
+  background:radial-gradient(120% 120% at 30% 18%, var(--glow-hi) 0%, var(--glow-1) 38%, var(--glow-2) 76%, var(--glow-3) 100%);
+  box-shadow:0 0 0 1px rgba(255,240,214,.5), 0 0 40px rgba(240,168,104,.5), inset 0 2px 3px rgba(255,255,255,.6);
+  color:#25180A; font-family:var(--mono); font-size:var(--f-b); letter-spacing:0;
+  transition:transform .40s cubic-bezier(.34,1.5,.64,1), box-shadow .40s var(--ease);
+}
+.enter:hover .arrow{ transform:translateX(6px) scale(1.05);
+  box-shadow:0 0 0 1px rgba(255,248,232,.8), 0 0 60px rgba(240,168,104,.7), inset 0 2px 3px rgba(255,255,255,.8); }
+.enter:focus-visible{ outline:2px solid var(--glow-1); outline-offset:6px; }
+
+/* 左下角一行最小的字，压在照片最暗处 */
+.foot{
+  position:absolute; left:var(--pad); bottom:14px; z-index:6;
+  font-size:var(--f-c); letter-spacing:.02em; color:rgba(243,236,221,.42);
+}
+
+@media (prefers-reduced-motion: reduce){ .enter .arrow{ transition:none; } }
+</style>
+</head>
+<body>
+<div class="screen" data-spot>
+
+  <div class="plate">
+    <img src="../assets/plate/plate-00-cover.jpg" alt="">
+    <div class="grade"></div>
+    <div class="vig"></div>
+  </div>
+  <div class="shaft"><div class="bands"></div><div class="core"></div></div>
+  <div class="haze"></div>
+
+  <div class="vtitle">
+    <div class="col">量一次</div>
+    <div class="rule"></div>
+    <div class="col">今天的脑力</div>
+  </div>
+  </div>
+
+  <div class="reading">
+    <div class="eyebrow"><i></i><span>12.10 14:10 量过一次</span></div>
+    <span class="n">57</span>
+    <div class="st"><span class="w">发闷</span><span class="u">余额 0–100</span></div>
+  </div>
+
+  <div class="ledge"></div>
+
+  <div class="index">
+    <div class="grp">
+      <span class="k">Index</span>
+      <a href="01-landing.html">01 落地</a>
+      <a href="02-today.html">02 今天</a>
+      <a href="03-trend.html">03 趋势</a>
+    </div>
+    <div class="grp">
+      <span class="k">&nbsp;</span>
+      <a href="04-evidence.html">04 依据</a>
+      <a href="05-ai.html">05 解读</a>
+      <a href="07-mobile.html">07 移动</a>
+    </div>
+    <div class="grp">
+      <span class="k">&nbsp;</span>
+      <a href="08-switch.html">08 换挡</a>
+      <a href="11-train.html">11 训练台</a>
+      <a href="12-flanker.html">12 Flanker</a>
+    </div>
+    <div class="grp">
+      <span class="k">&nbsp;</span>
+      <a href="13-nback.html">13 n-back</a>
+      <a href="14-settle.html">14 结算</a>
+      <a href="15-effects.html">15 交互</a>
+    </div>
+  </div>
+
+  <a class="enter" href="01-landing.html" data-name="从这张门进去 · 落地页">
+    开始 <span class="arrow">→</span>
+  </a>
+
+  <div class="foot">不做医疗诊断，数字只跟你自己比</div>
+
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+</body>
+</html>

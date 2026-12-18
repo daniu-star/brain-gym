@@ -1,0 +1,194 @@
+// 健脑房 v26 —— 接口层
+// 安全升级：
+// - 全站统一通过 X-Anon-Key 请求头传递匿名标识，彻底避免凭据泄露进 URL Query / 访问日志。
+// - 支持跨设备恢复码导入（setAnonKey）与写请求 Idempotency-Key 防重复落库。
+// - 首屏 api.today() 自动并发去重，避免重复拉取。
+
+const BASE = (globalThis.__RESNAP_API__ ?? '/api').replace(/\/$/, '');
+const TIMEOUT_MS = 6000;
+const RETRY_DELAYS = [200];
+
+let degraded = false;
+export const isDegraded = () => degraded;
+export const isDemo = () => degraded;
+
+function uuid() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
+const ANON_KEY = 'resnap.anon';
+export function anonKey() {
+  let k = null;
+  try { k = localStorage.getItem(ANON_KEY); } catch { /* 隐私模式 */ }
+  if (!k) {
+    k = `anon-${uuid()}`;
+    try { localStorage.setItem(ANON_KEY, k); } catch { /* 忽略 */ }
+  }
+  return k;
+}
+
+export function setAnonKey(nextKey) {
+  const clean = String(nextKey || '').trim();
+  if (clean.length < 8 || clean.length > 64) return false;
+  try {
+    localStorage.setItem(ANON_KEY, clean);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function once(method, path, body, idemKey, extraHeaders = {}, timeoutMs = TIMEOUT_MS) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(BASE + path, {
+      method,
+      headers: {
+        'content-type': 'application/json',
+        'x-anon-key': anonKey(),
+        ...(idemKey ? { 'idempotency-key': idemKey } : {}),
+        ...extraHeaders,
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      const err = new Error(`${method} ${path} → ${res.status} ${detail.slice(0, 200)}`);
+      err.status = res.status;
+      throw err;
+    }
+    return res.status === 204 ? null : res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function request(method, path, body, { extraHeaders = {}, timeoutMs = TIMEOUT_MS, retry = true } = {}) {
+  const idemKey = method === 'GET' ? null : uuid();
+  let lastErr;
+  const maxTries = retry ? RETRY_DELAYS.length : 0;
+  for (let i = 0; i <= maxTries; i += 1) {
+    try {
+      const data = await once(method, path, body, idemKey, extraHeaders, timeoutMs);
+      degraded = false;
+      return data;
+    } catch (e) {
+      lastErr = e;
+      if (e.status && e.status < 500 && e.status !== 429) break;
+      if (i < maxTries) {
+        await new Promise((r) => setTimeout(r, RETRY_DELAYS[i]));
+      }
+    }
+  }
+  degraded = true;
+  throw lastErr;
+}
+
+export const DEMO = {
+  today: {
+    index: 57,
+    status: '发闷',
+    dims: { wm: 61, ac: 54, spd: 58, flex: null, mem: null },
+    week: [49, 51, 52, 55, 54, 56, 57],
+    lastSessionAt: null,
+    plan: { task: 'nback', minutes: 3, label: '开始今日三关挑战' },
+    demo: true,
+  },
+};
+
+let inflightToday = null;
+
+export const api = {
+  health: () => request('GET', '/health'),
+
+  async today() {
+    if (inflightToday) return inflightToday;
+    inflightToday = (async () => {
+      try {
+        return await request('GET', '/me/today');
+      } catch {
+        return { index: null, status: null, dims: null, demo: false, offline: true };
+      } finally {
+        inflightToday = null;
+      }
+    })();
+    return inflightToday;
+  },
+
+  sessions: (body) => request('POST', '/sessions', { ...body, anon_key: anonKey() }),
+  trials: (id, rows) => request('POST', `/sessions/${id}/trials`, { trials: rows }),
+  complete: (id) => request('POST', `/sessions/${id}/complete`),
+  abandon: (id) => request('POST', `/sessions/${id}/abandon`),
+  result: (id) => request('GET', `/sessions/${id}/result`),
+  session: (id) => request('GET', `/sessions/${id}`),
+  trend: (range = 30) => request('GET', `/me/trend?range=${range}`),
+
+  claims: () => request('GET', '/evidence/claims'),
+  claimDetail: (id) => request('GET', `/evidence/claims/${encodeURIComponent(id)}`),
+  abAssign: () => request('POST', '/ab/assign', { anon_key: anonKey() }),
+
+  aiFacts: (role = 'explainer') => request('POST', '/me/ai/facts', { role, anon_key: anonKey() }),
+  aiCheck: (role, sentences, {
+    modelAttempted = true, byokPresent = false, requestSent = false, modelError = null, latencyMs = null,
+  } = {}) =>
+    request('POST', '/me/ai/check', {
+      role,
+      sentences,
+      anon_key: anonKey(),
+      model_attempted: modelAttempted,
+      byok_present: byokPresent,
+      request_sent: requestSent,
+      model_error: modelError,
+      latency_ms: latencyMs,
+    }),
+  aiEvents: () => request('GET', '/me/ai/events'),
+  aiChat: (message, role = 'explainer') =>
+    request('POST', '/me/ai/chat', { message, role, anon_key: anonKey() }),
+  byokProxy: ({ endpoint, model, messages, temperature = 0.35, max_tokens = 360, apiKey }) =>
+    request(
+      'POST',
+      '/me/ai/byok-proxy',
+      { endpoint, model, messages, temperature, max_tokens },
+      { extraHeaders: { 'x-user-api-key': apiKey }, timeoutMs: 26000, retry: false },
+    ),
+
+  strategy: () => request('GET', '/me/strategy'),
+  strategyHistory: () => request('GET', '/me/strategy/history'),
+
+  submitGameScore: (body) =>
+    request('POST', '/games/score', { ...body, anon_key: anonKey() }),
+  gamesProfile: () => request('GET', '/games/profile'),
+  leaderboard: (game = 'all', includeSeeds = true) =>
+    request('GET', `/leaderboard?game=${encodeURIComponent(game)}&include_seeds=${includeSeeds ? 'true' : 'false'}`),
+  putNickname: (nickname) =>
+    request('PUT', '/me/nickname', { nickname, anon_key: anonKey() }),
+
+  saveChallengeRun: (body) =>
+    request('POST', '/challenges/run', { ...body, anon_key: anonKey() }),
+  latestChallengeRun: () => request('GET', '/challenges/latest'),
+
+  share: (slug) => request('GET', `/share/${encodeURIComponent(slug)}`),
+  createShare: (body) => request('POST', '/share/cards', { ...body, anon_key: anonKey() }),
+  consent: () => request('POST', '/me/consent', { anon_key: anonKey() }),
+
+  me: () => request('GET', '/me'),
+  settings: (patch) => request('PUT', '/me/settings', { ...patch, anon_key: anonKey() }),
+  exportAll: () => request('POST', '/me/export', { anon_key: anonKey() }),
+  removeMe: () => request('DELETE', '/me'),
+  notify: (on) => request('PUT', `/me/notify?on=${on ? 'true' : 'false'}`),
+  report: (kind = 'week') => request('GET', `/me/reports/${kind}`),
+  covariates: () => request('GET', '/me/covariates'),
+  putCovariate: (body) => request('POST', '/me/covariates', { ...body, anon_key: anonKey() }),
+  delCovariate: (code, day) => request('DELETE', `/me/covariates/${code}?day=${day}`),
+  trackEvent: (name, props = {}) =>
+    request('POST', '/events', { name, props, anon_key: anonKey() }).catch(() => {}),
+};
+
+export default api;

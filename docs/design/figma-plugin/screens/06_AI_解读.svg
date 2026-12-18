@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1024" viewBox="0 0 1440 1024">
+<defs>
+    <radialGradient id="glowWarm" cx="0.16" cy="0.08" r="0.85">
+      <stop offset="0%" stop-color="#FFB27A" stop-opacity="0.34"/>
+      <stop offset="46%" stop-color="#FF8F5A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FF8F5A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCool" cx="0.92" cy="0.88" r="0.72">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#2E7A6F" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2E7A6F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scrimV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.10"/>
+      <stop offset="46%" stop-color="#0C0B0E" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="scrimL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0C0B0E" stop-opacity="0.90"/>
+      <stop offset="62%" stop-color="#0C0B0E" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0C0B0E" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="litTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="coolEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7FD4C6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7FD4C6" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="cta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFC79E"/>
+      <stop offset="100%" stop-color="#FF8F5A"/>
+    </linearGradient>
+    <linearGradient id="marker" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D6F25F" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#D6F25F" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+<rect x="0" y="0" width="1440" height="1024" fill="#0C0B0E"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#glowWarm)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#glowCool)"/>
+<rect x="0" y="0" width="1440" height="1024" fill="url(#scrimV)" opacity="0.5"/>
+<text id="copy/eyebrow" x="88" y="130" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">今天 · 周四</text>
+<text id="copy/state" x="84" y="360" font-family="Noto Serif SC" font-size="132px" font-weight="900" letter-spacing="-3px" fill="#F2ECDE" opacity="1.0">状态词</text>
+<rect x="880" y="0" width="520" height="1024" fill="#14131A" opacity="0.92"/>
+<rect x="880" y="0" width="1.6" height="1024" fill="url(#litTop)"/>
+<text id="copy/eyebrow" x="928" y="96" font-family="Noto Sans SC" font-size="16px" font-weight="500" letter-spacing="3.2px" fill="#E9E2D4" opacity="0.72">AI 解读</text>
+<rect x="928" y="140" width="124" height="44" rx="22" fill="#201E26" opacity="0.9"/>
+<rect x="928" y="140" width="124" height="44" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="948" y="169" font-family="Noto Sans SC" font-size="15px" font-weight="500" letter-spacing="0.5px" fill="#E9E2D4" opacity="1.0">模型一</text>
+<rect x="1064" y="140" width="124" height="44" rx="22" fill="#201E26" opacity="0.9"/>
+<rect x="1064" y="140" width="124" height="44" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="1084" y="169" font-family="Noto Sans SC" font-size="15px" font-weight="500" letter-spacing="0.5px" fill="#E9E2D4" opacity="1.0">模型二</text>
+<rect x="1200" y="140" width="124" height="44" rx="22" fill="#201E26" opacity="0.9"/>
+<rect x="1200" y="140" width="124" height="44" rx="22" fill="none" stroke="#FFF6EC" stroke-opacity="0.12" stroke-width="1"/>
+<text id="copy" x="1220" y="169" font-family="Noto Sans SC" font-size="15px" font-weight="500" letter-spacing="0.5px" fill="#E9E2D4" opacity="1.0">模型三</text>
+<rect x="928" y="208" width="424" height="56" rx="14" fill="#0F0E13" opacity="0.9"/>
+<text id="copy" x="946" y="243" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="0.7">Key 掩码位</text>
+<rect x="928" y="300" width="424" height="120" rx="18" fill="#1B1A22" opacity="0.85"/>
+<text id="copy" x="950" y="340" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">文字位</text>
+<text id="copy" x="950" y="398" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#CAECE5" opacity="0.8">依据 · 依据</text>
+<rect x="928" y="508" width="424" height="168" rx="18" fill="#1B1A22" opacity="0.85"/>
+<text id="copy" x="950" y="548" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">文字位</text>
+<text id="copy" x="950" y="654" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#CAECE5" opacity="0.8">依据 · 依据</text>
+<rect x="928" y="572" width="424" height="96" rx="18" fill="#1B1A22" opacity="0.85"/>
+<text id="copy" x="950" y="612" font-family="Noto Sans SC" font-size="17px" font-weight="400" letter-spacing="0px" fill="#E9E2D4" opacity="1.0">文字位</text>
+<text id="copy" x="950" y="646" font-family="IBM Plex Mono" font-size="15px" font-weight="400" letter-spacing="0.5px" fill="#CAECE5" opacity="0.8">依据 · 依据</text>
+<g id="cta">
+      <rect x="928" y="892" width="424" height="56" rx="28.0" fill="url(#cta)"/>
+      <rect x="928" y="892" width="424" height="56" rx="28.0" fill="none" stroke="#FFE3CE" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+<text id="copy/cta" x="972" y="930.0" font-family="Noto Sans SC" font-size="19px" font-weight="600" letter-spacing="0.5px" fill="#20130C" opacity="1.0">发送</text>
+<text id="copy" x="928" y="962" font-family="Noto Sans SC" font-size="16px" font-weight="400" letter-spacing="0.5px" fill="#E9E2D4" opacity="0.6">免责位</text></svg>

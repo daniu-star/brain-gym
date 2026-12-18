@@ -1,0 +1,7 @@
+{
+ "band_mean_abs_diff": 111.33,
+ "outside_mean_abs_diff": 0.0,
+ "band_variance_bf": 38.9,
+ "band_variance_nobf": 12474.0,
+ "verdict": "截图保留了玻璃（带内差 111.33/255）"
+}

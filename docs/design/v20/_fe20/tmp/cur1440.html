@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:#12100d;color:#f4ead6;font:16px/1.5 serif;overflow:hidden}
+a,button{color:#f4ead6;background:none;border:1px solid #6b6152;padding:10px 18px;margin:14px;display:inline-block;cursor:pointer}
+.field{position:fixed;inset:0}
+#dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:#f4ead6;pointer-events:none;z-index:99;will-change:transform}
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  border:1px solid rgba(244,234,214,.45);pointer-events:none;z-index:99;will-change:transform}
+#cv{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:98}
+#cr{position:fixed;width:16px;height:16px;pointer-events:none;z-index:99;will-change:transform;
+  background:
+   linear-gradient(#fff1d6,#fff1d6) 0 0/9px 1px no-repeat, linear-gradient(#fff1d6,#fff1d6) 0 0/1px 9px no-repeat,
+   linear-gradient(#fff1d6,#fff1d6) 100% 0/9px 1px no-repeat, linear-gradient(#fff1d6,#fff1d6) 100% 0/1px 9px no-repeat,
+   linear-gradient(#fff1d6,#fff1d6) 0 100%/9px 1px no-repeat, linear-gradient(#fff1d6,#fff1d6) 0 100%/1px 9px no-repeat,
+   linear-gradient(#fff1d6,#fff1d6) 100% 100%/9px 1px no-repeat, linear-gradient(#fff1d6,#fff1d6) 100% 100%/1px 9px no-repeat}
+body[data-cursor="on"],body[data-cursor="on"] *{cursor:none !important}
+</style></head><body><div class="field"><a href="#1">甲</a><button>乙</button><a href="#3">丙</a>
+<div id="cr"></div><div id="dot"></div><div id="ring"></div><canvas id="cv"></canvas></div>
+<script>window.__f=[];(function t(){window.__f.push(performance.now());requestAnimationFrame(t);})();</script></body></html>

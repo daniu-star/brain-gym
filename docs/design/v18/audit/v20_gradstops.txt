@@ -1,0 +1,48 @@
+== GRADIENT DECLARATIONS: stops -> hue span / luminance span (0-255) ==
+   instrument: computed background-image colors, hue span = 360 - largest circular gap;
+   L = WCAG relative luminance *255; area% excludes the page-base gradient
+
+---- v18 ----
+page          grad base elem%% stops lin/ra  medHue    medL medSat maxArea
+00-cover         1    0  44.3   7.0    0/1    33.5   207.9   0.42   44.3
+01-landing       3    0 100.0   5.7    1/2     7.7   203.4   0.42  100.0
+02-today         6    0 100.0   3.0    2/4     0.7    18.4   0.48  100.0
+03-trend         3    0 100.0   2.3    1/2     0.2    12.9   0.29  100.0
+04-evidence      8    0 100.0   2.8    5/3     2.6     6.1   0.41  100.0
+05-ai            3    0 100.0   4.0    0/3     0.0     5.4   0.30  100.0
+07-mobile        1    0  25.4   4.0    0/1    20.7    26.1   0.78   25.4
+08-switch        3    0 100.0   3.0    1/2     0.8    31.5   0.51  100.0
+11-train         5    0 100.0   2.6    2/3     3.9    26.1   0.53  100.0
+12-flanker       3    0 100.0   3.3    1/2     8.8    26.1   0.43  100.0
+13-nback         1    0 100.0   4.0    0/1     6.9     2.5   0.40  100.0
+14-settle        6    0 100.0   2.7    1/5     2.6     6.7   0.62  100.0
+15-effects      10    0 100.0   2.1    8/2     1.9     9.1   0.81  100.0
+  AGG pages=13  gradTotal=53  elemTotal=53  medianGradPerPage=3.0  medianHue=1.9  meanHue=5.0
+      medianLspan=11.5 meanLspan=34.6  medianStops=3.0  medianSat=0.530  maxElemArea=100.0%
+      hue-span buckets: <=6deg 42 (79%) | 6-40deg 11 | >40deg 0
+      L-span buckets: <40 45 | 40-120 2 | >120 6
+
+---- v10 ----
+page          grad base elem%% stops lin/ra  medHue    medL medSat maxArea
+01-landing       3    0 100.0   2.3    3/0   360.0     0.0   0.13  100.0
+02-today         2    0 100.0   2.5    2/0   360.0     0.0   0.13  100.0
+03-settlement    1    0 100.0   4.0    1/0   360.0     0.0   0.13  100.0
+04-trend         0    0   0.0     0      -       -       -      -      -
+05-evidence      0    0   0.0     0      -       -       -      -      -
+06-ai            3    0  55.6   2.7    2/1     0.6     0.2   0.20   55.6
+07-mobile        1    0   8.2   1.0    1/0     0.0     0.0   0.12    8.2
+08-share         1    0   5.3   1.0    1/0     0.0     0.0   0.12    5.3
+09-switch        0    0   0.0     0      -       -       -      -      -
+10-assistant     2    0  17.7   2.0    2/0     0.1     1.5   0.58   17.7
+11-games         0    0   0.0     0      -       -       -      -      -
+12-flanker       0    0   0.0     0      -       -       -      -      -
+13-nback         0    0   0.0     0      -       -       -      -      -
+14-switch-result    0    0   0.0     0      -       -       -      -      -
+15-explain       1    0  57.8   3.0    1/0     0.4     0.5   0.18   57.8
+16-coach         3    0  57.8   2.0    2/1     0.0     0.5   1.00   57.8
+17-refuse        1    0  57.8   3.0    1/0     0.4     0.5   0.18   57.8
+18-interaction    1    0   2.4   1.0    0/1     0.0     0.0   0.12    2.4
+  AGG pages=11  gradTotal=19  elemTotal=19  medianGradPerPage=1.0  medianHue=0.4  meanHue=132.7
+      medianLspan=0.0 meanLspan=0.4  medianStops=2.0  medianSat=0.164  maxElemArea=100.0%
+      hue-span buckets: <=6deg 12 (63%) | 6-40deg 0 | >40deg 7
+      L-span buckets: <40 19 | 40-120 0 | >120 0

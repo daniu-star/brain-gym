@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>PoC · 18deg window light · measurement probe (NOT a deliverable screen)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden;background:#12100C}
+.stage{position:relative;width:1440px;height:900px;overflow:hidden;
+  background:radial-gradient(120% 100% at 8% 6%, #2A1F14 0%, #1A150F 38%, #0F0D0A 78%)}
+/* L1 photo: desaturated, kept bright enough to read */
+.plate{position:absolute;left:520px;top:0;width:920px;height:900px;
+  background:url("../../../../v18/assets/plate/plate-hero-1.jpg") 42% 52% / cover no-repeat;
+  filter:saturate(.58) contrast(1.10) brightness(.78)}
+.plate-veil{position:absolute;left:520px;top:0;width:920px;height:900px;
+  background:linear-gradient(180deg,rgba(14,11,8,.55) 0%,rgba(14,11,8,.10) 34%,rgba(14,11,8,.18) 66%,rgba(14,11,8,.70) 100%),
+             linear-gradient(90deg,rgba(16,12,9,.92) 0%,rgba(16,12,9,.30) 26%,rgba(16,12,9,0) 52%)}
+/* L2 shaft: one rotor, 6 soft bands, origin top-left */
+.shaft{position:absolute;left:-260px;top:-420px;width:1900px;height:2000px;
+  transform:rotate(18deg);transform-origin:22% 22%;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(255,197,132,0)   0px,  rgba(255,197,132,0)   18px,
+      rgba(255,197,132,.30) 40px,  rgba(255,230,190,.62) 62px,
+      rgba(255,197,132,.10) 84px,  rgba(255,197,132,0)  104px,
+      rgba(255,197,132,0)  118px,  rgba(255,205,146,.26) 140px,
+      rgba(255,230,190,.52) 158px, rgba(255,197,132,.08) 178px,
+      rgba(255,197,132,0)  196px);
+  filter:blur(7px)}
+.shaft-fade{position:absolute;inset:0;transform:rotate(18deg);transform-origin:22% 22%;
+  pointer-events:none;
+  background:linear-gradient(84deg,rgba(0,0,0,0) 8%,rgba(0,0,0,0) 46%,rgba(12,10,7,.86) 78%,#0F0D0A 92%),
+             radial-gradient(72% 64% at 16% 14%, rgba(0,0,0,0) 0%, rgba(8,6,4,.70) 66%, rgba(8,6,4,.97) 100%)}
+/* L3 warm bloom at the source */
+.bloom{position:absolute;left:-120px;top:-180px;width:900px;height:820px;pointer-events:none;
+  background:radial-gradient(52% 48% at 38% 34%, rgba(255,206,146,.46) 0%, rgba(255,182,110,.20) 42%, transparent 74%);
+  mix-blend-mode:screen}
+/* L4 baked glass: pre-blurred asset = inner blur, crisp edge, 1px top highlight */
+.glass{position:absolute;left:96px;top:392px;width:560px;height:372px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(28,22,16,.30),rgba(16,12,9,.62)),
+             url("../../../../v18/assets/blur/blur-glass-1.jpg") center/cover no-repeat;
+  box-shadow:inset 0 1px 0 rgba(255,238,212,.62), inset 0 -1px 0 rgba(255,238,212,.10),
+             inset 0 0 60px rgba(255,196,132,.10), 0 34px 76px -30px rgba(0,0,0,.86),
+             0 2px 0 rgba(255,246,232,.06);
+  border:.5px solid rgba(255,238,212,.20);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(148deg,rgba(255,244,226,.30) 0%,rgba(255,244,226,.05) 24%,transparent 42%)}
+.hot{position:absolute;left:196px;top:120px;width:520px;height:300px;pointer-events:none;background:radial-gradient(46% 40% at 44% 46%, rgba(255,243,222,.92) 0%, rgba(255,226,180,.42) 34%, transparent 68%);mix-blend-mode:screen;filter:blur(2px)}
+.glass-hair{position:absolute;left:96px;top:392px;width:560px;height:1.5px;
+  background:linear-gradient(90deg,rgba(255,248,236,0) 0%,rgba(255,248,236,.85) 14%,rgba(255,248,236,.30) 62%,rgba(255,248,236,0) 100%)}
+/* L5 type in the dark */
+.vert{position:absolute;left:704px;top:78px;writing-mode:vertical-rl;
+  font-family:"Noto Serif SC",serif;font-size:104px;line-height:1.02;letter-spacing:.06em;
+  color:#F6EAD4;text-shadow:0 2px 18px rgba(10,8,5,.55)}
+.sub{position:absolute;left:760px;top:120px;writing-mode:vertical-rl;
+  font-family:"Noto Sans SC",sans-serif;font-size:15px;letter-spacing:.26em;color:#C9B696}
+.num{position:absolute;left:124px;top:236px;font-family:"IBM Plex Mono",monospace;
+  font-size:196px;line-height:.9;color:#FBF2E2;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.unit{position:absolute;left:132px;top:196px;font-family:"IBM Plex Mono",monospace;
+  font-size:12px;letter-spacing:.30em;color:#B49B77}
+.g-k{position:absolute;left:132px;top:452px;font-family:"IBM Plex Mono",monospace;
+  font-size:11px;letter-spacing:.30em;color:#C6AC86}
+.g-t{position:absolute;left:132px;top:492px;font-family:"Noto Serif SC",serif;
+  font-size:34px;line-height:1.5;color:#F1E3CB}
+.g-b{position:absolute;left:132px;top:690px;font-family:"Noto Sans SC",sans-serif;
+  font-size:14px;line-height:1.9;color:#BFA987}
+.hair{position:absolute;left:96px;top:96px;width:1248px;height:1px;
+  background:linear-gradient(90deg,rgba(246,234,212,.30),rgba(246,234,212,.04) 60%,transparent)}
+</style></head>
+<body><div class="stage">
+  <div class="plate"></div><div class="plate-veil"></div>
+  <div class="shaft"></div><div class="shaft-fade"></div><div class="bloom"></div><div class="hot"></div>
+  <div class="hair"></div>
+  <div class="glass"></div><div class="glass-hair"></div>
+  <div class="unit">RECOVERY</div>
+  <div class="num">57</div>
+  <div class="vert">晨光穿过百叶窗</div>
+  <div class="sub">回神 · 第三次访问</div>
+  <div class="g-k">TODAY 06:41</div>
+  <div class="g-t">你在第 4 分钟<br>回到最稳的一段</div>
+  <div class="g-b">昨天同一时刻，你的恢复值只有 41。<br>今天的光更早，也停得更久。</div>
+</div></body></html>
