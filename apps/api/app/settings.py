@@ -6,20 +6,25 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]        # D:\健脑
+ROOT = Path(__file__).resolve().parents[3]        # 项目根目录
 API_DIR = ROOT / "apps" / "api"
-DATA_DIR = Path(os.environ.get("RESNAP_DATA", API_DIR / "data"))
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+_default_data = Path("/tmp/braingym_data") if IS_VERCEL else (API_DIR / "data")
+DATA_DIR = Path(os.environ.get("RESNAP_DATA", _default_data))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 # packages/core 是判分与序列的单一真源（Python），后端直接引用，不另写一份
 if str(ROOT / "packages") not in sys.path:
     sys.path.insert(0, str(ROOT / "packages"))
 
-DB_URL = os.environ.get("RESNAP_DB", f"sqlite:///{(DATA_DIR / 'resnap.db').as_posix()}")
+DB_URL = os.environ.get("RESNAP_DB") or os.environ.get("DATABASE_URL") or f"sqlite:///{(DATA_DIR / 'resnap.db').as_posix()}"
 SERVER_SECRET = os.environ.get("RESNAP_SECRET", "dev-only-not-a-secret")
 APP_ENV = os.environ.get("RESNAP_ENV", "dev").strip().lower()
 API_VERSION = "0.2.0"
-PUBLIC_ORIGIN = os.environ.get("RESNAP_PUBLIC_ORIGIN", "http://127.0.0.1:8011").rstrip("/")
+PUBLIC_ORIGIN = os.environ.get(
+    "RESNAP_PUBLIC_ORIGIN",
+    "https://www.jiannaofang.top" if IS_VERCEL else "http://127.0.0.1:8011",
+).rstrip("/")
 
 
 def validate_runtime_config() -> None:
@@ -30,12 +35,13 @@ def validate_runtime_config() -> None:
         if not os.environ.get("RESNAP_ADMIN_TOKEN", "").strip():
             raise RuntimeError("RESNAP_ADMIN_TOKEN must be set in prod")
 
-# 允许的来源。开发期是本机静态站；上线时用 RESNAP_CORS 覆盖（逗号分隔），
-# 例如 RESNAP_CORS="https://huishen.app,https://www.huishen.app"。
+# 允许的来源。开发期是本机静态站；上线时可用 RESNAP_CORS 覆盖（逗号分隔）。
 _DEV_ORIGINS = [
     "http://127.0.0.1:8011",
     "http://localhost:8011",
     "http://127.0.0.1:3080",
+    "https://www.jiannaofang.top",
+    "https://jiannaofang.top",
 ]
 CORS_ORIGINS = [o.strip() for o in os.environ.get("RESNAP_CORS", "").split(",") if o.strip()] or _DEV_ORIGINS
 

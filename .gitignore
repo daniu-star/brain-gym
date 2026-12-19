@@ -13,7 +13,7 @@ nohup.out
 .env
 .env.*
 .mcp.json
-apps/api/data/*.db
+apps/api/data/*.db*
 apps/api/data/*.sqlite*
 kb/kb_meta.sqlite3
 
