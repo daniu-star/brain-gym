@@ -1,0 +1,25 @@
+# Exclude all non-runtime docs, tests, scripts, and offline KB caches from Vercel bundle
+docs/
+apps/docs/
+apps/web/
+apps/api/tests/
+apps/api/data/
+kb/objects/
+kb/models/
+kb/index/
+kb/raw/
+kb/*.py
+kb/*.json
+tools/
+skills/
+scripts/
+deploy/
+start.bat
+README.md
+.tmp/
+.tmp_fe/
+.run/
+.verify/
+.pytest_cache/
+__pycache__/
+*.pyc

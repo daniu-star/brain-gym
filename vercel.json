@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": "{apps/api/**,packages/**,kb/db/kb_meta.sqlite3}"
+      "includeFiles": "{apps/api/app/**,packages/**,kb/db/kb_meta.sqlite3}",
+      "excludeFiles": "{docs/**,kb/objects/**,tools/**,skills/**,apps/web/**,apps/api/tests/**,public/**}"
     }
   },
   "rewrites": [
