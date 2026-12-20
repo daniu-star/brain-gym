@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import sys
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode
 
 from fastapi import FastAPI
 
@@ -24,6 +25,35 @@ from app.routers import share as share_router  # noqa: E402
 
 init_db()
 
+
+class _VercelPathRestoreMiddleware:
+    """Restore original request path after Vercel rewrites to /api/index.py?__p=..."""
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") == "http" and scope.get("path") in ("/api/index.py", "/api/index"):
+            raw_qs = scope.get("query_string", b"").decode("latin-1")
+            pairs = parse_qsl(raw_qs, keep_blank_values=True)
+            restored = None
+            kept = []
+            for k, v in pairs:
+                if k == "__p" and restored is None:
+                    restored = v
+                else:
+                    kept.append((k, v))
+            if restored:
+                if not restored.startswith("/"):
+                    restored = "/" + restored
+                scope = dict(scope)
+                scope["path"] = restored
+                scope["raw_path"] = restored.encode("utf-8")
+                scope["query_string"] = urlencode(kept, doseq=True).encode("latin-1")
+        await self.inner(scope, receive, send)
+
+
 app = FastAPI(title="Brain Gym Gateway")
+app.add_middleware(_VercelPathRestoreMiddleware)
 app.include_router(share_router.router)
 app.mount("/api", _core_api)

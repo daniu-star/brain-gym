@@ -7,9 +7,9 @@
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.py" },
-    { "source": "/s/(.*)", "destination": "/api/index.py" },
-    { "source": "/og/(.*)", "destination": "/api/index.py" }
+    { "source": "/api/:path*", "destination": "/api/index.py?__p=/api/:path*" },
+    { "source": "/s/:path*", "destination": "/api/index.py?__p=/s/:path*" },
+    { "source": "/og/:path*", "destination": "/api/index.py?__p=/og/:path*" }
   ],
   "headers": [
     {
