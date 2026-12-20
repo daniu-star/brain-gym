@@ -17,7 +17,15 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 if str(ROOT / "packages") not in sys.path:
     sys.path.insert(0, str(ROOT / "packages"))
 
-DB_URL = os.environ.get("RESNAP_DB") or os.environ.get("DATABASE_URL") or f"sqlite:///{(DATA_DIR / 'resnap.db').as_posix()}"
+_raw_db = (
+    os.environ.get("RESNAP_DB")
+    or os.environ.get("DATABASE_URL")
+    or os.environ.get("POSTGRES_URL")
+    or ""
+).strip()
+if _raw_db.startswith("postgres://"):
+    _raw_db = "postgresql://" + _raw_db[len("postgres://"):]
+DB_URL = _raw_db or f"sqlite:///{(DATA_DIR / 'resnap.db').as_posix()}"
 SERVER_SECRET = os.environ.get("RESNAP_SECRET", "dev-only-not-a-secret")
 APP_ENV = os.environ.get("RESNAP_ENV", "dev").strip().lower()
 API_VERSION = "0.2.0"
