@@ -912,3 +912,108 @@
   cursor: pointer;
 }
 .rs-history-del:hover { background: rgba(180, 54, 42, 0.08); }
+
+
+/* ==========================================================================
+   未登录排行榜：半屏马赛克式渐模糊门控（v29）
+   ========================================================================== */
+.rk-host.is-locked {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg, 18px);
+}
+.rk-row--blur-soft td {
+  filter: blur(2.6px);
+  opacity: 0.72;
+  user-select: none;
+  pointer-events: none;
+}
+.rk-row--blur-heavy td {
+  filter: blur(7.5px);
+  opacity: 0.48;
+  user-select: none;
+  pointer-events: none;
+}
+.rk-mosaic-veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  background:
+    repeating-conic-gradient(rgba(20, 40, 43, 0.045) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
+    linear-gradient(
+      to bottom,
+      rgba(246, 248, 246, 0.08) 0%,
+      rgba(246, 248, 246, 0.74) 36%,
+      rgba(246, 248, 246, 0.96) 76%,
+      rgba(246, 248, 246, 0.99) 100%
+    );
+  backdrop-filter: blur(4px);
+}
+.rk-unlock-card {
+  width: min(420px, 100%);
+  padding: 24px 26px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(20, 40, 43, 0.12);
+  box-shadow: 0 20px 48px rgba(14, 40, 42, 0.14);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.rk-unlock-card__kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-teal);
+}
+.rk-unlock-card__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+.rk-unlock-card__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 32ch;
+}
+.rk-unlock-card__acts {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+
+/* 训练场卡片脑区标签与一句话作用（v29） */
+.tr-room__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tr-room__brain {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--accent-teal);
+}
+.tr-room__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}

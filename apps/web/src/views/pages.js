@@ -143,8 +143,9 @@ export function settingsView() {
   };
 
   // 2. BYOK（只存本机）
-  const epIn = h('input', { class: 'rp-input', placeholder: 'https://api.deepseek.com/v1/chat/completions', value: localStorage.getItem('resnap.byok.endpoint') || '' });
-  const mdIn = h('input', { class: 'rp-input', placeholder: '模型名称（如 deepseek-chat）', value: localStorage.getItem('resnap.byok.model') || '' });
+  const epIn = h('input', { class: 'rp-input', placeholder: 'https://api.deepseek.com/v1/chat/completions', value: localStorage.getItem('resnap.byok.endpoint') || 'https://api.deepseek.com/v1/chat/completions' });
+  const rawSavedModel = localStorage.getItem('resnap.byok.model') || '';
+  const mdIn = h('input', { class: 'rp-input', placeholder: '模型名称（默认 deepseek-v4-flash）', value: (rawSavedModel === 'deepseek-chat' ? 'deepseek-v4-flash' : rawSavedModel) || 'deepseek-v4-flash' });
   const kyIn = h('input', { class: 'rp-input', type: 'password', placeholder: 'API Key（仅存本机，代理零日志）', value: getByok() });
 
   const saveByok = () => {

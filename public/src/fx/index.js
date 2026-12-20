@@ -106,12 +106,6 @@ function ensureDropdownMenus() {
       closeNow(wrap);
       return;
     }
-    if (inAimCone(wrap)) {
-      setTimeout(() => {
-        if (!wrap.matches(':hover')) scheduleClose(wrap);
-      }, 120);
-      return;
-    }
     scheduleClose(wrap);
   }, { passive: true });
 
@@ -250,6 +244,8 @@ function createCursor(loop, host) {
 
   let rx = -999;
   let ry = -999;
+  let rvx = 0;
+  let rvy = 0;
   let initialized = false;
   let nativeFallback = false;
   let hoverKind = 'idle-move';
@@ -271,8 +267,8 @@ function createCursor(loop, host) {
     if (layer.dataset.idle !== 'none') layer.dataset.idle = 'none';
     clearTimeout(softTimer);
     clearTimeout(sleepTimer);
-    softTimer = setTimeout(() => { layer.dataset.idle = 'soft'; }, 2500);
-    sleepTimer = setTimeout(() => { layer.dataset.idle = 'sleep'; }, 6000);
+    softTimer = setTimeout(() => { layer.dataset.idle = 'soft'; }, 5000);
+    sleepTimer = setTimeout(() => { layer.dataset.idle = 'soft'; }, 12000);
   };
 
   const onOver = (e) => {
@@ -339,48 +335,51 @@ function createCursor(loop, host) {
     const nextState = isMag ? 'magnet' : hoverKind;
     if (layer.dataset.state !== nextState) layer.dataset.state = nextState;
 
-    const k = 1 - Math.exp(-dt / 72);
-    const targetX = isMag ? p.x + mag.pullX * 0.26 : p.x;
-    const targetY = isMag ? p.y + mag.pullY * 0.26 : p.y;
-    rx = lerp(rx, targetX, k);
-    ry = lerp(ry, targetY, k);
+    const sec = Math.min(0.032, dt / 1000);
+    const targetX = isMag ? p.x + mag.pullX * 0.34 : p.x;
+    const targetY = isMag ? p.y + mag.pullY * 0.34 : p.y;
+    // 玉光环临界阻尼弹簧（k=320, d=28）：既有柔韧拖拽感又零抖动
+    rvx += (320 * (targetX - rx) - 28 * rvx) * sec;
+    rvy += (320 * (targetY - ry) - 28 * rvy) * sec;
+    rx += rvx * sec;
+    ry += rvy * sec;
 
-    const cx = isMag ? p.x + mag.pullX * 0.16 : p.x;
-    const cy = isMag ? p.y + mag.pullY * 0.16 : p.y;
-    const coreScale = p.down ? 0.50 : (nextState === 'hot' ? 0.56 : (nextState === 'landmark' ? 0.76 : 0.6875));
-    const coreRot = nextState === 'hot' ? 90 : 45;
-    core.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) rotate(${coreRot}deg) scale(${coreScale})`;
+    const cx = isMag ? p.x + mag.pullX * 0.18 : p.x;
+    const cy = isMag ? p.y + mag.pullY * 0.18 : p.y;
+    const coreScale = p.down ? 0.62 : (nextState === 'hot' ? 0.68 : (nextState === 'landmark' ? 1.08 : 1.0));
+    core.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) scale(${coreScale})`;
 
     const speed = Math.hypot(p.vx, p.vy);
-    let haloScaleX = 0.35;
-    let haloScaleY = 0.35;
+    let haloScaleX = 0.66;
+    let haloScaleY = 0.66;
     let haloRot = 0;
-    let haloOp = 0;
+    let haloOp = 0.68;
 
     if (nextState === 'magnet') {
-      haloScaleX = 0.68 * (1 + 0.15 * mag.strength);
-      haloScaleY = 0.68 * (1 - 0.10 * mag.strength);
+      haloScaleX = 0.96 * (1 + 0.22 * mag.strength);
+      haloScaleY = 0.96 * (1 - 0.14 * mag.strength);
       haloRot = mag.angle;
-      haloOp = 0.92;
+      haloOp = 0.96;
     } else if (nextState === 'landmark') {
-      haloScaleX = p.down ? 0.84 : 1.0;
-      haloScaleY = p.down ? 0.84 : 1.0;
-      haloOp = 0.92;
+      haloScaleX = p.down ? 1.02 : 1.24;
+      haloScaleY = p.down ? 1.02 : 1.24;
+      haloOp = 0.95;
     } else if (nextState === 'hot') {
-      haloScaleX = p.down ? 0.64 : 0.76;
-      haloScaleY = p.down ? 0.64 : 0.76;
-      haloOp = 0.88;
-    } else if (speed > 12) {
-      haloScaleX = 0.56;
-      haloScaleY = 0.48;
+      haloScaleX = p.down ? 0.80 : 1.0;
+      haloScaleY = p.down ? 0.80 : 1.0;
+      haloOp = 0.92;
+    } else if (speed > 8) {
+      const stretch = Math.min(1, (speed - 8) / 28);
+      haloScaleX = 0.66 * (1 + 0.25 * stretch);
+      haloScaleY = 0.66 * (1 - 0.18 * stretch);
       haloRot = Math.atan2(p.vy, p.vx) * (180 / Math.PI);
-      haloOp = Math.min(0.18, (speed - 12) * 0.01);
+      haloOp = 0.78;
     }
 
     halo.style.opacity = haloOp.toFixed(3);
     halo.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0) rotate(${haloRot.toFixed(1)}deg) scale(${haloScaleX.toFixed(3)}, ${haloScaleY.toFixed(3)})`;
 
-    return Math.abs(rx - targetX) > 0.12 || Math.abs(ry - targetY) > 0.12 || speed > 0.5;
+    return Math.abs(rx - targetX) > 0.12 || Math.abs(ry - targetY) > 0.12 || Math.hypot(rvx, rvy) > 0.4 || speed > 0.5;
   });
 
   document.documentElement.classList.add('fx-cursor-on');
@@ -626,7 +625,7 @@ function createReveal() {
       revealEl(e.target);
       io.unobserve(e.target);
     }
-  }, { threshold: 0.02, rootMargin: '120px 24px 120px 24px' });
+  }, { threshold: 0.05, rootMargin: '-24px 0px -24px 0px' });
 
   const scrollerIOs = new WeakMap();
   const bindScrollers = () => {
@@ -730,13 +729,13 @@ function createTilt(loop) {
   let hovered = null;
   let insideInnerMagnet = false;
 
-  const PERSPECTIVE = 1200;
+  const PERSPECTIVE = 900;
 
   const getLimits = (el) => {
     const sc = el.dataset.tiltScale;
-    if (sc === 'orb') return { maxX: 3.0, maxY: 3.0 };
-    if (sc === 'subtle') return { maxX: 2.0, maxY: 2.4 };
-    return { maxX: 2.4, maxY: 2.8 };
+    if (sc === 'orb') return { maxX: 4.0, maxY: 4.0 };
+    if (sc === 'subtle') return { maxX: 2.8, maxY: 3.4 };
+    return { maxX: 3.4, maxY: 4.0 };
   };
 
   const ensure = (el) => {
@@ -828,9 +827,10 @@ function createTilt(loop) {
         el.style.removeProperty('--tilt-ry');
         state.delete(el);
       } else {
-        el.style.transform = `perspective(${PERSPECTIVE}px) rotateX(${st.rx.toFixed(3)}deg) rotateY(${st.ry.toFixed(3)}deg)`;
+        const hoverScale = returning ? 1 : 1.015;
+        el.style.transform = `perspective(${PERSPECTIVE}px) rotateX(${st.rx.toFixed(3)}deg) rotateY(${st.ry.toFixed(3)}deg) scale(${hoverScale})`;
         el.style.setProperty('--tilt-ry', st.ry.toFixed(2));
-        el.style.setProperty('--sheen-op', Math.min(0.26, mag * 0.09).toFixed(3));
+        el.style.setProperty('--sheen-op', Math.min(0.42, mag * 0.13).toFixed(3));
         busy = true;
       }
     }
@@ -890,10 +890,10 @@ function createMagnet(loop) {
       }
 
       const isSoft = el.dataset.fx === 'magnet-soft';
-      const margin = isSoft ? 30 : 48;
-      const maxX = isSoft ? 4.2 : 6.5;
-      const maxY = isSoft ? 3.2 : 5.0;
-      const labelRatio = isSoft ? 0.28 : 0.35;
+      const margin = isSoft ? 44 : 68;
+      const maxX = isSoft ? 6.5 : 11.0;
+      const maxY = isSoft ? 5.0 : 8.5;
+      const labelRatio = isSoft ? 0.36 : 0.48;
 
       if (p.seen && p.inside) {
         const r = el.getBoundingClientRect();
@@ -939,9 +939,9 @@ function createMagnet(loop) {
       }
 
       const returning = st.tx === 0 && st.ty === 0;
-      // 吸附紧致（k=210,c=25），释放弹性轻回（k=250,c=20，单次轻弹归位）
-      const k = returning ? 250 : 210;
-      const c = returning ? 20 : 25;
+      // 吸附紧致（k=220,c=24），释放弹性回正（k=280,c=17）
+      const k = returning ? 280 : 220;
+      const c = returning ? 17 : 24;
       st.vx += (k * (st.tx - st.x) - c * st.vx) * sec;
       st.vy += (k * (st.ty - st.y) - c * st.vy) * sec;
       st.x += st.vx * sec;

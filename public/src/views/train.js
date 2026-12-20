@@ -103,7 +103,7 @@ export default function trainView() {
       h(
         'div',
         { class: 'tr-spot__left' },
-        h('div', { class: 'tr-spot__kicker' }, '此刻最宜'),
+        h('div', { class: 'tr-spot__kicker' }, `此刻最宜 · ${hero.brain}`),
         h('h2', { class: 'tr-spot__title' }, hero.title),
         h('p', { class: 'tr-spot__desc' }, hero.desc),
         h(
@@ -165,10 +165,15 @@ export default function trainView() {
         ),
         h(
           'div',
-          { class: 'tr-room__foot' },
-          h('strong', { class: 'tr-room__title' }, g.title),
-          h('span', { class: 'tr-room__role' }, g.role),
-          h('span', { class: 'tr-room__arrow', 'aria-hidden': 'true' }, '→'),
+          { class: 'tr-room__body' },
+          h('span', { class: 'tr-room__brain' }, g.brain),
+          h(
+            'div',
+            { class: 'tr-room__foot' },
+            h('strong', { class: 'tr-room__title' }, g.title),
+            h('span', { class: 'tr-room__arrow', 'aria-hidden': 'true' }, '→'),
+          ),
+          h('p', { class: 'tr-room__desc' }, g.desc),
         ),
       )),
     );
@@ -186,6 +191,7 @@ export default function trainView() {
         role: 'tab',
         'aria-selected': code === mood ? 'true' : 'false',
         class: `tr-filter${code === mood ? ' is-on' : ''}`,
+        'data-fx': 'magnet-soft',
         onClick: (e) => {
           playKeyClick();
           mood = code;

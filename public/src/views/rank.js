@@ -1,6 +1,7 @@
 // 健脑房 v27 —— 极简实时排行榜（折叠改昵称 + 纯棱镜徽章悬停 + 语义 table + 吸底位置）
 
 import { api } from '../api.js';
+import { openAuthModal } from './auth-modal.js';
 import { editorialShell, h } from './shell.js';
 import { playKeyClick } from '../fx/audio.js';
 import { iconSvg, tierBadgeSvg } from './visuals.js';
@@ -96,12 +97,17 @@ export default function rankView() {
     activeGame = game;
     try {
       const data = await api.leaderboard(game, includeSeeds);
+      const isAuthed = Boolean(data.authenticated);
+      boardHost.classList.toggle('is-locked', !isAuthed);
       if (data.nickname) {
         currentNick = data.nickname;
         if (!editingNick) nickInput.value = data.nickname;
         nickPill.textContent = `昵称：${currentNick}`;
       }
-      if (data.me) {
+      if (!isAuthed) {
+        myRankEl.textContent = '🔒';
+        mySubEl.textContent = '登录解锁排位';
+      } else if (data.me) {
         myRankEl.textContent = `#${data.me.rank}`;
         mySubEl.textContent = `超 ${data.me.percentile}%`;
       } else {
@@ -111,6 +117,7 @@ export default function rankView() {
 
       const items = Array.isArray(data.items) ? data.items : [];
       if (!items.length) {
+        boardHost.classList.remove('is-locked');
         boardHost.replaceChildren(
           h(
             'div',
@@ -122,6 +129,7 @@ export default function rankView() {
         return;
       }
 
+      const visibleItems = isAuthed ? items : items.slice(0, 10);
       const table = h(
         'table',
         { class: 'rk-table' },
@@ -145,10 +153,16 @@ export default function rankView() {
         h(
           'tbody',
           {},
-          ...items.map((r, idx) => h(
+          ...visibleItems.map((r, idx) => {
+            const blurCls = !isAuthed
+              ? (idx >= 6 ? 'rk-row--blur-heavy' : idx >= 3 ? 'rk-row--blur-soft' : '')
+              : '';
+            const rowCls = [r.is_me ? 'is-me' : '', blurCls].filter(Boolean).join(' ') || undefined;
+            return h(
             'tr',
             {
-              class: r.is_me ? 'is-me' : undefined,
+              class: rowCls,
+              'aria-hidden': (!isAuthed && idx >= 3) ? 'true' : undefined,
               'data-reveal': idx < 8 ? 'up' : undefined,
               'data-reveal-delay': idx < 8 ? String(idx * 28) : undefined,
             },
@@ -194,11 +208,50 @@ export default function rankView() {
             ),
             h('td', { class: 'rk-col-num' }, h('strong', { class: 'rk-score' }, String(Math.round(r.score)))),
             h('td', { class: 'rk-col-num' }, h('span', { class: 'rk-pct' }, `${r.percentile}%`)),
-          )),
+          );
+          }),
         ),
       );
 
-      const stickyMe = data.me
+      const lockVeil = !isAuthed
+        ? h(
+          'div',
+          { class: 'rk-mosaic-veil', role: 'region', 'aria-label': '登录解锁完整排行榜' },
+          h(
+            'div',
+            { class: 'rk-unlock-card', 'data-fx': 'tilt', 'data-fx-spot': '1' },
+            h('span', { class: 'rk-unlock-card__kicker' }, '完整榜单仅对登录用户开放'),
+            h('h2', { class: 'rk-unlock-card__title' }, '登录后查看全站排名与段位'),
+            h('p', { class: 'rk-unlock-card__desc' }, '同步你的六维历史成绩，与真实玩家同榜竞技，换设备不丢记录。'),
+            h(
+              'div',
+              { class: 'rk-unlock-card__acts' },
+              h(
+                'button',
+                {
+                  type: 'button',
+                  class: 'rs-btn rs-btn--primary',
+                  'data-fx': 'magnet',
+                  onClick: () => openAuthModal('login'),
+                },
+                h('span', { class: 'rs-btn__label' }, '立即登录 →'),
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  class: 'rs-btn',
+                  'data-fx': 'magnet-soft',
+                  onClick: () => openAuthModal('register'),
+                },
+                h('span', { class: 'rs-btn__label' }, '免费注册'),
+              ),
+            ),
+          ),
+        )
+        : null;
+
+      const stickyMe = (isAuthed && data.me)
         ? h(
           'div',
           { class: 'rk-my-sticky', 'data-fx-spot': '1', 'aria-label': '我的当前排名' },
@@ -219,7 +272,7 @@ export default function rankView() {
         )
         : null;
 
-      boardHost.replaceChildren(table, stickyMe || '');
+      boardHost.replaceChildren(table, lockVeil || '', stickyMe || '');
     } catch {
       boardHost.replaceChildren(h('p', { class: 'rs-muted' }, '榜单暂不可用。'));
     }

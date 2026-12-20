@@ -13,7 +13,8 @@ const STARTERS = [
 ];
 
 const PROVIDERS = [
-  { id: 'deepseek', name: 'DeepSeek', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat' },
+  { id: 'deepseek', name: 'DeepSeek V4.1 Flash', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-v4-flash' },
+  { id: 'deepseek-pro', name: 'DeepSeek V4.1 Pro', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-v4-pro' },
   { id: 'openai', name: 'OpenAI', endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
   { id: 'kimi', name: 'Kimi', endpoint: 'https://api.moonshot.cn/v1/chat/completions', model: 'moonshot-v1-8k' },
   { id: 'qwen', name: '通义千问', endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', model: 'qwen-plus' },
@@ -35,10 +36,15 @@ function saveHistory(arr) {
 
 export function getByokConfig() {
   try {
+    let savedModel = (localStorage.getItem('resnap.byok.model') || '').trim();
+    if (savedModel === 'deepseek-chat') {
+      savedModel = 'deepseek-v4-flash';
+      localStorage.setItem('resnap.byok.model', savedModel);
+    }
     return {
       key: (localStorage.getItem('resnap.byok') || '').trim(),
       endpoint: (localStorage.getItem('resnap.byok.endpoint') || PROVIDERS[0].endpoint).trim(),
-      model: (localStorage.getItem('resnap.byok.model') || PROVIDERS[0].model).trim(),
+      model: (savedModel || PROVIDERS[0].model).trim(),
       provider: (localStorage.getItem('resnap.byok.provider') || 'deepseek').trim(),
     };
   } catch {
@@ -245,7 +251,7 @@ export function buildChatPanel({ role = 'explainer', inline = false, onClose = n
     const modelInput = h('input', {
       type: 'text',
       value: cfg.model,
-      placeholder: 'deepseek-chat / gpt-4o-mini / qwen-plus',
+      placeholder: 'deepseek-v4-flash / deepseek-v4-pro / gpt-4o-mini',
     });
 
     const presetRow = h('div', { class: 'rc-presets' });

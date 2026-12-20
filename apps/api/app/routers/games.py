@@ -616,17 +616,24 @@ def get_leaderboard(
     """获取总榜或 6 款单游戏实时榜单，支持过滤常模基线玩家。"""
     anon = _resolve_anon_key(anon_key, x_anon_key)
     user = svc.ensure_user(db, anon)
+    is_auth = (user.account_type == "registered")
     rows = _build_leaderboard_rows(db, game, include_seeds=include_seeds, viewer_user_id=user.id)
     me_row = next((r for r in rows if r["user_id"] == user.id), None)
-    clean_top = [
-        {k: v for k, v in r.items() if k != "user_id"} | {"is_me": r["user_id"] == user.id}
-        for r in rows[:20]
-    ]
+    clean_top = []
+    for idx, r in enumerate(rows[:20]):
+        item = {k: v for k, v in r.items() if k != "user_id"} | {"is_me": r["user_id"] == user.id}
+        if not is_auth and idx >= 3 and not item["is_me"]:
+            raw_nick = str(item.get("nickname") or "玩家")
+            item["nickname"] = f"{raw_nick[0]}•••"
+            item["masked"] = True
+        clean_top.append(item)
     me_clean = ({k: v for k, v in me_row.items() if k != "user_id"} | {"is_me": True}) if me_row else None
     return {
         "game": game,
         "game_name": "综合总榜" if game == "all" else GAME_CATALOG[game]["name"],
         "include_seeds": include_seeds,
+        "authenticated": is_auth,
+        "preview_limit": 3,
         "total_players": len(rows),
         "items": clean_top,
         "me": me_clean,
