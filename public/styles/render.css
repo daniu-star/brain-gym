@@ -1,0 +1,185 @@
+/* 屏幕渲染器：底图 + 绝对定位文本层。
+ * 文本层尺寸与设计稿 1440×900 完全一致，因此 1 CSS px = 1 设计 px。
+ */
+
+.screen {
+  position: relative;
+  width: var(--board-w);
+  height: var(--board-h);
+  overflow: hidden;
+  background: var(--n-900);
+  transition: opacity var(--route-ms) var(--ease), transform var(--route-ms) var(--ease);
+}
+
+.screen__bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* 方案 A：去照片化程序表面（统一 108deg 左上暖光柱 + 微结构噪点，零模糊上采样与版权债） */
+.screen__bg--dark {
+  background-color: #0d0b0c;
+  background-image:
+    radial-gradient(64% 58% at 14% 12%, rgba(255, 218, 168, 0.13) 0%, rgba(255, 218, 168, 0.03) 38%, rgba(13, 11, 12, 0) 74%),
+    linear-gradient(108deg, rgba(255, 218, 168, 0.07) 0%, rgba(13, 11, 12, 0) 46%, rgba(44, 58, 66, 0.10) 100%);
+}
+
+.screen__bg--paper {
+  background-color: #f2ece0;
+  background-image:
+    radial-gradient(60% 50% at 14% 10%, rgba(255, 250, 240, 0.65) 0%, rgba(242, 236, 224, 0) 70%),
+    linear-gradient(108deg, #faf6ee 0%, #efe8da 58%, #e4ddd0 100%);
+}
+
+.screen__bg--dark::after,
+.screen__bg--paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 认知任务触屏作答条（保障移动/平板 ≥48×48px 命中区，零视觉正反馈） */
+.touch-pad {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  z-index: 20;
+}
+
+.touch-btn {
+  min-width: 136px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 218, 168, 0.32);
+  background: rgba(18, 15, 16, 0.78);
+  color: #f6eee0;
+  font: 500 16px/1 var(--sans);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.screen--08-switch .touch-btn {
+  background: rgba(246, 241, 230, 0.92);
+  color: #1f1b18;
+  border-color: rgba(31, 27, 24, 0.28);
+}
+
+.screen__glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.screen__text {
+  position: absolute;
+  inset: 0;
+}
+
+/* 单个文本节点：绝对定位、不强加行高（行高来自设计稿，逐节点写死） */
+.tx {
+  position: absolute;
+  margin: 0;
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tx--sans {
+  font-family: var(--sans);
+}
+
+.tx--serif {
+  font-family: var(--serif);
+}
+
+.tx--mono {
+  font-family: var(--mono);
+}
+
+/* 竖排（Ardot writingMode: vertical-rl） */
+.tx--vert {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: pre;
+}
+
+
+/* 手机屏是 390×844 的窄板，与 1440×900 的画板不同尺寸 */
+.screen--07-mobile {
+  width: 390px;
+  height: 844px;
+}
+
+/* 长页屏（落地页 2010）由视图写 --board-h，这里允许高过画板 */
+.screen--tall {
+  overflow: visible;
+}
+
+/* 训练屏：任何过渡一律禁用（反成瘾红线） */
+.screen[data-mode="training"] {
+  transition: none;
+}
+
+.route-enter {
+  opacity: 0;
+  transform: translateY(var(--route-rise));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .route-enter {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* 测量屏：进度提示给读屏用，视觉上不占位（不新增可见文案） */
+.assess__hint {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* 刺激层：只有出现/消失，没有过渡（训练屏零动效红线） */
+.stim { will-change: opacity; }
+
+/* ---- 趋势折线（屏 03）------------------------------------------------------
+   设计稿里这条线是烘在底图上的；底图那份示例线已用 tools/erase_trend.py 擦掉，
+   前端画真的。容器与设计稿一致：贴着屏底往上 96px，高 396px。 */
+/* 占位（bottom/height）由 core/chart.js 的 CHART_BOX 下发，这里只管样式 */
+.chart {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* 左侧 0–24% 是被左栏文字压住的地方，与设计稿一致的渐隐 */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 24%, #000 33%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 24%, #000 33%, #000 100%);
+}
+
+.chart svg .trend-chart__line {
+  filter: drop-shadow(0 0 18px rgba(255, 206, 150, .55))
+          drop-shadow(0 0 46px rgba(240, 168, 104, .32));
+}

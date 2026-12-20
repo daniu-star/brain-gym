@@ -1,0 +1,43 @@
+// 健脑房 v26 —— 精简屏视图注册表（已清零 110 KB+ v1–v22 废弃静态导入）
+
+import todayView from './today.js';
+import evidenceView from './evidence.js';
+import trendView from './trend.js';
+import aiView from './ai.js';
+import trainView from './train.js';
+import rankView from './rank.js';
+import challengeView from './challenge.js';
+import settleView from './settle.js';
+import {
+  createNbackChamberView,
+  createFlankerChamberView,
+  createSwitchChamberView,
+} from './focus-tasks.js';
+import {
+  createBreathView,
+  createStroopView,
+  createTrailView,
+} from './micro-games.js';
+
+const cover = todayView;
+const landing = todayView;
+const mobile = todayView;
+const trend = trendView;
+const evidence = evidenceView;
+const ai = aiView;
+const train = trainView;
+const rank = rankView;
+const challenge = challengeView;
+const switchScreen = () => createSwitchChamberView();
+const flanker = () => createFlankerChamberView();
+const nback = () => createNbackChamberView({ mode: 'assess' });
+const nbackTrain = () => createNbackChamberView({ mode: 'train' });
+const breath = () => createBreathView();
+const stroop = () => createStroopView();
+const trail = () => createTrailView();
+const settle = settleView;
+
+export {
+  cover, landing, trend, evidence, ai, train, rank, challenge,
+  switchScreen, flanker, nback, nbackTrain, breath, stroop, trail, settle, mobile, todayView,
+};

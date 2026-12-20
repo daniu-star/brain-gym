@@ -1,0 +1,421 @@
+/* 健脑房 v27 —— 棱镜光滴光标 + 六大光学微交互样式（全量走 tokens.css 语义令牌） */
+
+/* 仅当启用专属光标且未进入原生回退态时隐藏系统光标（绝不覆写文本工字标） */
+html.fx-cursor-on:not(.fx-cursor-off),
+html.fx-cursor-on:not(.fx-cursor-off) * {
+  cursor: none !important;
+}
+
+/* ==================== 1. 专属光标：棱镜光滴 · 日晷微芒（零布局重排） ==================== */
+.fx-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ease);
+  contain: layout style paint;
+}
+.fx-cursor[data-ready='1'] { opacity: 1; }
+.fx-cursor[data-idle='soft'] { opacity: 0.18; transition: opacity 600ms var(--ease); }
+.fx-cursor[data-idle='sleep'] { opacity: 0; transition: opacity 600ms var(--ease); }
+.fx-cursor[data-hidden='true'] { opacity: 0 !important; transition: opacity 90ms ease-out; }
+
+.fx-cursor__core,
+.fx-cursor__halo,
+.fx-cursor__ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.fx-cursor__core {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 2px;
+  background: var(--ink-1);
+  box-shadow: 0 0 0 1.5px var(--bg-surface), var(--shadow-sm);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+.fx-cursor[data-state='hot'] .fx-cursor__core,
+.fx-cursor[data-state='magnet'] .fx-cursor__core {
+  background: var(--accent-amber);
+}
+.fx-cursor[data-state='landmark'] .fx-cursor__core {
+  background: var(--accent-teal);
+  box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 4px var(--focus-halo);
+}
+
+.fx-cursor__halo {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: var(--r-pill);
+  border: 1.25px solid var(--spot-rim-teal);
+  background: radial-gradient(circle, var(--spot-teal) 0%, transparent 72%);
+  opacity: 0;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+.fx-cursor[data-state='hot'] .fx-cursor__halo,
+.fx-cursor[data-state='magnet'] .fx-cursor__halo {
+  border-color: var(--spot-rim-warm);
+  background: radial-gradient(circle, var(--spot-amber) 0%, transparent 72%);
+}
+.fx-cursor[data-state='landmark'] .fx-cursor__halo {
+  border-color: var(--spot-rim-teal);
+  background: radial-gradient(circle, var(--spot-teal) 0%, var(--spot-amber) 68%, transparent 78%);
+}
+
+.fx-cursor__ripple {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--accent-amber-glow);
+  opacity: 0;
+}
+.fx-cursor__ripple.is-rippling {
+  animation: fxPrismRipple 340ms var(--ease-out) forwards;
+}
+@keyframes fxPrismRipple {
+  0% { opacity: 0.56; scale: 0.35; }
+  100% { opacity: 0; scale: 1.65; }
+}
+
+/* ==================== 2. 悬停反馈胶囊（暖白磨砂玻璃，与下拉面板同材质） ==================== */
+.fx-label {
+  position: fixed;
+  top: var(--ly, -9999px);
+  left: var(--lx, -9999px);
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-1);
+  font-family: var(--sans);
+  font-size: var(--fs-cap);
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-md);
+  transform: translate(-50%, 6px) scale(0.95);
+  transition: opacity 110ms ease-out, transform 180ms var(--ease);
+}
+.fx-label[data-on='1'] {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity 160ms var(--ease), transform 200ms var(--ease);
+}
+.fx-label__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--accent-teal);
+  flex-shrink: 0;
+}
+.fx-label__main {
+  font-weight: 600;
+  color: var(--ink-1);
+}
+.fx-label__sub {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.fx-label__sub::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--ink-3);
+}
+
+/* 悬停对象本体联动反馈 */
+[data-fx-hovered='1'] .tr-room__arrow {
+  transform: translateX(4px);
+  color: var(--accent-teal);
+}
+
+/* ==================== 3. 下拉菜单（滑出 + 14px 隐形桥 + 精准 1s 停顿读条） ==================== */
+.fx-menu,
+.rs-dropdown__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  min-width: 204px;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--border-glass);
+  transform: translateY(-8px) scale(0.985);
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease), transform 210ms var(--ease), visibility 0ms linear 210ms;
+}
+/* 隐形桥接带：彻底消除触发器与面板间 10px 悬空死区 */
+.rs-dropdown__panel::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+/* 1s 停顿顶部静默读条 */
+.rs-dropdown__panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--accent-teal), var(--accent-amber-glow));
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.rs-dropdown__panel[data-on='1'][data-grace='1']::after {
+  opacity: 0.72;
+  animation: fxGraceBar 1000ms linear forwards;
+}
+@keyframes fxGraceBar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.fx-menu[data-on='1'],
+.rs-dropdown__panel[data-on='1'] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition-delay: 0ms;
+}
+
+.rs-dropdown__chev {
+  transition: transform 200ms var(--ease);
+}
+.rs-dropdown[data-open='1'] .rs-dropdown__chev {
+  transform: rotate(180deg);
+}
+
+.rs-dropdown--rooms .rs-dropdown__panel--grid {
+  left: 50%;
+  right: auto;
+  min-width: 340px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px;
+  transform-origin: top center;
+  transform: translate(-50%, -8px) scale(0.985);
+}
+.rs-dropdown--rooms .rs-dropdown__panel--grid[data-on='1'] {
+  transform: translate(-50%, 0) scale(1);
+}
+
+.fx-menu__item,
+.rs-dropdown__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-1);
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: background-color 140ms ease, color 140ms ease, opacity 170ms var(--ease), transform 190ms var(--ease);
+}
+.rs-dropdown__panel[data-on='1'] .rs-dropdown__item {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 0) * 32ms);
+}
+.rs-dropdown__panel[data-on='0'] .rs-dropdown__item {
+  transition-delay: 0ms;
+}
+.fx-menu__item:hover,
+.fx-menu__item:focus-visible,
+.rs-dropdown__item:hover,
+.rs-dropdown__item:focus-visible {
+  background: var(--bg-teal-soft);
+  color: var(--ink-1);
+}
+.rs-dropdown__room {
+  justify-content: flex-start;
+  padding: 8px 10px;
+}
+.rs-dropdown__room-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink-1);
+}
+.rs-dropdown__room-time {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: var(--fs-cap);
+  color: var(--ink-3);
+}
+
+/* ==================== 4. 光标聚光灯效果（卡内暖光 + 棱边折射 + 组焦点反差） ==================== */
+.fx-spot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  border-radius: var(--r-pill);
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, var(--spot-warm) 0%, var(--spot-teal) 52%, transparent 72%);
+  transition: opacity 240ms ease-out;
+}
+.fx-spot[data-on='dim'] { opacity: 0.28; }
+.fx-spot[data-on='true'] { opacity: 0.62; }
+
+/* 聚光目标：双伪元素零新增 DOM */
+[data-fx-spot] {
+  position: relative;
+}
+[data-fx-spot]:not(.rs-orb-free)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background:
+    radial-gradient(290px circle at var(--mx, 50%) var(--my, 50%), var(--spot-warm) 0%, var(--spot-amber) 38%, transparent 72%),
+    linear-gradient(calc(118deg + var(--tilt-ry, 0) * 6deg), transparent 30%, rgba(255, 253, 248, var(--sheen-op, 0)) 50%, transparent 70%);
+  transition: opacity 220ms var(--ease);
+}
+[data-fx-spot][data-spot-on='1']:not(.rs-orb-free)::before {
+  opacity: 1;
+}
+
+[data-fx-spot]:not(.rs-orb-free)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--spot-rim-warm) 0%, var(--spot-rim-teal) 46%, transparent 74%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 220ms var(--ease);
+}
+[data-fx-spot][data-spot-on='1']:not(.rs-orb-free)::after,
+[data-fx-spot][data-spot-near='1']:not(.rs-orb-free)::after {
+  opacity: 1;
+}
+[data-fx-spot]:not(.rs-orb-free) > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* 组内聚焦：被聚光卡片凸显，其余砖块微柔退让 */
+[data-fx-spot-group] [data-fx-spot] {
+  transition: opacity 240ms var(--ease), box-shadow 240ms var(--ease), background-color 220ms ease;
+}
+[data-fx-spot-group][data-has-spot='1'] [data-fx-spot]:not([data-spot-on='1']) {
+  opacity: 0.86;
+}
+[data-fx-spot][data-spot-on='1']:not(.rs-orb-free) {
+  box-shadow: var(--shadow-md);
+}
+
+/* ==================== 5. 四向滚动渐显（独立 translate 属性，零冲突） ==================== */
+html.fx-reveal-on [data-reveal]:not([data-reveal-on='1']) {
+  opacity: 0;
+  translate: 0 var(--reveal-rise);
+}
+html.fx-reveal-on [data-reveal='down']:not([data-reveal-on='1']) {
+  translate: 0 calc(var(--reveal-rise) * -1);
+}
+html.fx-reveal-on [data-reveal='left']:not([data-reveal-on='1']) {
+  translate: -18px 0;
+}
+html.fx-reveal-on [data-reveal='right']:not([data-reveal-on='1']) {
+  translate: 18px 0;
+}
+[data-reveal] {
+  transition: opacity var(--reveal-ms) var(--ease) var(--reveal-delay, 0ms),
+    translate var(--reveal-ms) var(--ease) var(--reveal-delay, 0ms);
+}
+[data-reveal][data-reveal-on='1'] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ==================== 6. 倾斜卡片 & 磁吸按钮 ==================== */
+[data-fx='tilt'] {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+[data-fx='magnet'],
+[data-fx='magnet-soft'] {
+  will-change: transform;
+}
+.rs-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  will-change: transform;
+}
+
+/* 高对比度键盘焦点环（排除程序化路由容器 #main） */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--focus-halo);
+}
+main:focus, main:focus-visible, #main:focus, #main:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-cursor, .fx-label, .fx-spot { display: none !important; }
+  [data-reveal] { opacity: 1 !important; translate: none !important; transition: none !important; }
+  [data-fx='tilt'], [data-fx='magnet'], [data-fx='magnet-soft'] { transform: none !important; }
+  .rs-dropdown__panel, .rs-dropdown__item { transition: none !important; }
+}
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  .fx-cursor, .fx-label, .fx-spot { display: none !important; }
+  [data-reveal] { opacity: 1 !important; translate: none !important; transition: none !important; }
+  [data-fx='tilt'], [data-fx='magnet'], [data-fx='magnet-soft'] { transform: none !important; }
+}
+@media print {
+  .fx-cursor, .fx-label, .fx-spot, .fx-menu, .rs-dropdown__panel { display: none !important; }
+  [data-reveal] { opacity: 1 !important; translate: none !important; }
+}

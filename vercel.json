@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "apps/web",
   "functions": {
     "api/index.py": {
       "includeFiles": "{apps/api/**,packages/**,kb/db/kb_meta.sqlite3}"
