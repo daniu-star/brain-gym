@@ -24,7 +24,9 @@ _raw_db = (
     or ""
 ).strip()
 if _raw_db.startswith("postgres://"):
-    _raw_db = "postgresql://" + _raw_db[len("postgres://"):]
+    _raw_db = "postgresql+psycopg://" + _raw_db[len("postgres://"):]
+elif _raw_db.startswith("postgresql://"):
+    _raw_db = "postgresql+psycopg://" + _raw_db[len("postgresql://"):]
 DB_URL = _raw_db or f"sqlite:///{(DATA_DIR / 'resnap.db').as_posix()}"
 SERVER_SECRET = os.environ.get("RESNAP_SECRET", "dev-only-not-a-secret")
 APP_ENV = os.environ.get("RESNAP_ENV", "dev").strip().lower()

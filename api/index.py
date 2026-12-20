@@ -23,7 +23,10 @@ from app.db import init_db  # noqa: E402
 from app.main import app as _core_api  # noqa: E402
 from app.routers import share as share_router  # noqa: E402
 
-init_db()
+try:
+    init_db()
+except Exception as _db_exc:  # noqa: BLE001
+    print(f"[braingym] init_db deferred: {type(_db_exc).__name__}: {_db_exc}", flush=True)
 
 
 class _VercelPathRestoreMiddleware:
