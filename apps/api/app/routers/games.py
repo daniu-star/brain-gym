@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session as OrmSession
 
 from .. import services as svc
@@ -290,8 +290,21 @@ def _verify_and_score(body: "GameScoreIn") -> tuple[float, float, float | None, 
     return sc, round(float(body.accuracy), 3), (round(float(body.avg_rt_ms), 1) if body.avg_rt_ms is not None else None), body.max_combo, meta
 
 
-def _build_leaderboard_rows(db: OrmSession, game: str, include_seeds: bool = True) -> list[dict]:
+def _build_leaderboard_rows(
+    db: OrmSession,
+    game: str,
+    include_seeds: bool = True,
+    viewer_user_id: str | None = None,
+) -> list[dict]:
     _ensure_seed_board(db)
+    # 榜单治理：公共榜单仅展示正式账号（+ 可选常模基线）及当前查看者自己，防止僵尸游客污染公共榜
+    vis_conds = [User.account_type == "registered"]
+    if include_seeds:
+        vis_conds.append(User.anon_key.like("seed-%"))
+    if viewer_user_id:
+        vis_conds.append(User.id == viewer_user_id)
+    vis_filter = or_(*vis_conds)
+
     if game == "all":
         sub = (
             select(
@@ -309,6 +322,7 @@ def _build_leaderboard_rows(db: OrmSession, game: str, include_seeds: bool = Tru
                 func.count(sub.c.game_id).label("games_played"),
             )
             .join(sub, sub.c.user_id == User.id)
+            .where(vis_filter)
             .group_by(User.id)
             .order_by(func.avg(sub.c.best_s).desc())
         )
@@ -346,6 +360,7 @@ def _build_leaderboard_rows(db: OrmSession, game: str, include_seeds: bool = Tru
     stmt = (
         select(User, sub.c.best_s, sub.c.best_combo)
         .join(sub, sub.c.user_id == User.id)
+        .where(vis_filter)
         .order_by(sub.c.best_s.desc())
     )
     if not include_seeds:
@@ -462,7 +477,7 @@ def submit_game_score(
     )
     next_diff = _recommend_difficulty(recent_same, body.difficulty)
 
-    board = _build_leaderboard_rows(db, body.game_id)
+    board = _build_leaderboard_rows(db, body.game_id, viewer_user_id=user.id)
     me_row = next((r for r in board if r["user_id"] == user.id), None)
     new_rank = me_row["rank"] if me_row else len(board)
     rank_delta = prev_rank - new_rank
@@ -560,7 +575,7 @@ def get_games_profile(
     ]
     next_task = next((m for m in mainline if not m["done"]), mainline[0])
 
-    board = _build_leaderboard_rows(db, "all")
+    board = _build_leaderboard_rows(db, "all", viewer_user_id=user.id)
     me_row = next((r for r in board if r["user_id"] == user.id), None)
 
     day_buckets: dict[str, list[float]] = {}
@@ -601,7 +616,7 @@ def get_leaderboard(
     """获取总榜或 6 款单游戏实时榜单，支持过滤常模基线玩家。"""
     anon = _resolve_anon_key(anon_key, x_anon_key)
     user = svc.ensure_user(db, anon)
-    rows = _build_leaderboard_rows(db, game, include_seeds=include_seeds)
+    rows = _build_leaderboard_rows(db, game, include_seeds=include_seeds, viewer_user_id=user.id)
     me_row = next((r for r in rows if r["user_id"] == user.id), None)
     clean_top = [
         {k: v for k, v in r.items() if k != "user_id"} | {"is_me": r["user_id"] == user.id}

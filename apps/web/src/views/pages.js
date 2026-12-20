@@ -1,9 +1,10 @@
 // 健脑房 v26 —— 四个语义化文档页：/consent、/settings、/report、/share/:slug
 // 升级：统一品牌与红线口径 + 跨设备匿名恢复码导入导出 + 完整删号清理反馈
 
-import { api, anonKey, setAnonKey } from '../api.js';
+import { api, anonKey, setAnonKey, resetGuestAnonKey } from '../api.js';
 import { getByok, setByok } from './ai.js';
-import { editorialShell, h } from './shell.js';
+import { openAuthModal, performLogout, refreshAuthState } from './auth-modal.js';
+import { editorialShell, formatLocalStamp, h } from './shell.js';
 
 function docShell(active, title, subtitle, ...body) {
   const route = active.replace(/^#/, '');
@@ -61,7 +62,66 @@ export function consentView() {
 export function settingsView() {
   const msg = h('p', { class: 'rp-note', role: 'status' }, '');
 
-  // 1. 跨设备恢复码（匿名标识复制与导入）
+  // 0. 账号身份卡片（支持登录 / 注册 / 切换 / 退出）
+  const authSummaryEl = h('p', { class: 'rs-muted' }, '正在检查账号状态…');
+  const authActionsEl = h('div', { class: 'rp-actions' });
+  const paintAuthCard = (st) => {
+    if (st?.authenticated) {
+      authSummaryEl.textContent = `已登录：${st.nickname || st.username}（@${st.username}${st.email ? ` · ${st.email}` : ''}）· 记录与其他用户完全隔离`;
+      authActionsEl.replaceChildren(
+        h('button', { class: 'rp-btn', type: 'button', onClick: () => openAuthModal('account') }, '账号详情'),
+        h('button', { class: 'rp-btn rp-btn--danger', type: 'button', onClick: () => performLogout() }, '退出登录'),
+      );
+    } else {
+      authSummaryEl.textContent = '当前为游客体验态（仅存本机浏览器）。登录后可跨设备同步并防止共用电脑串号。';
+      authActionsEl.replaceChildren(
+        h('button', { class: 'rp-btn rp-btn--primary', type: 'button', onClick: () => openAuthModal('login') }, '登录 / 切换账号'),
+        h('button', { class: 'rp-btn', type: 'button', onClick: () => openAuthModal('register') }, '注册并保留当前记录'),
+      );
+    }
+  };
+  refreshAuthState().then(paintAuthCard);
+
+  // 1. 近期训练历史记录管理（支持单局异常记录剔除）
+  const historyListEl = h('div', { class: 'rs-history-list' }, h('p', { class: 'rs-muted' }, '正在加载历史记录…'));
+  const loadHistory = async () => {
+    try {
+      const res = await api.history('all', 30);
+      const items = res.items || [];
+      if (!items.length) {
+        historyListEl.replaceChildren(h('p', { class: 'rs-muted' }, '暂无训练记录，完成任意一局后会显示在这里。'));
+        return;
+      }
+      const diffCn = { easy: '简单', normal: '普通', hard: '困难' };
+      historyListEl.replaceChildren(...items.map((it) => h(
+        'div',
+        { class: 'rs-history-row' },
+        h('div', { class: 'rs-history-row__main' },
+          h('strong', {}, `${it.game_name} · ${it.score} 分`),
+          h('span', { class: 'rs-history-row__meta' },
+            `${diffCn[it.difficulty] || it.difficulty} · 超过 ${Math.round(it.percentile)}% · ${formatLocalStamp(it.created_at)}`),
+        ),
+        h('button', {
+          type: 'button',
+          class: 'rs-history-del',
+          onClick: async () => {
+            try {
+              await api.deleteHistoryItem(it.id);
+              msg.textContent = `已剔除「${it.game_name} ${it.score} 分」记录，基线与段位已自动更新。`;
+              loadHistory();
+            } catch (e) {
+              msg.textContent = `剔除失败：${e.message}`;
+            }
+          },
+        }, '剔除'),
+      )));
+    } catch {
+      historyListEl.replaceChildren(h('p', { class: 'rs-muted' }, '暂未能拉取云端历史记录。'));
+    }
+  };
+  loadHistory();
+
+  // 2. 跨设备恢复码（游客备用）
   const curCode = anonKey();
   const importIn = h('input', { class: 'rp-input', placeholder: '粘贴旧设备的匿名恢复码（anon-...）' });
   const copyCode = async () => {
@@ -134,25 +194,52 @@ export function settingsView() {
     }
   };
 
-  let armed = false;
-  const delBtn = h('button', { class: 'rp-btn rp-btn--danger', type: 'button' }, '清空全部记录');
-  delBtn.addEventListener('click', async () => {
-    if (!armed) {
-      armed = true;
-      delBtn.textContent = '再次点击确认清空';
+  let clearArmed = false;
+  const clearBtn = h('button', { class: 'rp-btn', type: 'button' }, '清空训练历史（保留账号）');
+  clearBtn.addEventListener('click', async () => {
+    if (!clearArmed) {
+      clearArmed = true;
+      clearBtn.textContent = '再次点击确认清空历史';
       return;
     }
     try {
-      await api.removeMe();
-      localStorage.removeItem('resnap.anon');
+      await api.clearHistory();
+      sessionStorage.removeItem('resnap.last_war_report');
+      msg.textContent = '已清空全部训练与策略历史，账号与登录态已保留。';
+      clearArmed = false;
+      clearBtn.textContent = '清空训练历史（保留账号）';
+      loadHistory();
+    } catch (e) {
+      msg.textContent = `清空失败：${e.message}`;
+    }
+  });
+
+  let armed = false;
+  const delPwIn = h('input', { class: 'rp-input', type: 'password', placeholder: '注销已登录账号时请输入登录密码确认', style: 'max-width:260px;' });
+  const delBtn = h('button', { class: 'rp-btn rp-btn--danger', type: 'button' }, '彻底注销账号');
+  delBtn.addEventListener('click', async () => {
+    if (!armed) {
+      armed = true;
+      delBtn.textContent = '再次点击确认注销';
+      return;
+    }
+    try {
+      const st = await refreshAuthState();
+      if (st?.authenticated) {
+        await api.deleteAccount({ password: delPwIn.value, confirm: 'DELETE' });
+      } else {
+        await api.removeMe();
+      }
+      resetGuestAnonKey();
       localStorage.removeItem('resnap.consent');
       localStorage.removeItem('resnap.chat.history');
       sessionStorage.removeItem('resnap.last_war_report');
-      msg.textContent = '已清空本机与云端记录。';
-      armed = false;
-      delBtn.textContent = '清空全部记录';
+      msg.textContent = '已彻底注销账号并清空本机与云端记录。';
+      setTimeout(() => location.reload(), 600);
     } catch (e) {
-      msg.textContent = `清空失败：${e.message}`;
+      msg.textContent = e.code === 'password_confirm_failed' ? '密码不正确，请输入当前账号密码确认注销。' : `注销失败：${e.message}`;
+      armed = false;
+      delBtn.textContent = '彻底注销账号';
     }
   });
 
@@ -163,8 +250,22 @@ export function settingsView() {
     h(
       'section',
       { class: 'rp-card' },
-      h('h2', { class: 'rp-card__h2' }, '跨设备恢复码'),
-      h('p', { class: 'rp-muted' }, '换设备前复制恢复码，在新设备粘贴导入即可同步全部段位、趋势与榜单昵称。'),
+      h('h2', { class: 'rp-card__h2' }, '账号与登录管理'),
+      authSummaryEl,
+      authActionsEl,
+    ),
+    h(
+      'section',
+      { class: 'rp-card' },
+      h('h2', { class: 'rp-card__h2' }, '历史训练记录（近 30 局）'),
+      h('p', { class: 'rp-muted' }, '若某局中途被打断，可直接剔除异常局，系统会自动重算你的近 7 日基线与段位。'),
+      historyListEl,
+    ),
+    h(
+      'section',
+      { class: 'rp-card' },
+      h('h2', { class: 'rp-card__h2' }, '游客恢复码（备用）'),
+      h('p', { class: 'rp-muted' }, '未注册游客也可复制恢复码到新设备同步，建议直接注册账号更省心。'),
       h('div', { class: 'rp-form rp-form--row' },
         h('button', { class: 'rp-btn', type: 'button', onClick: copyCode }, '复制恢复码'),
         importIn,
@@ -188,11 +289,17 @@ export function settingsView() {
     h(
       'section',
       { class: 'rp-card' },
-      h('h2', { class: 'rp-card__h2' }, '导出与重置'),
+      h('h2', { class: 'rp-card__h2' }, '导出、清空与注销'),
       h(
         'div',
         { class: 'rp-actions' },
         h('button', { class: 'rp-btn', type: 'button', onClick: doExport }, '导出 JSON 数据'),
+        clearBtn,
+      ),
+      h(
+        'div',
+        { class: 'rp-form rp-form--row', style: 'margin-top:12px;' },
+        delPwIn,
         delBtn,
       ),
     ),

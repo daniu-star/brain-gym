@@ -49,8 +49,20 @@ def init_db() -> None:
     if DB_URL.startswith("sqlite"):
         with engine.begin() as conn:
             u_cols = {row[1] for row in conn.execute(text("PRAGMA table_info(user)")).fetchall()}
-            if "nickname" not in u_cols:
-                conn.execute(text("ALTER TABLE user ADD COLUMN nickname VARCHAR(32)"))
+            migrations = [
+                ("nickname", "ALTER TABLE user ADD COLUMN nickname VARCHAR(32)"),
+                ("account_type", "ALTER TABLE user ADD COLUMN account_type VARCHAR(16) DEFAULT 'guest'"),
+                ("username", "ALTER TABLE user ADD COLUMN username VARCHAR(32)"),
+                ("email", "ALTER TABLE user ADD COLUMN email VARCHAR(120)"),
+                ("email_verified", "ALTER TABLE user ADD COLUMN email_verified BOOLEAN DEFAULT 0"),
+                ("password_hash", "ALTER TABLE user ADD COLUMN password_hash VARCHAR(200)"),
+                ("last_login_at", "ALTER TABLE user ADD COLUMN last_login_at DATETIME"),
+            ]
+            for col, ddl in migrations:
+                if col not in u_cols:
+                    conn.execute(text(ddl))
+            conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_user_username ON user (username)"))
+            conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_user_email ON user (email)"))
             g_cols = {row[1] for row in conn.execute(text("PRAGMA table_info(game_score)")).fetchall()}
             if g_cols and "meta" not in g_cols:
                 conn.execute(text("ALTER TABLE game_score ADD COLUMN meta JSON"))

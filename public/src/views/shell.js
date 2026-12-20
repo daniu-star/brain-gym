@@ -3,6 +3,7 @@
 import { ensureSingletonAtmosphere } from '../fx/atmosphere.js';
 import { isSoundOn, toggleSound } from '../fx/audio.js';
 import { iconSvg, dimGlyphSvg } from './visuals.js';
+import { renderAccountCapsule } from './auth-modal.js';
 
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
@@ -210,6 +211,7 @@ export function editorialShell(activeRoute, mainChildren) {
       h(
         'div',
         { class: 'rs-header__tools' },
+        renderAccountCapsule(),
         soundBtn,
         mobileChatBtn,
       ),

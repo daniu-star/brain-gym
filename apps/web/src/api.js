@@ -43,12 +43,21 @@ export function setAnonKey(nextKey) {
   }
 }
 
+export function resetGuestAnonKey() {
+  const fresh = `anon-${uuid()}`;
+  try {
+    localStorage.setItem(ANON_KEY, fresh);
+  } catch { /* 忽略 */ }
+  return fresh;
+}
+
 async function once(method, path, body, idemKey, extraHeaders = {}, timeoutMs = TIMEOUT_MS) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(BASE + path, {
       method,
+      credentials: 'include',
       headers: {
         'content-type': 'application/json',
         'x-anon-key': anonKey(),
@@ -60,8 +69,14 @@ async function once(method, path, body, idemKey, extraHeaders = {}, timeoutMs = 
     });
     if (!res.ok) {
       const detail = await res.text().catch(() => '');
-      const err = new Error(`${method} ${path} → ${res.status} ${detail.slice(0, 200)}`);
+      let parsedDetail = detail.slice(0, 200);
+      try {
+        const j = JSON.parse(detail);
+        if (j?.detail) parsedDetail = String(j.detail);
+      } catch { /* plain text */ }
+      const err = new Error(parsedDetail || `${method} ${path} → ${res.status}`);
       err.status = res.status;
+      err.code = parsedDetail;
       throw err;
     }
     return res.status === 204 ? null : res.json();
@@ -177,6 +192,26 @@ export const api = {
   share: (slug) => request('GET', `/share/${encodeURIComponent(slug)}`),
   createShare: (body) => request('POST', '/share/cards', { ...body, anon_key: anonKey() }),
   consent: () => request('POST', '/me/consent', { anon_key: anonKey() }),
+
+  authMe: () => request('GET', '/auth/me', undefined, { retry: false }),
+  sendOtp: (email, purpose = 'register') =>
+    request('POST', '/auth/send-otp', { email, purpose }, { retry: false, timeoutMs: 12000 }),
+  register: (body) =>
+    request('POST', '/auth/register', { ...body, guest_anon_key: anonKey() }, { retry: false }),
+  login: (body) =>
+    request('POST', '/auth/login', { ...body, guest_anon_key: anonKey() }, { retry: false }),
+  mergeGuest: (guest_anon_key, action) =>
+    request('POST', '/auth/merge-guest', { guest_anon_key, action }, { retry: false }),
+  resetPassword: (body) =>
+    request('POST', '/auth/reset-password', body, { retry: false }),
+  logout: () => request('POST', '/auth/logout', {}, { retry: false }),
+
+  history: (game = 'all', limit = 40) =>
+    request('GET', `/me/history?game=${encodeURIComponent(game)}&limit=${limit}`),
+  deleteHistoryItem: (scoreId) =>
+    request('DELETE', `/me/history/${encodeURIComponent(scoreId)}`, undefined, { retry: false }),
+  clearHistory: () => request('POST', '/me/clear-history', {}, { retry: false }),
+  deleteAccount: (body) => request('POST', '/me/delete-account', body, { retry: false }),
 
   me: () => request('GET', '/me'),
   settings: (patch) => request('PUT', '/me/settings', { ...patch, anon_key: anonKey() }),

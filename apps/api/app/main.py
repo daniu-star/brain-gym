@@ -24,8 +24,11 @@ from .routers import evidence as evidence_router
 from .routers import share as share_router
 from .routers import ai as ai_router
 from .routers import ab as ab_router
+from .routers import auth as auth_router
 from .routers import me as me_router
 from .routers import games as games_router
+from . import auth_core as ac
+from .db import SessionLocal
 from .models import AiEvent, GameScore, IdempotencyRecord, MeasureSession, ProductEvent, ScoreSnapshot, User
 from .schemas import (AnonAuth, DimScore, Health, SessionIn, SessionOut, SettleOut,
                       TrialAck, TrialsIn, TrendOut, TrendPoint, UserOut)
@@ -40,17 +43,61 @@ async def lifespan(_: FastAPI):
     yield
 
 
+class _SessionIdentityMiddleware:
+    """已登录会话强制覆盖 X-Anon-Key 为认证账号身份，并将浏览器原游客键透传到 X-Guest-Anon-Key。"""
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") == "http":
+            headers = list(scope.get("headers") or [])
+            token = None
+            raw_anon = None
+            for k, v in headers:
+                kl = k.lower()
+                if kl == b"cookie":
+                    for part in v.decode("latin-1").split(";"):
+                        part = part.strip()
+                        if part.startswith(f"{ac.SESSION_COOKIE_NAME}="):
+                            token = part.split("=", 1)[1].strip()
+                            break
+                elif kl == b"authorization" and not token:
+                    val = v.decode("latin-1").strip()
+                    if val.lower().startswith("bearer "):
+                        token = val[7:].strip()
+                elif kl == b"x-anon-key":
+                    raw_anon = v.decode("latin-1").strip()
+
+            if token:
+                db = SessionLocal()
+                try:
+                    auth_user = ac.get_session_user(db, token)
+                finally:
+                    db.close()
+                if auth_user is not None:
+                    new_headers = [(k, v) for k, v in headers if k.lower() not in (b"x-anon-key", b"x-guest-anon-key")]
+                    new_headers.append((b"x-anon-key", auth_user.anon_key.encode("latin-1")))
+                    if raw_anon and raw_anon != auth_user.anon_key:
+                        new_headers.append((b"x-guest-anon-key", raw_anon.encode("latin-1")))
+                    scope = dict(scope)
+                    scope["headers"] = new_headers
+        await self.inner(scope, receive, send)
+
+
 app = FastAPI(title="Resnap API", version=API_VERSION, lifespan=lifespan)
+app.include_router(auth_router.router)
 app.include_router(evidence_router.router)
 app.include_router(share_router.router)
 app.include_router(ai_router.router)
 app.include_router(ab_router.router)
 app.include_router(me_router.router)
 app.include_router(games_router.router)
+app.add_middleware(_SessionIdentityMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
-    allow_credentials=False,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -102,6 +149,7 @@ def _user(db: OrmSession, anon_key: str | None) -> User:
 # ------------------------------------------------------------------- sessions
 @app.post("/sessions", response_model=SessionOut, status_code=201)
 def create_session(body: SessionIn,
+                   x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
                    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
                    db: OrmSession = Depends(get_db)) -> SessionOut:
     if body.fast and APP_ENV == "prod":
@@ -114,7 +162,7 @@ def create_session(body: SessionIn,
         ))
         if cached is not None:
             return SessionOut(**cached.body)
-    user = _user(db, body.anon_key)
+    user = _user(db, x_anon_key or body.anon_key)
     sess, seq = svc.create_session(db, user, body.mod, body.fast, body.kind)
     out = SessionOut(
         session_id=sess.id, mod=sess.mod, kind=sess.kind, seed=sess.seed, sequence=seq,
