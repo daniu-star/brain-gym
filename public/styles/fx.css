@@ -1,9 +1,10 @@
 /* 健脑房 v27 —— 棱镜光滴光标 + 六大光学微交互样式（全量走 tokens.css 语义令牌） */
 
-/* 仅当启用专属光标且未进入原生回退态时隐藏系统光标（绝不覆写文本工字标） */
-html.fx-cursor-on:not(.fx-cursor-off),
-html.fx-cursor-on:not(.fx-cursor-off) * {
-  cursor: none !important;
+/* 保留系统原生清晰光标，避免自定义光标覆盖造成点击滞后或失焦 */
+body:has(.rs-auth-overlay) .fx-label,
+body:has(.rc-drawer[data-open="1"]) .fx-label {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* ==================== 1. 专属光标：棱镜光滴 · 日晷微芒（零布局重排） ==================== */
@@ -188,7 +189,7 @@ html.fx-cursor-on:not(.fx-cursor-off) * {
 }
 .rs-dropdown__panel[data-on='1'][data-grace='1']::after {
   opacity: 0.95;
-  animation: fxGraceBar 1000ms linear forwards;
+  animation: fxGraceBar 200ms linear forwards;
 }
 @keyframes fxGraceBar {
   from { transform: scaleX(1); }
@@ -345,12 +346,9 @@ html.fx-cursor-on:not(.fx-cursor-off) * {
   z-index: 2;
 }
 
-/* 组内聚焦：被聚光卡片凸显，其余砖块柔退让至 0.68 */
+/* 组内聚焦：仅提升聚焦卡阴影层次，不暗化相邻卡片以保持信息可读 */
 [data-fx-spot-group] [data-fx-spot] {
-  transition: opacity 240ms var(--ease), box-shadow 240ms var(--ease), background-color 220ms ease;
-}
-[data-fx-spot-group][data-has-spot='1'] [data-fx-spot]:not([data-spot-on='1']) {
-  opacity: 0.68;
+  transition: box-shadow 240ms var(--ease), background-color 220ms ease;
 }
 [data-fx-spot][data-spot-on='1']:not(.rs-orb-free) {
   box-shadow: var(--shadow-lg);

@@ -13,7 +13,7 @@ const noHover = () => matchMedia('(hover: none)').matches || matchMedia('(pointe
 
 export function effectsAllowed(route) {
   if (reduced() || noHover()) return false;
-  if (route === '/assess' || route.startsWith('/train/')) return false;
+  if (route === '/assess' || route === '/challenge' || route.startsWith('/train/')) return false;
   if (MOTION_VETO_SELECTORS?.length && document.querySelector('[data-mode="training"]')) return false;
   return true;
 }
@@ -26,7 +26,7 @@ function ensureDropdownMenus() {
   menusInstalled = true;
 
   const timers = new WeakMap();
-  const GRACE_MS = 1000;
+  const GRACE_MS = 200;
   const trail = [];
 
   const getPanel = (wrap) => wrap?.querySelector?.('.fx-menu, .rs-dropdown__panel');
@@ -73,13 +73,14 @@ function ensureDropdownMenus() {
     if (!panel || panel.dataset.on !== '1') return;
     clearTimeout(timers.get(wrap));
     panel.dataset.grace = '1';
+    const delay = inAimCone(wrap) ? Math.max(GRACE_MS, 420) : GRACE_MS;
     const id = setTimeout(() => {
       if (wrap.matches(':hover') || panel.matches(':hover')) {
         panel.dataset.grace = '0';
         return;
       }
       closeNow(wrap);
-    }, GRACE_MS);
+    }, delay);
     timers.set(wrap, id);
   };
 
@@ -268,7 +269,7 @@ function createCursor(loop, host) {
     clearTimeout(softTimer);
     clearTimeout(sleepTimer);
     softTimer = setTimeout(() => { layer.dataset.idle = 'soft'; }, 5000);
-    sleepTimer = setTimeout(() => { layer.dataset.idle = 'soft'; }, 12000);
+    sleepTimer = setTimeout(() => { layer.dataset.idle = 'sleep'; }, 12000);
   };
 
   const onOver = (e) => {
@@ -455,6 +456,7 @@ function createHoverLabel(host) {
 
   const showFor = (t, delayMs = 55) => {
     if (!t || t === current) return;
+    if (document.querySelector('.rs-auth-overlay, .rc-drawer[data-open="1"]')) return;
     const text = (t.dataset.fxLabel || t.dataset.name || t.dataset.label || '').trim();
     if (!text) return;
     const sub = (t.dataset.fxSub || '').trim();
@@ -520,10 +522,12 @@ function createSpotlight(loop, host) {
   let activeCard = null;
   let activeGroup = null;
   let scanQueued = false;
+  let atmoRef = document.querySelector('.rs-atmo');
 
   const refreshCards = () => {
     scanQueued = false;
     cards = [...document.querySelectorAll('[data-fx-spot]')];
+    atmoRef = document.querySelector('.rs-atmo');
   };
   const queueRefresh = () => {
     if (scanQueued) return;
@@ -569,20 +573,23 @@ function createSpotlight(loop, host) {
     spot.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
     spot.dataset.on = activeCard ? 'true' : 'dim';
 
-    // 轻微景深视差
-    const atmo = document.querySelector('.rs-atmo');
-    if (atmo && innerWidth > 0 && innerHeight > 0) {
+    // 轻微景深视差（复用缓存 ref，读后再写避免强制回流）
+    if (atmoRef && innerWidth > 0 && innerHeight > 0) {
       const nx = (p.x / innerWidth - 0.5) * 2;
       const ny = (p.y / innerHeight - 0.5) * 2;
-      atmo.style.setProperty('--px', `${(-nx * 10).toFixed(1)}px`);
-      atmo.style.setProperty('--py', `${(-ny * 8).toFixed(1)}px`);
+      atmoRef.style.setProperty('--px', `${(-nx * 10).toFixed(1)}px`);
+      atmoRef.style.setProperty('--py', `${(-ny * 8).toFixed(1)}px`);
     }
 
-    let updated = 0;
+    const reads = [];
     for (let i = 0; i < cards.length; i += 1) {
       const c = cards[i];
       if (!c.isConnected) continue;
-      const r = c.getBoundingClientRect();
+      reads.push({ c, r: c.getBoundingClientRect() });
+    }
+    let updated = 0;
+    for (let i = 0; i < reads.length; i += 1) {
+      const { c, r } = reads[i];
       const dx = Math.max(0, r.left - p.x, p.x - r.right);
       const dy = Math.max(0, r.top - p.y, p.y - r.bottom);
       const edgeDist = Math.hypot(dx, dy);
@@ -693,20 +700,34 @@ function createReveal() {
   const mo = new MutationObserver(debouncedScan);
   mo.observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
 
-  // 1400ms 安全看门狗：绝不让任何视口内元素卡在透明态
-  const watchdog = setInterval(() => {
-    for (const el of document.querySelectorAll('[data-reveal]:not([data-reveal-on="1"])')) {
-      const r = el.getBoundingClientRect();
-      if (r.top < innerHeight + 24 && r.bottom > -24) revealEl(el);
-    }
-  }, 1400);
+  // 一次性安全兜底：仅在扫描后 1200ms 触发一次，避免常驻 setInterval
+  let watchdogTimer = null;
+  const scheduleWatchdog = () => {
+    clearTimeout(watchdogTimer);
+    watchdogTimer = setTimeout(() => {
+      for (const el of document.querySelectorAll('[data-reveal]:not([data-reveal-on="1"])')) {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight + 24 && r.bottom > -24) revealEl(el);
+      }
+    }, 1200);
+  };
+  scheduleWatchdog();
+
+  let atmoEl = document.querySelector('.rs-atmo');
+  const mo2Scan = () => {
+    atmoEl = document.querySelector('.rs-atmo');
+    debouncedScan();
+    scheduleWatchdog();
+  };
+  mo.disconnect();
+  const moWrap = new MutationObserver(mo2Scan);
+  moWrap.observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
 
   const onScroll = () => {
     scan();
-    const atmo = document.querySelector('.rs-atmo');
-    if (atmo) {
+    if (atmoEl && atmoEl.isConnected) {
       const shift = Math.max(-64, Math.min(64, -window.scrollY * 0.06));
-      atmo.style.setProperty('--parallax-y', `${shift.toFixed(1)}px`);
+      atmoEl.style.setProperty('--parallax-y', `${shift.toFixed(1)}px`);
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -715,9 +736,9 @@ function createReveal() {
   return () => {
     document.documentElement.classList.remove('fx-reveal-on');
     clearTimeout(scanTimer);
-    clearInterval(watchdog);
+    clearTimeout(watchdogTimer);
     io.disconnect();
-    mo.disconnect();
+    moWrap.disconnect();
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', debouncedScan);
   };
@@ -880,9 +901,15 @@ function createMagnet(loop) {
     const sec = dt / 1000;
     let bestMag = { strength: 0, pullX: 0, pullY: 0, angle: 0 };
 
+    const reads = [];
     for (let i = 0; i < els.length; i += 1) {
       const el = els[i];
       if (!el.isConnected) continue;
+      reads.push({ el, r: el.getBoundingClientRect() });
+    }
+
+    for (let i = 0; i < reads.length; i += 1) {
+      const { el, r } = reads[i];
       let st = state.get(el);
       if (!st) {
         st = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
@@ -896,7 +923,6 @@ function createMagnet(loop) {
       const labelRatio = isSoft ? 0.36 : 0.48;
 
       if (p.seen && p.inside) {
-        const r = el.getBoundingClientRect();
         // 减去自身当前位移以获得静止基准框，避免磁吸正反馈抖动
         const baseL = r.left - st.x;
         const baseR = r.right - st.x;
@@ -994,7 +1020,7 @@ export function installEffects(route, host = document.body) {
 
   const teardowns = [
     createMagnet(loop),
-    createCursor(loop, host),
+    ...(globalThis.__ENABLE_CUSTOM_CURSOR ? [createCursor(loop, host)] : []),
     createHoverLabel(host),
     createSpotlight(loop, host),
     createReveal(),

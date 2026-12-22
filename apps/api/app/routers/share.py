@@ -11,14 +11,14 @@ import html
 import io
 import secrets
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import HTMLResponse, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session as OrmSession
 
 from .. import services as svc
 from ..db import get_db
-from ..models import MeasureSession, ScoreSnapshot, ShareCard, User
+from ..models import GameScore, MeasureSession, ScoreSnapshot, ShareCard, User
 from ..schemas import ShareCardIn, ShareCardOut, ShareCardView
 from ..settings import PUBLIC_ORIGIN
 
@@ -26,12 +26,21 @@ router = APIRouter(tags=["share"])
 
 
 @router.post("/share/cards", response_model=ShareCardOut)
-def create_card(body: ShareCardIn, db: OrmSession = Depends(get_db)) -> ShareCardOut:
-    user = db.scalar(select(User).where(User.anon_key == body.anon_key))
+def create_card(
+    body: ShareCardIn,
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
+) -> ShareCardOut:
+    key = (x_anon_key or body.anon_key or "").strip()
+    user = db.scalar(select(User).where(User.anon_key == key))
     if user is None:
         raise HTTPException(status_code=404, detail="user_not_found")
 
     snap: ScoreSnapshot | None = None
+    card_index: int | None = None
+    card_status: str | None = None
+    card_day: str | None = None
+
     if body.session_id:
         sess = db.get(MeasureSession, body.session_id)
         if sess is None or sess.user_id != user.id:
@@ -42,13 +51,32 @@ def create_card(body: ShareCardIn, db: OrmSession = Depends(get_db)) -> ShareCar
     else:
         ctx = svc.latest_day(db, user)
         snap = ctx["snap"]
-        if snap is None:
+
+    if snap is not None:
+        card_index = int(snap.index)
+        card_status = str(snap.status)
+        card_day = svc.local_day(snap.created_at, user.tz)
+    else:
+        # 融合 v29 GameScore 主流程：允许直接为近期游戏记录生成分享签
+        g_rows = list(
+            db.scalars(
+                select(GameScore)
+                .where(GameScore.user_id == user.id)
+                .order_by(GameScore.created_at.desc())
+                .limit(6)
+            ).all()
+        )
+        if not g_rows:
             raise HTTPException(status_code=409, detail="no_valid_measurement")
+        avg_s = int(round(sum(float(r.score) for r in g_rows) / len(g_rows)))
+        import core.scoring as S  # noqa: PLC0415
+        card_index = avg_s
+        card_status = str(S.status_word(avg_s))
+        card_day = svc.local_day(g_rows[0].created_at, user.tz)
 
     slug = secrets.token_urlsafe(9)
-    day_str = svc.local_day(snap.created_at, user.tz)
-    card = ShareCard(slug=slug, user_id=user.id, index=int(snap.index),
-                     status=str(snap.status), date=day_str)
+    card = ShareCard(slug=slug, user_id=user.id, index=card_index,
+                     status=card_status, date=card_day)
     db.add(card)
     db.commit()
     return ShareCardOut(slug=slug, url=f"/share/{slug}")
@@ -65,13 +93,13 @@ def get_card(slug: str, db: OrmSession = Depends(get_db)) -> ShareCardView:
 # ---------------- OG 图（1200×630 真实 PNG，兼容微信/Twitter/Slack；无 PIL 时回落转义 SVG） ----------------
 _OG_TEMPLATE = """<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0d0b0c"/>
-  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#3a3229" stroke-width="1"/>
-  <text x="80" y="130" fill="#b5a78f" font-family="Noto Sans SC, sans-serif" font-size="26">健脑房 · 状态签</text>
-  <text x="80" y="330" fill="#f6eee0" font-family="Noto Sans SC, sans-serif" font-size="180">{index}</text>
-  <text x="{status_x}" y="330" fill="#d9603a" font-family="Noto Sans SC, sans-serif" font-size="64">{status}</text>
-  <text x="80" y="410" fill="#c4b9a8" font-family="Noto Sans SC, sans-serif" font-size="30">{date}</text>
-  <text x="80" y="540" fill="#8e8474" font-family="Noto Sans SC, sans-serif" font-size="24">健脑房 · 每天两分半，保持头脑轻盈</text>
+  <rect width="1200" height="630" fill="#f6f2e9"/>
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#d6cebc" stroke-width="2"/>
+  <text x="84" y="130" fill="#13666e" font-family="Noto Sans SC, sans-serif" font-size="28" font-weight="600">健脑房 · 今日状态签</text>
+  <text x="84" y="340" fill="#132830" font-family="Noto Sans SC, sans-serif" font-size="172" font-weight="700">{index}</text>
+  <text x="{status_x}" y="340" fill="#944b10" font-family="Noto Sans SC, sans-serif" font-size="60" font-weight="600">{status}</text>
+  <text x="84" y="420" fill="#49626e" font-family="Noto Sans SC, sans-serif" font-size="30">{date}</text>
+  <text x="84" y="540" fill="#49626e" font-family="Noto Sans SC, sans-serif" font-size="24">健脑房 · 每天两分半，保持头脑轻盈</text>
 </svg>
 """
 
@@ -149,7 +177,7 @@ _SHARE_HTML = """<!doctype html>
 margin:0;display:grid;place-items:center;min-height:100vh}}
 a{{display:inline-block;margin-top:16px;padding:12px 26px;border-radius:999px;background:#16333e;color:#fff;text-decoration:none}}</style>
 </head><body>
-<div style="text-align:center"><p style="font-size:28px;font-weight:700;margin:0">{index} · {status}</p><p style="color:#647f8c">{date} · 只与昨日相照</p><a href="/index.html#/share/{slug}">30 秒测测你此刻的状态 →</a></div>
+<div style="text-align:center"><p style="font-size:28px;font-weight:700;margin:0">{index} · {status}</p><p style="color:#49626e">{date} · 只与昨日相照</p><a href="/#/challenge">两分半测测你此刻的状态 →</a></div>
 </body></html>
 """
 

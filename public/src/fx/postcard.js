@@ -36,10 +36,10 @@ export function downloadClarityPostcard({ index, status, advice, stamp = '' } = 
   ctx.strokeRect(64, 64, W - 128, H - 128);
 
   // 顶标
-  ctx.fillStyle = '#1c7c84';
-  ctx.font = '600 26px "Plus Jakarta Sans", "Noto Sans SC", sans-serif';
+  ctx.fillStyle = '#13666e';
+  ctx.font = '600 26px "Noto Sans SC", "PingFang SC", sans-serif';
   ctx.fillText('健脑房 BRAIN GYM · 今日状态签', 112, 148);
-  ctx.fillStyle = '#647f8c';
+  ctx.fillStyle = '#4e6470';
   ctx.font = '400 24px "IBM Plex Mono", monospace';
   ctx.fillText(stamp || new Date().toLocaleDateString('zh-CN'), 112, 192);
 
@@ -68,15 +68,15 @@ export function downloadClarityPostcard({ index, status, advice, stamp = '' } = 
 
   // 主数字与状态词
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#14262e';
+  ctx.fillStyle = '#132830';
   ctx.font = '700 144px "IBM Plex Mono", monospace';
   ctx.fillText(index != null ? String(Math.round(index)) : '—', cx, cy + 28);
-  ctx.fillStyle = '#1c7c84';
+  ctx.fillStyle = '#13666e';
   ctx.font = '600 42px "Noto Serif SC", serif';
   ctx.fillText(status || '清醒记录', cx, cy + 98);
 
   // 一句体温建议
-  ctx.fillStyle = '#2b4550';
+  ctx.fillStyle = '#2d4550';
   ctx.font = '500 34px "Noto Serif SC", serif';
   const text = advice || '只与昨日相照，不和任何人比。';
   ctx.fillText(text.slice(0, 22), cx, 980);
@@ -84,8 +84,8 @@ export function downloadClarityPostcard({ index, status, advice, stamp = '' } = 
 
   // 底部克制落款
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#738c98';
-  ctx.font = '400 22px "Noto Sans SC", sans-serif';
+  ctx.fillStyle = '#944b10';
+  ctx.font = '400 22px "Noto Sans SC", "PingFang SC", sans-serif';
   ctx.fillText('健脑房 · 每天两分半，保持头脑轻盈', 112, H - 116);
 
   canvas.toBlob((blob) => {
@@ -93,7 +93,7 @@ export function downloadClarityPostcard({ index, status, advice, stamp = '' } = 
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `resnap-clarity-${Date.now()}.png`;
+    a.download = `braingym-clarity-${Date.now()}.png`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }, 'image/png');

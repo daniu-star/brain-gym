@@ -43,8 +43,10 @@ const ICONS = {
   trend: '<path d="M4 17l5-5 4 3 7-8M15.5 7H20v4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
   key: '<circle cx="8.5" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 12h8M17 12v3M20 12v2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
   home: '<path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
-  compass: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.2 8.8l-2 5.4-5.4 2 2-5.4 5.4-2z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+  compass: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.2 8.8l-2 5.4-5.4 2 2-5.4 5.4-2z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
   chat: '<path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 17.5h-7.5L7 20.5v-3H5A1.5 1.5 0 0 1 3.5 16V8A1.5 1.5 0 0 1 5 6.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  lock: '<rect x="5" y="11" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
 };
 
 export function iconSvg(name, size = 16, cls = 'rs-ico') {
@@ -235,7 +237,15 @@ export function buildBrainMapCard({ weakCode = 'wm', dimScores = {}, hasScore = 
     g.addEventListener('pointerleave', deactivate);
     g.addEventListener('focus', activate);
     g.addEventListener('blur', deactivate);
-    g.addEventListener('click', () => { location.hash = reg.href; });
+    g.addEventListener('click', () => {
+      const isTouch = matchMedia('(hover: none), (pointer: coarse)').matches;
+      if (isTouch && !g.classList.contains('is-focus')) {
+        // 触屏首次点击先高亮展示脑区底条说明，第二次点击或点底条按钮才跳转
+        activate();
+        return;
+      }
+      location.hash = reg.href;
+    });
     g.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = reg.href; }
     });
@@ -313,6 +323,7 @@ export function gameMiniSvg(gameId = 'nback') {
 
 /* ==================== 6. 主页能量球段位进度光环 ==================== */
 export function orbProgressSvg(progressPct = 0, color = '#13666e') {
+  const safeColor = /^#[0-9a-fA-F]{3,8}$/.test(String(color || '').trim()) ? String(color).trim() : '#13666e';
   const r = 114;
   const circ = 2 * Math.PI * r;
   const pct = Math.max(0.06, Math.min(1, (Number(progressPct) || 0) / 100));
@@ -322,7 +333,7 @@ export function orbProgressSvg(progressPct = 0, color = '#13666e') {
     'rs-orb-ring-svg',
     `
       <circle cx="128" cy="128" r="${r}" fill="none" stroke="rgba(19,40,48,0.08)" stroke-width="2.6"/>
-      <circle cx="128" cy="128" r="${r}" fill="none" stroke="${color}" stroke-width="3.6" stroke-linecap="round"
+      <circle cx="128" cy="128" r="${r}" fill="none" stroke="${safeColor}" stroke-width="3.6" stroke-linecap="round"
         stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-90 128 128)"/>
     `,
   );

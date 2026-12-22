@@ -278,9 +278,10 @@ def list_cov(
     db: OrmSession = Depends(get_db),
 ) -> dict:
     user = _user(db, _resolve_key(anon_key, x_anon_key))
-    since = (date.today() - timedelta(days=max(1, min(days, 90)))).isoformat()
+    tz = svc._tz(user.tz)
+    since_day = (date.fromisoformat(svc.local_day(svc.utcnow(), user.tz)) - timedelta(days=max(1, min(days, 90)))).isoformat()
     rows = db.scalars(
-        select(Covariate).where(Covariate.user_id == user.id, Covariate.day >= since)
+        select(Covariate).where(Covariate.user_id == user.id, Covariate.day >= since_day)
         .order_by(Covariate.day)
     ).all()
     return {"days": days, "count": len(rows),
@@ -384,21 +385,68 @@ def report(
                             "last": vals[-1] if vals else None,
                             "delta": (vals[-1] - vals[0]) if len(vals) > 1 else None}
 
+    # 融合 v29 GameScore 主流程：无旧 MeasureSession 时自动聚合游戏记录生成周报/月报
+    measured_count = len(snaps)
+    valid_days = len(valid)
+    invalid_count = len(snaps) - len([s for s in snaps if s.quality != "C"])
+    first_idx = valid[0].index if valid else None
+    last_idx = valid[-1].index if valid else None
+    total_delta = (valid[-1].index - valid[0].index) if len(valid) > 1 else None
     notable = []
     if len(valid) >= 2:
         cur = valid[-1].index
         ts = S.trend_state([s.index for s in valid[:-1]], cur)
         notable.append({"kind": "trend", **ts})
 
+    if not valid:
+        g_rows = list(
+            db.scalars(
+                select(GameScore)
+                .where(GameScore.user_id == user.id, GameScore.created_at >= since)
+                .order_by(GameScore.created_at.asc())
+            ).all()
+        )
+        if g_rows:
+            measured_count = len(g_rows)
+            invalid_count = 0
+            g_map = {"nback": "wm", "flanker": "ac", "switch": "ac", "breath": "ac", "stroop": "spd", "trail": "spd"}
+            day_all: dict[str, list[float]] = {}
+            day_dims: dict[str, dict[str, list[float]]] = {c: {} for c, _ in C.DIMS}
+            for gr in g_rows:
+                d_str = svc.local_day(gr.created_at, user.tz)
+                day_all.setdefault(d_str, []).append(float(gr.score))
+                dc = g_map.get(gr.game_id)
+                if dc:
+                    day_dims[dc].setdefault(d_str, []).append(float(gr.score))
+            days_sorted = sorted(day_all.keys())
+            valid_days = len(days_sorted)
+            daily_idx = [int(round(sum(day_all[d]) / len(day_all[d]))) for d in days_sorted]
+            first_idx = daily_idx[0]
+            last_idx = daily_idx[-1]
+            total_delta = (last_idx - first_idx) if len(daily_idx) > 1 else None
+            for code, _label in C.DIMS:
+                dd = day_dims[code]
+                ds = sorted(dd.keys())
+                vals = [int(round(sum(dd[d]) / len(dd[d]))) for d in ds]
+                dims_trend[code] = {
+                    "n": len(vals),
+                    "first": vals[0] if vals else None,
+                    "last": vals[-1] if vals else None,
+                    "delta": (vals[-1] - vals[0]) if len(vals) > 1 else None,
+                }
+            if len(daily_idx) >= 2:
+                ts = S.trend_state(daily_idx[:-1], daily_idx[-1])
+                notable.append({"kind": "trend", **ts})
+
     return {
         "kind": kind,
         "span_days": span,
-        "measured_sessions": len(snaps),
-        "valid_days": len(valid),
-        "invalid_sessions": len(snaps) - len([s for s in snaps if s.quality != "C"]),
-        "first_index": valid[0].index if valid else None,
-        "last_index": valid[-1].index if valid else None,
-        "delta": (valid[-1].index - valid[0].index) if len(valid) > 1 else None,
+        "measured_sessions": measured_count,
+        "valid_days": valid_days,
+        "invalid_sessions": invalid_count,
+        "first_index": first_idx,
+        "last_index": last_idx,
+        "delta": total_delta,
         "dims": dims_trend,
         "notable": notable,
         "mdc": C.MDC,

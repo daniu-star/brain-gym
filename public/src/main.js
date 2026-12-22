@@ -137,28 +137,10 @@ async function boot() {
 
   applyExperimentArms();
 
-  document.addEventListener('click', (e) => {
-    const hit = e.target.closest?.('[data-go]');
-    if (hit?.dataset.go) location.hash = `#${hit.dataset.go.replace(/^#+/, '')}`;
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    if (e.repeat) return;
-    const el = e.target.closest?.('[data-go], [role="link"], [role="button"]');
-    if (!el) return;
-    if (el.matches('button, a[href], input, select, textarea')) return;
-    if (e.key === ' ' && el.getAttribute('role') !== 'button') return;
-    if (el.dataset.go) {
-      e.preventDefault();
-      location.hash = `#${el.dataset.go.replace(/^#+/, '')}`;
-    }
-  });
-
+  // 清理历史遗留的全局 [data-go] 伪交互监听器（全站已迁为原生 <a>）
   router.onRoute((path, stage) => {
     installEffects(path);
     watchAriaCurrent(stage, path);
-    requestAnimationFrame(enhanceA11y);
   });
   router.start();
 
@@ -175,7 +157,8 @@ async function boot() {
 
 function recoverAfterFailure(err) {
   console.error('[brain-gym]', err);
-  for (const el of document.querySelectorAll('[inert]')) el.removeAttribute('inert');
+  // 仅清理主舞台上的异常 inert，避免误解除关闭态抽屉 (.rc-drawer) 的无障碍隔离
+  for (const el of document.querySelectorAll('#app [inert]')) el.removeAttribute('inert');
   document.documentElement.dataset.recovered = '1';
 }
 

@@ -13,34 +13,34 @@ const STARTERS = [
 ];
 
 const PROVIDERS = [
-  { id: 'deepseek', name: 'DeepSeek V4.1 Flash', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-v4-flash' },
-  { id: 'deepseek-pro', name: 'DeepSeek V4.1 Pro', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-v4-pro' },
+  { id: 'deepseek', name: 'DeepSeek Chat', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat' },
+  { id: 'deepseek-reasoner', name: 'DeepSeek Reasoner', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-reasoner' },
   { id: 'openai', name: 'OpenAI', endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
   { id: 'kimi', name: 'Kimi', endpoint: 'https://api.moonshot.cn/v1/chat/completions', model: 'moonshot-v1-8k' },
   { id: 'qwen', name: '通义千问', endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', model: 'qwen-plus' },
   { id: 'custom', name: '自定义', endpoint: '', model: '' },
 ];
 
-const HIST_KEY = 'resnap.chat.history';
+const HIST_KEY_BASE = 'resnap.chat.history';
+const getHistKey = () => {
+  try { return `${HIST_KEY_BASE}.${localStorage.getItem('resnap.anon') || 'guest'}`; }
+  catch { return HIST_KEY_BASE; }
+};
 
 function readHistory() {
   try {
-    const arr = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+    const arr = JSON.parse(localStorage.getItem(getHistKey()) || '[]');
     return Array.isArray(arr) ? arr.slice(-12) : [];
   } catch { return []; }
 }
 
 function saveHistory(arr) {
-  try { localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(-12))); } catch { /* ignore */ }
+  try { localStorage.setItem(getHistKey(), JSON.stringify(arr.slice(-12))); } catch { /* ignore */ }
 }
 
 export function getByokConfig() {
   try {
-    let savedModel = (localStorage.getItem('resnap.byok.model') || '').trim();
-    if (savedModel === 'deepseek-chat') {
-      savedModel = 'deepseek-v4-flash';
-      localStorage.setItem('resnap.byok.model', savedModel);
-    }
+    const savedModel = (localStorage.getItem('resnap.byok.model') || '').trim();
     return {
       key: (localStorage.getItem('resnap.byok') || '').trim(),
       endpoint: (localStorage.getItem('resnap.byok.endpoint') || PROVIDERS[0].endpoint).trim(),
@@ -325,16 +325,16 @@ export function buildChatPanel({ role = 'explainer', inline = false, onClose = n
       h('h3', { class: 'rc-cfg-title' }, '接入你的大模型 API（可选）'),
       h('p', { class: 'rc-cfg-desc' }, '不配置也能直接用本地知识库；填入自己的 API Key 可获得多轮深度定制回答。'),
       presetRow,
-      h('div', { class: 'rc-field' }, h('label', {}, 'API Key（必填）'), keyInput),
-      h('div', { class: 'rc-field' }, h('label', {}, '接口地址（OpenAI 兼容 HTTPS）'), epInput),
-      h('div', { class: 'rc-field' }, h('label', {}, '模型名称'), modelInput),
+      h('div', { class: 'rc-field' }, h('label', { for: 'rc-byok-key' }, 'API Key（必填）'), Object.assign(keyInput, { id: 'rc-byok-key' })),
+      h('div', { class: 'rc-field' }, h('label', { for: 'rc-byok-ep' }, '接口地址（OpenAI 兼容 HTTPS）'), Object.assign(epInput, { id: 'rc-byok-ep' })),
+      h('div', { class: 'rc-field' }, h('label', { for: 'rc-byok-md' }, '模型名称'), Object.assign(modelInput, { id: 'rc-byok-md' })),
       h('div', { class: 'rc-cfg-actions' }, saveBtn, cfg.key ? clearBtn : null),
       h(
         'button',
         { type: 'button', class: 'rc-cfg-skip', onClick: () => { playKeyClick(); setMode('chat'); } },
         '返回对话（使用本地知识库）→',
       ),
-      h('div', { class: 'rc-cfg-note' }, 'API Key 仅保存在当前浏览器，随时可切换或清空。'),
+      h('div', { class: 'rc-cfg-note' }, '密钥保存在当前浏览器；请求经无日志 HTTPS 代理转发以解决跨域，服务端绝不留存密钥或对话正文。'),
     );
   };
 
@@ -439,10 +439,12 @@ export function buildChatPanel({ role = 'explainer', inline = false, onClose = n
         history = history.slice(-12);
         saveHistory(history);
         pending.remove();
+        // 仅在模型回答里确实包含对应引用 ID 或主题高度相关时才附带引用，拒绝无脑硬贴伪溯源
+        const matchedCites = (ragRes?.citations || []).filter((c) => c.id && llmRes.reply.includes(c.id));
         appendBot({
           reply: llmRes.reply,
-          citations: ragRes?.citations || [],
-          suggested_actions: ragRes?.suggested_actions || [],
+          citations: matchedCites,
+          suggested_actions: [],
           took_ms: llmRes.took_ms,
           source: llmRes.source,
         });
@@ -512,7 +514,7 @@ export function buildChatPanel({ role = 'explainer', inline = false, onClose = n
 
   const wrapAttrs = inline
     ? { class: 'rc-inline', 'data-open': '1' }
-    : { class: 'rc-drawer', role: 'dialog', 'aria-label': '健脑房小助手', 'aria-modal': 'false', 'data-open': '0', inert: '' };
+    : { class: 'rc-drawer', role: 'dialog', 'aria-label': '健脑房小助手', 'aria-modal': 'false', 'data-open': '0', inert: '', hidden: '' };
   const wrap = h('div', wrapAttrs, head, cfgView, feed, chips, form);
 
   return {
@@ -524,38 +526,48 @@ export function buildChatPanel({ role = 'explainer', inline = false, onClose = n
       syncHeader();
       if (isOpen) {
         setMode('chat');
+        wrap.removeAttribute('hidden');
         wrap.removeAttribute('inert');
       } else {
         wrap.setAttribute('inert', '');
+        wrap.setAttribute('hidden', '');
       }
     },
   };
 }
 
 let mounted = null;
+let globalChatListenersBound = false;
 
 /** 挂载全局助手：默认直进对话（不强弹 Key 门槛）+ Escape 关闭 + 移动端顶栏联动 */
 export function ensureGlobalChatbot() {
   if (mounted && mounted.fab.isConnected) return mounted;
 
   let open = false;
+  let openFocusTimer = null;
   const setOpen = (next) => {
+    clearTimeout(openFocusTimer);
     open = Boolean(next);
     panel.syncOpen(open);
     panel.wrap.dataset.open = open ? '1' : '0';
     fab.replaceChildren(h('span', { class: 'rs-btn__label' }, iconSvg(open ? 'close' : 'spark', 16), open ? '收起' : '问健脑房'));
     fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) setTimeout(() => panel.input?.focus(), 60);
+    if (open) {
+      fab.removeAttribute('data-fx-label');
+      fab.removeAttribute('data-fx-sub');
+      openFocusTimer = setTimeout(() => panel.input?.focus(), 60);
+    } else {
+      fab.setAttribute('data-fx-label', '脑力顾问');
+      fab.setAttribute('data-fx-sub', '随口问问或配置个人 API');
+    }
   };
 
-  const panel = buildChatPanel({ onClose: () => setOpen(false) });
+  const panel = buildChatPanel({ onClose: () => { setOpen(false); fab.focus(); } });
   const fab = h(
     'button',
     {
       type: 'button',
       class: 'rc-fab',
-      'data-fx': 'magnet',
-      'data-fx-spot': '1',
       'data-fx-label': '脑力顾问',
       'data-fx-sub': '随口问问或配置个人 API',
       'aria-expanded': 'false',
@@ -564,21 +576,26 @@ export function ensureGlobalChatbot() {
     h('span', { class: 'rs-btn__label' }, iconSvg('spark', 16), '问健脑房'),
   );
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && open) {
-      e.preventDefault();
-      setOpen(false);
-    }
-  });
-  window.addEventListener('resnap:toggle-chat', () => {
-    playKeyClick();
-    setOpen(!open);
-  });
+  if (!globalChatListenersBound) {
+    globalChatListenersBound = true;
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mounted?.isOpen()) {
+        e.preventDefault();
+        mounted.setOpen(false);
+        mounted.fab.focus();
+      }
+    });
+    window.addEventListener('resnap:toggle-chat', () => {
+      playKeyClick();
+      mounted?.setOpen(!mounted.isOpen());
+    });
+  }
 
   document.body.append(panel.wrap, fab);
   mounted = {
     fab,
     drawer: panel.wrap,
+    isOpen: () => open,
     setOpen,
     setHidden(hidden) {
       fab.dataset.hidden = hidden ? '1' : '0';

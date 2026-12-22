@@ -11,7 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session as OrmSession
 
 from . import services as svc
-from .models import Covariate, User
+from .models import Covariate, GameScore, User
 
 MDC = 4.4
 
@@ -26,7 +26,7 @@ def _hour_slot(hour: int | None = None) -> tuple[str, str]:
 
 
 def build_user_profile(db: OrmSession, user: User) -> dict:
-    """基于近 30 天真实记录构建纵深画像，不编造任何未测数值。"""
+    """基于近 30 天真实记录（融合 ScoreSnapshot 与 GameScore）构建纵深画像，不编造任何未测数值。"""
     snaps = list(reversed(svc.recent_points(db, user.id, 30)))
     covs = list(
         db.scalars(
@@ -56,20 +56,46 @@ def build_user_profile(db: OrmSession, user: User) -> dict:
         for k in ("wm", "ac", "spd"):
             if isinstance(d.get(k), (int, float)):
                 dim_buckets[k].append(float(d[k]))
+
+    # 融合 v29 GameScore：无旧快照时自动以游戏日均值驱动基线、弱项与睡眠归因
+    day_scores: list[tuple[str, float]] = [
+        (svc.local_day(s.created_at, user.tz), float(s.index)) for s in snaps
+    ]
+    if not snaps:
+        g_rows = list(
+            db.scalars(
+                select(GameScore)
+                .where(GameScore.user_id == user.id)
+                .order_by(GameScore.created_at.desc())
+                .limit(90)
+            ).all()
+        )
+        g_map = {"nback": "wm", "flanker": "ac", "switch": "ac", "breath": "ac", "stroop": "spd", "trail": "spd"}
+        g_day_buckets: dict[str, list[float]] = {}
+        for gr in g_rows:
+            d_str = svc.local_day(gr.created_at, user.tz)
+            g_day_buckets.setdefault(d_str, []).append(float(gr.score))
+            dc = g_map.get(gr.game_id)
+            if dc and len(dim_buckets[dc]) < 7:
+                dim_buckets[dc].append(float(gr.score))
+        day_scores = [(d, sum(vs) / len(vs)) for d, vs in sorted(g_day_buckets.items(), reverse=True)[:30]]
+        days_count = len(day_scores)
+        indices = [v for _, v in day_scores]
+        baseline = round(float(median(indices)), 1) if indices else None
+
     dim_avgs = {k: round(sum(v) / len(v), 1) for k, v in dim_buckets.items() if v}
     weak_code = min(dim_avgs, key=dim_avgs.get) if dim_avgs else "wm"
 
-    # 分层归因：对比低睡日 vs 正常日（样本量 >= 3 且差值越过 MDC 才给出倾向性提示）
+    # 分层归因：对比低睡日 vs 正常日（样本量 >= 2 且差值越过 MDC 才给出倾向性提示）
     low_sleep_vals: list[float] = []
     good_sleep_vals: list[float] = []
-    for s in snaps:
-        day_str = s.date if hasattr(s, "date") and s.date else s.created_at.strftime("%Y-%m-%d")
+    for day_str, idx_val in day_scores:
         sl = cov_by_day.get(day_str, {}).get("sleep")
         if sl is not None:
             if sl < 6.5:
-                low_sleep_vals.append(float(s.index))
+                low_sleep_vals.append(float(idx_val))
             else:
-                good_sleep_vals.append(float(s.index))
+                good_sleep_vals.append(float(idx_val))
 
     profile_note = ""
     if len(low_sleep_vals) >= 2 and len(good_sleep_vals) >= 2:

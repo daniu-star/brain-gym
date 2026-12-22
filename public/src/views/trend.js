@@ -60,7 +60,7 @@ function build30DaySvg(points = []) {
     tl.setAttribute('x', '38'); tl.setAttribute('y', (ty + 4).toFixed(1));
     tl.setAttribute('text-anchor', 'end');
     tl.setAttribute('fill', '#49626e');
-    tl.setAttribute('font-size', '11');
+    tl.setAttribute('font-size', '13');
     tl.setAttribute('font-family', 'IBM Plex Mono, monospace');
     tl.textContent = String(tv);
     svg.appendChild(tl);
@@ -87,7 +87,7 @@ function build30DaySvg(points = []) {
     scoreTag.setAttribute('text-anchor', 'middle');
     scoreTag.setAttribute('fill', '#132830');
     scoreTag.setAttribute('font-size', '14');
-    scoreTag.setAttribute('font-weight', '600');
+    scoreTag.setAttribute('font-weight', '500');
     scoreTag.setAttribute('font-family', 'IBM Plex Mono, monospace');
     scoreTag.textContent = `${p0.date.slice(5)} · ${Math.round(p0.v)}`;
     svg.appendChild(scoreTag);
@@ -210,6 +210,7 @@ function buildTrendEl(trendData = null) {
       },
       h('div', { class: 'rs-dim-card__label' }, '最近得分'),
       h('div', { class: `rs-dim-card__num${cur ? '' : ' is-empty'}` }, cur ? String(Math.round(cur.index)) : '—'),
+      h('div', { class: 'rs-dim-card__sub' }, cur ? `记录于 ${cur.date}` : '完成一局即可点亮'),
     ),
     h(
       'div',
@@ -225,6 +226,7 @@ function buildTrendEl(trendData = null) {
       },
       h('div', { class: 'rs-dim-card__label' }, '较前次'),
       h('div', { class: `rs-dim-card__num${delta !== null ? '' : ' is-empty'}` }, deltaStr),
+      h('div', { class: 'rs-dim-card__sub' }, `波动门槛 ±${MDC} 分`),
     ),
     h(
       'div',
@@ -240,6 +242,7 @@ function buildTrendEl(trendData = null) {
       },
       h('div', { class: 'rs-dim-card__label' }, '活跃天数'),
       h('div', { class: `rs-dim-card__num${count ? '' : ' is-empty'}` }, String(count)),
+      h('div', { class: 'rs-dim-card__sub' }, '融合挑战与单练'),
     ),
   );
 

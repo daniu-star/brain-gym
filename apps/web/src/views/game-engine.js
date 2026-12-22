@@ -219,9 +219,9 @@ export function createGameHud({ totalSec = 60, onExpire = null } = {}) {
       }
       const avgRtMs = rts.length ? Math.round(rts.reduce((a, b) => a + b, 0) / rts.length) : null;
       const elapsedSec = Math.max(1, Math.round(elapsedAccumMs / 1000));
-      const diffCap = difficulty === 'hard' ? 99 : (difficulty === 'normal' ? 91 : 82);
+      const diffCap = difficulty === 'hard' ? 99 : (difficulty === 'normal' ? 91.5 : 82);
       const diffBonus = difficulty === 'hard' ? 10 : (difficulty === 'normal' ? 5 : 0);
-      const speedBonus = avgRtMs ? Math.max(0, Math.min(14, (1100 - avgRtMs) / 55)) : 4;
+      const speedBonus = avgRtMs ? Math.max(0, Math.min(14, (1100 - avgRtMs) / 55)) : 0;
       const comboBonus = Math.min(8, maxCombo * 0.8);
       const faPenalty = falseAlarms * 3.5;
       const rawScore = accuracy * 74 + speedBonus + comboBonus + diffBonus - faPenalty;

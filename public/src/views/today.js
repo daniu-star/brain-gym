@@ -1,7 +1,7 @@
 // 健脑房 v27 —— 极简画廊主页（段位光球 + 无框三关轻轨 + 3×2 光纸浮雕砖 + 悬停显名）
 
 import { set, selectors } from '../store.js';
-import { api } from '../api.js';
+import { api, localIsoDate } from '../api.js';
 import { editorialShell, h, buildWaveSvg, timeGreeting } from './shell.js';
 import { playKeyClick } from '../fx/audio.js';
 import { iconSvg, tierBadgeSvg, orbProgressSvg, dimGlyphSvg } from './visuals.js';
@@ -11,10 +11,15 @@ const SLEEP_CONFLICT = { 睡够了: '犯困中', 犯困中: '睡够了' };
 const CTX_KEY = 'resnap.today.ctx';
 
 function readCtx() {
-  try { return new Set(JSON.parse(localStorage.getItem(CTX_KEY) || '[]')); } catch { return new Set(); }
+  try {
+    const raw = JSON.parse(localStorage.getItem(CTX_KEY) || 'null');
+    if (Array.isArray(raw)) return new Set(); // 清理旧版无日期脏缓存
+    if (raw && raw.day === localIsoDate() && Array.isArray(raw.tags)) return new Set(raw.tags);
+    return new Set();
+  } catch { return new Set(); }
 }
 function saveCtx(setObj) {
-  try { localStorage.setItem(CTX_KEY, JSON.stringify([...setObj])); } catch { /* ignore */ }
+  try { localStorage.setItem(CTX_KEY, JSON.stringify({ day: localIsoDate(), tags: [...setObj] })); } catch { /* ignore */ }
 }
 
 function headlineCopy(score, pct, doneCount, totalCount) {
@@ -116,7 +121,7 @@ function renderTodayInner(profile) {
     犯困中: { code: 'sleep', value: 5.5 },
     开工前: { code: 'train', value: 1 },
   };
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = localIsoDate();
   const activeCtx = readCtx();
   const ctxToast = h('span', { class: 'rs-ctx-toast', role: 'status', 'aria-live': 'polite' }, '');
   const chipMap = new Map();
@@ -131,6 +136,7 @@ function renderTodayInner(profile) {
   const ctxRow = h(
     'div',
     { class: 'rs-ctx-row', 'aria-label': '此刻状态标签' },
+    h('span', { class: 'rs-ctx-label' }, '此刻状态'),
     ...CTX_TAGS.map((tag) => {
       const btn = h(
         'button',
@@ -230,7 +236,12 @@ function renderTodayInner(profile) {
             'div',
             { class: 'td-dim__head' },
             dimGlyphSvg(d.game_id, 38),
-            h('strong', { class: 'td-dim__name' }, d.name),
+            h(
+              'div',
+              { class: 'td-dim__meta' },
+              h('strong', { class: 'td-dim__name' }, d.name),
+              h('span', { class: 'td-dim__sub' }, d.percentile != null ? `超 ${d.percentile}%` : d.brain),
+            ),
           ),
           h('strong', { class: `td-dim__score${d.best == null ? ' is-empty' : ''}` }, d.best != null ? String(Math.round(d.best)) : '—'),
         );
@@ -270,7 +281,7 @@ export default function todayView() {
   let disposed = false;
   const host = h('div', {}, renderTodayInner(null));
   const shell = editorialShell('/', [host]);
-  shell.__cleanup = () => { disposed = true; };
+  shell.__cleanup = () => { disposed = true; shell.__abort?.abort(); };
 
   Promise.all([
     api.gamesProfile().catch(() => null),

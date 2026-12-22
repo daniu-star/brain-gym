@@ -37,17 +37,22 @@ def experiments() -> dict:
 
 
 @router.post("/ab/assign")
-def assign(body: AssignIn, db: OrmSession = Depends(get_db)) -> dict:
-    """分桶 + 留痕。仅接受已注册实验 code，忽略客户端传入的灰度覆盖。"""
+def assign(
+    body: AssignIn,
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    """分桶 + 留痕。仅接受已注册实验 code，优先采信认证中间件注入的 X-Anon-Key。"""
     codes = body.codes or list(abtest.EXPERIMENTS)
     unknown = [c for c in codes if c not in abtest.EXPERIMENTS]
     if unknown:
         raise HTTPException(status_code=400, detail=f"unknown_experiment:{unknown[0]}")
-    user = svc.ensure_user(db, body.anon_key)
+    key = (x_anon_key or body.anon_key or "").strip()
+    user = svc.ensure_user(db, key)
     out = {}
     for code in codes:
         gray = 100.0
-        got = abtest.assign(body.anon_key, code, gray)
+        got = abtest.assign(key, code, gray)
         out[code] = got["arm"]
         row = db.scalars(select(ExperimentAssignment).where(
             ExperimentAssignment.user_id == user.id,

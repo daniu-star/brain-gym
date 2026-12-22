@@ -45,9 +45,10 @@ function isRouteMatch(activeRoute, route) {
   return false;
 }
 
-/** 全站统一语义壳：极简导航 + 双悬停 1s 下拉菜单（训练场快练舱 / 更多）+ 单行极轻红线页脚 */
+/** 全站统一语义壳：极简导航 + 双悬停 1s 下拉菜单（训练场快练舱 / 更多）+ 移动「更多」抽屉 + 单行极轻红线页脚 */
 export function editorialShell(activeRoute, mainChildren) {
   ensureSingletonAtmosphere();
+  const ac = new AbortController();
   const quickRooms = [
     ['nback', '记图形', '1–2 分', '背外侧前额叶 · 工作记忆'],
     ['flanker', '看箭头', '40 秒', '前扣带回 · 抗干扰'],
@@ -182,6 +183,82 @@ export function editorialShell(activeRoute, mainChildren) {
     '助手',
   );
 
+  let mobileSoundState;
+  const mobileSheet = h(
+    'div',
+    { class: 'rs-mobile-sheet', role: 'dialog', 'aria-label': '更多功能菜单', hidden: '' },
+    h(
+      'div',
+      { class: 'rs-mobile-sheet__card' },
+      h(
+        'div',
+        { class: 'rs-mobile-sheet__head' },
+        h('strong', {}, '更多功能'),
+        h('button', {
+          type: 'button',
+          class: 'rs-mobile-sheet__close',
+          'aria-label': '关闭菜单',
+          onClick: () => { mobileSheet.setAttribute('hidden', ''); mobileMoreBtn.setAttribute('aria-expanded', 'false'); },
+        }, iconSvg('close', 18)),
+      ),
+      h(
+        'div',
+        { class: 'rs-mobile-sheet__list' },
+        ...moreItems.map(([href, label, sub]) => h(
+          'a',
+          {
+            class: 'rs-mobile-sheet__item',
+            href,
+            onClick: () => { mobileSheet.setAttribute('hidden', ''); mobileMoreBtn.setAttribute('aria-expanded', 'false'); },
+          },
+          h('strong', {}, label),
+          h('span', {}, sub),
+        )),
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'rs-mobile-sheet__item',
+            onClick: () => {
+              const on = toggleSound();
+              syncSoundMeta(soundBtn, on);
+              mobileSoundState.textContent = on ? '已开启' : '已静音';
+            },
+          },
+          h('strong', {}, '晨风声景'),
+          (mobileSoundState = h('span', {}, isSoundOn() ? '已开启' : '已静音')),
+        ),
+      ),
+    ),
+  );
+  mobileSheet.addEventListener('click', (e) => {
+    if (e.target === mobileSheet) {
+      mobileSheet.setAttribute('hidden', '');
+      mobileMoreBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  const mobileMoreBtn = h(
+    'button',
+    {
+      type: 'button',
+      class: 'rs-mobile-more-btn',
+      'aria-label': '打开更多菜单',
+      'aria-expanded': 'false',
+      onClick: () => {
+        const isHidden = mobileSheet.hasAttribute('hidden');
+        if (isHidden) {
+          mobileSheet.removeAttribute('hidden');
+          mobileMoreBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileSheet.setAttribute('hidden', '');
+          mobileMoreBtn.setAttribute('aria-expanded', 'false');
+        }
+      },
+    },
+    iconSvg('menu', 18),
+  );
+
   const header = h(
     'header',
     { class: 'rs-header' },
@@ -193,7 +270,6 @@ export function editorialShell(activeRoute, mainChildren) {
         {
           class: 'rs-brand',
           href: '#/',
-          'data-fx': 'magnet-soft',
           'data-fx-label': '健脑房',
           'data-fx-sub': '回到首页',
         },
@@ -211,9 +287,10 @@ export function editorialShell(activeRoute, mainChildren) {
       h(
         'div',
         { class: 'rs-header__tools' },
-        renderAccountCapsule(),
+        renderAccountCapsule(ac.signal),
         soundBtn,
         mobileChatBtn,
+        mobileMoreBtn,
       ),
     ),
   );
@@ -264,7 +341,9 @@ export function editorialShell(activeRoute, mainChildren) {
     h('main', { class: 'rs-main', id: 'main', tabindex: '-1' }, ...mainChildren),
     footer,
     mobileBar,
+    mobileSheet,
   );
+  page.__abort = ac;
   return page;
 }
 
@@ -478,8 +557,8 @@ export function buildWaveSvg(values = [], { isPreview = false, onScrub = null, o
     t.setAttribute('y', '132');
     t.setAttribute('text-anchor', 'middle');
     t.setAttribute('fill', i === 6 ? '#132830' : '#49626e');
-    t.setAttribute('font-weight', i === 6 ? '600' : '400');
-    t.setAttribute('font-size', '12');
+    t.setAttribute('font-weight', i === 6 ? '500' : '400');
+    t.setAttribute('font-size', '13');
     t.textContent = lbl;
     svg.appendChild(t);
   });

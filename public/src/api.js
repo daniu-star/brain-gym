@@ -8,6 +8,13 @@ const BASE = (globalThis.__RESNAP_API__ ?? '/api').replace(/\/$/, '');
 const TIMEOUT_MS = 6000;
 const RETRY_DELAYS = [200];
 
+export function localIsoDate(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 let degraded = false;
 export const isDegraded = () => degraded;
 export const isDemo = () => degraded;
@@ -96,13 +103,17 @@ async function request(method, path, body, { extraHeaders = {}, timeoutMs = TIME
       return data;
     } catch (e) {
       lastErr = e;
-      if (e.status && e.status < 500 && e.status !== 429) break;
+      // 4xx 业务/鉴权错误绝不标记为全局服务降级
+      if (e.status && e.status < 500 && e.status !== 429) {
+        degraded = false;
+        break;
+      }
       if (i < maxTries) {
         await new Promise((r) => setTimeout(r, RETRY_DELAYS[i]));
       }
     }
   }
-  degraded = true;
+  if (!lastErr?.status || lastErr.status >= 500 || lastErr.status === 429) degraded = true;
   throw lastErr;
 }
 

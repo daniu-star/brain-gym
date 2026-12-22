@@ -2,7 +2,7 @@
 
 import { api, isDemo } from '../api.js';
 import { editorialShell, h } from './shell.js';
-import { buildChatPanel } from './chatbot.js';
+import { buildChatPanel, getByokConfig } from './chatbot.js';
 import { playKeyClick } from '../fx/audio.js';
 
 const KEY_STORE = 'resnap.byok';
@@ -17,9 +17,8 @@ export function setByok(v) {
 }
 
 const ROLES = [
-  ['explainer', '状态解读官', '结合今日记录与七日曲线，客观讲清此刻起伏'],
-  ['coach', '练习建议官', '根据偏弱脑区给出 1–3 分钟工位微休整建议'],
-  ['refuser', '科学解读官', '用通俗语言拆解训练原理与日常状态变化'],
+  ['explainer', '状态解读', '结合今日记录与七日曲线，客观讲清此刻起伏'],
+  ['coach', '练习建议', '根据偏弱脑区给出 1–3 分钟工位微休整建议'],
 ];
 
 async function askModel(facts, endpoint, key, model) {
@@ -79,9 +78,8 @@ export default function aiView() {
         );
       }
 
-      const endpoint = localStorage.getItem('resnap.byok.endpoint') || '';
-      const model = localStorage.getItem('resnap.byok.model') || '';
-      const key = getByok();
+      const cfg = getByokConfig();
+      const { endpoint, model, key } = cfg;
       const willCall = !!(endpoint && key && model) && !isDemo();
       statusEl.textContent = willCall ? `已连接 ${model}` : '本地认知知识库引擎';
 

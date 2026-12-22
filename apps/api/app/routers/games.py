@@ -172,15 +172,16 @@ def _display_name(user: User) -> str:
 
 
 def _recommend_difficulty(rows: list[GameScore], current_diff: str = "easy") -> str:
-    """2-up-1-down 自适应难度（DDA）：近两局命中 >=85% 升档，单局 <60% 降档。"""
+    """2-up-1-down 自适应难度（DDA）：同难度近两局命中 >=85% 升档，单局 <60% 降档。"""
     order = ["easy", "normal", "hard"]
     idx = order.index(current_diff) if current_diff in order else 0
-    if not rows:
+    same_diff = [r for r in rows if r.difficulty == current_diff]
+    if not same_diff:
         return current_diff
-    latest = rows[0]
+    latest = same_diff[0]
     if latest.accuracy < 0.60 and idx > 0:
         return order[idx - 1]
-    if len(rows) >= 2 and rows[0].accuracy >= 0.85 and rows[1].accuracy >= 0.85 and idx < 2:
+    if len(same_diff) >= 2 and same_diff[0].accuracy >= 0.85 and same_diff[1].accuracy >= 0.85 and idx < 2:
         return order[idx + 1]
     if latest.accuracy >= 0.90 and latest.score >= DIFFICULTY_CAPS.get(current_diff, 82.0) - 3 and idx < 2:
         return order[idx + 1]
@@ -199,10 +200,14 @@ def _verify_and_score(body: "GameScoreIn") -> tuple[float, float, float | None, 
     if body.game_id == "breath" and isinstance(body.telemetry, dict):
         interacted = bool(body.telemetry.get("interacted", True))
         sync_rate = float(body.telemetry.get("sync_rate", body.accuracy))
+        inhale_rate = body.telemetry.get("inhale_rate")
         meta["interacted"] = interacted
         meta["sync_rate"] = round(sync_rate, 3)
         if not interacted:
             return 52.0, 0.0, None, 0, meta
+        if isinstance(inhale_rate, (int, float)) and float(inhale_rate) < 0.30:
+            meta["inhale_rate"] = round(float(inhale_rate), 3)
+            return min(52.0, round(28.0 + sync_rate * 24.0, 1)), round(max(0.0, min(1.0, sync_rate)), 3), None, 0, meta
         base = 10.0 if body.difficulty == "hard" else (5.0 if body.difficulty == "normal" else 0.0)
         sc = round(max(35.0, min(cap, sync_rate * 86.0 + base)), 1)
         return sc, round(max(0.0, min(1.0, sync_rate)), 3), None, body.max_combo, meta
@@ -263,13 +268,27 @@ def _verify_and_score(body: "GameScoreIn") -> tuple[float, float, float | None, 
             acc = max(0.0, min(1.0, acc * max(0.0, min(1.0, comp_ratio))))
             meta["completion_ratio"] = round(comp_ratio, 3)
 
+        hints_used = 0
+        if body.game_id == "trail" and isinstance(body.telemetry, dict):
+            try:
+                hints_used = max(0, int(body.telemetry.get("hints_used") or 0))
+            except (TypeError, ValueError):
+                hints_used = 0
+            meta["hints_used"] = hints_used
+
         avg_rt = round(sum(valid_rts) / len(valid_rts), 1) if valid_rts else None
         diff_bonus = 10.0 if body.difficulty == "hard" else (5.0 if body.difficulty == "normal" else 0.0)
-        speed_bonus = max(0.0, min(14.0, (1100.0 - avg_rt) / 55.0)) if avg_rt is not None else 4.0
+        # 零有效响应（avg_rt 为空）不送免费速度分，堵死 N-back 全程挂机刷分漏洞
+        speed_bonus = max(0.0, min(14.0, (1100.0 - avg_rt) / 55.0)) if avg_rt is not None else 0.0
         combo_bonus = min(8.0, max_combo * 0.8)
         fa_penalty = false_alarms * 3.5
         spam_penalty = anticipation * 4.0
-        sc = round(max(18.0, min(cap, acc * 74.0 + speed_bonus + combo_bonus + diff_bonus - fa_penalty - spam_penalty)), 1)
+        hint_penalty = hints_used * 6.0
+        raw_cap = 70.0 if (body.game_id == "trail" and hints_used > 2) else cap
+        sc = round(max(18.0, min(raw_cap, acc * 74.0 + speed_bonus + combo_bonus + diff_bonus - fa_penalty - spam_penalty - hint_penalty)), 1)
+        if body.game_id == "nback" and hits == 0:
+            sc = min(sc, 32.0)
+            meta["zero_hits"] = True
 
         meta.update({
             "verified": True,
@@ -282,8 +301,16 @@ def _verify_and_score(body: "GameScoreIn") -> tuple[float, float, float | None, 
             meta["switch_cost_ms"] = round((sum(switch_rts) / len(switch_rts)) - (sum(repeat_rts) / len(repeat_rts)), 1)
         return sc, round(acc, 3), avg_rt, max_combo, meta
 
-    # 兼容无 trials 明细的旧客户端或单元测试：执行难度分帽 + 基本合理性校验
-    sc = round(max(0.0, min(cap, float(body.score))), 1)
+    # 兼容无 trials 明细的旧客户端或单元测试：执行难度分帽 + 基本合理性校验 + Trail 提示扣分
+    hints_used = 0
+    if body.game_id == "trail" and isinstance(body.telemetry, dict):
+        try:
+            hints_used = max(0, int(body.telemetry.get("hints_used") or 0))
+        except (TypeError, ValueError):
+            hints_used = 0
+        meta["hints_used"] = hints_used
+    raw_cap = 70.0 if (body.game_id == "trail" and hints_used > 2) else cap
+    sc = round(max(0.0, min(raw_cap, float(body.score) - hints_used * 6.0)), 1)
     if body.avg_rt_ms is not None and body.avg_rt_ms < 150.0:
         sc = min(sc, 60.0)
         meta["anticipation_flagged"] = True
@@ -531,15 +558,17 @@ def get_games_profile(
         ).all()
     )
 
-    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None)
-    today_cut = today_start - timedelta(hours=8)
+    tz = svc._tz(user.tz)
+    today_cut = svc._window_start_utc(tz, 1)
     today_games = {r.game_id for r in all_rows if r.created_at >= today_cut}
 
     dims = []
     best_scores = []
     for gid, meta in GAME_CATALOG.items():
         g_rows = [r for r in all_rows if r.game_id == gid]
-        best = max((r.score for r in g_rows), default=None)
+        best_row = max(g_rows, key=lambda r: r.score) if g_rows else None
+        best = best_row.score if best_row else None
+        best_diff = best_row.difficulty if best_row else "normal"
         latest = g_rows[0].score if g_rows else None
         recent_3 = [r.score for r in g_rows[:3]]
         recent_avg = round(sum(recent_3) / len(recent_3), 1) if recent_3 else None
@@ -552,10 +581,11 @@ def get_games_profile(
             "brain": meta["brain"],
             "href": meta["href"],
             "best": round(best, 1) if best is not None else None,
+            "best_difficulty": best_diff if best is not None else None,
             "latest": round(latest, 1) if latest is not None else None,
             "recent_avg": recent_avg,
             "recommended_difficulty": _recommend_difficulty(g_rows, cur_diff),
-            "percentile": norm_percentile(gid, best, cur_diff) if best is not None else None,
+            "percentile": norm_percentile(gid, best, best_diff) if best is not None else None,
             "plays": len(g_rows),
             "done_today": gid in today_games,
         })

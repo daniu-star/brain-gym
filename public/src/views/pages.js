@@ -1,10 +1,24 @@
 // 健脑房 v26 —— 四个语义化文档页：/consent、/settings、/report、/share/:slug
 // 升级：统一品牌与红线口径 + 跨设备匿名恢复码导入导出 + 完整删号清理反馈
 
-import { api, anonKey, setAnonKey, resetGuestAnonKey } from '../api.js';
+import { api, anonKey, setAnonKey, resetGuestAnonKey, localIsoDate } from '../api.js';
 import { getByok, setByok } from './ai.js';
 import { openAuthModal, performLogout, refreshAuthState } from './auth-modal.js';
 import { editorialShell, formatLocalStamp, h } from './shell.js';
+
+const DIM_CN = {
+  wm: '工作记忆 · 记图形',
+  ac: '注意控制 · 看箭头',
+  spd: '加工速度 · 认颜色',
+  flex: '规则切换 · 切规则',
+  mem: '情景记忆',
+};
+const COV_CN = {
+  sleep: '睡眠（小时）',
+  coffee: '咖啡（杯）',
+  train: '运动（次）',
+  overtime: '加班（小时）',
+};
 
 function docShell(active, title, subtitle, ...body) {
   const route = active.replace(/^#/, '');
@@ -39,7 +53,7 @@ export function consentView() {
         { class: 'rp-list' },
         h('li', {}, '每日三关连闯：依次完成记图形、看箭头、认颜色，快速生成当日综合段位与对症策略。'),
         h('li', {}, '六大脑区单练：支持简单、普通、困难三档难度，午后犯困或刚散会时随时挑一局换脑提神。'),
-        h('li', {}, '跨设备随身带：免注册即开即用，在「设置」里复制恢复码即可跨设备同步全部段位与曲线。'),
+        h('li', {}, '账户与榜单：游客可在本地畅玩并随时复制恢复码；注册登录后可跨设备同步并解锁全站完整排行榜。'),
       ),
     ),
     h(
@@ -142,11 +156,11 @@ export function settingsView() {
     setTimeout(() => location.reload(), 600);
   };
 
-  // 2. BYOK（只存本机）
-  const epIn = h('input', { class: 'rp-input', placeholder: 'https://api.deepseek.com/v1/chat/completions', value: localStorage.getItem('resnap.byok.endpoint') || 'https://api.deepseek.com/v1/chat/completions' });
+  // 2. BYOK（只存本机，不再静默篡改用户保存的模型名）
+  const epIn = h('input', { id: 'rp-byok-ep', class: 'rp-input', 'aria-label': '模型接口地址', placeholder: 'https://api.deepseek.com/v1/chat/completions', value: localStorage.getItem('resnap.byok.endpoint') || 'https://api.deepseek.com/v1/chat/completions' });
   const rawSavedModel = localStorage.getItem('resnap.byok.model') || '';
-  const mdIn = h('input', { class: 'rp-input', placeholder: '模型名称（默认 deepseek-v4-flash）', value: (rawSavedModel === 'deepseek-chat' ? 'deepseek-v4-flash' : rawSavedModel) || 'deepseek-v4-flash' });
-  const kyIn = h('input', { class: 'rp-input', type: 'password', placeholder: 'API Key（仅存本机，代理零日志）', value: getByok() });
+  const mdIn = h('input', { id: 'rp-byok-md', class: 'rp-input', 'aria-label': '模型名称', placeholder: '模型名称（默认 deepseek-chat）', value: rawSavedModel || 'deepseek-chat' });
+  const kyIn = h('input', { id: 'rp-byok-key', class: 'rp-input', 'aria-label': 'API Key', type: 'password', placeholder: 'API Key（仅存本机，代理零日志）', value: getByok() });
 
   const saveByok = () => {
     const ep = epIn.value.trim();
@@ -158,8 +172,8 @@ export function settingsView() {
     msg.textContent = 'BYOK 配置已保存在本机。';
   };
 
-  // 3. 今日协变量记录
-  const todayStr = new Date().toISOString().slice(0, 10);
+  // 3. 今日协变量记录（使用本地自然日，修复 UTC 跨午夜错位）
+  const todayStr = localIsoDate();
   const covCode = h(
     'select',
     { class: 'rp-input', 'aria-label': '协变量类型' },
@@ -168,13 +182,13 @@ export function settingsView() {
     h('option', { value: 'train' }, '今日运动（次）'),
     h('option', { value: 'overtime' }, '今日加班（小时）'),
   );
-  const covVal = h('input', { class: 'rp-input', type: 'number', step: '0.5', min: '0', max: '24', placeholder: '数值，如 7.5' });
+  const covVal = h('input', { class: 'rp-input', 'aria-label': '情境数值', type: 'number', step: '0.5', min: '0', max: '24', placeholder: '数值，如 7.5' });
   const saveCov = async () => {
     const val = Number(covVal.value);
     if (!Number.isFinite(val) || val < 0) { msg.textContent = '请输入有效数值。'; return; }
     try {
       await api.putCovariate({ day: todayStr, code: covCode.value, value: val });
-      msg.textContent = `已记录今日 ${covCode.value} = ${val}（用于策略对照，不改变游戏得分）。`;
+      msg.textContent = `已记录今日 ${COV_CN[covCode.value] || covCode.value} = ${val}（用于策略对照，不改变游戏得分）。`;
     } catch (e) {
       msg.textContent = `记录失败：${e.message}`;
     }
@@ -319,7 +333,7 @@ export function reportView() {
       const rows = Object.entries(r.dims || {}).map(([code, d]) => h(
         'tr',
         {},
-        h('td', {}, code),
+        h('td', {}, DIM_CN[code] || code),
         h('td', {}, String(d.n ?? 0)),
         h('td', {}, d.first ?? '—'),
         h('td', {}, d.last ?? '—'),

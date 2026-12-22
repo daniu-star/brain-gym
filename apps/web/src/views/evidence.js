@@ -71,13 +71,14 @@ function renderPrescription(data) {
             'data-fx-sub': d.note || d.tag,
             'aria-label': `${d.name}（${d.full}）：${d.value ?? '未测'}，${d.note}`,
           },
-          h('strong', { class: 'rx-dim-name' }, d.name),
+          h('strong', { class: 'rx-dim-name' }, d.full || d.name),
           h(
             'div',
             { class: 'rx-dim-val' },
             d.is_weak ? h('span', { class: 'rx-dim-tag is-weak' }, '优先练') : null,
             h('strong', {}, d.value != null ? String(d.value) : '—'),
           ),
+          d.note ? h('span', { class: 'rx-dim-note' }, d.note) : null,
         )),
       ),
     )
@@ -292,7 +293,17 @@ export default function evidenceView() {
 
   api.strategy()
     .then((data) => { if (!disposed) container.replaceChildren(...renderPrescription(data)); })
-    .catch(() => { if (!disposed) container.replaceChildren(...renderPrescription(null)); });
+    .catch(() => {
+      if (!disposed) {
+        container.replaceChildren(
+          h('div', { class: 'rp-card', style: 'text-align:center;padding:40px 24px;' },
+            h('p', { class: 'rs-h3' }, '策略服务暂未连通'),
+            h('p', { class: 'rs-muted', style: 'margin-bottom:16px;' }, '请检查网络或稍后重试。'),
+            h('button', { type: 'button', class: 'rs-btn rs-btn--primary', onClick: () => location.reload() }, h('span', { class: 'rs-btn__label' }, '重新加载')),
+          ),
+        );
+      }
+    });
 
   return shell;
 }

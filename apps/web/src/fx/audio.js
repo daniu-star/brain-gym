@@ -6,6 +6,7 @@ const KEY_PREF = 'resnap.sound';
 let ctx = null;
 let windNode = null;
 let windGain = null;
+let windLfo = null;
 let enabled = false;
 
 try {
@@ -60,29 +61,46 @@ export function playKeyClick() {
   osc.stop(now + 0.032);
 }
 
-/** 柔和的 0.1Hz 晨风低通粉红噪声（仅在用户开启声景时极轻播放） */
+/** 柔和的 0.1Hz 晨风低通粉红噪声（8s 等功率交叉淡化循环 + LFO 呼吸起伏，无接缝爆音） */
 export function startAmbient() {
   if (!enabled || windNode) return;
   const ac = ensureCtx();
   if (!ac) return;
-  const len = ac.sampleRate * 3;
-  const buf = ac.createBuffer(1, len, ac.sampleRate);
-  const out = buf.getChannelData(0);
+  const len = ac.sampleRate * 8;
+  const fadeLen = Math.floor(ac.sampleRate * 0.4);
+  const raw = new Float32Array(len + fadeLen);
   let b0 = 0; let b1 = 0; let b2 = 0;
-  for (let i = 0; i < len; i += 1) {
+  for (let i = 0; i < raw.length; i += 1) {
     const white = Math.random() * 2 - 1;
     b0 = 0.997 * b0 + white * 0.029;
     b1 = 0.985 * b1 + white * 0.032;
     b2 = 0.950 * b2 + white * 0.048;
-    out[i] = (b0 + b1 + b2 + white * 0.012) * 0.16;
+    raw[i] = (b0 + b1 + b2 + white * 0.012) * 0.16;
   }
+  const buf = ac.createBuffer(1, len, ac.sampleRate);
+  const out = buf.getChannelData(0);
+  for (let i = 0; i < len; i += 1) out[i] = raw[i];
+  for (let i = 0; i < fadeLen; i += 1) {
+    const t = i / fadeLen;
+    out[i] = raw[i] * Math.sin(t * Math.PI * 0.5) + raw[len + i] * Math.cos(t * Math.PI * 0.5);
+  }
+
   const src = ac.createBufferSource();
   src.buffer = buf;
   src.loop = true;
 
   const filter = ac.createBiquadFilter();
   filter.type = 'lowpass';
-  filter.frequency.value = 420;
+  filter.frequency.value = 390;
+
+  const lfo = ac.createOscillator();
+  const lfoGain = ac.createGain();
+  lfo.type = 'sine';
+  lfo.frequency.value = 0.1;
+  lfoGain.gain.value = 95;
+  lfo.connect(lfoGain);
+  lfoGain.connect(filter.frequency);
+  lfo.start();
 
   const gain = ac.createGain();
   gain.gain.setValueAtTime(0.0001, ac.currentTime);
@@ -94,6 +112,7 @@ export function startAmbient() {
   src.start();
   windNode = src;
   windGain = gain;
+  windLfo = lfo;
 }
 
 export function stopAmbient() {
@@ -103,10 +122,15 @@ export function stopAmbient() {
       windGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
     }
     const n = windNode;
-    setTimeout(() => { try { n.stop(); } catch { /* ignore */ } }, 380);
+    const l = windLfo;
+    setTimeout(() => {
+      try { n.stop(); } catch { /* ignore */ }
+      try { l?.stop(); } catch { /* ignore */ }
+    }, 380);
   } catch { /* ignore */ }
   windNode = null;
   windGain = null;
+  windLfo = null;
 }
 
 document.addEventListener('visibilitychange', () => {

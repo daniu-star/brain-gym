@@ -80,16 +80,25 @@ export async function refreshAuthState(force = false) {
   return inflight;
 }
 
+export function clearAllByokSecrets() {
+  for (const k of [
+    'resnap.byok',
+    'resnap.byok.key',
+    'resnap.byok.endpoint',
+    'resnap.byok.model',
+    'resnap.byok.provider',
+  ]) {
+    try { localStorage.removeItem(k); } catch { /* ignore */ }
+  }
+}
+
 export async function performLogout({ clearByok = false } = {}) {
   try { await api.logout(); } catch { /* 离线也清本机 */ }
   resetGuestAnonKey();
   localStorage.removeItem('resnap.chat.history');
+  localStorage.removeItem('resnap.today.ctx');
   sessionStorage.removeItem('resnap.last_war_report');
-  if (clearByok) {
-    localStorage.removeItem('resnap.byok.key');
-    localStorage.removeItem('resnap.byok.endpoint');
-    localStorage.removeItem('resnap.byok.model');
-  }
+  if (clearByok) clearAllByokSecrets();
   cachedAuth = {
     loaded: true,
     authenticated: false,
@@ -104,11 +113,10 @@ export async function performLogout({ clearByok = false } = {}) {
   location.reload();
 }
 
-export function renderAccountCapsule() {
+export function renderAccountCapsule(signal = null) {
   const btn = el('button', {
     type: 'button',
     class: 'rs-auth-pill',
-    'data-fx': 'magnet-soft',
     onClick: () => openAuthModal(cachedAuth.authenticated ? 'account' : 'login'),
   });
 
@@ -132,15 +140,30 @@ export function renderAccountCapsule() {
   };
 
   paint(cachedAuth);
-  refreshAuthState().then(paint);
+  refreshAuthState().then((st) => {
+    if (!signal?.aborted) paint(st);
+  });
   const onChange = (e) => paint(e.detail || cachedAuth);
-  window.addEventListener('resnap:auth-changed', onChange);
+  if (signal) {
+    window.addEventListener('resnap:auth-changed', onChange, { signal });
+  } else {
+    window.addEventListener('resnap:auth-changed', (e) => {
+      if (!btn.isConnected) return;
+      onChange(e);
+    });
+  }
   return btn;
 }
 
+let activeModalClose = null;
+
 export function openAuthModal(initialTab = 'login') {
+  if (activeModalClose) {
+    try { activeModalClose(); } catch { /* ignore */ }
+  }
   document.querySelector('.rs-auth-overlay')?.remove();
 
+  const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   let tab = initialTab;
   let loginMode = 'password'; // 'password' | 'otp'
   let pendingMerge = null;
@@ -157,18 +180,41 @@ export function openAuthModal(initialTab = 'login') {
   const dialog = el('div', { class: 'rs-auth-dialog' });
   overlay.append(dialog);
 
-  const close = () => {
-    if (cooldownTimer) clearInterval(cooldownTimer);
-    overlay.remove();
-  };
-
-  const onEsc = (e) => {
+  const onKeyDown = (e) => {
     if (e.key === 'Escape') {
-      window.removeEventListener('keydown', onEsc);
+      e.preventDefault();
       close();
+      return;
+    }
+    // 焦点陷阱：保持 Tab 仅在弹窗内部循环
+    if (e.key === 'Tab') {
+      const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   };
-  window.addEventListener('keydown', onEsc);
+
+  const close = () => {
+    if (cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; }
+    window.removeEventListener('keydown', onKeyDown);
+    const appEl = document.getElementById('app');
+    if (appEl) appEl.removeAttribute('inert');
+    overlay.remove();
+    if (activeModalClose === close) activeModalClose = null;
+    if (opener && opener.isConnected) opener.focus();
+  };
+  activeModalClose = close;
+  window.addEventListener('keydown', onKeyDown);
+  const appEl = document.getElementById('app');
+  if (appEl) appEl.setAttribute('inert', '');
 
   const startCooldown = (btn, sec = 60) => {
     if (cooldownTimer) clearInterval(cooldownTimer);
@@ -263,19 +309,25 @@ export function openAuthModal(initialTab = 'login') {
     // 3. 登录 / 注册 / 找回 顶部切换
     const tabs = el(
       'div',
-      { class: 'rs-auth-tabs' },
+      { class: 'rs-auth-tabs', role: 'tablist', 'aria-label': '账号操作切换' },
       el('button', {
         type: 'button',
+        role: 'tab',
+        'aria-selected': tab === 'login' ? 'true' : 'false',
         class: `rs-auth-tab${tab === 'login' ? ' is-on' : ''}`,
         onClick: () => { tab = 'login'; render(); },
       }, '登录'),
       el('button', {
         type: 'button',
+        role: 'tab',
+        'aria-selected': tab === 'register' ? 'true' : 'false',
         class: `rs-auth-tab${tab === 'register' ? ' is-on' : ''}`,
         onClick: () => { tab = 'register'; render(); },
       }, '注册'),
       el('button', {
         type: 'button',
+        role: 'tab',
+        'aria-selected': tab === 'reset' ? 'true' : 'false',
         class: `rs-auth-tab${tab === 'reset' ? ' is-on' : ''}`,
         onClick: () => { tab = 'reset'; render(); },
       }, '找回密码'),
@@ -284,16 +336,24 @@ export function openAuthModal(initialTab = 'login') {
     if (tab === 'login') {
       const idIn = el('input', {
         class: 'rp-input',
+        'aria-label': loginMode === 'otp' ? '绑定邮箱' : '用户名或邮箱',
         placeholder: loginMode === 'otp' ? '输入绑定邮箱' : '用户名或邮箱',
         autocomplete: 'username',
       });
       const pwIn = el('input', {
         class: 'rp-input',
         type: 'password',
+        'aria-label': '密码',
         placeholder: '输入密码',
         autocomplete: 'current-password',
       });
-      const otpIn = el('input', { class: 'rp-input', placeholder: '6 位邮箱验证码', maxlength: '6' });
+      const otpIn = el('input', {
+        class: 'rp-input',
+        'aria-label': '6 位邮箱验证码',
+        placeholder: '6 位邮箱验证码',
+        maxlength: '6',
+        inputmode: 'numeric',
+      });
       const sendBtn = el('button', {
         type: 'button',
         class: 'rp-btn',
@@ -310,12 +370,20 @@ export function openAuthModal(initialTab = 'login') {
         },
       }, '获取验证码');
 
-      const submitBtn = el('button', {
+      const submitBtn = el('button', { type: 'submit', class: 'rp-btn rp-btn--primary rs-auth-submit' }, '立即登录');
+
+      const modeToggle = el('button', {
         type: 'button',
-        class: 'rp-btn rp-btn--primary',
-        onClick: async () => {
+        class: 'rs-auth-link',
+        onClick: () => { loginMode = loginMode === 'password' ? 'otp' : 'password'; render(); },
+      }, loginMode === 'password' ? '改用邮箱验证码登录' : '改用密码登录');
+
+      const form = el('form', {
+        class: 'rs-auth-form',
+        onSubmit: async (e) => {
+          e.preventDefault();
           const identifier = idIn.value.trim();
-          if (!identifier) { setMsg('请输入用户名或邮箱', true); return; }
+          if (!identifier) { setMsg('请输入用户名或邮箱', true); idIn.focus(); return; }
           submitBtn.disabled = true;
           try {
             const payload = loginMode === 'otp'
@@ -334,36 +402,23 @@ export function openAuthModal(initialTab = 'login') {
             submitBtn.disabled = false;
           }
         },
-      }, '立即登录');
+      },
+      idIn,
+      loginMode === 'password' ? pwIn : el('div', { class: 'rs-auth-otp-row' }, otpIn, sendBtn),
+      submitBtn,
+      el('div', { class: 'rs-auth-foot' }, modeToggle));
 
-      const modeToggle = el('button', {
-        type: 'button',
-        class: 'rs-auth-link',
-        onClick: () => { loginMode = loginMode === 'password' ? 'otp' : 'password'; render(); },
-      }, loginMode === 'password' ? '改用邮箱验证码登录' : '改用密码登录');
-
-      dialog.replaceChildren(
-        head,
-        tabs,
-        el('div', { class: 'rs-auth-form' },
-          idIn,
-          loginMode === 'password'
-            ? pwIn
-            : el('div', { class: 'rs-auth-otp-row' }, otpIn, sendBtn),
-          submitBtn,
-          el('div', { class: 'rs-auth-foot' }, modeToggle),
-        ),
-        msg,
-      );
+      dialog.replaceChildren(head, tabs, form, msg);
+      requestAnimationFrame(() => idIn.focus());
       return;
     }
 
     if (tab === 'register') {
-      const userIn = el('input', { class: 'rp-input', placeholder: '用户名（3–24 位字母/数字/下划线）', autocomplete: 'username' });
-      const nickIn = el('input', { class: 'rp-input', placeholder: '榜单昵称（选填，默认同用户名）' });
-      const pwIn = el('input', { class: 'rp-input', type: 'password', placeholder: '设置密码（至少 6 位）', autocomplete: 'new-password' });
-      const mailIn = el('input', { class: 'rp-input', type: 'email', placeholder: '邮箱（选填，用于找回密码与验证码登录）', autocomplete: 'email' });
-      const otpIn = el('input', { class: 'rp-input', placeholder: '邮箱 6 位验证码（填邮箱时需验证）', maxlength: '6' });
+      const userIn = el('input', { class: 'rp-input', 'aria-label': '用户名', placeholder: '用户名（3–24 位字母/数字/下划线）', autocomplete: 'username' });
+      const nickIn = el('input', { class: 'rp-input', 'aria-label': '榜单昵称', placeholder: '榜单昵称（选填，默认同用户名）' });
+      const pwIn = el('input', { class: 'rp-input', type: 'password', 'aria-label': '设置密码', placeholder: '设置密码（至少 6 位）', autocomplete: 'new-password' });
+      const mailIn = el('input', { class: 'rp-input', type: 'email', 'aria-label': '绑定邮箱', placeholder: '邮箱（选填，用于找回密码与验证码登录）', autocomplete: 'email' });
+      const otpIn = el('input', { class: 'rp-input', 'aria-label': '邮箱 6 位验证码', placeholder: '邮箱 6 位验证码（填邮箱时需验证）', maxlength: '6', inputmode: 'numeric' });
       const sendBtn = el('button', {
         type: 'button',
         class: 'rp-btn',
@@ -380,10 +435,11 @@ export function openAuthModal(initialTab = 'login') {
         },
       }, '获取验证码');
 
-      const submitBtn = el('button', {
-        type: 'button',
-        class: 'rp-btn rp-btn--primary',
-        onClick: async () => {
+      const submitBtn = el('button', { type: 'submit', class: 'rp-btn rp-btn--primary rs-auth-submit' }, '注册并保留当前记录');
+      const form = el('form', {
+        class: 'rs-auth-form',
+        onSubmit: async (e) => {
+          e.preventDefault();
           submitBtn.disabled = true;
           try {
             await api.register({
@@ -400,29 +456,29 @@ export function openAuthModal(initialTab = 'login') {
             submitBtn.disabled = false;
           }
         },
-      }, '注册并保留当前记录');
+      },
+      userIn,
+      nickIn,
+      pwIn,
+      mailIn,
+      el('div', { class: 'rs-auth-otp-row' }, otpIn, sendBtn),
+      submitBtn);
 
       dialog.replaceChildren(
         head,
         tabs,
         el('p', { class: 'rs-auth-sub' }, '注册后，当前浏览器的游客记录会自动升级到你的账号下，跨设备不丢档。'),
-        el('div', { class: 'rs-auth-form' },
-          userIn,
-          nickIn,
-          pwIn,
-          mailIn,
-          el('div', { class: 'rs-auth-otp-row' }, otpIn, sendBtn),
-          submitBtn,
-        ),
+        form,
         msg,
       );
+      requestAnimationFrame(() => userIn.focus());
       return;
     }
 
     // 4. 找回密码
-    const mailIn = el('input', { class: 'rp-input', type: 'email', placeholder: '注册时绑定的邮箱' });
-    const otpIn = el('input', { class: 'rp-input', placeholder: '6 位重置验证码', maxlength: '6' });
-    const newPwIn = el('input', { class: 'rp-input', type: 'password', placeholder: '新密码（至少 6 位）', autocomplete: 'new-password' });
+    const mailIn = el('input', { class: 'rp-input', type: 'email', 'aria-label': '注册绑定邮箱', placeholder: '注册时绑定的邮箱' });
+    const otpIn = el('input', { class: 'rp-input', 'aria-label': '6 位重置验证码', placeholder: '6 位重置验证码', maxlength: '6', inputmode: 'numeric' });
+    const newPwIn = el('input', { class: 'rp-input', type: 'password', 'aria-label': '新密码', placeholder: '新密码（至少 6 位）', autocomplete: 'new-password' });
     const sendBtn = el('button', {
       type: 'button',
       class: 'rp-btn',
@@ -439,10 +495,11 @@ export function openAuthModal(initialTab = 'login') {
       },
     }, '获取验证码');
 
-    const submitBtn = el('button', {
-      type: 'button',
-      class: 'rp-btn rp-btn--primary',
-      onClick: async () => {
+    const submitBtn = el('button', { type: 'submit', class: 'rp-btn rp-btn--primary rs-auth-submit' }, '确认重置并登录');
+    const form = el('form', {
+      class: 'rs-auth-form',
+      onSubmit: async (e) => {
+        e.preventDefault();
         submitBtn.disabled = true;
         try {
           await api.resetPassword({
@@ -457,19 +514,14 @@ export function openAuthModal(initialTab = 'login') {
           submitBtn.disabled = false;
         }
       },
-    }, '确认重置并登录');
+    },
+    mailIn,
+    el('div', { class: 'rs-auth-otp-row' }, otpIn, sendBtn),
+    newPwIn,
+    submitBtn);
 
-    dialog.replaceChildren(
-      head,
-      tabs,
-      el('div', { class: 'rs-auth-form' },
-        mailIn,
-        el('div', { class: 'rs-auth-otp-row' }, otpIn, sendBtn),
-        newPwIn,
-        submitBtn,
-      ),
-      msg,
-    );
+    dialog.replaceChildren(head, tabs, form, msg);
+    requestAnimationFrame(() => mailIn.focus());
   };
 
   render();

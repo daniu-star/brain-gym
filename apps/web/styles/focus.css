@@ -209,12 +209,14 @@
 }
 
 @media (max-width: 860px) {
-  .tr-spot { grid-template-columns: 1fr; padding: 24px 20px; }
-  .tr-dir { grid-template-columns: 1fr; }
-  .tr-dir .tr-room { grid-column: auto; }
+  .tr-spot { grid-template-columns: 1fr; padding: 22px 18px; }
+  .tr-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tr-dir .tr-room { grid-column: auto; padding: 16px; gap: 14px; }
+  .tr-dir--n1 .tr-room { grid-column: 1 / -1; }
+  .tr-room__title { font-size: var(--fs-h3); }
 }
 
-/* ==================== 暖光聚焦静室（与主站同色温，仅降动效、不换皮） ==================== */
+/* ==================== 暖光聚焦静室（纯色无渐变干扰，保持同色温静心实验态） ==================== */
 .rf-chamber {
   position: relative;
   min-height: 100vh;
@@ -222,10 +224,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background:
-    radial-gradient(ellipse 66% 52% at 16% 14%, rgba(242, 180, 92, 0.24) 0%, transparent 58%),
-    radial-gradient(ellipse 66% 52% at 84% 84%, rgba(52, 162, 172, 0.20) 0%, transparent 58%),
-    linear-gradient(155deg, #fbf4e4 0%, #f4ede0 52%, #e5f0ee 100%);
+  background-color: #f6f2e9;
+  background-image: none;
   color: var(--ink-1);
   font-family: var(--sans);
   user-select: none;
@@ -394,7 +394,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border-radius: var(--r-pill);
   border: 1px solid var(--border-subtle);
@@ -444,10 +444,11 @@
   padding: 0 30px;
   border-radius: var(--r-pill);
   border: 0;
-  background: linear-gradient(135deg, #132830 0%, #13666e 100%);
+  background-color: var(--ink-1);
+  background-image: linear-gradient(135deg, #132830 0%, #13666e 100%);
   color: var(--ink-on-dark);
   font-size: var(--fs-body);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -455,7 +456,7 @@
   gap: 8px;
   box-shadow: var(--shadow-md);
 }
-.rf-ready__btn:hover { background: var(--accent-teal-deep); }
+.rf-ready__btn:hover { background-color: var(--accent-teal-deep); background-image: none; }
 
 /* 光学聚焦靶环 */
 .rf-reticle {
@@ -522,13 +523,10 @@
   font-family: var(--mono);
   font-size: var(--fs-h1);
   font-weight: 500;
-  color: var(--ink-3);
+  color: var(--ink-1);
 }
 .rf-arrow--center {
   color: var(--ink-1);
-  border-top: 2.5px solid var(--accent-teal);
-  border-bottom: 2.5px solid var(--accent-teal);
-  border-radius: var(--r-sm);
 }
 
 .rf-cue-pill {

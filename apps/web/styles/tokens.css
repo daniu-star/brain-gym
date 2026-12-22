@@ -30,8 +30,8 @@
   --accent-danger: #b0381e;
 
   /* 线条、焦点环与光学聚光灯令牌 */
-  --border-subtle: rgba(19, 40, 48, 0.09);
-  --border-strong: rgba(19, 40, 48, 0.20);
+  --border-subtle: rgba(19, 40, 48, 0.10);
+  --border-strong: rgba(19, 40, 48, 0.24);
   --border-glass: rgba(255, 255, 255, 0.94);
   --focus-ring: #132830;
   --focus-halo: rgba(19, 102, 110, 0.24);
@@ -79,6 +79,18 @@
   --menu-offset: 8px;
   --reveal-ms: 480ms;
   --reveal-rise: 14px;
+
+  /* 语义 z-index 层级标尺 */
+  --z-atmo: 0;
+  --z-base: 2;
+  --z-sticky: 15;
+  --z-header: 40;
+  --z-mobile-bar: 50;
+  --z-dropdown: 60;
+  --z-fab: 65;
+  --z-drawer: 70;
+  --z-modal: 1200;
+  --z-skip: 1400;
 
   /* 兼容旧基础层语义别名（全部收敛到亮色真源） */
   --n-900: var(--bg-canvas);

@@ -409,6 +409,7 @@ export function createFlankerChamberView() {
       let isConflict = false;
       let trialStart = 0;
       let timer = null;
+      let locked = false;
 
       const finishRun = () => {
         if (finished || stopped) return;
@@ -434,6 +435,7 @@ export function createFlankerChamberView() {
       const next = () => {
         if (finished || stopped) return;
         if (step >= cfg.total) { finishRun(); return; }
+        locked = false;
         metaEl.textContent = `看箭头 · ${step + 1} / ${cfg.total}`;
         expected = Math.random() < 0.5 ? -1 : 1;
         const center = expected === -1 ? '←' : '→';
@@ -445,7 +447,8 @@ export function createFlankerChamberView() {
       };
 
       const answer = (dir) => {
-        if (finished) return;
+        if (finished || locked) return;
+        locked = true;
         playKeyClick();
         const ok = dir === expected;
         const rt = performance.now() - trialStart;
@@ -584,7 +587,8 @@ export function createSwitchChamberView() {
       };
 
       const answer = (dir) => {
-        if (finished) return;
+        if (finished || locked) return;
+        locked = true;
         playKeyClick();
         const ok = dir === expected;
         const rt = performance.now() - trialStart;

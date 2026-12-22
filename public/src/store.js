@@ -14,7 +14,7 @@ const initialState = {
   session: null,      // 当前会话（测量/训练）
   // UI
   ui: {
-    theme: 'dark',
+    theme: 'light',
     motionOn: true,
     cursorOn: false,
     route: '/',

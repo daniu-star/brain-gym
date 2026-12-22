@@ -190,7 +190,8 @@ def _get_session(db: OrmSession, session_id: str) -> MeasureSession:
 
 
 def _given_key(anon_key: str | None, x_anon_key: str | None) -> str:
-    return (anon_key or x_anon_key or "").strip()
+    """认证中间件覆写的 X-Anon-Key 优先级必须高于 Query/Body anon_key，防止越权绕过。"""
+    return (x_anon_key or anon_key or "").strip()
 
 
 def _authorize_session(db: OrmSession, sess: MeasureSession, given_key: str) -> None:

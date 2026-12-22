@@ -29,8 +29,8 @@ elif _raw_db.startswith("postgresql://"):
     _raw_db = "postgresql+psycopg://" + _raw_db[len("postgresql://"):]
 DB_URL = _raw_db or f"sqlite:///{(DATA_DIR / 'resnap.db').as_posix()}"
 SERVER_SECRET = os.environ.get("RESNAP_SECRET", "dev-only-not-a-secret")
-APP_ENV = os.environ.get("RESNAP_ENV", "dev").strip().lower()
-API_VERSION = "0.2.0"
+APP_ENV = os.environ.get("RESNAP_ENV", "prod" if IS_VERCEL else "dev").strip().lower()
+API_VERSION = "0.2.1"
 PUBLIC_ORIGIN = os.environ.get(
     "RESNAP_PUBLIC_ORIGIN",
     "https://www.jiannaofang.top" if IS_VERCEL else "http://127.0.0.1:8011",

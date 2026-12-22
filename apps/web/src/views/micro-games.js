@@ -51,6 +51,8 @@ export function createBreathView() {
       let holding = false;
       let syncTicks = 0;
       let totalTicks = 0;
+      let inhaleTicks = 0;
+      let inhaleTotal = 0;
       let interacted = false;
 
       const setHolding = (next) => {
@@ -71,6 +73,10 @@ export function createBreathView() {
       const sampleTimer = setInterval(() => {
         if (stopped) return;
         totalTicks += 1;
+        if (phase === 'inhale') {
+          inhaleTotal += 1;
+          if (holding && interacted) inhaleTicks += 1;
+        }
         const ok = (phase === 'inhale' && holding) || (phase === 'exhale' && !holding);
         if (ok && interacted) syncTicks += 1;
         if (interacted) {
@@ -90,11 +96,13 @@ export function createBreathView() {
           hud.stop();
           offKeys?.();
           const syncRate = interacted && totalTicks > 0 ? (syncTicks / totalTicks) : 0;
-          const cap = diff === 'hard' ? 98 : (diff === 'normal' ? 91 : 82);
+          const inhaleRate = inhaleTotal > 0 ? (inhaleTicks / inhaleTotal) : 0;
+          const validBreath = interacted && inhaleRate >= 0.30;
+          const cap = diff === 'hard' ? 98 : (diff === 'normal' ? 91.5 : 82);
           const base = diff === 'hard' ? 10 : (diff === 'normal' ? 5 : 0);
-          const sc = interacted
+          const sc = validBreath
             ? Math.round(Math.max(38, Math.min(cap, syncRate * 86 + base)))
-            : 52;
+            : Math.min(52, Math.round(28 + syncRate * 24));
           renderGameResult(stageEl, {
             gameId: 'breath',
             gameName: '深呼吸',
@@ -102,10 +110,10 @@ export function createBreathView() {
             score: sc,
             accuracy: Number((interacted ? syncRate : 0).toFixed(2)),
             avgRtMs: null,
-            maxCombo: interacted ? rounds : 0,
+            maxCombo: validBreath ? rounds : 0,
             durationSec: totalSec,
-            telemetry: { interacted, sync_rate: Number(syncRate.toFixed(3)), rounds },
-            noteText: interacted ? `呼吸同步率 ${Math.round(syncRate * 100)}%` : '未按住同步（按静息观看记 52 分）',
+            telemetry: { interacted, inhale_rate: Number(inhaleRate.toFixed(3)), sync_rate: Number(syncRate.toFixed(3)), rounds },
+            noteText: validBreath ? `呼吸同步率 ${Math.round(syncRate * 100)}%` : (interacted ? `吸气按住不足（${Math.round(inhaleRate * 100)}%），上限 52 分` : '未按住同步（按静息观看记 52 分）'),
             onReplay: () => start(),
           });
           return;
@@ -168,7 +176,7 @@ export function createStroopView() {
     { idx: 0, cap: '1 / ←', name: '红', hex: '#b0381e' },
     { idx: 1, cap: '2 / ↓', name: '蓝', hex: '#1a5a84' },
     { idx: 2, cap: '3 / ↑', name: '绿', hex: '#1b6f56' },
-    { idx: 3, cap: '4 / →', name: '黄', hex: '#944b10' },
+    { idx: 3, cap: '4 / →', name: '橙', hex: '#b55400' },
   ];
 
   let activeStop = null;
@@ -337,7 +345,11 @@ export function createTrailView() {
       stageEl.innerHTML = '';
       let finished = false;
       const hud = createGameHud({ totalSec: limitSec, onExpire: () => finishRun() });
-      const shuffled = [...COORDS].sort(() => Math.random() - 0.5);
+      const shuffled = [...COORDS];
+      for (let i = shuffled.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
       let nextIdx = 0;
       let hintsUsed = 0;
       let lastHitAt = performance.now();

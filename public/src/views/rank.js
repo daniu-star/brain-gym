@@ -99,13 +99,15 @@ export default function rankView() {
       const data = await api.leaderboard(game, includeSeeds);
       const isAuthed = Boolean(data.authenticated);
       boardHost.classList.toggle('is-locked', !isAuthed);
+      nickPill.style.display = isAuthed ? 'inline-flex' : 'none';
+      if (!isAuthed) nickForm.style.display = 'none';
       if (data.nickname) {
         currentNick = data.nickname;
         if (!editingNick) nickInput.value = data.nickname;
         nickPill.textContent = `昵称：${currentNick}`;
       }
       if (!isAuthed) {
-        myRankEl.textContent = '🔒';
+        myRankEl.replaceChildren(iconSvg('lock', 28, 'rs-ico rk-lock-ico'));
         mySubEl.textContent = '登录解锁排位';
       } else if (data.me) {
         myRankEl.textContent = `#${data.me.rank}`;
@@ -117,13 +119,24 @@ export default function rankView() {
 
       const items = Array.isArray(data.items) ? data.items : [];
       if (!items.length) {
+        if (!isAuthed) {
+          boardHost.replaceChildren(
+            h(
+              'div',
+              { class: 'rp-card', style: 'text-align:center;padding:40px 24px;' },
+              h('p', { class: 'rs-h3' }, '登录后查看完整真人排行榜'),
+              h('button', { type: 'button', class: 'rs-btn rs-btn--primary', style: 'margin-top:16px;', onClick: () => openAuthModal('login') }, h('span', { class: 'rs-btn__label' }, '立即登录 →')),
+            ),
+          );
+          return;
+        }
         boardHost.classList.remove('is-locked');
         boardHost.replaceChildren(
           h(
             'div',
             { class: 'rp-card', style: 'text-align:center;padding:40px 24px;' },
             h('p', { class: 'rs-h3' }, '暂无真实上榜记录'),
-            h('a', { class: 'rs-btn rs-btn--primary', href: '#/challenge', 'data-fx': 'magnet', style: 'margin-top:16px;' }, h('span', { class: 'rs-btn__label' }, '开始三关挑战 →')),
+            h('a', { class: 'rs-btn rs-btn--primary', href: '#/challenge', style: 'margin-top:16px;' }, h('span', { class: 'rs-btn__label' }, '开始三关挑战 →')),
           ),
         );
         return;
@@ -350,7 +363,8 @@ export default function rankView() {
     '含基线',
   );
 
-  const bar = h('div', { class: 'rk-bar', 'data-reveal': 'up' }, tabsEl, seedToggle);
+  const seedLegend = h('span', { class: 'rk-seed-legend' }, h('span', { class: 'rk-seed-dot', 'aria-hidden': 'true' }), '空心圆点为常模基线');
+  const bar = h('div', { class: 'rk-bar', 'data-reveal': 'up' }, tabsEl, h('div', { class: 'rk-bar__right' }, seedLegend, seedToggle));
 
   loadBoard('all');
   return editorialShell('/rank', [h('div', { class: 'rx-page' }, head, bar, boardHost)]);

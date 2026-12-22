@@ -79,14 +79,53 @@ def _facts_for(db: OrmSession, anon_key: str, role: str) -> dict:
     last = ctx["snap"]
     prev = ctx["prev"]
     week = [s.index for s in svc.recent_points(db, user.id, 7)]
+    if last is not None:
+        return build_facts(
+            index=last.index,
+            status=last.status,
+            quality=last.quality,
+            dims=last.dims,
+            prev_index=prev.index if prev else None,
+            week=week,
+            role=role,
+        )
+    # 融合 v29 GameScore 主流程：完成三关/任意单练即可点亮事实核验室
+    g_rows = list(
+        db.scalars(
+            select(GameScore)
+            .where(GameScore.user_id == user.id)
+            .order_by(GameScore.created_at.desc())
+            .limit(24)
+        ).all()
+    )
+    if g_rows:
+        import core.scoring as S  # noqa: PLC0415
+        g_map = {"nback": "wm", "flanker": "ac", "switch": "ac", "breath": "ac", "stroop": "spd", "trail": "spd"}
+        dim_vals: dict[str, list[float]] = {"wm": [], "ac": [], "spd": []}
+        day_buckets: dict[str, list[float]] = {}
+        for g in g_rows:
+            dcode = g_map.get(g.game_id)
+            if dcode:
+                dim_vals[dcode].append(float(g.score))
+            day_buckets.setdefault(svc.local_day(g.created_at, user.tz), []).append(float(g.score))
+        sorted_days = [int(round(sum(vs) / len(vs))) for _, vs in sorted(day_buckets.items())]
+        cur_idx = int(round(sum(float(r.score) for r in g_rows[:6]) / min(6, len(g_rows))))
+        prev_idx = sorted_days[-2] if len(sorted_days) >= 2 else None
+        dims = {
+            k: (int(round(sum(v[:3]) / len(v[:3]))) if v else None)
+            for k, v in dim_vals.items()
+        }
+        return build_facts(
+            index=cur_idx,
+            status=S.status_word(cur_idx),
+            quality="A",
+            dims=dims,
+            prev_index=prev_idx,
+            week=sorted_days[-7:],
+            role=role,
+        )
     return build_facts(
-        index=last.index if last else None,
-        status=last.status if last else None,
-        quality=last.quality if last else None,
-        dims=last.dims if last else {},
-        prev_index=prev.index if prev else None,
-        week=week,
-        role=role,
+        index=None, status=None, quality=None, dims={}, prev_index=None, week=week, role=role,
     )
 
 
@@ -153,6 +192,17 @@ def ai_check(
     return {"ok": True, "problems": [], "sentences": rule_fallback, "source": "rule"}
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """禁止代理跟随 301/302/307/308 重定向，根治 SSRF 重定向绕过。"""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ARG002
+        raise HTTPException(status_code=400, detail="redirect_blocked")
+
+
+_BYOK_RATE: dict[str, list[float]] = {}
+_BYOK_MAX_RESP_BYTES = 256 * 1024
+
+
 def _validate_public_https_endpoint(url: str) -> str:
     parsed = urllib.parse.urlparse(url.strip())
     if parsed.scheme != "https" or not parsed.hostname:
@@ -167,6 +217,8 @@ def _validate_public_https_endpoint(url: str) -> str:
     except ValueError:
         try:
             infos = socket.getaddrinfo(host, parsed.port or 443, proto=socket.IPPROTO_TCP)
+            if not infos:
+                raise HTTPException(status_code=400, detail="host_unresolvable")
             for info in infos[:4]:
                 addr = info[4][0]
                 ip = ipaddress.ip_address(addr)
@@ -174,8 +226,8 @@ def _validate_public_https_endpoint(url: str) -> str:
                     raise HTTPException(status_code=400, detail="private_ip_blocked")
         except HTTPException:
             raise
-        except OSError:
-            pass
+        except OSError as exc:
+            raise HTTPException(status_code=400, detail="host_unresolvable") from exc
     return url.strip()
 
 
@@ -183,8 +235,14 @@ _REDLINE_REPLACEMENTS = (
     ("提升智商", "改善同类专注手感"),
     ("提高智商", "改善同类专注手感"),
     ("提升IQ", "改善专注手感"),
+    ("提升 IQ", "改善专注手感"),
+    ("提高IQ", "改善专注手感"),
+    ("变聪明", "提升同类任务的专注流畅度"),
     ("治愈抑郁", "辅助日常情绪放松（就医请遵医嘱）"),
+    ("治疗抑郁", "辅助日常情绪放松（就医请遵医嘱）"),
     ("治疗多动症", "日常专注力练习（临床诊断请咨询医生）"),
+    ("治愈多动症", "日常专注力练习（临床诊断请咨询医生）"),
+    ("确诊为", "日常参考（临床诊断请咨询医生）"),
 )
 
 
@@ -202,13 +260,23 @@ def _sanitize_redlines(text: str) -> tuple[str, bool]:
 def ai_byok_proxy(
     body: ByokProxyIn,
     x_user_api_key: str | None = Header(default=None, alias="X-User-Api-Key"),
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
 ) -> dict:
-    """无落盘、零日志 BYOK CORS 透传代理 + 轻量红线核验。
-    绝不存储或打印 X-User-Api-Key 及对话内容，仅解决浏览器跨域并兜底临床/智商红线。
-    """
+    """无落盘、零日志 BYOK CORS 透传代理 + 禁重定向 SSRF 防护 + 256KB 上限 + 红线核验。"""
     api_key = (x_user_api_key or "").strip()
     if len(api_key) < 8:
         raise HTTPException(status_code=401, detail="user_api_key_required")
+
+    # 轻量限流：单 key 每分钟最多 20 次
+    now_ts = time.time()
+    bucket_key = (x_anon_key or api_key[-8:])[:32]
+    hist = [ts for ts in _BYOK_RATE.get(bucket_key, []) if now_ts - ts < 60.0]
+    if len(hist) >= 20:
+        raise HTTPException(status_code=429, detail="byok_rate_limited")
+    hist.append(now_ts)
+    _BYOK_RATE[bucket_key] = hist
+
     target = _validate_public_https_endpoint(body.endpoint)
 
     payload = json.dumps({
@@ -226,15 +294,21 @@ def ai_byok_proxy(
         headers={
             "content-type": "application/json",
             "authorization": f"Bearer {api_key}",
-            "user-agent": "BrainGym-BYOK-Proxy/1.0",
+            "user-agent": "BrainGym-BYOK-Proxy/1.1",
         },
     )
+    opener = urllib.request.build_opener(_NoRedirectHandler)
     t0 = time.perf_counter()
     try:
-        with urllib.request.urlopen(req, timeout=22) as resp:
-            raw = resp.read().decode("utf-8", errors="replace")
+        with opener.open(req, timeout=22) as resp:
+            raw_bytes = resp.read(_BYOK_MAX_RESP_BYTES + 1)
+            if len(raw_bytes) > _BYOK_MAX_RESP_BYTES:
+                raise HTTPException(status_code=502, detail="upstream_response_too_large")
+            raw = raw_bytes.decode("utf-8", errors="replace")
+    except HTTPException:
+        raise
     except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:160]
+        detail = exc.read(512).decode("utf-8", errors="replace")[:160]
         raise HTTPException(status_code=exc.code if 400 <= exc.code < 500 else 502,
                             detail=f"upstream_http_{exc.code}: {detail}") from exc
     except Exception as exc:  # noqa: BLE001
@@ -249,12 +323,24 @@ def ai_byok_proxy(
         raise HTTPException(status_code=502, detail="upstream_empty")
 
     safe_reply, adjusted = _sanitize_redlines(content)
+    took_ms = int((time.perf_counter() - t0) * 1000)
+
+    # 记录脱敏元数据供健康监控统计（绝不记录 API Key 或对话正文）
+    if x_anon_key and 8 <= len(x_anon_key.strip()) <= 64:
+        try:
+            u = svc.ensure_user(db, x_anon_key.strip())
+            db.add(AiEvent(user_id=u.id, role="explainer", source="model", ok=True,
+                           problems=["redline_sanitized"] if adjusted else [], latency_ms=took_ms))
+            db.commit()
+        except Exception:  # noqa: BLE001
+            db.rollback()
+
     return {
         "reply": safe_reply,
         "model": body.model,
         "checked": True,
         "redline_adjusted": adjusted,
-        "took_ms": int((time.perf_counter() - t0) * 1000),
+        "took_ms": took_ms,
     }
 
 
@@ -346,16 +432,16 @@ def _search_kb_claims(query: str, limit: int = 4) -> list[dict]:
     try:
         rows = con.execute(
             "SELECT claim_id, statement, forbidden, scope, status, strength "
-            "FROM claims WHERE layer = 'public' ORDER BY claim_id"
+            "FROM claims WHERE layer = 'public' AND status != 'unsupported' AND statement <> '' ORDER BY claim_id"
         ).fetchall()
         scored: list[tuple[int, dict]] = []
         for r in rows:
-            hay = f"{r['claim_id']} {r['statement'] or ''} {r['forbidden'] or ''} {r['scope'] or ''}".lower()
+            hay = f"{r['claim_id']} {r['statement'] or ''} {r['scope'] or ''}".lower()
             score = 0
             for kw in expanded:
                 if kw in hay:
                     score += 3 if len(kw) >= 3 else 1
-            for ch in ("4.4", "n-back", "flanker", "睡眠", "咖啡", "诊断", "迁移", "训练", "工作记忆", "注意"):
+            for ch in ("4.4", "n-back", "flanker", "睡眠", "咖啡", "迁移", "训练", "工作记忆", "注意"):
                 if ch in q and ch in hay:
                     score += 4
             if score > 0:
@@ -365,23 +451,14 @@ def _search_kb_claims(query: str, limit: int = 4) -> list[dict]:
                 ).fetchall()
                 scored.append((score, {
                     "id": r["claim_id"],
-                    "statement": r["statement"] or r["forbidden"] or "",
+                    "statement": r["statement"] or "",
                     "status": r["status"],
                     "quote": srcs[0]["quote"] if srcs else "",
                     "relation": srcs[0]["relation"] if srcs else "",
                 }))
         scored.sort(key=lambda x: x[0], reverse=True)
-        out = [item for _, item in scored[:limit]]
-        if not out and rows:
-            for r in rows[:2]:
-                out.append({
-                    "id": r["claim_id"],
-                    "statement": r["statement"] or r["forbidden"] or "",
-                    "status": r["status"],
-                    "quote": "",
-                    "relation": "",
-                })
-        return out
+        # 宁缺毋滥：0 命中时绝不强塞无关条目（修复 C-DIAGNOSIS 禁词表泄漏）
+        return [item for _, item in scored[:limit]]
     finally:
         con.close()
 

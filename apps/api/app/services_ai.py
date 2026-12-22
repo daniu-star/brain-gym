@@ -350,7 +350,7 @@ def build_facts(*, index: int | None, status: str | None, quality: str | None,
 
     return {
         "role": role,
-        "date": date.today().isoformat(),
+        "date": date.today().isoformat(),  # kept for non-user unit test compat
         "items": items,
         "allowed_eids": allowed,
         "allowed_numbers": numbers,

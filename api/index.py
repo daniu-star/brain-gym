@@ -22,6 +22,14 @@ if os.environ.get("VERCEL") and not os.environ.get("RESNAP_DATA"):
 from app.db import init_db  # noqa: E402
 from app.main import app as _core_api  # noqa: E402
 from app.routers import share as share_router  # noqa: E402
+from app.settings import DB_URL, validate_runtime_config  # noqa: E402
+
+try:
+    if os.environ.get("VERCEL") and DB_URL.startswith("sqlite"):
+        print("[braingym] WARNING: running with ephemeral /tmp SQLite on Vercel; set POSTGRES_URL/DATABASE_URL for persistence.", flush=True)
+    validate_runtime_config()
+except Exception as _cfg_exc:  # noqa: BLE001
+    print(f"[braingym] runtime config warning: {type(_cfg_exc).__name__}: {_cfg_exc}", flush=True)
 
 try:
     init_db()

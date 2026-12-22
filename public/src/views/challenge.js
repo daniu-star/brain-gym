@@ -21,7 +21,7 @@ const COLORS = [
   { idx: 0, cap2: '1 / ←', cap4: '1 / ←', name: '红', hex: '#b0381e' },
   { idx: 1, cap2: '2 / →', cap4: '2 / ↓', name: '蓝', hex: '#1a5a84' },
   { idx: 2, cap2: '', cap4: '3 / ↑', name: '绿', hex: '#1b6f56' },
-  { idx: 3, cap2: '', cap4: '4 / →', name: '黄', hex: '#944b10' },
+  { idx: 3, cap2: '', cap4: '4 / →', name: '橙', hex: '#b55400' },
 ];
 const WAR_CACHE_KEY = 'resnap.last_war_report';
 const SEEN_KEY = 'resnap.chal.seen';
@@ -172,7 +172,7 @@ export default function challengeView() {
       return;
     }
 
-    const pctTxt = apiRes ? `超过全网 ${apiRes.percentile}% 玩家` : '本关成绩已入库';
+    const pctTxt = apiRes ? `超过全网 ${apiRes.percentile}% 玩家` : '本地暂存 · 同步失败';
     let hold = false;
     let leftMs = 3000;
     const barFill = h('div', { class: 'rf-hud__bar-fill', style: 'width:100%;' });
@@ -416,10 +416,11 @@ export default function challengeView() {
       let isConflict = false;
       let t0 = 0;
       let timer = null;
+      let locked = false;
 
       const setPaused = (force) => {
-        const next = typeof force === 'boolean' ? force : !paused;
-        paused = next;
+        const nextPaused = typeof force === 'boolean' ? force : !paused;
+        paused = nextPaused;
         if (paused) {
           hud.pause();
           clearTimeout(timer);
@@ -432,8 +433,10 @@ export default function challengeView() {
           row.style.display = 'flex';
           btnL.parentElement.style.display = 'flex';
           pauseBtn.replaceChildren(iconSvg('pause', 14), '暂停');
-          t0 = performance.now();
           hud.resume();
+          // 恢复时换新题，杜绝暂停看题思考漏洞
+          step = Math.max(0, step - 1);
+          next();
         }
       };
       pauseBtn.style.display = 'inline-flex';
@@ -453,6 +456,7 @@ export default function challengeView() {
       const next = () => {
         if (finished || stopped || paused) return;
         if (step >= total) { done(); return; }
+        locked = false;
         expected = Math.random() < 0.5 ? -1 : 1;
         const c = expected === -1 ? '←' : '→';
         isConflict = Math.random() < 0.62;
@@ -463,7 +467,8 @@ export default function challengeView() {
       };
 
       const ans = (d) => {
-        if (finished || paused) return;
+        if (finished || paused || locked) return;
+        locked = true;
         playKeyClick();
         const ok = d === expected;
         const rt = performance.now() - t0;
@@ -518,8 +523,8 @@ export default function challengeView() {
       let t0 = 0;
 
       const setPaused = (force) => {
-        const next = typeof force === 'boolean' ? force : !paused;
-        paused = next;
+        const nextPaused = typeof force === 'boolean' ? force : !paused;
+        paused = nextPaused;
         if (paused) {
           hud.pause();
           pauseMask.style.display = 'flex';
@@ -531,8 +536,10 @@ export default function challengeView() {
           reticle.style.display = 'grid';
           keysWrap.style.display = 'flex';
           pauseBtn.replaceChildren(iconSvg('pause', 14), '暂停');
-          t0 = performance.now();
           hud.resume();
+          // 恢复时换新题，杜绝暂停偷看思考漏洞
+          step = Math.max(0, step - 1);
+          next();
         }
       };
       pauseBtn.style.display = 'inline-flex';
@@ -691,6 +698,7 @@ export default function challengeView() {
                 'data-fx-sub': `命中 ${Math.round(acc * 100)}% · 连击 ×${combo}${isPb ? ' · 新纪录' : ''}`,
               },
               h('span', { style: 'font-weight:600;' }, gname),
+              h('span', { class: 'rf-war-row__meta' }, `命中 ${Math.round(acc * 100)}% · 连击 ×${combo}${isPb ? ' · 新纪录' : ''}`),
               h('strong', {}, `${Math.round(r.score)}`),
               h('span', { class: 'rf-war-row__pct' }, rPct != null ? `${rPct}%` : '已记'),
             );
@@ -752,9 +760,9 @@ export default function challengeView() {
       h('h1', { class: 'rf-ready__title' }, '连闯三关，测出今日段位'),
       buildDiffPicker(
         [
-          { id: 'easy', label: '简单', sub: '', tip: '1-back · 上限 82 分' },
-          { id: 'normal', label: '普通', sub: '', tip: '2-back · 上限 91 分' },
-          { id: 'hard', label: '困难', sub: '', tip: '高速 4 色 · 解锁宗师' },
+          { id: 'easy', label: '简单', sub: '1-back · 上限 82' },
+          { id: 'normal', label: '普通', sub: '2-back · 上限 91' },
+          { id: 'hard', label: '困难', sub: '高速 · 冲宗师' },
         ],
         diff,
         (next) => { diff = next; },

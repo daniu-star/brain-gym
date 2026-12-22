@@ -99,6 +99,34 @@ body[data-layout="doc"] {
   color: var(--ink-1);
 }
 
+button:disabled,
+button[aria-busy="true"],
+a[aria-disabled="true"] {
+  opacity: 0.52;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+button:active:not(:disabled),
+.rs-btn:active,
+.rf-ready__btn:active,
+.rp-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.route-enter {
+  opacity: 0;
+  transform: translateY(var(--route-rise));
+}
+
+/* 训练与挑战沉浸态：零非刺激动效与过渡（反成瘾 + 测量严谨性） */
+[data-mode="training"] *,
+[data-mode="training"] *::before,
+[data-mode="training"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* 跳转链接脱离正常流，聚焦时清晰浮现 */
 a.skip-link {
   position: fixed;
@@ -106,7 +134,7 @@ a.skip-link {
   align-items: center;
   left: -9999px;
   top: 0;
-  z-index: 999;
+  z-index: var(--z-skip, 1400);
   padding: 10px 18px;
   min-height: 44px;
   border-radius: var(--r-pill);

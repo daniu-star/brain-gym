@@ -230,8 +230,8 @@
 }
 .rx-kicker {
   font-size: var(--fs-cap);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.03em;
   color: var(--accent-teal);
 }
 .rx-hint {
@@ -254,11 +254,12 @@
   background: var(--surface-tile);
   box-shadow: var(--shadow-tile);
 }
-.rx-dim-name { font-family: var(--serif); font-size: var(--fs-h3); font-weight: 600; color: var(--ink-1); white-space: nowrap; }
+.rx-dim-name { font-family: var(--serif); font-size: var(--fs-h3); font-weight: 500; color: var(--ink-1); white-space: nowrap; }
 .rx-dim-val { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; white-space: nowrap; }
 .rx-dim-val strong { font-family: var(--mono); font-size: var(--fs-h2); font-weight: 500; color: var(--ink-1); }
 .rx-dim-tag { font-size: var(--fs-cap); color: var(--ink-3); }
-.rx-dim-tag.is-weak { color: var(--accent-amber); font-weight: 600; }
+.rx-dim-tag.is-weak { color: var(--accent-amber); font-weight: 500; }
+.rx-dim-note { margin: 0; font-size: var(--fs-cap); line-height: 1.45; color: var(--ink-2); }
 
 /* 对症建议光纸浮雕卡 */
 .rx-cases {
@@ -282,16 +283,22 @@
 .rx-case__action { font-size: var(--fs-body); line-height: 1.68; color: var(--ink-1); margin: 0; font-weight: 500; }
 .rx-case__more {
   align-self: flex-start;
-  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-3);
   cursor: pointer;
 }
 .rx-case__more:hover { color: var(--accent-teal); }
 .rx-tl-act {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent-teal);
   text-decoration: none;
   white-space: nowrap;
@@ -350,12 +357,12 @@
 .rx-avoid-num { font-family: var(--mono); font-size: var(--fs-cap); font-weight: 500; color: var(--accent-amber); padding-top: 2px; }
 .rx-quiet-btn {
   align-self: flex-start;
-  min-height: 40px;
+  min-height: 44px;
   background: transparent;
   border: 0;
   padding: 0;
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent-teal);
   cursor: pointer;
 }
@@ -363,9 +370,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  min-height: 36px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
   border-radius: var(--r-pill);
   background: var(--surface-tile);
   box-shadow: var(--shadow-tile);
@@ -394,7 +401,7 @@
 }
 .rx-ask-input {
   flex: 1;
-  min-height: 36px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--ink-1);
@@ -402,14 +409,14 @@
   font-family: var(--sans);
 }
 .rx-ask-send {
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 0 18px;
   border-radius: var(--r-pill);
   border: 0;
   background: var(--ink-1);
   color: var(--ink-on-dark);
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 .rx-ask-send:hover { background: var(--accent-teal); }
@@ -488,8 +495,10 @@
 }
 .td-dim:hover { background: var(--surface-tile-hover); }
 .td-dim__head { display: flex; align-items: center; gap: 12px; }
-.td-dim__name { font-family: var(--serif); font-size: var(--fs-h3); font-weight: 600; color: var(--ink-1); }
-.td-dim__score { font-family: var(--mono); font-size: var(--fs-h2); font-weight: 500; color: var(--ink-1); }
+.td-dim__meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.td-dim__name { font-family: var(--serif); font-size: var(--fs-h3); font-weight: 500; color: var(--ink-1); }
+.td-dim__sub { font-size: var(--fs-cap); color: var(--ink-3); line-height: 1.35; }
+.td-dim__score { font-family: var(--mono); font-size: var(--fs-h2); font-weight: 500; color: var(--ink-1); flex-shrink: 0; }
 .td-dim__score.is-empty { color: var(--ink-3); }
 
 /* ==================== 实时排行榜（折叠昵称胶囊 + 纯棱镜悬停 + 语义 table） ==================== */
@@ -497,7 +506,7 @@
 .rk-nick-pill {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border-radius: var(--r-pill);
   background: var(--surface-tile);
@@ -516,7 +525,7 @@
 }
 .rk-nick-in {
   width: 180px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 14px;
   border-radius: var(--r-pill);
   border: 1px solid var(--border-strong);
@@ -526,20 +535,20 @@
   font-family: var(--sans);
 }
 .rk-nick-btn {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border-radius: var(--r-pill);
   border: 0;
   background: var(--ink-1);
   color: var(--ink-on-dark);
   font-size: var(--fs-cap);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 .rk-nick-btn:hover { background: var(--accent-teal); }
 .rk-nick-cancel {
-  min-height: 40px;
-  padding: 0 10px;
+  min-height: 44px;
+  padding: 0 12px;
   font-size: var(--fs-cap);
   color: var(--ink-3);
   cursor: pointer;
@@ -562,6 +571,20 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+.rk-bar__right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rk-seed-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-cap);
+  color: var(--ink-3);
+}
+.rk-lock-ico { color: var(--accent-teal); }
 .rk-tabs {
   display: flex;
   flex-wrap: nowrap;
@@ -673,7 +696,10 @@
   }
   .rx-grid { grid-template-columns: 1fr; gap: 32px; }
   .rx-col-side { position: static; }
-  .rx-dim-list { grid-template-columns: 1fr; }
+  .rx-dim-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .rx-dim-row { padding: 12px; gap: 6px; }
+  .rx-dim-name { font-size: var(--fs-body); }
+  .rx-dim-val { flex-direction: column; gap: 2px; }
 }
 @media (max-width: 860px) {
   .td-dims { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -700,38 +726,37 @@
 
 
 /* ==========================================================================
-   账号身份胶囊、认证弹窗与个人历史记录管理（v28）
+   账号身份胶囊、认证弹窗与个人历史记录管理（全量走 tokens.css 暖纸真源）
    ========================================================================== */
 .rs-auth-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 36px;
+  min-height: 44px;
   padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(20, 40, 43, 0.14);
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-glass);
   color: var(--ink-1);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fs-cap);
+  font-weight: 500;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
   white-space: nowrap;
 }
 .rs-auth-pill:hover {
   border-color: var(--accent-teal);
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--bg-surface);
 }
 .rs-auth-pill.is-authed {
-  border-color: rgba(14, 95, 90, 0.32);
-  background: rgba(235, 246, 244, 0.88);
+  border-color: var(--accent-teal);
+  background: var(--bg-teal-soft);
   color: var(--accent-teal);
 }
 .rs-auth-pill__dot {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: var(--r-pill);
   background: var(--accent-teal);
   flex: none;
 }
@@ -739,21 +764,21 @@
 .rs-auth-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1200;
+  z-index: var(--z-modal, 1200);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(16, 28, 30, 0.42);
+  background: rgba(19, 40, 48, 0.42);
   backdrop-filter: blur(8px);
 }
 .rs-auth-dialog {
   width: min(440px, 100%);
   padding: 24px 26px;
-  border-radius: 20px;
-  background: #fbfdfc;
-  border: 1px solid rgba(20, 40, 43, 0.1);
-  box-shadow: 0 24px 64px rgba(14, 34, 36, 0.22);
+  border-radius: var(--r-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -767,25 +792,25 @@
 .rs-auth-title {
   margin: 0;
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: var(--fs-h2);
   font-weight: 600;
   color: var(--ink-1);
 }
 .rs-auth-close {
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  border: 1px solid rgba(20, 40, 43, 0.1);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-subtle);
   background: transparent;
   color: var(--ink-2);
-  font-size: 20px;
+  font-size: var(--fs-h2);
   line-height: 1;
   cursor: pointer;
 }
-.rs-auth-close:hover { background: rgba(20, 40, 43, 0.06); }
+.rs-auth-close:hover { background: var(--bg-subtle); }
 .rs-auth-sub {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-cap);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -794,28 +819,32 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   padding: 4px;
-  border-radius: 12px;
-  background: rgba(20, 40, 43, 0.05);
+  border-radius: var(--r-md);
+  background: var(--bg-subtle);
 }
 .rs-auth-tab {
-  height: 34px;
+  min-height: 44px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fs-cap);
+  font-weight: 500;
   cursor: pointer;
 }
 .rs-auth-tab.is-on {
-  background: #ffffff;
+  background: var(--bg-surface);
   color: var(--accent-teal);
-  box-shadow: 0 2px 8px rgba(14, 40, 42, 0.08);
+  box-shadow: var(--shadow-sm);
 }
 .rs-auth-form {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+.rs-auth-submit {
+  width: 100%;
+  align-self: stretch;
 }
 .rs-auth-otp-row {
   display: grid;
@@ -827,13 +856,16 @@
   justify-content: flex-end;
 }
 .rs-auth-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--accent-teal);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--fs-cap);
+  font-weight: 500;
   cursor: pointer;
-  padding: 4px 2px;
+  padding: 4px 6px;
 }
 .rs-auth-link:hover { text-decoration: underline; }
 .rs-auth-card {
@@ -841,13 +873,13 @@
   flex-direction: column;
   gap: 10px;
   padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(20, 40, 43, 0.04);
+  border-radius: var(--r-md);
+  background: var(--bg-canvas);
 }
 .rs-auth-row {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: var(--fs-cap);
   color: var(--ink-2);
 }
 .rs-auth-row strong { color: var(--ink-1); }
@@ -855,7 +887,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  min-height: 44px;
+  font-size: var(--fs-cap);
   color: var(--ink-2);
   cursor: pointer;
 }
@@ -866,11 +899,11 @@
 }
 .rs-auth-msg {
   margin: 0;
-  min-height: 18px;
-  font-size: 13px;
+  min-height: 20px;
+  font-size: var(--fs-cap);
   color: var(--accent-teal);
 }
-.rs-auth-msg.is-err { color: #b4362a; }
+.rs-auth-msg.is-err { color: var(--accent-danger); }
 
 .rs-history-list {
   display: flex;
@@ -886,51 +919,53 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(20, 40, 43, 0.035);
+  border-radius: var(--r-md);
+  background: var(--bg-canvas);
 }
 .rs-history-row__main {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 14px;
+  font-size: var(--fs-body);
   color: var(--ink-1);
 }
 .rs-history-row__meta {
-  font-size: 12px;
+  font-size: var(--fs-cap);
   color: var(--ink-3);
 }
 .rs-history-del {
   flex: none;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(180, 54, 42, 0.25);
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--accent-danger);
   background: transparent;
-  color: #b4362a;
-  font-size: 12px;
-  font-weight: 600;
+  color: var(--accent-danger);
+  font-size: var(--fs-cap);
+  font-weight: 500;
   cursor: pointer;
 }
-.rs-history-del:hover { background: rgba(180, 54, 42, 0.08); }
+.rs-history-del:hover { background: rgba(176, 56, 30, 0.08); }
 
 
 /* ==========================================================================
-   未登录排行榜：半屏马赛克式渐模糊门控（v29）
+   未登录排行榜：暖纸渐隐门控（无马赛克棋盘、无嵌套 blur）
    ========================================================================== */
 .rk-host.is-locked {
   position: relative;
+  min-height: 440px;
   overflow: hidden;
-  border-radius: var(--r-lg, 18px);
+  border-radius: var(--r-lg);
 }
 .rk-row--blur-soft td {
-  filter: blur(2.6px);
+  filter: blur(2.4px);
   opacity: 0.72;
   user-select: none;
   pointer-events: none;
 }
 .rk-row--blur-heavy td {
-  filter: blur(7.5px);
-  opacity: 0.48;
+  filter: blur(6px);
+  opacity: 0.45;
   user-select: none;
   pointer-events: none;
 }
@@ -938,32 +973,28 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 40%;
+  top: 12%;
   bottom: 0;
   z-index: 6;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 28px 20px;
-  background:
-    repeating-conic-gradient(rgba(20, 40, 43, 0.045) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
-    linear-gradient(
-      to bottom,
-      rgba(246, 248, 246, 0.08) 0%,
-      rgba(246, 248, 246, 0.74) 36%,
-      rgba(246, 248, 246, 0.96) 76%,
-      rgba(246, 248, 246, 0.99) 100%
-    );
-  backdrop-filter: blur(4px);
+  padding: 28px 20px 104px;
+  background: linear-gradient(
+    to bottom,
+    rgba(246, 239, 226, 0.14) 0%,
+    rgba(246, 239, 226, 0.84) 26%,
+    rgba(246, 239, 226, 0.97) 64%,
+    var(--bg-canvas) 100%
+  );
 }
 .rk-unlock-card {
   width: min(420px, 100%);
   padding: 24px 26px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(20, 40, 43, 0.12);
-  box-shadow: 0 20px 48px rgba(14, 40, 42, 0.14);
-  backdrop-filter: blur(14px);
+  border-radius: var(--r-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -971,21 +1002,21 @@
   gap: 10px;
 }
 .rk-unlock-card__kicker {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-cap);
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--accent-teal);
 }
 .rk-unlock-card__title {
   margin: 0;
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: var(--fs-h2);
   font-weight: 600;
   color: var(--ink-1);
 }
 .rk-unlock-card__desc {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-cap);
   line-height: 1.6;
   color: var(--ink-2);
   max-width: 32ch;
@@ -997,23 +1028,28 @@
   justify-content: center;
   gap: 10px;
 }
+@media (max-width: 760px) {
+  .rk-mosaic-veil { top: 6%; padding: 16px 12px 104px; }
+  .rk-unlock-card { padding: 18px 16px; gap: 8px; }
+  .rk-unlock-card__acts { width: 100%; flex-wrap: nowrap; gap: 8px; }
+  .rk-unlock-card__acts .rs-btn { flex: 1; padding: 0 12px; font-size: var(--fs-cap); }
+}
 
 
-/* 训练场卡片脑区标签与一句话作用（v29） */
+/* 训练场卡片脑区标签与一句话作用（走统一令牌） */
 .tr-room__body {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 .tr-room__brain {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-size: var(--fs-cap);
+  font-weight: 500;
   color: var(--accent-teal);
 }
 .tr-room__desc {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-cap);
   line-height: 1.55;
   color: var(--ink-2);
 }

@@ -87,8 +87,9 @@ export function render() {
     return;
   }
 
-  // 路由切换前先清理上一屏的定时器、键盘监听与在途任务，根治孤儿 run
+  // 路由切换前先清理上一屏的定时器、键盘监听、AbortController 与在途任务，根治孤儿 run 与监听泄漏
   if (currentStage) {
+    try { currentStage.__abort?.abort(); } catch { /* ignore */ }
     try { currentStage.__assessStop?.(); } catch { /* ignore */ }
     try { currentStage.__nbackTrainStop?.(); } catch { /* ignore */ }
     try { currentStage.__stopTraining?.(); } catch { /* ignore */ }
@@ -107,7 +108,8 @@ export function render() {
   if (!stage) return;
 
   if (training) {
-    if (path !== '/challenge') stage.dataset.mode = 'training';
+    // 统一 /challenge 与 /assess 的 training 属性，确保开场与答题门禁口径一致
+    stage.dataset.mode = 'training';
     stage.classList.add('is-training');
   }
 

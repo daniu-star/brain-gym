@@ -38,7 +38,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         length = int(self.headers.get("content-length") or 0)
         body = self.rfile.read(length) if length else None
         req = urllib.request.Request(url, data=body, method=self.command)
-        for k in ("content-type", "idempotency-key", "accept", "x-anon-key", "x-admin-token", "x-user-api-key"):
+        for k in ("content-type", "idempotency-key", "accept", "x-anon-key", "x-admin-token", "x-user-api-key", "cookie", "authorization", "user-agent"):
             if self.headers.get(k):
                 req.add_header(k, self.headers[k])
         try:
@@ -46,6 +46,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 payload = r.read()
                 self.send_response(r.status)
                 self.send_header("content-type", r.headers.get("content-type", "application/json"))
+                for sc in (r.headers.get_all("Set-Cookie") or []):
+                    self.send_header("set-cookie", sc)
                 self.send_header("content-length", str(len(payload)))
                 self.end_headers()
                 self.wfile.write(payload)
@@ -53,6 +55,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             payload = e.read()
             self.send_response(e.code)
             self.send_header("content-type", e.headers.get("content-type", "application/json"))
+            for sc in (e.headers.get_all("Set-Cookie") or []):
+                self.send_header("set-cookie", sc)
             self.send_header("content-length", str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)
@@ -82,7 +86,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return super().do_GET()
         rel = self.path.split("?")[0].lstrip("/") or "index.html"
         full = os.path.normpath(os.path.join(WEB, rel))
-        if not full.startswith(WEB) or not os.path.isfile(full):
+        try:
+            inside_web = os.path.commonpath([full, WEB]) == WEB
+        except ValueError:
+            inside_web = False
+        if not inside_web or not os.path.isfile(full):
             return super().do_GET()
         ctype = self.guess_type(full)
         if not any(ctype.startswith(t) for t in self.GZIP_TYPES):
