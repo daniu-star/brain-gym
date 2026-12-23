@@ -102,3 +102,53 @@ def test_v30_byok_no_redirect_handler_blocks_302():
     with pytest.raises(HTTPException) as exc:
         handler.redirect_request(None, None, 302, "Found", {}, "http://127.0.0.1/secret")
     assert exc.value.status_code == 400
+
+
+def test_v31_auth_validation_never_returns_pydantic_object_array_and_check_username():
+    """登录/注册/OTP 参数错误必须返回语义字符串而非 Pydantic dict 数组（杜绝 [object Object]）。"""
+    client = TestClient(app)
+
+    # 1. 短用户名 / 普通用户名请求 OTP -> 字符串 invalid_email（非 list）
+    for bad_email in ("abc", "zhangsan", ""):
+        r = client.post("/auth/send-otp", json={"email": bad_email, "purpose": "login"})
+        assert r.status_code == 422
+        assert isinstance(r.json()["detail"], str)
+        assert r.json()["detail"] == "invalid_email"
+
+    # 2. 注册短用户名 / 中文用户名 / 短密码 -> 字符串错误码
+    r_u = client.post("/auth/register", json={"username": "a", "password": "Password1"})
+    assert r_u.status_code == 422 and r_u.json()["detail"] == "invalid_username"
+    r_zh = client.post("/auth/register", json={"username": "陈俊良", "password": "Password1"})
+    assert r_zh.status_code == 422 and r_zh.json()["detail"] == "invalid_username"
+    r_p = client.post("/auth/register", json={"username": "fresh_v31_pwtest", "password": "123"})
+    assert r_p.status_code == 422 and r_p.json()["detail"] == "password_length_invalid"
+
+    # 3. check-username 实时检测 + 注册后变为不可用 + 再次注册 409 username_taken
+    uname = "v31_check_user_01"
+    c0 = client.get("/auth/check-username", params={"username": "a"})
+    assert c0.status_code == 200 and c0.json()["available"] is False and c0.json()["reason"] == "invalid_username"
+
+    c1 = client.get("/auth/check-username", params={"username": uname})
+    assert c1.status_code == 200 and c1.json()["available"] is True
+
+    reg = client.post("/auth/register", json={"username": uname, "password": "Password123!"})
+    assert reg.status_code == 201 and reg.json()["ok"] is True
+
+    c2 = client.get("/auth/check-username", params={"username": uname.upper()})
+    assert c2.status_code == 200 and c2.json()["available"] is False and c2.json()["reason"] == "username_taken"
+
+    dup = client.post("/auth/register", json={"username": uname, "password": "Password123!"})
+    assert dup.status_code == 409 and dup.json()["detail"] == "username_taken"
+
+    # 4. 清理测试账号
+    dm = client.post("/me/delete-account", json={"password": "Password123!"})
+    assert dm.status_code == 200 and dm.json()["deleted"] is True
+
+
+def test_v31_login_short_identifier_returns_string_code():
+    client = TestClient(app)
+    r = client.post("/auth/login", json={"identifier": "ab", "password": "Password1"})
+    assert r.status_code == 422
+    assert isinstance(r.json()["detail"], str)
+    assert r.json()["detail"] == "invalid_username"
+

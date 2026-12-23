@@ -2,32 +2,40 @@
 
 import { api, resetGuestAnonKey } from '../api.js';
 
+const USERNAME_RE = /^[a-zA-Z0-9_.-]{3,24}$/;
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+
 const ERR_CN = {
   invalid_credentials: '账号或密码不正确',
   too_many_login_attempts: '连续输错次数过多，请 15 分钟后再试',
-  username_taken: '这个用户名已被占用，换一个试试',
+  username_taken: '这个用户名已被注册，请换一个或直接登录',
   invalid_username: '用户名需为 3–24 位字母、数字、下划线或点号',
-  invalid_email: '邮箱格式不正确',
+  invalid_email: '验证码仅支持发送到邮箱，请输入有效邮箱地址（如 name@qq.com）',
+  invalid_request: '输入信息格式不正确，请检查后重试',
   email_already_registered: '该邮箱已注册，请直接登录或找回密码',
   email_not_registered: '该邮箱尚未注册',
-  otp_required_for_email: '请先获取并填写邮箱 6 位验证码',
+  otp_required_for_email: '填写了邮箱需先获取并输入 6 位邮箱验证码',
   otp_cooldown_60s: '发送太频繁，请 60 秒后再试',
   otp_hourly_limit: '本小时验证码发送次数已达上限',
-  invalid_otp_code: '验证码不正确，请检查后重试',
+  invalid_otp_code: '验证码不正确（需为 6 位数字），请检查后重试',
   otp_expired_or_missing: '验证码已过期或未发送，请重新获取',
   otp_too_many_attempts: '验证码错误次数过多，请重新获取',
   password_length_invalid: '密码长度需在 6–128 位之间',
-  otp_requires_email: '验证码登录请输入绑定邮箱',
+  otp_requires_email: '验证码登录请输入绑定邮箱（不支持用户名）',
   smtp_not_configured: '暂未配置发信邮箱，请先用用户名 + 密码注册',
 };
 
 function friendlyErr(err) {
-  const code = err?.code || err?.message || '';
+  const raw = err?.code ?? err?.message ?? '';
+  const code = typeof raw === 'string' ? raw.trim() : '';
   if (ERR_CN[code]) return ERR_CN[code];
   if (code.startsWith('smtp_send_failed') || code.startsWith('email_proxy_failed')) {
     return '验证码邮件发送失败，请稍后重试或改用用户名+密码';
   }
-  return code || '操作失败，请稍后重试';
+  if (!code || code === '[object Object]' || code.startsWith('http_')) {
+    return '操作失败，请检查输入或稍后重试';
+  }
+  return code;
 }
 
 function el(tag, attrs = {}, ...children) {
@@ -166,8 +174,10 @@ export function openAuthModal(initialTab = 'login') {
   const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   let tab = initialTab;
   let loginMode = 'password'; // 'password' | 'otp'
+  let prefillIdent = '';
   let pendingMerge = null;
   let cooldownTimer = null;
+  let checkUserTimer = null;
 
   const overlay = el('div', {
     class: 'rs-auth-overlay',
@@ -204,6 +214,7 @@ export function openAuthModal(initialTab = 'login') {
 
   const close = () => {
     if (cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; }
+    if (checkUserTimer) { clearTimeout(checkUserTimer); checkUserTimer = null; }
     window.removeEventListener('keydown', onKeyDown);
     const appEl = document.getElementById('app');
     if (appEl) appEl.removeAttribute('inert');
@@ -336,10 +347,14 @@ export function openAuthModal(initialTab = 'login') {
     if (tab === 'login') {
       const idIn = el('input', {
         class: 'rp-input',
+        type: loginMode === 'otp' ? 'email' : 'text',
         'aria-label': loginMode === 'otp' ? '绑定邮箱' : '用户名或邮箱',
-        placeholder: loginMode === 'otp' ? '输入绑定邮箱' : '用户名或邮箱',
-        autocomplete: 'username',
+        placeholder: loginMode === 'otp' ? '输入账号绑定的邮箱（如 name@qq.com）' : '用户名或邮箱',
+        autocomplete: loginMode === 'otp' ? 'email' : 'username',
       });
+      if (prefillIdent && (loginMode === 'password' || EMAIL_RE.test(prefillIdent))) {
+        idIn.value = prefillIdent;
+      }
       const pwIn = el('input', {
         class: 'rp-input',
         type: 'password',
@@ -354,18 +369,32 @@ export function openAuthModal(initialTab = 'login') {
         maxlength: '6',
         inputmode: 'numeric',
       });
+      let sendingOtp = false;
       const sendBtn = el('button', {
         type: 'button',
         class: 'rp-btn',
         onClick: async () => {
+          if (sendingOtp) return;
           const email = idIn.value.trim();
-          if (!email) { setMsg('请先填写邮箱', true); return; }
+          if (!email) { setMsg('请先填写绑定邮箱', true); idIn.focus(); return; }
+          if (!EMAIL_RE.test(email)) {
+            setMsg('验证码仅支持发送到邮箱，请输入有效邮箱地址（如 name@qq.com）；若使用用户名，请改用密码登录。', true);
+            idIn.focus();
+            return;
+          }
+          sendingOtp = true;
+          sendBtn.disabled = true;
+          sendBtn.textContent = '发送中…';
           try {
             const res = await api.sendOtp(email, 'login');
             startCooldown(sendBtn);
             setMsg(res.dev_code ? `开发预览验证码：${res.dev_code}` : '验证码已发送至邮箱，10 分钟内有效。');
           } catch (err) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = '获取验证码';
             setMsg(friendlyErr(err), true);
+          } finally {
+            sendingOtp = false;
           }
         },
       }, '获取验证码');
@@ -375,16 +404,38 @@ export function openAuthModal(initialTab = 'login') {
       const modeToggle = el('button', {
         type: 'button',
         class: 'rs-auth-link',
-        onClick: () => { loginMode = loginMode === 'password' ? 'otp' : 'password'; render(); },
+        onClick: () => {
+          prefillIdent = idIn.value.trim();
+          loginMode = loginMode === 'password' ? 'otp' : 'password';
+          render();
+        },
       }, loginMode === 'password' ? '改用邮箱验证码登录' : '改用密码登录');
 
       const form = el('form', {
         class: 'rs-auth-form',
+        novalidate: 'novalidate',
         onSubmit: async (e) => {
           e.preventDefault();
           const identifier = idIn.value.trim();
-          if (!identifier) { setMsg('请输入用户名或邮箱', true); idIn.focus(); return; }
+          if (!identifier) { setMsg(loginMode === 'otp' ? '请输入绑定邮箱' : '请输入用户名或邮箱', true); idIn.focus(); return; }
+          if (loginMode === 'otp') {
+            if (!EMAIL_RE.test(identifier)) {
+              setMsg('验证码登录请输入绑定邮箱（不支持用户名）', true);
+              idIn.focus();
+              return;
+            }
+            if (!/^\d{6}$/.test(otpIn.value.trim())) {
+              setMsg('请输入 6 位数字验证码', true);
+              otpIn.focus();
+              return;
+            }
+          } else if (!pwIn.value) {
+            setMsg('请输入密码', true);
+            pwIn.focus();
+            return;
+          }
           submitBtn.disabled = true;
+          submitBtn.textContent = '登录中…';
           try {
             const payload = loginMode === 'otp'
               ? { identifier, otp_code: otpIn.value.trim(), merge_guest: 'ask' }
@@ -400,6 +451,7 @@ export function openAuthModal(initialTab = 'login') {
           } catch (err) {
             setMsg(friendlyErr(err), true);
             submitBtn.disabled = false;
+            submitBtn.textContent = '立即登录';
           }
         },
       },
@@ -408,56 +460,166 @@ export function openAuthModal(initialTab = 'login') {
       submitBtn,
       el('div', { class: 'rs-auth-foot' }, modeToggle));
 
-      dialog.replaceChildren(head, tabs, form, msg);
-      requestAnimationFrame(() => idIn.focus());
+      const subNote = loginMode === 'otp'
+        ? el('p', { class: 'rs-auth-sub' }, '请输入注册时绑定的邮箱获取验证码；未绑定邮箱的账号请切回「密码登录」。')
+        : null;
+      dialog.replaceChildren(...[head, tabs, subNote, form, msg].filter(Boolean));
+      requestAnimationFrame(() => (idIn.value && loginMode === 'password' ? pwIn : idIn).focus());
       return;
     }
 
     if (tab === 'register') {
       const userIn = el('input', { class: 'rp-input', 'aria-label': '用户名', placeholder: '用户名（3–24 位字母/数字/下划线）', autocomplete: 'username' });
+      const userHint = el('div', { class: 'rs-auth-field-hint', 'aria-live': 'polite' }, '');
       const nickIn = el('input', { class: 'rp-input', 'aria-label': '榜单昵称', placeholder: '榜单昵称（选填，默认同用户名）' });
       const pwIn = el('input', { class: 'rp-input', type: 'password', 'aria-label': '设置密码', placeholder: '设置密码（至少 6 位）', autocomplete: 'new-password' });
       const mailIn = el('input', { class: 'rp-input', type: 'email', 'aria-label': '绑定邮箱', placeholder: '邮箱（选填，用于找回密码与验证码登录）', autocomplete: 'email' });
       const otpIn = el('input', { class: 'rp-input', 'aria-label': '邮箱 6 位验证码', placeholder: '邮箱 6 位验证码（填邮箱时需验证）', maxlength: '6', inputmode: 'numeric' });
+      const quickLoginWrap = el('div', { class: 'rs-auth-quick-act' });
+
+      const showGoLogin = (name) => {
+        quickLoginWrap.replaceChildren(
+          el('button', {
+            type: 'button',
+            class: 'rs-auth-link',
+            onClick: () => {
+              prefillIdent = name;
+              loginMode = 'password';
+              tab = 'login';
+              render();
+            },
+          }, `「${name}」已注册？点此直接去登录 →`),
+        );
+      };
+
+      const checkUsernameLive = (val) => {
+        if (checkUserTimer) { clearTimeout(checkUserTimer); checkUserTimer = null; }
+        quickLoginWrap.replaceChildren();
+        const clean = val.trim();
+        if (!clean) {
+          userHint.textContent = '';
+          userHint.className = 'rs-auth-field-hint';
+          return;
+        }
+        if (!USERNAME_RE.test(clean)) {
+          userHint.textContent = '用户名需为 3–24 位字母、数字、下划线或点号（暂不支持中文）';
+          userHint.className = 'rs-auth-field-hint is-err';
+          return;
+        }
+        userHint.textContent = '正在检查用户名…';
+        userHint.className = 'rs-auth-field-hint';
+        checkUserTimer = setTimeout(async () => {
+          try {
+            const res = await api.checkUsername(clean);
+            if (userIn.value.trim() !== clean) return;
+            if (res.available) {
+              userHint.textContent = '✓ 该用户名可以注册';
+              userHint.className = 'rs-auth-field-hint is-ok';
+            } else if (res.reason === 'username_taken') {
+              userHint.textContent = '该用户名已被注册（区分大小写忽略）';
+              userHint.className = 'rs-auth-field-hint is-err';
+              showGoLogin(clean);
+            } else {
+              userHint.textContent = '用户名格式不符合要求';
+              userHint.className = 'rs-auth-field-hint is-err';
+            }
+          } catch {
+            if (userIn.value.trim() === clean) userHint.textContent = '';
+          }
+        }, 300);
+      };
+
+      userIn.addEventListener('input', () => {
+        setMsg('');
+        checkUsernameLive(userIn.value);
+      });
+
+      let sendingOtp = false;
       const sendBtn = el('button', {
         type: 'button',
         class: 'rp-btn',
         onClick: async () => {
+          if (sendingOtp) return;
           const email = mailIn.value.trim();
-          if (!email) { setMsg('请先填写邮箱', true); return; }
+          if (!email) { setMsg('请先填写邮箱', true); mailIn.focus(); return; }
+          if (!EMAIL_RE.test(email)) {
+            setMsg('邮箱格式不正确，请输入有效邮箱（如 name@qq.com）', true);
+            mailIn.focus();
+            return;
+          }
+          sendingOtp = true;
+          sendBtn.disabled = true;
+          sendBtn.textContent = '发送中…';
           try {
             const res = await api.sendOtp(email, 'register');
             startCooldown(sendBtn);
             setMsg(res.dev_code ? `开发预览验证码：${res.dev_code}` : '验证码已发送，请查收邮件。');
           } catch (err) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = '获取验证码';
             setMsg(friendlyErr(err), true);
+          } finally {
+            sendingOtp = false;
           }
         },
       }, '获取验证码');
 
       const submitBtn = el('button', { type: 'submit', class: 'rp-btn rp-btn--primary rs-auth-submit' }, '注册并保留当前记录');
+      let submitting = false;
       const form = el('form', {
         class: 'rs-auth-form',
+        novalidate: 'novalidate',
         onSubmit: async (e) => {
           e.preventDefault();
+          if (submitting) return;
+          const username = userIn.value.trim();
+          const email = mailIn.value.trim();
+          const otp = otpIn.value.trim();
+          if (!USERNAME_RE.test(username)) {
+            setMsg('用户名需为 3–24 位字母、数字、下划线或点号', true);
+            userIn.focus();
+            return;
+          }
+          if (pwIn.value.length < 6 || pwIn.value.length > 128) {
+            setMsg('密码长度需在 6–128 位之间', true);
+            pwIn.focus();
+            return;
+          }
+          if (email && !EMAIL_RE.test(email)) {
+            setMsg('邮箱格式不正确（如暂不绑定可留空）', true);
+            mailIn.focus();
+            return;
+          }
+          if (email && cachedAuth.smtp_enabled && !/^\d{6}$/.test(otp)) {
+            setMsg('填写了邮箱请先获取并填写 6 位验证码（也可留空邮箱直接注册）', true);
+            otpIn.focus();
+            return;
+          }
+          submitting = true;
           submitBtn.disabled = true;
+          submitBtn.textContent = '注册中…';
           try {
             await api.register({
-              username: userIn.value.trim(),
+              username,
               nickname: nickIn.value.trim() || undefined,
               password: pwIn.value,
-              email: mailIn.value.trim() || undefined,
-              otp_code: otpIn.value.trim() || undefined,
+              email: email || undefined,
+              otp_code: otp || undefined,
             });
             await refreshAuthState(true);
             location.reload();
           } catch (err) {
             setMsg(friendlyErr(err), true);
+            if (err?.code === 'username_taken') showGoLogin(username);
             submitBtn.disabled = false;
+            submitBtn.textContent = '注册并保留当前记录';
+          } finally {
+            submitting = false;
           }
         },
       },
       userIn,
+      userHint,
       nickIn,
       pwIn,
       mailIn,
@@ -469,6 +631,7 @@ export function openAuthModal(initialTab = 'login') {
         tabs,
         el('p', { class: 'rs-auth-sub' }, '注册后，当前浏览器的游客记录会自动升级到你的账号下，跨设备不丢档。'),
         form,
+        quickLoginWrap,
         msg,
       );
       requestAnimationFrame(() => userIn.focus());
@@ -479,18 +642,32 @@ export function openAuthModal(initialTab = 'login') {
     const mailIn = el('input', { class: 'rp-input', type: 'email', 'aria-label': '注册绑定邮箱', placeholder: '注册时绑定的邮箱' });
     const otpIn = el('input', { class: 'rp-input', 'aria-label': '6 位重置验证码', placeholder: '6 位重置验证码', maxlength: '6', inputmode: 'numeric' });
     const newPwIn = el('input', { class: 'rp-input', type: 'password', 'aria-label': '新密码', placeholder: '新密码（至少 6 位）', autocomplete: 'new-password' });
+    let sendingReset = false;
     const sendBtn = el('button', {
       type: 'button',
       class: 'rp-btn',
       onClick: async () => {
+        if (sendingReset) return;
         const email = mailIn.value.trim();
-        if (!email) { setMsg('请先填写邮箱', true); return; }
+        if (!email) { setMsg('请先填写邮箱', true); mailIn.focus(); return; }
+        if (!EMAIL_RE.test(email)) {
+          setMsg('邮箱格式不正确，请输入有效邮箱地址（如 name@qq.com）', true);
+          mailIn.focus();
+          return;
+        }
+        sendingReset = true;
+        sendBtn.disabled = true;
+        sendBtn.textContent = '发送中…';
         try {
           const res = await api.sendOtp(email, 'reset');
           startCooldown(sendBtn);
           setMsg(res.dev_code ? `开发预览验证码：${res.dev_code}` : '重置验证码已发往你的邮箱。');
         } catch (err) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = '获取验证码';
           setMsg(friendlyErr(err), true);
+        } finally {
+          sendingReset = false;
         }
       },
     }, '获取验证码');
@@ -498,12 +675,18 @@ export function openAuthModal(initialTab = 'login') {
     const submitBtn = el('button', { type: 'submit', class: 'rp-btn rp-btn--primary rs-auth-submit' }, '确认重置并登录');
     const form = el('form', {
       class: 'rs-auth-form',
+      novalidate: 'novalidate',
       onSubmit: async (e) => {
         e.preventDefault();
+        const email = mailIn.value.trim();
+        if (!EMAIL_RE.test(email)) { setMsg('请输入有效的绑定邮箱', true); mailIn.focus(); return; }
+        if (!/^\d{6}$/.test(otpIn.value.trim())) { setMsg('请输入 6 位数字验证码', true); otpIn.focus(); return; }
+        if (newPwIn.value.length < 6 || newPwIn.value.length > 128) { setMsg('新密码长度需在 6–128 位之间', true); newPwIn.focus(); return; }
         submitBtn.disabled = true;
+        submitBtn.textContent = '重置中…';
         try {
           await api.resetPassword({
-            email: mailIn.value.trim(),
+            email,
             otp_code: otpIn.value.trim(),
             new_password: newPwIn.value,
           });
@@ -512,6 +695,7 @@ export function openAuthModal(initialTab = 'login') {
         } catch (err) {
           setMsg(friendlyErr(err), true);
           submitBtn.disabled = false;
+          submitBtn.textContent = '确认重置并登录';
         }
       },
     },

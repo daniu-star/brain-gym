@@ -58,6 +58,47 @@ export function resetGuestAnonKey() {
   return fresh;
 }
 
+function extractApiError(rawText, status) {
+  let parsedDetail = '';
+  try {
+    const j = JSON.parse(rawText);
+    const d = j?.detail;
+    if (typeof d === 'string') {
+      parsedDetail = d;
+    } else if (Array.isArray(d) && d.length > 0) {
+      const first = d[0] || {};
+      const loc = Array.isArray(first.loc) ? String(first.loc[first.loc.length - 1] || '') : '';
+      const type = String(first.type || '');
+      if (loc === 'email' || (loc === 'identifier' && type.includes('email'))) {
+        parsedDetail = 'invalid_email';
+      } else if (loc === 'username') {
+        parsedDetail = 'invalid_username';
+      } else if (loc === 'password' || loc === 'new_password') {
+        parsedDetail = 'password_length_invalid';
+      } else if (loc === 'otp_code') {
+        parsedDetail = 'invalid_otp_code';
+      } else if (typeof first.msg === 'string' && first.msg.trim()) {
+        parsedDetail = first.msg.trim();
+      } else {
+        parsedDetail = 'invalid_request';
+      }
+    } else if (d && typeof d === 'object') {
+      if (typeof d.code === 'string') parsedDetail = d.code;
+      else if (typeof d.message === 'string') parsedDetail = d.message;
+      else if (typeof d.detail === 'string') parsedDetail = d.detail;
+      else parsedDetail = 'invalid_request';
+    } else if (typeof j?.message === 'string') {
+      parsedDetail = j.message;
+    }
+  } catch {
+    parsedDetail = String(rawText || '').slice(0, 200).trim();
+  }
+  if (!parsedDetail || parsedDetail === '[object Object]') {
+    parsedDetail = status === 422 ? 'invalid_request' : `http_${status}`;
+  }
+  return parsedDetail;
+}
+
 async function once(method, path, body, idemKey, extraHeaders = {}, timeoutMs = TIMEOUT_MS) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -76,11 +117,7 @@ async function once(method, path, body, idemKey, extraHeaders = {}, timeoutMs = 
     });
     if (!res.ok) {
       const detail = await res.text().catch(() => '');
-      let parsedDetail = detail.slice(0, 200);
-      try {
-        const j = JSON.parse(detail);
-        if (j?.detail) parsedDetail = String(j.detail);
-      } catch { /* plain text */ }
+      const parsedDetail = extractApiError(detail, res.status);
       const err = new Error(parsedDetail || `${method} ${path} → ${res.status}`);
       err.status = res.status;
       err.code = parsedDetail;
@@ -205,6 +242,8 @@ export const api = {
   consent: () => request('POST', '/me/consent', { anon_key: anonKey() }),
 
   authMe: () => request('GET', '/auth/me', undefined, { retry: false }),
+  checkUsername: (username) =>
+    request('GET', `/auth/check-username?username=${encodeURIComponent(String(username || '').trim())}`, undefined, { retry: false }),
   sendOtp: (email, purpose = 'register') =>
     request('POST', '/auth/send-otp', { email, purpose }, { retry: false, timeoutMs: 12000 }),
   register: (body) =>

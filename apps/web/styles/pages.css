@@ -904,6 +904,16 @@
   color: var(--accent-teal);
 }
 .rs-auth-msg.is-err { color: var(--accent-danger); }
+.rs-auth-field-hint {
+  margin: -4px 0 0 2px;
+  font-size: var(--fs-cap);
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+.rs-auth-field-hint:empty { display: none; }
+.rs-auth-field-hint.is-ok { color: var(--accent-teal); }
+.rs-auth-field-hint.is-err { color: var(--accent-danger); }
+.rs-auth-quick-act:empty { display: none; }
 
 .rs-history-list {
   display: flex;

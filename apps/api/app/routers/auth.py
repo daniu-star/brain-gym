@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session as OrmSession
 
 from .. import auth_core as ac
@@ -17,13 +18,13 @@ router = APIRouter(tags=["auth"])
 
 
 class SendOtpIn(BaseModel):
-    email: str = Field(min_length=5, max_length=120)
+    email: str = Field(max_length=120)
     purpose: str = Field(default="register", pattern=r"^(register|login|reset|bind)$")
 
 
 class RegisterIn(BaseModel):
-    username: str = Field(min_length=3, max_length=24)
-    password: str = Field(min_length=6, max_length=128)
+    username: str = Field(max_length=64)
+    password: str = Field(max_length=128)
     email: str | None = Field(default=None, max_length=120)
     otp_code: str | None = Field(default=None, max_length=12)
     nickname: str | None = Field(default=None, max_length=32)
@@ -31,7 +32,7 @@ class RegisterIn(BaseModel):
 
 
 class LoginIn(BaseModel):
-    identifier: str = Field(min_length=3, max_length=120)
+    identifier: str = Field(max_length=120)
     password: str | None = Field(default=None, max_length=128)
     otp_code: str | None = Field(default=None, max_length=12)
     guest_anon_key: str | None = Field(default=None, max_length=64)
@@ -44,9 +45,9 @@ class MergeGuestIn(BaseModel):
 
 
 class ResetPasswordIn(BaseModel):
-    email: str = Field(min_length=5, max_length=120)
-    otp_code: str = Field(min_length=6, max_length=6)
-    new_password: str = Field(min_length=6, max_length=128)
+    email: str = Field(max_length=120)
+    otp_code: str = Field(max_length=12)
+    new_password: str = Field(max_length=128)
 
 
 class DeleteAccountIn(BaseModel):
@@ -87,10 +88,28 @@ def auth_me(
     return info
 
 
+@router.get("/auth/check-username")
+def check_username(
+    username: str = Query(default="", max_length=64),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    raw = (username or "").strip()
+    if not raw or not ac.USERNAME_RE.match(raw):
+        return {"available": False, "username": None, "reason": "invalid_username"}
+    norm = raw.lower()
+    exists = db.scalar(select(User.id).where(User.username == norm)) is not None
+    return {
+        "available": not exists,
+        "username": norm,
+        "reason": "username_taken" if exists else None,
+    }
+
+
 @router.post("/auth/send-otp")
 def send_otp(body: SendOtpIn, db: OrmSession = Depends(get_db)) -> dict:
     email = ac.normalize_email(body.email)
-    assert email is not None
+    if email is None:
+        raise HTTPException(status_code=422, detail="invalid_email")
     existing = db.scalar(select(User).where(User.email == email))
     if body.purpose == "register" and existing is not None:
         raise HTTPException(status_code=409, detail="email_already_registered")
@@ -119,7 +138,8 @@ def register(
     db: OrmSession = Depends(get_db),
 ) -> dict:
     username = ac.normalize_username(body.username)
-    assert username is not None
+    if username is None:
+        raise HTTPException(status_code=422, detail="invalid_username")
     email = ac.normalize_email(body.email)
 
     if db.scalar(select(User).where(User.username == username)) is not None:
@@ -158,10 +178,17 @@ def register(
     user.email_verified = email_verified
     user.password_hash = pw_hash
     user.nickname = nick
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        msg = str(exc).lower()
+        if "email" in msg:
+            raise HTTPException(status_code=409, detail="email_already_registered") from exc
+        raise HTTPException(status_code=409, detail="username_taken") from exc
     db.refresh(user)
 
-    ac.issue_session(db, response, user, request.headers.get("user-agent", ""))
+    ac.issue_session(db, response, user, request.headers.get("user-agent", ""), request=request)
     return {
         "ok": True,
         "upgraded_guest": upgraded_guest,
@@ -178,6 +205,8 @@ def login(
     db: OrmSession = Depends(get_db),
 ) -> dict:
     ident = body.identifier.strip().lower()
+    if len(ident) < 3:
+        raise HTTPException(status_code=422, detail="invalid_username")
     scope_key = f"login:{ident}"
     ac.check_login_rate_limit(db, scope_key)
 
@@ -207,7 +236,7 @@ def login(
             raise HTTPException(status_code=401, detail="invalid_credentials")
 
     ac.record_auth_attempt(db, scope_key, ok=True)
-    ac.issue_session(db, response, user, request.headers.get("user-agent", ""))
+    ac.issue_session(db, response, user, request.headers.get("user-agent", ""), request=request)
 
     # 检查本机是否有独立的游客历史记录待合并
     guest_key = (body.guest_anon_key or x_guest_anon_key or "").strip()
@@ -268,7 +297,8 @@ def reset_password(
     db: OrmSession = Depends(get_db),
 ) -> dict:
     email = ac.normalize_email(body.email)
-    assert email is not None
+    if email is None:
+        raise HTTPException(status_code=422, detail="invalid_email")
     user = db.scalar(select(User).where(User.email == email, User.account_type == "registered"))
     if user is None:
         raise HTTPException(status_code=404, detail="email_not_registered")
@@ -277,7 +307,7 @@ def reset_password(
     user.email_verified = True
     db.commit()
     ac.revoke_all_user_sessions(db, user.id)
-    ac.issue_session(db, response, user, request.headers.get("user-agent", ""))
+    ac.issue_session(db, response, user, request.headers.get("user-agent", ""), request=request)
     return {"ok": True, "user": ac.serialize_auth_user(user)}
 
 

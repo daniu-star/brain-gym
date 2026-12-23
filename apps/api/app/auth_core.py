@@ -158,7 +158,13 @@ def get_session_user(db: OrmSession, token: str | None) -> User | None:
     return user
 
 
-def issue_session(db: OrmSession, response: Response, user: User, user_agent: str = "") -> str:
+def issue_session(
+    db: OrmSession,
+    response: Response,
+    user: User,
+    user_agent: str = "",
+    request: Request | None = None,
+) -> str:
     raw_token = secrets.token_urlsafe(32)
     now = utcnow()
     sess = AuthSession(
@@ -170,12 +176,21 @@ def issue_session(db: OrmSession, response: Response, user: User, user_agent: st
     user.last_login_at = now
     db.add(sess)
     db.commit()
+    is_https = IS_VERCEL
+    if request is not None:
+        xfp = request.headers.get("x-forwarded-proto", "").split(",", 1)[0].strip().lower()
+        if xfp == "https" or request.url.scheme == "https":
+            is_https = True
+        elif xfp == "http" or request.url.scheme == "http":
+            is_https = IS_VERCEL
+    elif APP_ENV == "prod":
+        is_https = True
     response.set_cookie(
         key=SESSION_COOKIE_NAME,
         value=raw_token,
         max_age=SESSION_TTL_DAYS * 86400,
         httponly=True,
-        secure=(IS_VERCEL or APP_ENV == "prod"),
+        secure=is_https,
         samesite="lax",
         path="/",
     )
