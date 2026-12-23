@@ -4,10 +4,10 @@ import todayView from './today.js?v=35';
 import evidenceView from './evidence.js';
 import trendView from './trend.js?v=35';
 import aiView from './ai.js';
-import trainView from './train.js?v=37';
+import trainView from './train.js?v=38';
 import rankView from './rank.js';
 import challengeView from './challenge.js?v=37';
-import pkRoomView from './pk-room.js?v=37';
+import pkRoomView from './pk-room.js?v=38';
 import settleView from './settle.js';
 import {
   createNbackChamberView,

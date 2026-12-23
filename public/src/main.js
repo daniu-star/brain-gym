@@ -7,7 +7,7 @@ import api, { DEMO } from './api.js';
 import {
   todayView, trend, evidence, ai, train, rank, challenge, pkRoom,
   switchScreen, flanker, nbackTrain, breath, stroop, trail, settle,
-} from './views/index.js?v=37';
+} from './views/index.js?v=38';
 
 const lazyPage = (exportName) => (ctx) => {
   let disposed = false;
@@ -120,6 +120,7 @@ async function boot() {
   router.define('/evidence/:code', evidence);
   router.define('/ai', ai);
   router.define('/train', train);
+  router.define('/pk/ai', pkRoom);
   router.define('/pk/:code', pkRoom);
   router.define('/train/switch', switchScreen);
   router.define('/train/flanker', flanker);

@@ -169,9 +169,9 @@ export default function trainView() {
     h(
       'div',
       { class: 'pk-lobby-banner__copy' },
-      h('div', { class: 'pk-lobby-banner__kicker' }, '实时分屏 · 同题扫码对决'),
+      h('div', { class: 'pk-lobby-banner__kicker' }, '实时分屏 · 扫码对决 / AI 修仙擂台'),
       h('h2', { class: 'pk-lobby-banner__title' }, '1v1 实时分屏擂台'),
-      h('p', { class: 'pk-lobby-banner__desc' }, '一键生成二维码，好友扫码进房即开启同题竞速，分屏互看对方实时进度与得分。'),
+      h('p', { class: 'pk-lobby-banner__desc' }, '一键生成二维码邀好友同题竞速，或随时迎战炼气、筑基、金丹三阶 AI，分屏互看实时进度与得分。'),
       h('div', { class: 'pk-lobby-banner__games', role: 'group', 'aria-label': '选择对决玩法' }, ...pkGameBtns),
     ),
     h(
@@ -180,6 +180,32 @@ export default function trainView() {
       createBtn,
       joinForm,
       pkMsg,
+    ),
+    h(
+      'div',
+      { class: 'pk-ai-bar', role: 'group', 'aria-label': 'AI 挑战难度选择' },
+      h('span', { class: 'pk-ai-bar__label' }, '无人扫码？直接单挑 AI：'),
+      h(
+        'div',
+        { class: 'pk-ai-bar__tiers' },
+        ...[
+          ['lianqi', '炼气', '热身·约55分'],
+          ['zhuji', '筑基', '均衡·约75分'],
+          ['jindan', '金丹', '极速·约92分'],
+        ].map(([tid, label, sub]) => h(
+          'button',
+          {
+            type: 'button',
+            class: `pk-ai-tier is-${tid}`,
+            onClick: () => {
+              playKeyClick();
+              location.hash = `#/pk/ai?game=${encodeURIComponent(pkGame)}&tier=${tid}`;
+            },
+          },
+          h('strong', {}, `${label} AI`),
+          h('span', {}, sub),
+        )),
+      ),
     ),
   );
 

@@ -20,6 +20,39 @@ const GAME_META = {
   },
 };
 
+const AI_TIERS = {
+  lianqi: {
+    id: 'lianqi',
+    realm: '炼气',
+    name: '炼气 AI',
+    title: '炼气 · 小试灵识',
+    desc: '出题节奏舒缓，偶尔分神失误，适合初试手感。',
+    minMs: 1150,
+    maxMs: 1900,
+    acc: 0.72,
+  },
+  zhuji: {
+    id: 'zhuji',
+    realm: '筑基',
+    name: '筑基 AI',
+    title: '筑基 · 凝神对弈',
+    desc: '反应沉稳精准，与多数玩家势均力敌，需专注抢速。',
+    minMs: 760,
+    maxMs: 1250,
+    acc: 0.84,
+  },
+  jindan: {
+    id: 'jindan',
+    realm: '金丹',
+    name: '金丹 AI',
+    title: '金丹 · 瞬息悟道',
+    desc: '落子如电、几无错漏，须高速连击方能一较高下。',
+    minMs: 490,
+    maxMs: 820,
+    acc: 0.94,
+  },
+};
+
 const STROOP_COLORS = [
   { idx: 0, name: '红', hex: '#b0381e', key: '1 / ←' },
   { idx: 1, name: '蓝', hex: '#1a5a84', key: '2 / ↓' },
@@ -110,12 +143,23 @@ function calcLiveScore(correct, answered, total, avgRtMs, comboMax) {
 }
 
 export default function pkRoomView({ params }) {
-  const code = String(params?.code || '').trim().toUpperCase();
+  const hashQuery = (location.hash.split('?')[1] || '');
+  const qs = new URLSearchParams(hashQuery);
+  const rawCode = String(params?.code || '').trim().toUpperCase();
+  const isAi = rawCode === 'AI' || location.hash.startsWith('#/pk/ai');
+  const code = isAi ? 'AI' : rawCode;
+  const aiGameId = GAME_META[qs.get('game')] ? qs.get('game') : 'flanker';
+  let aiTierId = AI_TIERS[qs.get('tier')] ? qs.get('tier') : 'zhuji';
   const root = h('div', { class: 'pk-shell' });
 
   let disposed = false;
   let pollTimer = null;
   let countdownTimer = null;
+  let aiTimer = null;
+  let aiStatusNote = '';
+  let aiCorrect = 0;
+  let aiComboMax = 0;
+  let aiRtSum = 0;
   let room = null;
   let currentSeed = null;
   let trials = [];
@@ -184,6 +228,24 @@ export default function pkRoomView({ params }) {
     const avgRt = answered > 0 ? rtSum / answered : 900;
     const score = calcLiveScore(correctCount, answered, room.total_trials, avgRt, maxCombo);
     const acc = answered > 0 ? Math.round((correctCount / answered) * 1000) / 1000 : 0;
+
+    if (isAi) {
+      room.host.progress = answered;
+      room.host.score = score;
+      room.host.combo = combo;
+      room.host.accuracy = acc;
+      room.host.done = isDone || answered >= room.total_trials;
+      if (room.host.done && room.guest.done) {
+        stopAiTick();
+        room.status = 'finished';
+        phase = 'finished';
+        renderAll();
+      } else {
+        renderOppPane();
+      }
+      return;
+    }
+
     api.progressPkRoom(code, {
       progress: answered,
       score,
@@ -287,12 +349,13 @@ export default function pkRoomView({ params }) {
       return;
     }
     const meta = GAME_META[room.game_id] || { name: room.game_name };
-    headGame.textContent = `1v1 · ${meta.name}`;
-    headCode.textContent = room.code;
+    const tier = AI_TIERS[aiTierId] || AI_TIERS.zhuji;
+    headGame.textContent = isAi ? `人机 · ${meta.name}` : `1v1 · ${meta.name}`;
+    headCode.textContent = isAi ? `${tier.realm}境` : room.code;
     const labels = {
-      waiting: room.guest.joined ? '双方已入场' : '等待扫码加入',
+      waiting: isAi ? `${tier.name}已就位` : (room.guest.joined ? '双方已入场' : '等待扫码加入'),
       countdown: '即将同步开赛',
-      playing: '实时竞速中',
+      playing: isAi ? `激战${tier.name}中` : '实时竞速中',
       done_wait: '已冲线 · 等对手',
       finished: '本局已结算',
     };
@@ -347,6 +410,12 @@ export default function pkRoomView({ params }) {
           h('p', { class: 'pk-qr-lobby__tip' }, '让好友扫码，或在训练场输入此房间码。对方加入后此处切换为实时分屏赛况。'),
           h('div', { class: 'pk-url-box' }, shareUrl),
           copyBtn,
+          h('div', { class: 'pk-qr-ai-alt' },
+            h('span', {}, '暂无人扫码？先跟 AI 过招：'),
+            h('a', { href: `#/pk/ai?game=${encodeURIComponent(room.game_id)}&tier=lianqi` }, '炼气'),
+            h('a', { href: `#/pk/ai?game=${encodeURIComponent(room.game_id)}&tier=zhuji` }, '筑基'),
+            h('a', { href: `#/pk/ai?game=${encodeURIComponent(room.game_id)}&tier=jindan` }, '金丹'),
+          ),
         ),
       );
       return;
@@ -365,9 +434,14 @@ export default function pkRoomView({ params }) {
     else if (room.status === 'playing' || room.status === 'countdown') { badgeText = '实时竞速'; badgeCls = 'is-live'; }
     else if (opp?.ready) { badgeText = '已准备 ✓'; badgeCls = 'is-ready'; }
 
+    const tier = AI_TIERS[aiTierId] || AI_TIERS.zhuji;
+    const realmBadge = isAi
+      ? h('span', { class: `pk-realm-badge is-${tier.id}` }, `${tier.realm}`)
+      : null;
+
     oppPane.replaceChildren(
       h('div', { class: 'pk-pane__head' },
-        h('span', { class: 'pk-pane__tag' }, `对手 · ${opp?.name || '挑战者'}`),
+        h('span', { class: 'pk-pane__tag pk-pane__tag--row' }, realmBadge, isAi ? tier.name : `对手 · ${opp?.name || '挑战者'}`),
         h('span', { class: `pk-badge ${badgeCls}` }, badgeText),
       ),
       h('div', { class: `pk-opp-live${flashing ? ' is-pulse' : ''}` },
@@ -391,11 +465,17 @@ export default function pkRoomView({ params }) {
           ),
         ),
         h('div', { class: 'pk-opp-foot' },
-          opp?.done
-            ? '对手已完成全部题目！'
-            : (room.status === 'playing'
-              ? '同题序列实时同步中（约 0.75s 刷新）'
-              : (opp?.ready ? '对手已就绪，等你点准备' : '等待对手点击准备…')),
+          isAi
+            ? (aiStatusNote || (opp?.done
+              ? `${tier.name}已完赛！`
+              : (room.status === 'playing'
+                ? `${tier.title} · 正在高速推演…`
+                : tier.desc)))
+            : (opp?.done
+              ? '对手已完成全部题目！'
+              : (room.status === 'playing'
+                ? '同题序列实时同步中（约 0.75s 刷新）'
+                : (opp?.ready ? '对手已就绪，等你点准备' : '等待对手点击准备…'))),
         ),
       ),
     );
@@ -445,6 +525,10 @@ export default function pkRoomView({ params }) {
           disabled: readyDisabled,
           onClick: async () => {
             playKeyClick();
+            if (isAi) {
+              startAiCountdown();
+              return;
+            }
             readyBtn.disabled = true;
             try {
               const next = await api.readyPkRoom(code);
@@ -456,18 +540,34 @@ export default function pkRoomView({ params }) {
             }
           },
         },
-        readyDisabled ? (room.guest.joined ? '已准备，等待对手…' : '已准备，等待扫码加入…') : '我已准备，开始同题 PK',
+        isAi
+          ? `立即开战 · 迎战${(AI_TIERS[aiTierId] || AI_TIERS.zhuji).name}`
+          : (readyDisabled ? (room.guest.joined ? '已准备，等待对手…' : '已准备，等待扫码加入…') : '我已准备，开始同题 PK'),
       );
+      const tierPicker = isAi
+        ? h('div', { class: 'pk-tier-switch', role: 'group', 'aria-label': '切换 AI 境界' },
+          ...Object.values(AI_TIERS).map((t) => h('button', {
+            type: 'button',
+            class: `pk-pill is-${t.id}${aiTierId === t.id ? ' is-on' : ''}`,
+            'aria-pressed': aiTierId === t.id ? 'true' : 'false',
+            onClick: () => {
+              playKeyClick();
+              switchAiTier(t.id);
+            },
+          }, t.realm)),
+        )
+        : null;
       myPane.replaceChildren(
         paneHeader,
         myProg,
         h('div', { class: 'pk-lobby-me' },
-          h('div', { class: 'pk-lobby-me__kicker' }, `同题竞速 · ${total} 题 · ${meta.name}`),
+          h('div', { class: 'pk-lobby-me__kicker' }, isAi ? `人机修仙擂台 · ${total} 题 · ${meta.name}` : `同题竞速 · ${total} 题 · ${meta.name}`),
           h('h2', { class: 'pk-lobby-me__title' }, meta.name),
           h('p', { class: 'pk-lobby-me__rule' }, meta.rule),
+          tierPicker,
           h('div', { class: 'pk-lobby-me__chips' },
             h('span', { class: 'pk-chip' }, `题目种子 #${String(room.seed).slice(-4)}`),
-            h('span', { class: 'pk-chip' }, '双方题序 100% 一致'),
+            h('span', { class: 'pk-chip' }, isAi ? (AI_TIERS[aiTierId] || AI_TIERS.zhuji).title : '双方题序 100% 一致'),
           ),
           readyBtn,
         ),
@@ -508,7 +608,12 @@ export default function pkRoomView({ params }) {
       const delta = Math.round((myFinal - oppFinal) * 10) / 10;
       const isWin = delta > 0.05;
       const isTie = Math.abs(delta) <= 0.05;
-      const title = isTie ? '势均力敌，平分秋色！' : (isWin ? `你赢了！领先 ${Math.abs(delta).toFixed(1)} 分` : `对手险胜，仅差 ${Math.abs(delta).toFixed(1)} 分`);
+      const tier = AI_TIERS[aiTierId] || AI_TIERS.zhuji;
+      const title = isTie
+        ? '势均力敌，平分秋色！'
+        : (isWin
+          ? (isAi ? `斩获胜果！领先${tier.name} ${Math.abs(delta).toFixed(1)} 分` : `你赢了！领先 ${Math.abs(delta).toFixed(1)} 分`)
+          : (isAi ? `${tier.name}更胜一筹，差 ${Math.abs(delta).toFixed(1)} 分` : `对手险胜，仅差 ${Math.abs(delta).toFixed(1)} 分`));
       const rematchBtn = h(
         'button',
         {
@@ -516,6 +621,10 @@ export default function pkRoomView({ params }) {
           class: 'rs-btn rs-btn--primary pk-act-btn',
           onClick: async () => {
             playKeyClick();
+            if (isAi) {
+              initAiRoom(room.game_id, aiTierId, true);
+              return;
+            }
             rematchBtn.disabled = true;
             try {
               const next = await api.rematchPkRoom(code);
@@ -528,8 +637,23 @@ export default function pkRoomView({ params }) {
             }
           },
         },
-        '再来一局',
+        isAi ? `再战${tier.realm}` : '再来一局',
       );
+      const otherTiers = isAi
+        ? h('div', { class: 'pk-tier-switch pk-tier-switch--result', role: 'group', 'aria-label': '切换其他 AI 境界' },
+          h('span', { class: 'pk-tier-switch__label' }, '换个境界挑战：'),
+          ...Object.values(AI_TIERS)
+            .filter((t) => t.id !== aiTierId)
+            .map((t) => h('button', {
+              type: 'button',
+              class: `pk-pill is-${t.id}`,
+              onClick: () => {
+                playKeyClick();
+                initAiRoom(room.game_id, t.id, true);
+              },
+            }, `战${t.name} →`)),
+        )
+        : null;
       myPane.replaceChildren(
         paneHeader,
         myProg,
@@ -544,11 +668,12 @@ export default function pkRoomView({ params }) {
             ),
             h('span', { class: 'pk-cmp__sep' }, 'VS'),
             h('div', { class: 'pk-cmp__side' },
-              h('span', {}, opp?.name || '对手'),
+              h('span', {}, isAi ? tier.name : (opp?.name || '对手')),
               h('strong', {}, oppFinal.toFixed(1)),
               h('em', {}, `正确率 ${Math.round(Number(opp?.accuracy || 0) * 100)}%`),
             ),
           ),
+          otherTiers,
           h('div', { class: 'pk-acts' },
             rematchBtn,
             h('a', { class: 'rs-btn rs-btn--ghost pk-act-btn', href: '#/train' }, '回训练场'),
@@ -633,6 +758,122 @@ export default function pkRoomView({ params }) {
     if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
   };
 
+  const stopAiTick = () => {
+    if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+  };
+
+  const scheduleAiStep = () => {
+    stopAiTick();
+    if (!isAi || !room || disposed || room.guest.done || room.status === 'finished') return;
+    const tier = AI_TIERS[aiTierId] || AI_TIERS.zhuji;
+    const span = tier.maxMs - tier.minMs;
+    const delay = Math.round(tier.minMs + Math.random() * span);
+    aiTimer = setTimeout(() => {
+      if (disposed || !room || room.status !== 'playing' || room.guest.done) return;
+      const ok = Math.random() < tier.acc;
+      aiRtSum += delay;
+      room.guest.progress += 1;
+      if (ok) {
+        aiCorrect += 1;
+        room.guest.combo += 1;
+        if (room.guest.combo > aiComboMax) aiComboMax = room.guest.combo;
+        aiStatusNote = room.guest.combo >= 3
+          ? `${tier.name}势如破竹，连击 ×${room.guest.combo}！`
+          : `${tier.name}稳稳答对第 ${room.guest.progress} 题`;
+      } else {
+        room.guest.combo = 0;
+        aiStatusNote = `${tier.name}出现破绽，答错 1 题，快超车！`;
+      }
+      const avgRt = aiRtSum / room.guest.progress;
+      room.guest.accuracy = Math.round((aiCorrect / room.guest.progress) * 1000) / 1000;
+      room.guest.score = calcLiveScore(aiCorrect, room.guest.progress, room.total_trials, avgRt, aiComboMax);
+      room.guest.done = room.guest.progress >= room.total_trials;
+      if (room.guest.done) {
+        aiStatusNote = `${tier.name}已率先完赛！`;
+      }
+      oppFlashUntil = Date.now() + 450;
+
+      if (room.guest.done && room.host.done) {
+        room.status = 'finished';
+        phase = 'finished';
+        renderAll();
+      } else {
+        renderOppPane();
+        if (!room.guest.done) scheduleAiStep();
+      }
+    }, delay);
+  };
+
+  const startAiCountdown = () => {
+    stopCountdownTick();
+    stopAiTick();
+    aiCorrect = 0;
+    aiComboMax = 0;
+    aiRtSum = 0;
+    aiStatusNote = '';
+    room.status = 'countdown';
+    room.countdown_ms = 2400;
+    room.host.ready = true;
+    room.guest.ready = true;
+    phase = 'countdown';
+    renderAll();
+
+    let leftMs = 2400;
+    countdownTimer = setInterval(() => {
+      if (disposed) { stopCountdownTick(); return; }
+      leftMs -= 200;
+      if (leftMs <= 0) {
+        stopCountdownTick();
+        room.countdown_ms = 0;
+        room.status = 'playing';
+        phase = 'playing';
+        renderAll();
+        scheduleAiStep();
+      } else {
+        room.countdown_ms = leftMs;
+        renderMyPane();
+      }
+    }, 200);
+  };
+
+  const initAiRoom = (gameId, tierId, autoStart = false) => {
+    stopCountdownTick();
+    stopAiTick();
+    aiTierId = AI_TIERS[tierId] ? tierId : 'zhuji';
+    const tier = AI_TIERS[aiTierId];
+    const seed = Math.floor(10000 + Math.random() * 999980000);
+    aiCorrect = 0;
+    aiComboMax = 0;
+    aiRtSum = 0;
+    aiStatusNote = '';
+    room = {
+      code: 'AI',
+      game_id: GAME_META[gameId] ? gameId : 'flanker',
+      game_name: (GAME_META[gameId] || GAME_META.flanker).name,
+      total_trials: 12,
+      seed,
+      status: 'waiting',
+      countdown_ms: 0,
+      my_role: 'host',
+      host: { joined: true, name: '我方选手', ready: false, progress: 0, score: 0, combo: 0, accuracy: 0, done: false },
+      guest: { joined: true, name: tier.name, ready: true, progress: 0, score: 0, combo: 0, accuracy: 0, done: false },
+    };
+    myRole = 'host';
+    resetLocalRun(seed);
+    phase = 'waiting';
+    history.replaceState(null, '', `#/pk/ai?game=${encodeURIComponent(room.game_id)}&tier=${aiTierId}`);
+    if (autoStart) startAiCountdown();
+    else renderAll();
+  };
+
+  const switchAiTier = (tierId) => {
+    if (!isAi || !room) return;
+    aiTierId = AI_TIERS[tierId] ? tierId : 'zhuji';
+    room.guest.name = AI_TIERS[aiTierId].name;
+    history.replaceState(null, '', `#/pk/ai?game=${encodeURIComponent(room.game_id)}&tier=${aiTierId}`);
+    renderAll();
+  };
+
   const syncPhaseFromRoom = () => {
     if (!room || disposed) return;
     if (room.my_role) myRole = room.my_role;
@@ -713,8 +954,10 @@ export default function pkRoomView({ params }) {
     }, 750);
   };
 
-  // 初始化进房（join 对房主幂等，对新好友自动绑定 guest）
-  if (!code || code.length < 4) {
+  // 初始化：AI 模式零延迟开局；真人房间走 join + 轮询
+  if (isAi) {
+    initAiRoom(aiGameId, aiTierId, false);
+  } else if (!code || code.length < 4) {
     phase = 'error';
     errorMsg = '房间码无效，请返回训练场重新创建或输入 6 位房间码。';
     renderAll();
@@ -742,6 +985,7 @@ export default function pkRoomView({ params }) {
   root.__cleanup = () => {
     disposed = true;
     stopCountdownTick();
+    stopAiTick();
     if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     document.removeEventListener('keydown', onKeyDown);
   };

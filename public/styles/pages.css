@@ -2053,3 +2053,143 @@
   .pk-pane--me { padding: 16px; gap: 12px; }
   .pk-stim-box { min-height: 150px; }
 }
+
+/* ==========================================================================
+   v38 AI 修仙挑战三档（炼气 / 筑基 / 金丹）
+   ========================================================================== */
+.pk-ai-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+.pk-ai-bar__label {
+  font-size: var(--fs-cap);
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.pk-ai-bar__tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+}
+.pk-ai-tier {
+  flex: 1;
+  min-width: 138px;
+  min-height: 50px;
+  padding: 8px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+.pk-ai-tier strong {
+  font-family: var(--serif);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.pk-ai-tier span {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.pk-ai-tier:hover { transform: translateY(-1px); }
+.pk-ai-tier.is-lianqi {
+  background: #edf5ef;
+  border-color: rgba(27, 111, 86, 0.42);
+}
+.pk-ai-tier.is-lianqi strong { color: var(--accent-mint); }
+.pk-ai-tier.is-lianqi:hover { background: #e1efe5; border-color: var(--accent-mint); }
+
+.pk-ai-tier.is-zhuji {
+  background: var(--bg-teal-soft);
+  border-color: rgba(19, 102, 110, 0.45);
+}
+.pk-ai-tier.is-zhuji strong { color: var(--accent-teal); }
+.pk-ai-tier.is-zhuji:hover { background: #d0e8e7; border-color: var(--accent-teal); }
+
+.pk-ai-tier.is-jindan {
+  background: var(--bg-amber-soft);
+  border-color: rgba(148, 75, 16, 0.48);
+}
+.pk-ai-tier.is-jindan strong { color: var(--accent-amber); }
+.pk-ai-tier.is-jindan:hover { background: var(--bg-amber-soft); border-color: var(--accent-amber); }
+
+.pk-pane__tag--row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pk-realm-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  font-family: var(--serif);
+  font-size: var(--fs-cap);
+  font-weight: 600;
+  color: var(--ink-on-dark);
+}
+.pk-realm-badge.is-lianqi { background: var(--accent-mint); }
+.pk-realm-badge.is-zhuji { background: var(--accent-teal); }
+.pk-realm-badge.is-jindan { background: var(--accent-amber); }
+
+.pk-tier-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pk-tier-switch--result { justify-content: center; }
+.pk-tier-switch__label {
+  font-size: var(--fs-cap);
+  color: var(--ink-2);
+}
+.pk-pill.is-lianqi.is-on { background: var(--accent-mint); border-color: var(--accent-mint); color: var(--ink-on-dark); }
+.pk-pill.is-zhuji.is-on { background: var(--accent-teal); border-color: var(--accent-teal); color: var(--ink-on-dark); }
+.pk-pill.is-jindan.is-on { background: var(--accent-amber); border-color: var(--accent-amber); color: var(--ink-on-dark); }
+
+.pk-qr-ai-alt {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: var(--fs-cap);
+  color: var(--ink-3);
+}
+.pk-qr-ai-alt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-1);
+  text-decoration: none;
+  font-weight: 500;
+}
+.pk-qr-ai-alt a:hover { border-color: var(--accent-teal); color: var(--accent-teal); }
+
+@media (max-width: 860px) {
+  .pk-ai-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .pk-ai-bar__tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pk-ai-tier { min-width: 0; padding: 8px 6px; align-items: center; text-align: center; }
+  .pk-ai-tier span { font-size: 12px; }
+}
