@@ -1,7 +1,7 @@
 // 健脑房 v26 —— 精简屏视图注册表（已清零 110 KB+ v1–v22 废弃静态导入）
 
-import todayView from './today.js?v=39';
-import evidenceView from './evidence.js';
+import todayView from './today.js?v=40';
+import evidenceView from './evidence.js?v=40';
 import trendView from './trend.js?v=35';
 import aiView from './ai.js';
 import trainView from './train.js?v=39';
@@ -9,7 +9,7 @@ import rankView from './rank.js';
 import challengeView from './challenge.js?v=37';
 import pkRoomView from './pk-room.js?v=39';
 import onboardingView from './onboarding.js?v=39';
-import planView from './plan.js?v=39';
+import planView from './plan.js?v=40';
 import meView from './me.js?v=39';
 import settleView from './settle.js';
 import {

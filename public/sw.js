@@ -1,5 +1,5 @@
-// 健脑房 v39 Service Worker —— 轻量 App Shell 离线壳（API 与主页面严格网络优先，不缓存脏数据）
-const CACHE_NAME = 'braingym-shell-v39';
+// 健脑房 v40 Service Worker —— 轻量 App Shell 离线壳（API 与主页面严格网络优先，不缓存脏数据）
+const CACHE_NAME = 'braingym-shell-v40';
 const SHELL_ASSETS = [
   '/assets/favicon.svg',
   '/assets/icon-192.png',

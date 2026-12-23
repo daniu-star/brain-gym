@@ -268,6 +268,8 @@ export const api = {
   currentPlan: () => request('GET', '/me/plan/current'),
   checkPlanDay: (dayIndex, body) =>
     request('POST', `/me/plan/days/${dayIndex}/check`, { ...body, anon_key: anonKey() }, { retry: false }),
+  adaptPlan: (body) =>
+    request('POST', '/me/plan/adapt', { ...body, anon_key: anonKey() }, { retry: false }),
 
   share: (slug) => request('GET', `/share/${encodeURIComponent(slug)}`),
   createShare: (body) => request('POST', '/share/cards', { ...body, anon_key: anonKey() }),

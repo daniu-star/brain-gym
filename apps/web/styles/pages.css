@@ -2764,3 +2764,67 @@ html[data-elder="1"] .me-link-row {
   .pl-kpi-grid { grid-template-columns: 1fr; }
   .pl-day-row { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 8px; padding: 10px 12px; }
 }
+
+/* ==========================================================================
+   v40 智能调课横幅、缺课顺延提示、打卡海报按钮与策略页画像联动条
+   ========================================================================== */
+.pl-hero__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pl-smart-banner {
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--bg-amber-soft);
+  border: 1px solid var(--accent-amber-glow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pl-smart-banner__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 200px;
+}
+.pl-smart-banner__copy strong { font-size: var(--fs-body); color: var(--accent-amber); }
+.pl-smart-banner__copy span { font-size: var(--fs-cap); color: var(--ink-1); line-height: 1.5; }
+.pl-smart-btn { white-space: nowrap; }
+
+.pl-missed-banner {
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--bg-canvas);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: var(--fs-cap);
+  color: var(--ink-2);
+}
+
+.rx-prof-bar {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--bg-teal-soft);
+  border: 1px solid rgba(19, 102, 110, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: var(--fs-cap);
+  color: var(--ink-1);
+}
+.rx-prof-bar.is-unset {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--ink-2);
+}

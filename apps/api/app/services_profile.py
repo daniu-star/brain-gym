@@ -5,13 +5,14 @@
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from statistics import median
 from sqlalchemy import select
 from sqlalchemy.orm import Session as OrmSession
 
 from . import services as svc
-from .models import Covariate, GameScore, User
+from .models import Covariate, GameScore, PlanDayLog, TrainingPlan, User, UserProfile
+from .plan_engine import serialize_profile
 
 MDC = 4.4
 
@@ -116,6 +117,37 @@ def build_user_profile(db: OrmSession, user: User) -> dict:
     else:
         spotlight = {"wm": "nback", "ac": "flanker", "spd": "stroop"}.get(weak_code, "nback")
 
+    # 融合 v39/v40 个人特征画像与激活中的长期方案
+    u_prof = serialize_profile(db.get(UserProfile, user.id))
+    active_plan_row = db.scalar(
+        select(TrainingPlan)
+        .where(TrainingPlan.user_id == user.id, TrainingPlan.status == "active")
+        .order_by(TrainingPlan.created_at.desc())
+        .limit(1)
+    )
+    active_plan = None
+    if active_plan_row is not None:
+        today_iso = svc.local_day(svc.utcnow(), user.tz or "Asia/Shanghai")
+        try:
+            d_idx = max(1, min(int(active_plan_row.duration_days), (date.fromisoformat(today_iso) - date.fromisoformat(active_plan_row.start_date)).days + 1))
+        except ValueError:
+            d_idx = 1
+        sched = list(active_plan_row.schedule_json or [])
+        today_item = next((x for x in sched if int(x.get("day_index", 0)) == d_idx), sched[0] if sched else None)
+        logs = db.scalars(select(PlanDayLog).where(PlanDayLog.plan_id == active_plan_row.id)).all()
+        done_cnt = sum(1 for l in logs if l.status in ("done", "adapted_recovery"))
+        active_plan = {
+            "id": active_plan_row.id,
+            "title": active_plan_row.title,
+            "goal": active_plan_row.goal,
+            "duration_days": int(active_plan_row.duration_days),
+            "day_index": d_idx,
+            "phase_name": today_item.get("phase_name", "") if today_item else "",
+            "completion_pct": round((done_cnt / max(1, int(active_plan_row.duration_days))) * 100),
+            "today_games": [g["name"] for g in (today_item.get("games") or [])] if today_item else [],
+            "today_habit": today_item.get("habit") if today_item else None,
+        }
+
     return {
         "days_count": days_count,
         "baseline": baseline,
@@ -126,4 +158,6 @@ def build_user_profile(db: OrmSession, user: User) -> dict:
         "slot_key": slot_key,
         "slot_zh": slot_zh,
         "spotlight_game": spotlight,
+        "user_profile": u_prof,
+        "active_plan": active_plan,
     }

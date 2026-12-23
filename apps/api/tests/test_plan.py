@@ -136,3 +136,67 @@ def test_senior_and_student_plans_differ_and_gender_score_fairness():
     assert sm["score"] == sf["score"]
     assert sm["percentile"] == sf["percentile"]
     assert sm["age_peer_percentile"] == sf["age_peer_percentile"]
+
+
+def test_v40_smart_adapt_shift_missed_and_ai_strategy_awareness():
+    from datetime import date, timedelta
+    from app.db import SessionLocal
+    from app.models import TrainingPlan, User
+
+    client = TestClient(app)
+    hdr = {"X-Anon-Key": "anon-v40-smart-user-001"}
+
+    # 1. 创建学生备考画像 + 28 天方案
+    rc = client.post("/me/plan", headers=hdr, json={
+        "duration_days": 28,
+        "profile": {
+            "age_group": "18_25",
+            "gender": "male",
+            "role_scene": "student",
+            "primary_goal": "memory",
+            "daily_minutes": 6,
+            "weekly_days": 5,
+        },
+    })
+    assert rc.status_code == 201
+    today_iso = rc.json()["today_date"]
+
+    # 2. 记录今日低睡眠 (5.0h) -> /me/plan/current 自动触发 smart_adapt 推荐
+    client.post("/me/covariates", headers=hdr, json={"day": today_iso, "code": "sleep", "value": 5.0})
+    cur = client.get("/me/plan/current", headers=hdr).json()
+    assert cur["smart_adapt"]["recommended"] is True
+    assert cur["smart_adapt"]["trigger"] == "low_sleep"
+
+    # 3. 一键应用智能恢复课 -> 替换为深呼吸 + 认颜色(easy)
+    rad = client.post("/me/plan/adapt", headers=hdr, json={"action": "recovery", "reason": cur["smart_adapt"]["reason"]})
+    assert rad.status_code == 200
+    ad = rad.json()
+    assert ad["today_session"]["status"] == "adapted_recovery"
+    assert [g["game_id"] for g in ad["today_session"]["games"]] == ["breath", "stroop"]
+
+    # 4. 模拟方案起始日提前 3 天（产生缺课），调用 shift_missed 一键顺延
+    db = SessionLocal()
+    try:
+        u = db.query(User).filter(User.anon_key == hdr["X-Anon-Key"]).first()
+        tp = db.query(TrainingPlan).filter(TrainingPlan.user_id == u.id, TrainingPlan.status == "active").first()
+        tp.start_date = (date.fromisoformat(today_iso) - timedelta(days=3)).isoformat()
+        db.commit()
+    finally:
+        db.close()
+
+    cur_m = client.get("/me/plan/current", headers=hdr).json()
+    assert cur_m["missed_days_count"] >= 2
+    rsh = client.post("/me/plan/adapt", headers=hdr, json={"action": "shift_missed"})
+    assert rsh.status_code == 200
+    assert rsh.json()["missed_days_count"] == 0
+
+    # 5. /me/strategy 与 /me/ai/chat 全量感知备考画像与激活方案
+    st = client.get("/me/strategy", headers=hdr).json()
+    assert st["user_profile"]["role_scene"] == "student"
+    assert st["active_plan"] is not None
+    assert "备考" in st["cases"][0]["label"]
+
+    chat = client.post("/me/ai/chat", headers=hdr, json={"message": "我的健脑方案今天练什么？"}).json()
+    assert "工作记忆" in chat["reply"]
+    assert any(a["href"] == "#/plan" for a in chat["suggested_actions"])
+

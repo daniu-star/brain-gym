@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session as OrmSession
 
 from .. import services as svc
 from ..db import get_db
-from ..models import GameScore, PlanDayLog, TrainingPlan, UserProfile, utcnow
+from ..models import Covariate, GameScore, PlanDayLog, TrainingPlan, UserProfile, utcnow
 from ..plan_engine import (
     AGE_GROUPS,
     GENDERS,
@@ -57,6 +57,12 @@ class PlanDayCheckIn(BaseModel):
     offline_habit_done: bool | None = None
     mark_done: bool | None = None
     adapt_recovery: bool | None = None
+
+
+class PlanAdaptIn(BaseModel):
+    anon_key: str | None = Field(default=None, min_length=8, max_length=64)
+    action: str = Field(pattern=r"^(recovery|shift_missed)$")
+    reason: str | None = Field(default=None, max_length=160)
 
 
 def _user_baseline(db: OrmSession, user_id: str) -> tuple[float | None, dict]:
@@ -163,6 +169,39 @@ def _hydrate_plan(db: OrmSession, user, plan: TrainingPlan, profile_row: UserPro
     today_session = next((d for d in hydrated_days if d["day_index"] == today_idx), hydrated_days[0] if hydrated_days else None)
     completion_pct = round((completed_days / max(1, int(plan.duration_days))) * 100)
 
+    # 检测今日协变量（低睡 / 加班 / 生理节律）给出 Keep 式智能调课建议
+    cov_rows = list(
+        db.scalars(
+            select(Covariate).where(Covariate.user_id == user.id, Covariate.day == today_iso)
+        ).all()
+    )
+    today_covs = {c.code: float(c.value) for c in cov_rows}
+    smart_adapt = {"recommended": False, "trigger": None, "reason": ""}
+    if today_session and today_session["status"] == "pending" and not today_session.get("is_rest_day"):
+        sl = today_covs.get("sleep")
+        ot = today_covs.get("overtime")
+        if sl is not None and sl < 6.5:
+            smart_adapt = {
+                "recommended": True,
+                "trigger": "low_sleep",
+                "reason": f"检测到今日睡眠偏少（{sl:g} 小时），建议一键切换「深呼吸 + 轻唤醒」恢复课，不耗脑也不断卡。",
+            }
+        elif ot is not None and ot >= 2.0:
+            smart_adapt = {
+                "recommended": True,
+                "trigger": "overtime",
+                "reason": f"检测到今日加班/会议负荷较高（{ot:g} 小时），建议切为降噪恢复课，保住明日清晰度。",
+            }
+        elif profile_row and profile_row.cycle_care and sl is not None and sl < 7.0:
+            smart_adapt = {
+                "recommended": True,
+                "trigger": "cycle_care",
+                "reason": "生理节律关怀生效：今日可一键切为柔和恢复课，轻松保持训练连贯性。",
+            }
+
+    # 统计过去未完成的缺课天数（支持 Keep 式一键顺延无痛续练）
+    missed_days = [d["day_index"] for d in hydrated_days if d["day_index"] < today_idx and d["status"] == "pending"]
+
     return {
         "has_plan": True,
         "profile": serialize_profile(profile_row),
@@ -183,6 +222,8 @@ def _hydrate_plan(db: OrmSession, user, plan: TrainingPlan, profile_row: UserPro
         "today_index": today_idx,
         "today_date": today_iso,
         "today_session": today_session,
+        "smart_adapt": smart_adapt,
+        "missed_days_count": len(missed_days),
         "days": hydrated_days,
         "stats": {
             "completed_days": completed_days,
@@ -353,5 +394,85 @@ def check_plan_day(
 
     log.updated_at = utcnow()
     db.commit()
+    prof_row = db.get(UserProfile, user.id)
+    return _hydrate_plan(db, user, plan, prof_row)
+
+
+@router.post("/me/plan/adapt")
+def adapt_plan(
+    body: PlanAdaptIn,
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    """Keep 式智能调课：一键切为轻量恢复课，或把错过的未完成课表无痛顺延到今天。"""
+    user = svc.ensure_user(db, _resolve_key(body.anon_key, x_anon_key))
+    plan = db.scalar(
+        select(TrainingPlan)
+        .where(TrainingPlan.user_id == user.id, TrainingPlan.status == "active")
+        .order_by(TrainingPlan.created_at.desc())
+        .limit(1)
+    )
+    if plan is None:
+        raise HTTPException(status_code=404, detail="no_active_plan")
+
+    tz_name = user.tz or "Asia/Shanghai"
+    today_iso = svc.local_day(utcnow(), tz_name)
+    today_dt = date.fromisoformat(today_iso)
+    try:
+        start_dt = date.fromisoformat(plan.start_date)
+        today_idx = max(1, min(int(plan.duration_days), (today_dt - start_dt).days + 1))
+    except ValueError:
+        start_dt = today_dt
+        today_idx = 1
+
+    if body.action == "recovery":
+        log = db.scalar(
+            select(PlanDayLog).where(PlanDayLog.plan_id == plan.id, PlanDayLog.day_index == today_idx)
+        )
+        if log is None:
+            log = PlanDayLog(
+                plan_id=plan.id,
+                user_id=user.id,
+                day_index=today_idx,
+                plan_date=today_iso,
+                status="adapted_recovery",
+                completed_games_json=[],
+            )
+            db.add(log)
+        log.status = "adapted_recovery"
+        log.adapt_reason = (body.reason or "").strip() or "已智能降载为轻量恢复课（深呼吸降噪 + 轻唤醒），保住节奏不断档"
+        log.completed_at = utcnow()
+        log.updated_at = utcnow()
+        # 同步替换今日课表的游戏包为轻量恢复组合
+        sched = [dict(x) for x in (plan.schedule_json or [])]
+        for item in sched:
+            if int(item.get("day_index", 0)) == today_idx:
+                item["focus_label"] = "智能恢复课"
+                item["est_minutes"] = 2
+                item["games"] = [
+                    {"game_id": "breath", "name": "深呼吸", "brain": "自主降噪 · 迷走神经", "difficulty": "easy", "minutes": 1, "href": "#/train/breath"},
+                    {"game_id": "stroop", "name": "认颜色", "brain": "轻量唤醒 · 低压档", "difficulty": "easy", "minutes": 1, "href": "#/train/stroop"},
+                ]
+                break
+        plan.schedule_json = sched
+        plan.updated_at = utcnow()
+        db.commit()
+
+    elif body.action == "shift_missed":
+        logs = db.scalars(select(PlanDayLog).where(PlanDayLog.plan_id == plan.id)).all()
+        done_set = {int(l.day_index) for l in logs if l.status in ("done", "adapted_recovery")}
+        missed = [d for d in range(1, today_idx) if d not in done_set]
+        if missed:
+            target_day = missed[0]
+            new_start = today_dt - timedelta(days=target_day - 1)
+            plan.start_date = new_start.isoformat()
+            sched = [dict(x) for x in (plan.schedule_json or [])]
+            for item in sched:
+                d_idx = int(item.get("day_index", 1))
+                item["plan_date"] = (new_start + timedelta(days=d_idx - 1)).isoformat()
+            plan.schedule_json = sched
+            plan.updated_at = utcnow()
+            db.commit()
+
     prof_row = db.get(UserProfile, user.id)
     return _hydrate_plan(db, user, plan, prof_row)

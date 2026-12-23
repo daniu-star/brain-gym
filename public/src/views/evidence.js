@@ -24,12 +24,28 @@ function renderPrescription(data) {
     if (typeof d.value === 'number') dimScores[d.code] = d.value;
   }
 
+  const uProf = data?.user_profile || {};
+  const actPlan = data?.active_plan || null;
+  const profileBar = uProf.configured
+    ? h('div', { class: 'rx-prof-bar' },
+      h('span', {},
+        `已按画像定制：${uProf.age_label || ''} · ${uProf.role_label || ''} · 目标「${uProf.goal_label || ''}」`,
+        actPlan ? ` · 方案第 ${actPlan.day_index}/${actPlan.duration_days} 天` : '',
+      ),
+      h('a', { class: 'rx-link', href: actPlan ? '#/plan' : '#/onboarding' }, actPlan ? '回今日课表 →' : '定制长期方案 →'),
+    )
+    : h('div', { class: 'rx-prof-bar is-unset' },
+      h('span', {}, '当前展示通用建议；完善年龄、性别与场景特征后，策略与食单会按你的实际身份量身定制。'),
+      h('a', { class: 'rx-link', href: '#/onboarding' }, '45 秒建档 →'),
+    );
+
   const masthead = h(
     'header',
     { class: 'rx-head' },
     h(
       'div',
       { class: 'rx-head__left', 'data-reveal': 'left' },
+      profileBar,
       h('h1', { class: 'rx-title' }, sum.headline),
       data?.has_score && sum.diagnosis ? h('p', { class: 'rx-lead' }, sum.diagnosis) : null,
     ),

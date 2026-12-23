@@ -518,11 +518,19 @@ def ai_chat(
             cov_summary.append(f"{code_names.get(c.code, c.code)} {c.value:g}")
 
     game_names = {"nback": "记图形", "flanker": "看箭头", "switch": "切规则", "breath": "深呼吸", "stroop": "认颜色", "trail": "连连看"}
+    prof = build_user_profile(db, user)
+    u_prof = prof.get("user_profile") or {}
+    active_plan = prof.get("active_plan")
+    prof_tag = (
+        f"结合你的档案（{u_prof.get('age_label', '')} · {u_prof.get('role_label', '')} · 目标「{u_prof.get('goal_label', '')}」）"
+        if u_prof.get("configured") else ""
+    )
 
     actions: list[dict] = []
     source = "kb+profile"
     scored_kb = match_practical_kb_scored(q, limit=2)
     top_kb_score = scored_kb[0][0] if scored_kb else 0
+    is_plan_intent = any(k in ql for k in ("方案", "课表", "计划", "今天练", "怎么练", "打卡"))
     is_status_intent = any(k in ql for k in ("今天适合", "适合做什么", "干啥", "我的状态", "怎么安排", "今日建议")) or (
         ("今天" in ql or "状态" in ql) and top_kb_score < 4
     )
@@ -535,40 +543,67 @@ def ai_chat(
         )
         actions = [{"label": "做 1 分钟深呼吸放松 →", "href": "#/train/breath"}]
 
+    elif is_plan_intent:
+        if active_plan:
+            games_str = " + ".join(active_plan["today_games"]) if active_plan["today_games"] else "三关复测"
+            habit = active_plan.get("today_habit") or {}
+            habit_str = f"；站外实操建议做「{habit.get('title')}」（{habit.get('when', '今日抽空')}）" if habit.get("title") else ""
+            reply = (
+                f"{prof_tag + '，' if prof_tag else ''}你当前正在执行「{active_plan['title']}」第 {active_plan['day_index']}/{active_plan['duration_days']} 天"
+                f"（总进度 {active_plan['completion_pct']}%）。今日站内课表为：{games_str}{habit_str}。"
+            )
+            actions = [
+                {"label": "打开今日专属课表 →", "href": "#/plan"},
+                {"label": "看策略复盘 →", "href": "#/strategy"},
+            ]
+        else:
+            reply = (
+                "你还没有开启长期健脑方案。花 45 秒填写年龄段、性别作息与核心目标，系统就能像 Keep 一样为你排好 14/28/56 天周期课表、现实可实操健脑动作和 4 周预期提升曲线。"
+            )
+            actions = [
+                {"label": "45 秒定制专属方案 →", "href": "#/onboarding"},
+                {"label": "直接练每日三关 →", "href": "#/challenge"},
+            ]
+
     elif is_status_intent:
+        plan_tail = (
+            f" 顺手完成你「{active_plan['title']}」第 {active_plan['day_index']} 天课表（{' + '.join(active_plan['today_games'])}）就能自动核销今日打卡。"
+            if active_plan and active_plan.get("today_games") else ""
+        )
         if game_rows:
             last = game_rows[0]
             gname = game_names.get(last.game_id, last.game_id)
             sc = round(float(last.score))
             pct = last.percentile
             cov_part = f"（近期记录：{'、'.join(cov_summary)}）" if cov_summary else ""
+            prefix = f"{prof_tag}：" if prof_tag else ""
             if sc >= 75:
                 reply = (
-                    f"你刚在「{gname}」拿到 {sc} 分（超过全网 {pct}% 玩家）{cov_part}，状态很在线。"
-                    "现在直接把今天最难、最吃脑子的核心任务拿出来做 45 分钟，别浪费这个黄金窗口。"
+                    f"{prefix}你刚在「{gname}」拿到 {sc} 分（超过全网 {pct}% 玩家）{cov_part}，状态很在线。"
+                    f"现在直接把今天最需要专注的核心事拿出来做 45 分钟，别浪费这个黄金窗口。{plan_tail}"
                 )
             elif sc >= 58:
                 reply = (
-                    f"你最近在「{gname}」拿到 {sc} 分（超过全网 {pct}% 玩家）{cov_part}，节奏平稳。"
-                    "适合按计划推进主线工作，每 40 分钟歇 2 分钟，再顺手补一局「看箭头」稳住专注。"
+                    f"{prefix}你最近在「{gname}」拿到 {sc} 分（超过全网 {pct}% 玩家）{cov_part}，节奏平稳。"
+                    f"适合按计划稳步推进，每 40 分钟歇 2 分钟，再顺手补一局「看箭头」稳住专注。{plan_tail}"
                 )
             else:
                 reply = (
-                    f"你刚在「{gname}」拿到 {sc} 分{cov_part}，此刻脑子偏沉。"
-                    "建议先清 30 分钟低耗杂活（回消息/整理文档），喝杯温水并做 1 分钟深呼吸，等状态回升再碰难活。"
+                    f"{prefix}你刚在「{gname}」拿到 {sc} 分{cov_part}，此刻脑子偏沉。"
+                    f"建议先清 30 分钟低耗杂活，喝杯温水并做 1 分钟深呼吸；若在跑长期方案，可一键切换轻量恢复课不断档。"
                 )
             actions = [
+                {"label": "打开今日课表 →", "href": "#/plan"} if active_plan else {"label": "45 秒定制长期方案 →", "href": "#/onboarding"},
                 {"label": "看本次策略复盘 →", "href": "#/strategy"},
-                {"label": "去榜单看排名 →", "href": "#/rank"},
             ]
         else:
             reply = (
-                "先给你一套立刻能用的安排：上午优先做最需要动脑的核心事，午后 2 点前收住咖啡，盯屏满 50 分钟抬头歇 20 秒。"
-                "顺手点下面来一轮两分半三关挑战，打完我就能按你的真实得分和排名给你更精准的安排。"
+                f"{prof_tag + '，' if prof_tag else ''}先给你一套立刻能用的安排：上午优先做最需要动脑的核心事，午后 2 点前收住咖啡，盯屏满 50 分钟抬头歇 20 秒。"
+                f"{plan_tail or '顺手来一轮两分半三关挑战，打完就能按真实得分给你更精准的安排。'}"
             )
             actions = [
+                {"label": "打开今日课表 →", "href": "#/plan"} if active_plan else {"label": "45 秒定制专属方案 →", "href": "#/onboarding"},
                 {"label": "开启两分半三关挑战 →", "href": "#/challenge"},
-                {"label": "看今日完整策略 →", "href": "#/strategy"},
             ]
 
     elif scored_kb:
@@ -772,21 +807,62 @@ def me_strategy(
         ],
     }
     cases = list(case_bank[weak_code])
+    u_prof = prof.get("user_profile") or {}
+    role_scene = u_prof.get("role_scene", "office") if u_prof.get("configured") else "office"
+    age_group = u_prof.get("age_group", "26_35") if u_prof.get("configured") else "26_35"
+
+    # 按年龄段与生活角色精准定制可实操场景，告别千人一面“职场白领模板”
+    if role_scene == "student":
+        cases[0] = {
+            "label": "备考定制 · 记忆与专注",
+            "title": "学完一章先合书 3 分钟，主动回忆比狂划重点有效一倍",
+            "scenario": "常见场景：刷题看网课两小时觉得全懂了，一到合上书做题却大脑空白。",
+            "action": "做法：每学完 30 分钟合上资料，用自己的话默写出 3 个核心要点与 1 个易错点，再练 2 分钟「记图形」。",
+            "href": "#/train/nback",
+            "cta": "练 2 分钟记图形",
+        }
+    elif role_scene == "senior" or age_group == "60p":
+        cases[0] = {
+            "label": "乐龄保活 · 舒缓健脑",
+            "title": "每天晚饭后复述 3 条见闻，加 5 分钟新鲜路线散步",
+            "scenario": "常见场景：生活节奏固定久了，看过的名字和刚放的东西偶尔想不起来。",
+            "action": "做法：不看手机向家人或自己完整复述 3 条今天看到的新闻要点，平时试着用非惯用手端杯梳头，温和激活大脑。",
+            "href": "#/train/trail",
+            "cta": "轻松玩一局连连看",
+        }
+        cases[1] = {
+            "label": "乐龄舒缓 · 稳态呼吸",
+            "title": "下午微困时先做 1 分钟深呼吸，不急不躁保持清醒",
+            "scenario": "常见场景：午后眼皮发沉、看字容易累，硬撑看手机反而越看越糊涂。",
+            "action": "做法：起身倒杯温水远眺窗外，跟着「深呼吸」慢吸 4 秒、慢呼 6 秒，精神立刻清亮很多。",
+            "href": "#/train/breath",
+            "cta": "做 1 分钟深呼吸",
+        }
+    elif role_scene == "creative":
+        cases[0] = {
+            "label": "创作心流 · 灵感护航",
+            "title": "把灵感随手卸载到单页草稿，留出 40 分钟无通知深创作",
+            "scenario": "常见场景：刚进入写作或设计心流，切出去查个参考就被信息流带跑半小时。",
+            "action": "做法：先用「看箭头」收束注意力 1 分钟，再开飞行/免打扰模式专心输出 40 分钟。",
+            "href": "#/train/flanker",
+            "cta": "练 1 分钟看箭头",
+        }
+
     if low_sleep:
         cases[1] = {
             "label": "结合记录 · 睡眠偏少",
             "title": "昨晚睡得少，今天别把高难活排在午后",
-            "scenario": "常见场景：熬夜后硬撑着下午写重要方案，改来改去反而返工。",
-            "action": "做法：把最吃脑子的事挪到上午，午后闭眼眯一刻钟，晚上早半小时收工补觉。",
+            "scenario": "常见场景：熬夜后硬撑着下午攻克难题，改来改去反而返工。",
+            "action": "做法：把最吃脑子的事挪到上午，午后闭眼眯一刻钟，若在跑长期方案可一键切恢复课不断档。",
             "href": "#/train/breath",
             "cta": "做 1 分钟深呼吸",
         }
-    elif overtime:
+    elif overtime and role_scene != "senior":
         cases[1] = {
             "label": "结合记录 · 刚散会/加班",
-            "title": "散会后别立刻写大方案，先清掉上件事的余韵",
+            "title": "散会后别立刻切重任务，先清掉上件事的余韵",
             "scenario": "常见场景：刚开完一小时评审会，脑子里还在回放刚才的争论，新任务怎么都起不了头。",
-            "action": "做法：先花一分钟写下会议结论合上本子，玩一局「切规则」再切入下一项工作。",
+            "action": "做法：先花一分钟写下结论合上本子，玩一局「切规则」再切入下一项任务。",
             "href": "#/train/switch",
             "cta": "练 1 分钟切规则",
         }
@@ -796,17 +872,25 @@ def me_strategy(
         {"name": "蓝莓 / 草莓", "when": "下午加餐", "benefit": "用浆果花青素换掉高糖甜饮，减少血糖骤降。"},
         {"name": "鸡蛋与青菜", "when": "早午配齐", "benefit": "补充胆碱与叶酸，上午大脑不容易发空。"},
         {
-            "name": "两点后停咖啡" if had_coffee else "手边留杯温水",
+            "name": "午后温水与轻散步" if (role_scene == "senior" or age_group == "60p") else ("两点后停咖啡" if had_coffee else "手边留杯温水"),
             "when": "随时抿一口",
-            "benefit": "两点后停咖啡，保住今晚深度睡眠。" if had_coffee else "轻度缺水就会拖慢反应速度，每小时喝两口水。",
+            "benefit": "保持轻度活动与充足水分，头脑清爽更稳健。" if (role_scene == "senior" or age_group == "60p") else ("两点后停咖啡，保住今晚深度睡眠。" if had_coffee else "轻度缺水就会拖慢反应速度，每小时喝两口水。"),
         },
     ]
 
-    avoid = [
-        "两点后别续咖啡，影响深睡",
-        "午饭七分饱，下午不发困",
-        "散会先歇一分钟，再写方案",
-    ]
+    avoid = (
+        [
+            "久坐超过 1 小时起身走动 5 分钟",
+            "午饭七分饱，午后眯 15 分钟不过长",
+            "睡前 30 分钟放下手机少刷短视频",
+        ]
+        if (role_scene == "senior" or age_group == "60p")
+        else [
+            "两点后别续咖啡，影响深睡",
+            "午饭七分饱，下午不发困",
+            "切任务前歇 1 分钟，写下断点再换活",
+        ]
+    )
 
     kb_query = f"{dim_labels[weak_code]} {'睡眠' if low_sleep else ''} {'咖啡' if had_coffee else ''} 波动 4.4"
     kb_refs = _search_kb_claims(kb_query, limit=3)
@@ -819,6 +903,8 @@ def me_strategy(
         },
         "has_score": has_score,
         "spotlight_game": prof["spotlight_game"],
+        "user_profile": u_prof,
+        "active_plan": prof.get("active_plan"),
         "profile": {
             "days_count": prof["days_count"],
             "baseline": prof["baseline"],

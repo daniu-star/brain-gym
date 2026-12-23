@@ -5,7 +5,134 @@ import { api } from '../api.js';
 import { playKeyClick } from '../fx/audio.js';
 import { editorialShell, h } from './shell.js';
 import { iconSvg } from './visuals.js';
-import { buildProjectionSvg } from './plan-chart.js?v=39';
+import { buildProjectionSvg } from './plan-chart.js?v=40';
+
+function downloadCheckinPoster(data) {
+  const plan = data?.plan;
+  const today = data?.today_session;
+  const stats = data?.stats || {};
+  const prof = data?.profile || {};
+  const proj = plan?.projection || {};
+  if (!plan || !today) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 750;
+  canvas.height = 1040;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  // 暖纸底色 + 顶部微光
+  ctx.fillStyle = '#f6efe2';
+  ctx.fillRect(0, 0, 750, 1040);
+  const grad = ctx.createLinearGradient(0, 0, 750, 320);
+  grad.addColorStop(0, '#dff0ef');
+  grad.addColorStop(1, '#f6efe2');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 750, 320);
+
+  // 主纸卡
+  ctx.fillStyle = '#fffdf8';
+  ctx.beginPath();
+  ctx.roundRect(42, 48, 666, 944, 28);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(19, 40, 48, 0.14)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // 品牌眉题
+  ctx.fillStyle = '#13666e';
+  ctx.font = '600 22px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  ctx.fillText('健脑房 · KEEP 式长期认知健身打卡', 82, 112);
+
+  // 方案主标题
+  ctx.fillStyle = '#132830';
+  ctx.font = '700 34px "Noto Serif SC", "Songti SC", serif';
+  const titleText = String(plan.title || '专属健脑方案').slice(0, 22);
+  ctx.fillText(titleText, 82, 168);
+
+  // 特征标签
+  ctx.fillStyle = '#49626e';
+  ctx.font = '500 22px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  const tagLine = [prof.age_label, prof.role_label, `每日约 ${plan.daily_minutes} 分钟`].filter(Boolean).join('  ·  ');
+  ctx.fillText(tagLine, 82, 210);
+
+  // Day 大指标区
+  ctx.fillStyle = '#f6efe2';
+  ctx.beginPath();
+  ctx.roundRect(82, 246, 586, 174, 20);
+  ctx.fill();
+
+  ctx.fillStyle = '#13666e';
+  ctx.font = '700 72px "IBM Plex Mono", monospace';
+  ctx.fillText(`DAY ${data.today_index}`, 114, 344);
+  ctx.fillStyle = '#49626e';
+  ctx.font = '500 26px "IBM Plex Mono", monospace';
+  ctx.fillText(`/ ${plan.duration_days}`, 342, 344);
+
+  ctx.fillStyle = '#944b10';
+  ctx.font = '700 44px "IBM Plex Mono", monospace';
+  ctx.fillText(`${stats.completion_pct || 0}%`, 510, 336);
+  ctx.fillStyle = '#49626e';
+  ctx.font = '500 20px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  ctx.fillText(`已达标 ${stats.completed_days || 0} 天`, 506, 374);
+
+  // 进度条
+  ctx.fillStyle = '#ede6d8';
+  ctx.beginPath();
+  ctx.roundRect(114, 388, 522, 12, 6);
+  ctx.fill();
+  ctx.fillStyle = '#13666e';
+  ctx.beginPath();
+  ctx.roundRect(114, 388, Math.max(16, Math.round(522 * ((stats.completion_pct || 0) / 100))), 12, 6);
+  ctx.fill();
+
+  // 今日站内微训练
+  ctx.fillStyle = '#13666e';
+  ctx.font = '600 22px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  ctx.fillText('今日站内微训练', 82, 476);
+  ctx.fillStyle = '#132830';
+  ctx.font = '600 28px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  const gNames = (today.games || []).map((g) => g.name).join('  +  ') || '综合训练';
+  ctx.fillText(gNames, 82, 522);
+
+  // 今日现实可实操健脑动作
+  ctx.fillStyle = '#944b10';
+  ctx.font = '600 22px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  ctx.fillText('今日现实可实操健脑微习惯', 82, 594);
+  ctx.fillStyle = '#132830';
+  ctx.font = '600 28px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  ctx.fillText(today.habit?.title || '专注微习惯', 82, 640);
+  ctx.fillStyle = '#2c4752';
+  ctx.font = '400 21px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  const act = String(today.habit?.action || '');
+  ctx.fillText(act.slice(0, 26), 82, 682);
+  if (act.length > 26) ctx.fillText(act.slice(26, 52) + (act.length > 52 ? '…' : ''), 82, 714);
+
+  // 预期提升目标卡
+  ctx.fillStyle = '#dff0ef';
+  ctx.beginPath();
+  ctx.roundRect(82, 756, 586, 114, 18);
+  ctx.fill();
+  ctx.fillStyle = '#0f4e56';
+  ctx.font = '600 22px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  ctx.fillText(`周期目标参考：${Math.round(proj.target_low || 75)}–${Math.round(proj.target_high || 85)} 分（${proj.score_gain_range || '+6 ~ +11 分'}）`, 108, 804);
+  ctx.fillStyle = '#2c4752';
+  ctx.font = '400 20px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  ctx.fillText(`干扰反应时预计收窄 ${proj.rt_improve_range || '-30 ~ -75 ms'} · 规律训练，头脑轻盈`, 108, 844);
+
+  // 底部链接
+  ctx.fillStyle = '#49626e';
+  ctx.font = '500 20px "IBM Plex Mono", monospace';
+  ctx.fillText('brain-gym-nine.vercel.app', 82, 944);
+  ctx.fillStyle = '#13666e';
+  ctx.font = '600 20px "PingFang SC", "Microsoft YaHei UI", sans-serif';
+  ctx.fillText(data.today_date || '', 550, 944);
+
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = `braingym-day${data.today_index}-checkin.png`;
+  a.click();
+}
 
 export default function planView() {
   let disposed = false;
@@ -60,12 +187,12 @@ export default function planView() {
       }
     };
 
-    const onAdaptRecovery = async () => {
+    const onAdaptRecovery = async (customReason = '') => {
       if (busy || !today) return;
       playKeyClick();
       busy = true;
       try {
-        const next = await api.checkPlanDay(today.day_index, { adapt_recovery: true });
+        const next = await api.adaptPlan({ action: 'recovery', reason: customReason || undefined });
         if (!disposed) {
           data = next;
           renderActive();
@@ -74,6 +201,25 @@ export default function planView() {
         busy = false;
       }
     };
+
+    const onShiftMissed = async () => {
+      if (busy) return;
+      playKeyClick();
+      busy = true;
+      try {
+        const next = await api.adaptPlan({ action: 'shift_missed' });
+        if (!disposed) {
+          data = next;
+          activeWeek = Math.max(1, Math.ceil((next.today_index || 1) / 7));
+          renderActive();
+        }
+      } finally {
+        busy = false;
+      }
+    };
+
+    const smartAdapt = data.smart_adapt || { recommended: false };
+    const missedCount = Number(data.missed_days_count || 0);
 
     // 1. 顶部方案总览卡
     const heroCard = h(
@@ -84,7 +230,14 @@ export default function planView() {
           h('span', { class: 'rx-kicker' }, `第 ${data.today_index} / ${plan.duration_days} 天 · ${today?.phase_name || ''}`),
           h('h1', { class: 'pl-h1' }, plan.title),
         ),
-        h('a', { class: 'rs-btn rs-btn--ghost pl-reconfig', href: '#/onboarding' }, '调整特征/换方案'),
+        h('div', { class: 'pl-hero__acts' },
+          h('button', {
+            type: 'button',
+            class: 'rs-btn rs-btn--ghost pl-poster-btn',
+            onClick: () => { playKeyClick(); downloadCheckinPoster(data); },
+          }, '保存打卡海报'),
+          h('a', { class: 'rs-btn rs-btn--ghost pl-reconfig', href: '#/onboarding' }, '调整特征'),
+        ),
       ),
       h('div', { class: 'pl-hero__tags' },
         prof.age_label ? h('span', { class: 'pl-tag' }, prof.age_label) : null,
@@ -117,10 +270,33 @@ export default function planView() {
             ? h('button', {
               type: 'button',
               class: 'pl-adapt-btn',
-              onClick: onAdaptRecovery,
+              onClick: () => onAdaptRecovery(),
             }, '今天太累？切恢复课')
             : h('span', { class: 'pl-done-pill' }, isRecovered ? '已切恢复课 ✓' : '今日完成 ✓'),
         ),
+        smartAdapt.recommended && !isDayDone
+          ? h('div', { class: 'pl-smart-banner', role: 'status' },
+            h('div', { class: 'pl-smart-banner__copy' },
+              h('strong', {}, '智能调课建议'),
+              h('span', {}, smartAdapt.reason),
+            ),
+            h('button', {
+              type: 'button',
+              class: 'rs-btn rs-btn--primary pl-smart-btn',
+              onClick: () => onAdaptRecovery(smartAdapt.reason),
+            }, '一键应用恢复课'),
+          )
+          : null,
+        missedCount > 0
+          ? h('div', { class: 'pl-missed-banner' },
+            h('span', {}, `过去有 ${missedCount} 天未完成课表，别有压力——可以无痛顺延到今天接着练。`),
+            h('button', {
+              type: 'button',
+              class: 'pl-adapt-btn',
+              onClick: onShiftMissed,
+            }, '一键顺延课表'),
+          )
+          : null,
         today.adapt_reason ? h('p', { class: 'pl-adapt-note' }, today.adapt_reason) : null,
         h('div', { class: 'pl-tasks' },
           ...(today.games || []).map((g) => {
