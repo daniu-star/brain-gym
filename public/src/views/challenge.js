@@ -481,11 +481,14 @@ export default function challengeView() {
 
       const onKey = (e) => {
         if (e.repeat || finished) return;
-        const k = e.key.toLowerCase();
-        if (k === 'p' || e.key === 'Escape') { e.preventDefault(); setPaused(); return; }
+        const tag = (e.target?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        const k = (e.key || '').toLowerCase();
+        const c = e.code || '';
+        if (c === 'KeyP' || c === 'Escape' || k === 'p' || e.key === 'Escape') { e.preventDefault(); setPaused(); return; }
         if (paused) return;
-        if (k === 'arrowleft' || k === 'a' || k === 'f') { e.preventDefault(); ans(-1); }
-        else if (k === 'arrowright' || k === 'd' || k === 'j') { e.preventDefault(); ans(1); }
+        if (c === 'ArrowLeft' || c === 'KeyA' || c === 'KeyF' || k === 'arrowleft' || k === 'a' || k === 'f') { e.preventDefault(); ans(-1); }
+        else if (c === 'ArrowRight' || c === 'KeyD' || c === 'KeyJ' || k === 'arrowright' || k === 'd' || k === 'j') { e.preventDefault(); ans(1); }
       };
       window.addEventListener('keydown', onKey);
       btnL.addEventListener('pointerdown', (e) => { e.preventDefault(); ans(-1); });

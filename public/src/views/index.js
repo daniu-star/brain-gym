@@ -6,18 +6,18 @@ import trendView from './trend.js';
 import aiView from './ai.js';
 import trainView from './train.js';
 import rankView from './rank.js';
-import challengeView from './challenge.js';
+import challengeView from './challenge.js?v=34';
 import settleView from './settle.js';
 import {
   createNbackChamberView,
   createFlankerChamberView,
   createSwitchChamberView,
-} from './focus-tasks.js';
+} from './focus-tasks.js?v=34';
 import {
   createBreathView,
   createStroopView,
   createTrailView,
-} from './micro-games.js';
+} from './micro-games.js?v=34';
 
 const cover = todayView;
 const landing = todayView;

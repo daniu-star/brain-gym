@@ -461,9 +461,21 @@ export function createFlankerChamberView() {
 
       const onKey = (e) => {
         if (e.repeat) return;
-        const k = e.key.toLowerCase();
-        if (k === 'arrowleft' || k === 'a' || k === 'f') { e.preventDefault(); btnL.classList.add('is-pressed'); setTimeout(() => btnL.classList.remove('is-pressed'), 100); answer(-1); }
-        else if (k === 'arrowright' || k === 'd' || k === 'j') { e.preventDefault(); btnR.classList.add('is-pressed'); setTimeout(() => btnR.classList.remove('is-pressed'), 100); answer(1); }
+        const tag = (e.target?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        const k = (e.key || '').toLowerCase();
+        const c = e.code || '';
+        if (c === 'ArrowLeft' || c === 'KeyA' || c === 'KeyF' || k === 'arrowleft' || k === 'a' || k === 'f') {
+          e.preventDefault();
+          btnL.classList.add('is-pressed');
+          setTimeout(() => btnL.classList.remove('is-pressed'), 100);
+          answer(-1);
+        } else if (c === 'ArrowRight' || c === 'KeyD' || c === 'KeyJ' || k === 'arrowright' || k === 'd' || k === 'j') {
+          e.preventDefault();
+          btnR.classList.add('is-pressed');
+          setTimeout(() => btnR.classList.remove('is-pressed'), 100);
+          answer(1);
+        }
       };
       window.addEventListener('keydown', onKey);
       btnL.addEventListener('pointerdown', (e) => { e.preventDefault(); answer(-1); });
@@ -602,9 +614,21 @@ export function createSwitchChamberView() {
 
       const onKey = (e) => {
         if (e.repeat) return;
-        const k = e.key.toLowerCase();
-        if (k === 'arrowleft' || k === 'a' || k === 'f') { e.preventDefault(); btnL.classList.add('is-pressed'); setTimeout(() => btnL.classList.remove('is-pressed'), 100); answer(-1); }
-        else if (k === 'arrowright' || k === 'd' || k === 'j') { e.preventDefault(); btnR.classList.add('is-pressed'); setTimeout(() => btnR.classList.remove('is-pressed'), 100); answer(1); }
+        const tag = (e.target?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        const k = (e.key || '').toLowerCase();
+        const c = e.code || '';
+        if (c === 'ArrowLeft' || c === 'KeyA' || c === 'KeyF' || k === 'arrowleft' || k === 'a' || k === 'f') {
+          e.preventDefault();
+          btnL.classList.add('is-pressed');
+          setTimeout(() => btnL.classList.remove('is-pressed'), 100);
+          answer(-1);
+        } else if (c === 'ArrowRight' || c === 'KeyD' || c === 'KeyJ' || k === 'arrowright' || k === 'd' || k === 'j') {
+          e.preventDefault();
+          btnR.classList.add('is-pressed');
+          setTimeout(() => btnR.classList.remove('is-pressed'), 100);
+          answer(1);
+        }
       };
       window.addEventListener('keydown', onKey);
       btnL.addEventListener('pointerdown', (e) => { e.preventDefault(); answer(-1); });
