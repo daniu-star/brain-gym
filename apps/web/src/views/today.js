@@ -29,7 +29,68 @@ function headlineCopy(score, pct, doneCount, totalCount) {
   return `综合 ${Math.round(score)} 分 · 超 ${pct}%`;
 }
 
-function renderTodayInner(profile, insights = null) {
+function buildTodayPlanStrip(planData, onRefresh) {
+  if (planData === undefined) return null;
+  if (!planData || !planData.has_plan) {
+    return h(
+      'section',
+      { class: 'td-plan-strip is-empty', 'aria-label': '定制个人长期健脑方案' },
+      h('div', { class: 'td-plan-strip__copy' },
+        h('span', { class: 'rx-kicker' }, 'KEEP 式个人定制'),
+        h('strong', { class: 'td-plan-strip__title' }, '45 秒按年龄、性别与目标定制 14/28/56 天健脑方案'),
+        h('span', { class: 'td-plan-strip__sub' }, '含每日站内微训练、现实可实操健脑动作与 4 周预期提升曲线'),
+      ),
+      h('a', { class: 'rs-btn rs-btn--primary td-plan-strip__cta', href: '#/onboarding' }, '开始定制 →'),
+    );
+  }
+
+  const plan = planData.plan;
+  const today = planData.today_session;
+  const stats = planData.stats || {};
+  const doneGames = new Set(today?.completed_games || []);
+  const firstPending = (today?.games || []).find((g) => !doneGames.has(g.game_id)) || today?.games?.[0];
+  const isDone = today?.status === 'done' || today?.status === 'adapted_recovery';
+  const habitDone = Boolean(today?.offline_habit_done);
+
+  return h(
+    'section',
+    { class: `td-plan-strip${isDone ? ' is-done' : ''}`, 'aria-label': '今日专属方案课表' },
+    h('div', { class: 'td-plan-strip__copy' },
+      h('span', { class: 'rx-kicker' }, `我的方案 · 第 ${planData.today_index}/${plan.duration_days} 天 · 已完成 ${stats.completion_pct || 0}%`),
+      h('strong', { class: 'td-plan-strip__title' },
+        isDone ? `${plan.title} · 今日训练已达标 ✓` : `今日课表：${(today?.games || []).map((g) => g.name).join(' + ')}（约 ${today?.est_minutes || 2} 分钟）`,
+      ),
+      today?.habit
+        ? h('span', { class: 'td-plan-strip__sub' }, `现实实操：${today.habit.title}（${today.habit.when}）`)
+        : null,
+    ),
+    h('div', { class: 'td-plan-strip__acts' },
+      firstPending
+        ? h('a', { class: 'rs-btn rs-btn--primary', href: firstPending.href }, isDone ? '继续加练 →' : `开练${firstPending.name} →`)
+        : null,
+      today?.habit
+        ? h('button', {
+          type: 'button',
+          class: `rs-btn rs-btn--ghost td-plan-habit${habitDone ? ' is-on' : ''}`,
+          onClick: async (e) => {
+            playKeyClick();
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            try {
+              const next = await api.checkPlanDay(today.day_index, { offline_habit_done: !habitDone });
+              onRefresh?.(next);
+            } catch {
+              btn.disabled = false;
+            }
+          },
+        }, habitDone ? '实操已打卡 ✓' : '打卡现实动作')
+        : null,
+      h('a', { class: 'rs-text-link', href: '#/plan' }, '看完整方案 →'),
+    ),
+  );
+}
+
+function renderTodayInner(profile, insights = null, planData = undefined, onPlanRefresh = null) {
   const comp = profile?.composite_score ?? selectors.index();
   const pct = profile?.composite_percentile ?? null;
   const tier = profile?.tier || { name: '未定段', color: '#49626e', progress_pct: 16 };
@@ -272,6 +333,7 @@ function renderTodayInner(profile, insights = null) {
   return h(
     'div',
     { class: 'rs-open-today' },
+    buildTodayPlanStrip(planData, onPlanRefresh),
     h('section', { class: 'rs-open-today__top' }, freeOrb, openRight),
     profileSection,
     buildTodayInsightsTeaser(insights),
@@ -281,17 +343,34 @@ function renderTodayInner(profile, insights = null) {
 
 export default function todayView() {
   let disposed = false;
-  const host = h('div', {}, renderTodayInner(null, null));
+  let lastProfile = null;
+  let lastInsights = null;
+  let lastPlan = undefined;
+  const host = h('div', {}, renderTodayInner(null, null, undefined, null));
   const shell = editorialShell('/', [host]);
   shell.__cleanup = () => { disposed = true; shell.__abort?.abort(); };
+
+  const repaint = () => {
+    if (!disposed) {
+      host.replaceChildren(renderTodayInner(lastProfile, lastInsights, lastPlan, (nextPlan) => {
+        lastPlan = nextPlan;
+        repaint();
+      }));
+    }
+  };
 
   Promise.all([
     api.gamesProfile().catch(() => null),
     api.today().catch(() => null),
     api.insights().catch(() => null),
-  ]).then(([profile, todayData, insights]) => {
+    api.currentPlan().catch(() => null),
+  ]).then(([profile, todayData, insights, planData]) => {
     if (todayData) set({ today: todayData });
-    if (!disposed) host.replaceChildren(renderTodayInner(profile, insights));
+    lastProfile = profile;
+    lastInsights = insights;
+    lastPlan = planData;
+    if (planData?.profile?.elder_ui) document.documentElement.dataset.elder = '1';
+    repaint();
   });
 
   return shell;

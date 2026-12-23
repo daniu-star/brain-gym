@@ -59,7 +59,9 @@ export function editorialShell(activeRoute, mainChildren) {
   ];
 
   const moreItems = [
-    ['#/trend', '30 天趋势', '连续起伏与波动曲线'],
+    ['#/me', '个人中心与画像', '年龄、性别、目标与设置'],
+    ['#/trend', '30 天趋势与雷达', '六维雷达、黄金时段与 N-of-1'],
+    ['#/strategy', '策略复盘', '脑区图谱与对症建议'],
     ['#/report', '周期报告', '周报与月度复盘'],
     ['#/ai', '事实核验室', '规则说明与 BYOK 配置'],
     ['#/settings', '设置与数据', '换机迁移、导出与清除'],
@@ -67,7 +69,7 @@ export function editorialShell(activeRoute, mainChildren) {
   ];
 
   const isTrainActive = activeRoute === '/train';
-  const isMoreActive = ['/trend', '/ai', '/report', '/settings', '/consent'].includes(activeRoute);
+  const isMoreActive = ['/trend', '/ai', '/report', '/settings', '/consent', '/me'].includes(activeRoute);
 
   // 混合型「训练场 ▾」下拉：点击直进训练场，悬停滑出 6 脑区快练舱，移走停顿 1s 收起
   const trainDropdown = h(
@@ -278,7 +280,8 @@ export function editorialShell(activeRoute, mainChildren) {
       h(
         'nav',
         { class: 'rs-nav', 'aria-label': '主导航' },
-        navLink('/', '主页', '段位光球与六维档案'),
+        navLink('/', '主页', '今日课表、段位光球与六维档案'),
+        navLink('/plan', '方案', 'Keep 式 14/28/56 天专属健脑计划'),
         trainDropdown,
         navLink('/rank', '排行榜', '全站与分脑区榜单'),
         navLink('/strategy', '策略复盘', '脑区图谱与对症建议'),
@@ -299,13 +302,15 @@ export function editorialShell(activeRoute, mainChildren) {
     'nav',
     { class: 'rs-mobile-bar', 'aria-label': '移动底部导航' },
     ...[
-      ['/', '主页', 'home'],
+      ['/', '今日', 'home'],
+      ['/plan', '计划', 'calendar'],
       ['/train', '训练', 'brain'],
       ['/rank', '榜单', 'trophy'],
-      ['/strategy', '策略', 'compass'],
-      ['/trend', '趋势', 'trend'],
+      ['/me', '我的', 'user'],
     ].map(([route, label, ico]) => {
-      const active = isRouteMatch(activeRoute, route);
+      const active = isRouteMatch(activeRoute, route)
+        || (route === '/plan' && activeRoute === '/onboarding')
+        || (route === '/me' && ['/trend', '/strategy', '/settings', '/report', '/ai'].includes(activeRoute));
       return h(
         'a',
         {
@@ -313,7 +318,7 @@ export function editorialShell(activeRoute, mainChildren) {
           href: `#${route}`,
           'aria-current': active ? 'page' : undefined,
         },
-        iconSvg(ico, 16),
+        iconSvg(ico, 17),
         h('span', {}, label),
       );
     }),

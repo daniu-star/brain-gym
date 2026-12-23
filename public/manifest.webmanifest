@@ -1,0 +1,31 @@
+{
+  "name": "健脑房 · 个人专属认知健身",
+  "short_name": "健脑房",
+  "description": "根据年龄、性别与专注目标定制 14/28/56 天健脑方案，每天几分钟微训练 + 现实可实操健脑动作，含实时 1v1 分屏与 AI 修仙擂台。",
+  "start_url": "/#/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6efe2",
+  "theme_color": "#f6efe2",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

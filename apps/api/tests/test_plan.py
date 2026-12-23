@@ -1,0 +1,138 @@
+# -*- coding: utf-8 -*-
+"""v39 个人特征画像、Keep 式长期健脑方案引擎与完赛自动核销测试。"""
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+
+def test_profile_and_long_term_plan_lifecycle():
+    client = TestClient(app)
+    hdr = {"X-Anon-Key": "anon-v39-plan-user-0001"}
+
+    # 1. 未配置时返回默认画像与目录元数据
+    r0 = client.get("/me/profile", headers=hdr)
+    assert r0.status_code == 200
+    d0 = r0.json()
+    assert d0["profile"]["configured"] is False
+    assert len(d0["catalog"]["age_groups"]) == 6
+    assert [x["days"] for x in d0["catalog"]["durations"]] == [14, 28, 56]
+
+    # 2. 保存年龄/性别/角色/目标画像
+    rp = client.put("/me/profile", headers=hdr, json={
+        "age_group": "26_35",
+        "gender": "female",
+        "role_scene": "office",
+        "primary_goal": "focus",
+        "daily_minutes": 6,
+        "weekly_days": 5,
+        "pain_points": ["afternoon_fog", "context_switch"],
+        "elder_ui": False,
+        "cycle_care": True,
+    })
+    assert rp.status_code == 200
+    assert rp.json()["profile"]["configured"] is True
+    assert rp.json()["profile"]["cycle_care"] is True
+
+    # 3. 预览 28 天方案（不落库，返回 4 周预期区间与首日课表）
+    rpv = client.post("/me/plan/preview", headers=hdr, json={"duration_days": 28})
+    assert rpv.status_code == 200
+    pv = rpv.json()["preview"]
+    assert pv["duration_days"] == 28
+    assert len(pv["schedule"]) == 28
+    assert len(pv["projection"]["curve"]) == 5  # week 0..4
+    assert pv["projection"]["target_high"] > pv["projection"]["baseline_score"]
+    assert "不构成医疗" in pv["projection"]["honesty_note"]
+    assert pv["care_note"] != ""
+
+    # 4. 正式创建并激活 28 天方案
+    rc = client.post("/me/plan", headers=hdr, json={"duration_days": 28})
+    assert rc.status_code == 201
+    cur = rc.json()
+    assert cur["has_plan"] is True
+    assert cur["today_index"] == 1
+    assert cur["stats"]["completed_days"] == 0
+    first_game = cur["today_session"]["games"][0]["game_id"]
+
+    # 5. 完成今日课表中的全部游戏 -> POST /games/score 自动核销今日进度并附带同龄参考分位
+    for g in cur["today_session"]["games"]:
+        gid = g["game_id"]
+        if gid == "challenge":
+            gid = "flanker"
+        rs = client.post("/games/score", headers=hdr, json={
+            "game_id": gid,
+            "difficulty": "normal",
+            "score": 78.5,
+            "accuracy": 0.9,
+            "avg_rt_ms": 510.0,
+            "max_combo": 6,
+            "duration_sec": 45,
+        })
+        assert rs.status_code == 200
+        sd = rs.json()
+        assert sd["age_peer_percentile"] is not None
+        assert sd["plan_update"] is not None
+        assert first_game in sd["plan_update"]["completed_games"]
+
+    # 6. 验证今日课表已被自动核销，且可手动打卡现实健脑微习惯
+    rc2 = client.get("/me/plan/current", headers=hdr).json()
+    assert rc2["stats"]["completed_days"] == 1
+    assert rc2["today_session"]["status"] == "done"
+
+    rchk = client.post("/me/plan/days/1/check", headers=hdr, json={"offline_habit_done": True})
+    assert rchk.status_code == 200
+    assert rchk.json()["stats"]["habits_done"] == 1
+
+    # 7. 第 2 天模拟「今天太累」一键切换轻量恢复课
+    radapt = client.post("/me/plan/days/2/check", headers=hdr, json={"adapt_recovery": True})
+    assert radapt.status_code == 200
+    d2 = next(d for d in radapt.json()["days"] if d["day_index"] == 2)
+    assert d2["status"] == "adapted_recovery"
+    assert d2["adapt_reason"]
+
+    # 8. 导出包含 profile & training_plans；删除账号级联清理干净
+    rexp = client.post("/me/export", headers=hdr, json={})
+    assert rexp.status_code == 200
+    ex = rexp.json()
+    assert ex["profile"]["age_group"] == "26_35"
+    assert len(ex["training_plans"]) == 1
+
+    rdel = client.delete("/me", headers=hdr)
+    assert rdel.status_code == 200
+    assert client.get("/me/plan/current", headers=hdr).json()["has_plan"] is False
+
+
+def test_senior_and_student_plans_differ_and_gender_score_fairness():
+    client = TestClient(app)
+    hdr_s = {"X-Anon-Key": "anon-v39-senior-user-01"}
+    hdr_m = {"X-Anon-Key": "anon-v39-male-fair-0001"}
+    hdr_f = {"X-Anon-Key": "anon-v39-female-fair-01"}
+
+    # 60+ 银发用户默认温和起步（前 3 阶段 easy）且支持 14 天轻体验
+    rs = client.post("/me/plan/preview", headers=hdr_s, json={
+        "duration_days": 14,
+        "profile": {
+            "age_group": "60p",
+            "gender": "prefer_not",
+            "role_scene": "senior",
+            "primary_goal": "vitality",
+            "daily_minutes": 3,
+            "weekly_days": 3,
+            "elder_ui": True,
+        },
+    })
+    assert rs.status_code == 200
+    ps = rs.json()["preview"]
+    assert ps["duration_days"] == 14
+    assert ps["schedule"][0]["games"][0]["difficulty"] == "easy"
+    assert "乐龄" in ps["care_note"]
+
+    # 性别严守零歧视：同年龄同成绩，男/女同龄百分位与分数完全一致
+    for h, g in ((hdr_m, "male"), (hdr_f, "female")):
+        client.put("/me/profile", headers=h, json={"age_group": "26_35", "gender": g})
+    sm = client.post("/games/score", headers=hdr_m, json={"game_id": "flanker", "difficulty": "normal", "score": 76.0, "accuracy": 0.9}).json()
+    sf = client.post("/games/score", headers=hdr_f, json={"game_id": "flanker", "difficulty": "normal", "score": 76.0, "accuracy": 0.9}).json()
+    assert sm["score"] == sf["score"]
+    assert sm["percentile"] == sf["percentile"]
+    assert sm["age_peer_percentile"] == sf["age_peer_percentile"]

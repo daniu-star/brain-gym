@@ -21,8 +21,9 @@ from .. import services as svc
 from ..admin_auth import require_admin
 from ..db import get_db
 from ..models import (AiEvent, ChallengeRun, ContentModule, Covariate, ExperimentAssignment,
-                      GameScore, MeasureSession, ProductEvent, ScoreSnapshot, Setting, ShareCard,
-                      StrategySnapshot, TrialRecord, User)
+                      GameScore, MeasureSession, PlanDayLog, ProductEvent, ScoreSnapshot, Setting,
+                      ShareCard, StrategySnapshot, TrainingPlan, TrialRecord, User, UserProfile)
+from ..plan_engine import serialize_profile
 
 router = APIRouter(tags=["me"])
 
@@ -92,6 +93,12 @@ def me(
         "consent_at": user.consent_at.isoformat() if user.consent_at else None,
         "tz": user.tz,
         "settings": {"notify": st.notify, "intake": st.intake, "ai": st.ai},
+        "profile": serialize_profile(prof_row),
+        "training_plans": [{
+            "id": p.id, "title": p.title, "goal": p.goal, "status": p.status,
+            "duration_days": p.duration_days, "start_date": p.start_date,
+            "baseline_score": p.baseline_score, "created_at": p.created_at.isoformat(),
+        } for p in t_plans],
         "last_session_at": sessions.completed_at.isoformat() if sessions else None,
         "calc_ver": C.CALC_VERSION,
     }
@@ -167,6 +174,11 @@ def export(
         select(ProductEvent).where(ProductEvent.user_id == user.id)
         .order_by(ProductEvent.created_at.asc())
     ).all()
+    prof_row = db.get(UserProfile, user.id)
+    t_plans = db.scalars(
+        select(TrainingPlan).where(TrainingPlan.user_id == user.id)
+        .order_by(TrainingPlan.created_at.asc())
+    ).all()
     train_sessions = [s for s in sessions if s.kind != "measure"]
 
     snap_by_sid = {n.session_id: n for n in snaps}
@@ -179,6 +191,12 @@ def export(
                  "tz": user.tz,
                  "consent_at": user.consent_at.isoformat() if user.consent_at else None},
         "settings": {"notify": st.notify, "intake": st.intake, "ai": st.ai},
+        "profile": serialize_profile(prof_row),
+        "training_plans": [{
+            "id": p.id, "title": p.title, "goal": p.goal, "status": p.status,
+            "duration_days": p.duration_days, "start_date": p.start_date,
+            "baseline_score": p.baseline_score, "created_at": p.created_at.isoformat(),
+        } for p in t_plans],
         "sessions": [{
             "id": s.id, "mod": s.mod, "kind": s.kind, "fast": s.fast,
             "seed": s.seed, "sequence_hash": s.sequence_hash,
@@ -259,6 +277,9 @@ def delete_me(
     db.execute(delete(ShareCard).where(ShareCard.user_id == user.id))
     db.execute(delete(AiEvent).where(AiEvent.user_id == user.id))
     db.execute(delete(ExperimentAssignment).where(ExperimentAssignment.user_id == user.id))
+    db.execute(delete(PlanDayLog).where(PlanDayLog.user_id == user.id))
+    db.execute(delete(TrainingPlan).where(TrainingPlan.user_id == user.id))
+    db.execute(delete(UserProfile).where(UserProfile.user_id == user.id))
     db.execute(delete(Setting).where(Setting.user_id == user.id))
     db.delete(user)
     db.commit()

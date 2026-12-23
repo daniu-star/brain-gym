@@ -344,3 +344,67 @@ class PkRoom(Base):
 
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class UserProfile(Base):
+    """用户特征画像表：支撑分龄常模、可实操健脑推荐与 Keep 式长期方案定制。"""
+    __tablename__ = "user_profile"
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"), primary_key=True)
+    age_group: Mapped[str] = mapped_column(String(16), default="26_35")
+    birth_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    gender: Mapped[str] = mapped_column(String(16), default="prefer_not")
+    role_scene: Mapped[str] = mapped_column(String(24), default="office")
+    primary_goal: Mapped[str] = mapped_column(String(24), default="focus")
+    daily_minutes: Mapped[int] = mapped_column(Integer, default=6)
+    weekly_days: Mapped[int] = mapped_column(Integer, default=5)
+    pain_points_json: Mapped[list] = mapped_column(JSON, default=list)
+    elder_ui: Mapped[bool] = mapped_column(Boolean, default=False)
+    cycle_care: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+class TrainingPlan(Base):
+    """Keep 式多周渐进健脑方案表（支持 14 / 28 / 56 天周期与预期提升轨）。"""
+    __tablename__ = "training_plan"
+    __table_args__ = (Index("ix_tplan_user_status", "user_id", "status"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"), index=True)
+    status: Mapped[str] = mapped_column(String(16), default="active")
+    title: Mapped[str] = mapped_column(String(120), default="28 天专属健脑方案")
+    goal: Mapped[str] = mapped_column(String(24), default="focus")
+    duration_days: Mapped[int] = mapped_column(Integer, default=28)
+    weekly_days: Mapped[int] = mapped_column(Integer, default=5)
+    daily_minutes: Mapped[int] = mapped_column(Integer, default=6)
+    start_date: Mapped[str] = mapped_column(String(10))
+    baseline_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    baseline_dims_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    projection_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    phases_json: Mapped[list] = mapped_column(JSON, default=list)
+    schedule_json: Mapped[list] = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+class PlanDayLog(Base):
+    """长期方案每日执行打卡与动态调课日志。"""
+    __tablename__ = "plan_day_log"
+    __table_args__ = (
+        UniqueConstraint("plan_id", "day_index", name="uq_plan_day_idx"),
+        Index("ix_plog_user_plan", "user_id", "plan_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    plan_id: Mapped[str] = mapped_column(ForeignKey("training_plan.id", ondelete="CASCADE"))
+    user_id: Mapped[str] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"))
+    day_index: Mapped[int] = mapped_column(Integer)
+    plan_date: Mapped[str] = mapped_column(String(10))
+    status: Mapped[str] = mapped_column(String(24), default="pending")
+    completed_games_json: Mapped[list] = mapped_column(JSON, default=list)
+    offline_habit_done: Mapped[bool] = mapped_column(Boolean, default=False)
+    day_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    adapt_reason: Mapped[str | None] = mapped_column(String(180), nullable=True)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)

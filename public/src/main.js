@@ -5,9 +5,9 @@ import { installEffects } from './fx/index.js';
 import router from './router.js';
 import api, { DEMO } from './api.js';
 import {
-  todayView, trend, evidence, ai, train, rank, challenge, pkRoom,
+  todayView, trend, evidence, ai, train, rank, challenge, pkRoom, onboarding, plan, me,
   switchScreen, flanker, nbackTrain, breath, stroop, trail, settle,
-} from './views/index.js?v=38';
+} from './views/index.js?v=39';
 
 const lazyPage = (exportName) => (ctx) => {
   let disposed = false;
@@ -107,6 +107,9 @@ function exposeDebug() {
 
 async function boot() {
   exposeDebug();
+  try {
+    if (localStorage.getItem('resnap.elder') === '1') document.documentElement.dataset.elder = '1';
+  } catch { /* ignore */ }
   setUi({ motionOn: motionEnabled() }, { type: 'init' });
 
   router.define('/', todayView);
@@ -120,6 +123,9 @@ async function boot() {
   router.define('/evidence/:code', evidence);
   router.define('/ai', ai);
   router.define('/train', train);
+  router.define('/plan', plan);
+  router.define('/onboarding', onboarding);
+  router.define('/me', me);
   router.define('/pk/ai', pkRoom);
   router.define('/pk/:code', pkRoom);
   router.define('/train/switch', switchScreen);

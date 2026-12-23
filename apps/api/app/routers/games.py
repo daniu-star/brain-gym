@@ -12,7 +12,8 @@ from sqlalchemy.orm import Session as OrmSession
 
 from .. import services as svc
 from ..db import get_db
-from ..models import ChallengeRun, GameScore, IdempotencyRecord, User
+from ..models import ChallengeRun, GameScore, IdempotencyRecord, User, UserProfile
+from ..plan_engine import age_peer_percentile, record_game_for_active_plan
 
 router = APIRouter(tags=["games"])
 
@@ -494,6 +495,13 @@ def submit_game_score(
     db.add(row)
     db.commit()
 
+    plan_update = record_game_for_active_plan(db, user, body.game_id, sc)
+    prof_row = db.get(UserProfile, user.id)
+    age_peer_pct = (
+        age_peer_percentile(float(meta["mu"]), float(meta["sigma"]), sc, prof_row.age_group)
+        if prof_row is not None else None
+    )
+
     recent_same = list(
         db.scalars(
             select(GameScore)
@@ -513,6 +521,8 @@ def submit_game_score(
         "id": row.id,
         "game_id": body.game_id,
         "game_name": meta["name"],
+        "plan_update": plan_update,
+        "age_peer_percentile": age_peer_pct,
         "brain_region": meta["brain"],
         "difficulty": body.difficulty,
         "score": sc,

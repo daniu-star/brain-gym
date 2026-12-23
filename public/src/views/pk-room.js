@@ -280,6 +280,7 @@ export default function pkRoomView({ params }) {
       combo = 0;
     }
     playKeyClick();
+    try { navigator.vibrate?.(ok ? 10 : 25); } catch { /* ignore */ }
     trialIdx += 1;
 
     // 视觉瞬时回馈
@@ -697,12 +698,12 @@ export default function pkRoomView({ params }) {
           type: 'button',
           class: 'pk-ctrl-btn',
           onPointerdown: (e) => { e.preventDefault(); submitAnswer('left'); },
-        }, '← 左（A）'),
+        }, '← 左', h('span', { class: 'pk-keycap' }, '（A）')),
         h('button', {
           type: 'button',
           class: 'pk-ctrl-btn',
           onPointerdown: (e) => { e.preventDefault(); submitAnswer('right'); },
-        }, '右（D） →'),
+        }, '右', h('span', { class: 'pk-keycap' }, '（D）'), ' →'),
       );
     } else if (cur.kind === 'switch') {
       const ruleText = cur.rule === 'parity' ? '本轮看数字：奇 ← / 偶 →' : '本轮看字母：元音 ← / 辅音 →';
@@ -710,19 +711,19 @@ export default function pkRoomView({ params }) {
         h('span', { class: `pk-rule-pill is-${cur.rule}` }, ruleText),
         h('div', { class: 'pk-switch-token' }, cur.token),
       );
-      const leftLabel = cur.rule === 'parity' ? '← 奇数（A）' : '← 元音（A）';
-      const rightLabel = cur.rule === 'parity' ? '偶数（D） →' : '辅音（D） →';
+      const leftLabel = cur.rule === 'parity' ? '← 奇数' : '← 元音';
+      const rightLabel = cur.rule === 'parity' ? '偶数' : '辅音';
       controls = h('div', { class: 'pk-controls pk-controls--2' },
         h('button', {
           type: 'button',
           class: 'pk-ctrl-btn',
           onPointerdown: (e) => { e.preventDefault(); submitAnswer('left'); },
-        }, leftLabel),
+        }, leftLabel, h('span', { class: 'pk-keycap' }, '（A）')),
         h('button', {
           type: 'button',
           class: 'pk-ctrl-btn',
           onPointerdown: (e) => { e.preventDefault(); submitAnswer('right'); },
-        }, rightLabel),
+        }, rightLabel, h('span', { class: 'pk-keycap' }, '（D）'), ' →'),
       );
     } else {
       stimBody = h('div', { class: 'pk-stroop-word', style: `color:${cur.inkHex}` }, cur.word);
@@ -732,7 +733,7 @@ export default function pkRoomView({ params }) {
           class: 'pk-ctrl-btn pk-ctrl-btn--color',
           style: `--btn-color:${c.hex}`,
           onPointerdown: (e) => { e.preventDefault(); submitAnswer(c.idx); },
-        }, h('span', { class: 'pk-dot', style: `background:${c.hex}` }), `${c.name}（${c.key}）`)),
+        }, h('span', { class: 'pk-dot', style: `background:${c.hex}` }), c.name, h('span', { class: 'pk-keycap' }, `（${c.key}）`))),
       );
     }
 

@@ -258,6 +258,17 @@ export const api = {
   rematchPkRoom: (code) =>
     request('POST', `/pk/rooms/${encodeURIComponent(code)}/rematch`, { anon_key: anonKey() }, { retry: false }),
 
+  profile: () => request('GET', '/me/profile'),
+  putProfile: (body) =>
+    request('PUT', '/me/profile', { ...body, anon_key: anonKey() }, { retry: false }),
+  previewPlan: (body) =>
+    request('POST', '/me/plan/preview', { ...body, anon_key: anonKey() }, { retry: false }),
+  createPlan: (body) =>
+    request('POST', '/me/plan', { ...body, anon_key: anonKey() }, { retry: false }),
+  currentPlan: () => request('GET', '/me/plan/current'),
+  checkPlanDay: (dayIndex, body) =>
+    request('POST', `/me/plan/days/${dayIndex}/check`, { ...body, anon_key: anonKey() }, { retry: false }),
+
   share: (slug) => request('GET', `/share/${encodeURIComponent(slug)}`),
   createShare: (body) => request('POST', '/share/cards', { ...body, anon_key: anonKey() }),
   consent: () => request('POST', '/me/consent', { anon_key: anonKey() }),
