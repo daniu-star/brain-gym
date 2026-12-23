@@ -61,8 +61,8 @@
 }
 .tr-spot__kicker {
   font-size: var(--fs-cap);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.03em;
   color: var(--accent-teal);
   margin-bottom: 10px;
 }

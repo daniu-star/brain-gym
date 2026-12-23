@@ -390,7 +390,7 @@ html[data-tod="night"] .rs-atmo {
   font-family: var(--mono);
   font-size: var(--fs-cap);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.03em;
   color: var(--accent-teal);
   margin-bottom: 10px;
 }
@@ -398,7 +398,7 @@ html[data-tod="night"] .rs-atmo {
   font-family: var(--mono);
   font-size: var(--fs-cap);
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.03em;
   color: var(--ink-3);
 }
 
