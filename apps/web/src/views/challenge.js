@@ -7,6 +7,7 @@ import { h } from './shell.js';
 import { buildDiffPicker } from './focus-tasks.js';
 import { runPrepCountdown, createGameHud, flashFeedback, buildChamberSoundBtn } from './game-engine.js';
 import { iconSvg, tierBadgeSvg } from './visuals.js';
+import { openPkQrModal, buildPkBanner, buildPkCompareCard } from './pk-ui.js?v=36';
 import { stopEffects } from '../fx/index.js';
 
 const SHAPES = ['circle', 'square', 'triangle', 'diamond', 'cross'];
@@ -38,6 +39,10 @@ function saveCachedWar(obj) {
 
 export default function challengeView() {
   let diff = 'normal';
+  let activePk = null;
+  let pkCompare = null;
+  const hashQuery = (location.hash.split('?')[1] || '');
+  const pkSlug = new URLSearchParams(hashQuery).get('pk') || '';
   let withWarmup = false;
   try { withWarmup = localStorage.getItem(SEEN_KEY) !== '1'; } catch { /* ignore */ }
 
@@ -648,7 +653,7 @@ export default function challengeView() {
         percentile: r.apiRes?.percentile ?? null,
         is_pb: Boolean(r.apiRes?.is_pb),
       }));
-      saveCachedWar({ avgScore, tier, pct, stages: stagesPayload, at: new Date().toISOString() });
+      saveCachedWar({ avgScore, tier, pct, stages: stagesPayload, difficulty: diff, at: new Date().toISOString() });
       api.saveChallengeRun({
         difficulty: diff,
         avg_score: avgScore,
@@ -656,13 +661,43 @@ export default function challengeView() {
         percentile: pct,
         stages: stagesPayload,
       }).catch(() => {});
+
+      if (activePk?.slug) {
+        try {
+          pkCompare = await api.acceptPkChallenge(activePk.slug, {
+            avg_score: avgScore,
+            stages: stagesPayload.map((s) => ({
+              game_id: s.game_id,
+              game_name: s.game_name,
+              score: s.score,
+              accuracy: s.accuracy || 0,
+              max_combo: s.max_combo || 0,
+            })),
+          });
+        } catch { /* ignore */ }
+      }
     }
+
+    const qrBtn = h('button', {
+      type: 'button',
+      class: 'rf-ready__btn',
+      onClick: () => {
+        playKeyClick();
+        openPkQrModal({
+          difficulty: diff,
+          avgScore,
+          tierName: tier.name,
+          stages: results,
+        });
+      },
+    }, '生成擂台二维码');
 
     stageEl.innerHTML = '';
     stageEl.append(
       h(
         'div',
         { class: 'rf-res' },
+        pkCompare ? buildPkCompareCard(pkCompare) : null,
         h(
           'div',
           {},
@@ -710,7 +745,8 @@ export default function challengeView() {
         h(
           'div',
           { class: 'rf-res__acts' },
-          h('a', { class: 'rf-ready__btn', href: '#/strategy' }, '策略复盘 →'),
+          qrBtn,
+          h('a', { class: 'rf-res__link', href: '#/strategy' }, '策略复盘 →'),
           h('a', { class: 'rf-res__link', href: '#/rank' }, '排行榜 →'),
         ),
       ),
@@ -756,25 +792,38 @@ export default function challengeView() {
     else runStage1();
   };
 
-  stageEl.append(
-    h(
-      'div',
-      { class: 'rf-ready' },
-      h('h1', { class: 'rf-ready__title' }, '连闯三关，测出今日段位'),
-      buildDiffPicker(
-        [
-          { id: 'easy', label: '简单', sub: '1-back · 上限 82' },
-          { id: 'normal', label: '普通', sub: '2-back · 上限 91' },
-          { id: 'hard', label: '困难', sub: '高速 · 冲宗师' },
-        ],
-        diff,
-        (next) => { diff = next; },
-      ),
-      h('label', { class: 'rf-warmup-toggle' }, warmupCheck, h('span', {}, '先热身 2 题')),
-      h('button', { type: 'button', class: 'rf-ready__btn', onClick: startPipeline }, '开始今日三关挑战'),
-      lastWarBtn,
+  const readyCard = h(
+    'div',
+    { class: 'rf-ready' },
+    h('h1', { class: 'rf-ready__title' }, '连闯三关，测出今日段位'),
+    buildDiffPicker(
+      [
+        { id: 'easy', label: '简单', sub: '1-back · 上限 82' },
+        { id: 'normal', label: '普通', sub: '2-back · 上限 91' },
+        { id: 'hard', label: '困难', sub: '高速 · 冲宗师' },
+      ],
+      diff,
+      (next) => { diff = next; },
     ),
+    h('label', { class: 'rf-warmup-toggle' }, warmupCheck, h('span', {}, '先热身 2 题')),
+    h('button', { type: 'button', class: 'rf-ready__btn', onClick: startPipeline }, '开始今日三关挑战'),
+    lastWarBtn,
   );
+  stageEl.append(readyCard);
+
+  if (pkSlug) {
+    api.getPkChallenge(pkSlug).then((pk) => {
+      if (stopped || !pk?.slug) return;
+      activePk = pk;
+      diff = pk.difficulty || 'normal';
+      const banner = buildPkBanner(pk);
+      const startBtnEl = readyCard.querySelector('.rf-ready__btn');
+      const diffEl = readyCard.querySelector('.rf-diff');
+      if (diffEl) diffEl.style.display = 'none';
+      if (startBtnEl) startBtnEl.textContent = '接受挑战，开始三关 →';
+      readyCard.prepend(banner);
+    }).catch(() => {});
+  }
 
   root.__cleanup = () => {
     stopped = true;

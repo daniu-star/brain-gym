@@ -238,6 +238,13 @@ export const api = {
     request('POST', '/challenges/run', { ...body, anon_key: anonKey() }),
   latestChallengeRun: () => request('GET', '/challenges/latest'),
 
+  createPkChallenge: (body) =>
+    request('POST', '/pk/challenges', { ...body, anon_key: anonKey() }, { retry: false }),
+  getPkChallenge: (slug) =>
+    request('GET', `/pk/challenges/${encodeURIComponent(slug)}`, undefined, { retry: false }),
+  acceptPkChallenge: (slug, body) =>
+    request('POST', `/pk/challenges/${encodeURIComponent(slug)}/accept`, { ...body, anon_key: anonKey() }, { retry: false }),
+
   share: (slug) => request('GET', `/share/${encodeURIComponent(slug)}`),
   createShare: (body) => request('POST', '/share/cards', { ...body, anon_key: anonKey() }),
   consent: () => request('POST', '/me/consent', { anon_key: anonKey() }),

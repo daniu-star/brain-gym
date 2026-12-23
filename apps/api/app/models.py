@@ -293,3 +293,20 @@ class StrategySnapshot(Base):
     headline: Mapped[str] = mapped_column(String(160), default="")
     payload_json: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class PkChallenge(Base):
+    """1v1 擂台挑战房间：好友扫码打开 /#/challenge?pk={slug} 锁定同难度比拼。"""
+    __tablename__ = "pk_challenge"
+    __table_args__ = (Index("ix_pk_creator_created", "creator_user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    slug: Mapped[str] = mapped_column(String(24), unique=True, index=True)
+    creator_user_id: Mapped[str] = mapped_column(ForeignKey("user.id", ondelete="CASCADE"))
+    creator_name: Mapped[str] = mapped_column(String(32), default="脑力玩家")
+    difficulty: Mapped[str] = mapped_column(String(12), default="normal")
+    avg_score: Mapped[float] = mapped_column(Float)
+    tier_name: Mapped[str] = mapped_column(String(16), default="锐焦")
+    stages_json: Mapped[list] = mapped_column(JSON, default=list)
+    plays_count: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

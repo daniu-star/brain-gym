@@ -7,7 +7,7 @@ import api, { DEMO } from './api.js';
 import {
   todayView, trend, evidence, ai, train, rank, challenge,
   switchScreen, flanker, nbackTrain, breath, stroop, trail, settle,
-} from './views/index.js?v=35';
+} from './views/index.js?v=36';
 
 const lazyPage = (exportName) => (ctx) => {
   let disposed = false;

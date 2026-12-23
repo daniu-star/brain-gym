@@ -6,7 +6,7 @@ import trendView from './trend.js?v=35';
 import aiView from './ai.js';
 import trainView from './train.js';
 import rankView from './rank.js';
-import challengeView from './challenge.js?v=34';
+import challengeView from './challenge.js?v=36';
 import settleView from './settle.js';
 import {
   createNbackChamberView,
