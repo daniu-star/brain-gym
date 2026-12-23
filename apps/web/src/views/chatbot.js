@@ -13,13 +13,48 @@ const STARTERS = [
 ];
 
 const PROVIDERS = [
-  { id: 'deepseek', name: 'DeepSeek Chat', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat' },
-  { id: 'deepseek-reasoner', name: 'DeepSeek Reasoner', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-reasoner' },
+  { id: 'deepseek', name: 'DeepSeek V4.1 Flash', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-flash' },
+  { id: 'deepseek-pro', name: 'DeepSeek V4 Pro', endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-v4-pro' },
   { id: 'openai', name: 'OpenAI', endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
   { id: 'kimi', name: 'Kimi', endpoint: 'https://api.moonshot.cn/v1/chat/completions', model: 'moonshot-v1-8k' },
   { id: 'qwen', name: '通义千问', endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', model: 'qwen-plus' },
   { id: 'custom', name: '自定义', endpoint: '', model: '' },
 ];
+
+const RETIRED_DEEPSEEK_MODELS = new Set(['deepseek-chat', 'deepseek-reasoner']);
+
+function normalizeByokModel(endpoint, model) {
+  const m = String(model || '').trim();
+  const isOfficialDeepSeek = /^https:\/\/api\.deepseek\.com(\/|$)/i.test(String(endpoint || '').trim());
+  if (!m) return isOfficialDeepSeek ? 'deepseek-flash' : PROVIDERS[0].model;
+  if (isOfficialDeepSeek && RETIRED_DEEPSEEK_MODELS.has(m.toLowerCase())) {
+    return 'deepseek-flash';
+  }
+  return m;
+}
+
+function friendlyByokError(err) {
+  const status = err?.status || 0;
+  const raw = String(err?.code || err?.message || '').trim();
+  const low = raw.toLowerCase();
+  if (status === 402 || low.includes('upstream_http_402') || low.includes('insufficient_balance') || low.includes('insufficient balance')) {
+    return 'API 账户余额不足（HTTP 402），请前往对应平台（如 platform.deepseek.com）充值或更换可用 Key';
+  }
+  if (status === 401 || low.includes('upstream_http_401') || low.includes('invalid_api_key')) {
+    return 'API Key 无效或已过期（HTTP 401），请检查 Key 是否完整';
+  }
+  if (status === 404 || low.includes('upstream_http_404') || low.includes('model_not_found')) {
+    return '模型不存在或已下线（HTTP 404），DeepSeek 请使用 deepseek-flash 或 deepseek-v4-pro';
+  }
+  if (status === 429 || low.includes('upstream_http_429') || low.includes('rate_limit')) {
+    return '请求过于频繁或配额已满（HTTP 429），请稍后再试';
+  }
+  if (low.includes('upstream_unreachable') || low.includes('timeout') || low.includes('abort')) {
+    return '暂时无法连接到该 API 接口，请检查网络或接口地址';
+  }
+  const clean = raw.replace(/^upstream_http_\d+:\s*/i, '').slice(0, 120);
+  return clean || '网络或 Key 错误';
+}
 
 const HIST_KEY_BASE = 'resnap.chat.history';
 const getHistKey = () => {
@@ -40,11 +75,16 @@ function saveHistory(arr) {
 
 export function getByokConfig() {
   try {
+    const endpoint = (localStorage.getItem('resnap.byok.endpoint') || PROVIDERS[0].endpoint).trim();
     const savedModel = (localStorage.getItem('resnap.byok.model') || '').trim();
+    const model = normalizeByokModel(endpoint, savedModel);
+    if (savedModel && model !== savedModel) {
+      localStorage.setItem('resnap.byok.model', model);
+    }
     return {
       key: (localStorage.getItem('resnap.byok') || '').trim(),
-      endpoint: (localStorage.getItem('resnap.byok.endpoint') || PROVIDERS[0].endpoint).trim(),
-      model: (savedModel || PROVIDERS[0].model).trim(),
+      endpoint,
+      model,
       provider: (localStorage.getItem('resnap.byok.provider') || 'deepseek').trim(),
     };
   } catch {
@@ -134,7 +174,9 @@ async function callUserLlm({ question, history = [], ragRes, cfg, onChunk = null
     });
     if (!res.ok) {
       const errText = await res.text().catch(() => '');
-      throw new Error(`HTTP ${res.status}${errText ? ` · ${errText.slice(0, 80)}` : ''}`);
+      const e = new Error(`upstream_http_${res.status}: ${errText.slice(0, 120)}`);
+      e.status = res.status;
+      throw e;
     }
     const ctype = (res.headers.get('content-type') || '').toLowerCase();
     if (ctype.includes('text/event-stream') && res.body) {
@@ -251,7 +293,7 @@ export function buildChatPanel({ role = 'explainer', inline = false, onClose = n
     const modelInput = h('input', {
       type: 'text',
       value: cfg.model,
-      placeholder: 'deepseek-v4-flash / deepseek-v4-pro / gpt-4o-mini',
+      placeholder: 'deepseek-flash / deepseek-v4-pro / gpt-4o-mini',
     });
 
     const presetRow = h('div', { class: 'rc-presets' });
@@ -456,7 +498,7 @@ export function buildChatPanel({ role = 'explainer', inline = false, onClose = n
         history = history.slice(-12);
         saveHistory(history);
         appendBot({
-          reply: `自带 API 调用失败（${err?.message || '网络或 Key 错误'}）。先为你展示本地知识库回答：\n${fallbackReply}`,
+          reply: `自带 API 调用失败（${friendlyByokError(err)}）。先为你展示本地知识库回答：\n${fallbackReply}`,
           citations: ragRes?.citations || [],
           showConfigLink: true,
         });

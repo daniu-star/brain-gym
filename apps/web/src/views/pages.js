@@ -156,10 +156,15 @@ export function settingsView() {
     setTimeout(() => location.reload(), 600);
   };
 
-  // 2. BYOK（只存本机，不再静默篡改用户保存的模型名）
-  const epIn = h('input', { id: 'rp-byok-ep', class: 'rp-input', 'aria-label': '模型接口地址', placeholder: 'https://api.deepseek.com/v1/chat/completions', value: localStorage.getItem('resnap.byok.endpoint') || 'https://api.deepseek.com/v1/chat/completions' });
-  const rawSavedModel = localStorage.getItem('resnap.byok.model') || '';
-  const mdIn = h('input', { id: 'rp-byok-md', class: 'rp-input', 'aria-label': '模型名称', placeholder: '模型名称（默认 deepseek-chat）', value: rawSavedModel || 'deepseek-chat' });
+  // 2. BYOK（只存本机；官方 DeepSeek 下线别名 deepseek-chat/reasoner 自动迁移至 deepseek-flash）
+  const rawEp = localStorage.getItem('resnap.byok.endpoint') || 'https://api.deepseek.com/v1/chat/completions';
+  const epIn = h('input', { id: 'rp-byok-ep', class: 'rp-input', 'aria-label': '模型接口地址', placeholder: 'https://api.deepseek.com/v1/chat/completions', value: rawEp });
+  const rawSavedModel = (localStorage.getItem('resnap.byok.model') || '').trim();
+  const isOfficialDs = /^https:\/\/api\.deepseek\.com(\/|$)/i.test(rawEp);
+  const effectiveModel = (isOfficialDs && (rawSavedModel === 'deepseek-chat' || rawSavedModel === 'deepseek-reasoner'))
+    ? 'deepseek-flash'
+    : (rawSavedModel || 'deepseek-flash');
+  const mdIn = h('input', { id: 'rp-byok-md', class: 'rp-input', 'aria-label': '模型名称', placeholder: '默认 deepseek-flash（DeepSeek V4.1 Flash）', value: effectiveModel });
   const kyIn = h('input', { id: 'rp-byok-key', class: 'rp-input', 'aria-label': 'API Key', type: 'password', placeholder: 'API Key（仅存本机，代理零日志）', value: getByok() });
 
   const saveByok = () => {

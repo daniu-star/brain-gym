@@ -279,8 +279,14 @@ def ai_byok_proxy(
 
     target = _validate_public_https_endpoint(body.endpoint)
 
+    # 官方 DeepSeek 已下线 deepseek-chat / deepseek-reasoner，仅针对官方域名兼容映射为 deepseek-flash
+    model_name = body.model.strip()
+    if (urllib.parse.urlparse(target).hostname or "").lower() == "api.deepseek.com":
+        if model_name.lower() in ("deepseek-chat", "deepseek-reasoner"):
+            model_name = "deepseek-flash"
+
     payload = json.dumps({
-        "model": body.model,
+        "model": model_name,
         "messages": body.messages,
         "temperature": body.temperature,
         "max_tokens": body.max_tokens,
@@ -308,9 +314,21 @@ def ai_byok_proxy(
     except HTTPException:
         raise
     except urllib.error.HTTPError as exc:
-        detail = exc.read(512).decode("utf-8", errors="replace")[:160]
-        raise HTTPException(status_code=exc.code if 400 <= exc.code < 500 else 502,
-                            detail=f"upstream_http_{exc.code}: {detail}") from exc
+        raw_err = exc.read(1024).decode("utf-8", errors="replace")
+        err_msg = ""
+        try:
+            err_json = json.loads(raw_err)
+            if isinstance(err_json.get("error"), dict):
+                err_msg = str(err_json["error"].get("message") or "").strip()
+            elif isinstance(err_json.get("message"), str):
+                err_msg = err_json["message"].strip()
+        except Exception:  # noqa: BLE001
+            err_msg = raw_err[:140].strip()
+        clean_err = err_msg[:180] if err_msg else f"HTTP {exc.code}"
+        raise HTTPException(
+            status_code=exc.code if 400 <= exc.code < 500 else 502,
+            detail=f"upstream_http_{exc.code}: {clean_err}",
+        ) from exc
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=502, detail=f"upstream_unreachable: {type(exc).__name__}") from exc
 
