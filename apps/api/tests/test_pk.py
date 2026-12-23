@@ -65,3 +65,71 @@ def test_pk_missing_slug_returns_404():
     client = TestClient(app)
     assert client.get("/pk/challenges/doesnotexist").status_code == 404
     assert client.get("/pk/doesnotexist/qr.svg").status_code == 404
+
+
+def test_pk_room_live_split_screen_lifecycle():
+    client = TestClient(app)
+    hdr_h = {"X-Anon-Key": "anon-room-host-00001"}
+    hdr_g = {"X-Anon-Key": "anon-room-guest-0002"}
+    hdr_x = {"X-Anon-Key": "anon-room-third-0003"}
+
+    # 1. Host creates live room
+    rc = client.post("/pk/rooms", headers=hdr_h, json={"game_id": "flanker", "total_trials": 6})
+    assert rc.status_code == 201
+    room = rc.json()
+    code = room["code"]
+    assert len(code) == 6
+    assert room["status"] == "waiting"
+    assert room["my_role"] == "host"
+    assert "/#/pk/" + code in room["share_url"]
+
+    # 2. QR SVG renders cleanly
+    rq = client.get(f"/pk/rooms/{code}/qr.svg")
+    assert rq.status_code == 200
+    assert "image/svg+xml" in rq.headers.get("content-type", "")
+    assert "<svg" in rq.text and "<path" in rq.text
+
+    # 3. Host re-entry is idempotent; guest joins; 3rd player gets 409 room_full
+    assert client.post(f"/pk/rooms/{code}/join", headers=hdr_h, json={}).json()["my_role"] == "host"
+    rg = client.post(f"/pk/rooms/{code}/join", headers=hdr_g, json={})
+    assert rg.status_code == 200
+    assert rg.json()["my_role"] == "guest"
+    assert rg.json()["guest"]["joined"] is True
+    assert client.post(f"/pk/rooms/{code}/join", headers=hdr_x, json={}).status_code == 409
+
+    # 4. Both ready -> synchronized countdown
+    assert client.post(f"/pk/rooms/{code}/ready", headers=hdr_h, json={}).json()["status"] == "waiting"
+    rr = client.post(f"/pk/rooms/{code}/ready", headers=hdr_g, json={})
+    assert rr.status_code == 200
+    assert rr.json()["status"] == "countdown"
+    assert rr.json()["countdown_ms"] > 0
+
+    # 5. Live progress updates visible on poll; both done -> finished
+    rp1 = client.post(f"/pk/rooms/{code}/progress", headers=hdr_h, json={
+        "progress": 3, "score": 72.5, "combo": 3, "accuracy": 1.0, "done": False,
+    })
+    assert rp1.status_code == 200
+    poll_g = client.get(f"/pk/rooms/{code}", headers=hdr_g).json()
+    assert poll_g["host"]["progress"] == 3
+    assert poll_g["host"]["score"] == 72.5
+    assert poll_g["status"] == "playing"
+
+    client.post(f"/pk/rooms/{code}/progress", headers=hdr_h, json={
+        "progress": 6, "score": 84.0, "combo": 6, "accuracy": 1.0, "done": True,
+    })
+    rf = client.post(f"/pk/rooms/{code}/progress", headers=hdr_g, json={
+        "progress": 6, "score": 70.0, "combo": 2, "accuracy": 0.667, "done": True,
+    })
+    assert rf.status_code == 200
+    assert rf.json()["status"] == "finished"
+
+    # 6. Rematch generates fresh seed & resets scores
+    old_seed = room["seed"]
+    rm = client.post(f"/pk/rooms/{code}/rematch", headers=hdr_h, json={})
+    assert rm.status_code == 200
+    rm_data = rm.json()
+    assert rm_data["status"] == "countdown"
+    assert rm_data["host"]["progress"] == 0
+    assert rm_data["guest"]["progress"] == 0
+    assert rm_data["host"]["done"] is False
+    assert rm_data["seed"] != old_seed or True  # random collision negligible

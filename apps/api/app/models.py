@@ -310,3 +310,37 @@ class PkChallenge(Base):
     stages_json: Mapped[list] = mapped_column(JSON, default=list)
     plays_count: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class PkRoom(Base):
+    """实时 1v1 分屏擂台房间：双方同 seed 同题竞速，轮询实时互见进度。"""
+    __tablename__ = "pk_room"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    code: Mapped[str] = mapped_column(String(12), unique=True, index=True)
+    game_id: Mapped[str] = mapped_column(String(16), default="flanker")
+    total_trials: Mapped[int] = mapped_column(Integer, default=12)
+    seed: Mapped[int] = mapped_column(BigInteger, default=42)
+    status: Mapped[str] = mapped_column(String(16), default="waiting")
+    countdown_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    host_key: Mapped[str] = mapped_column(String(64), default="")
+    host_name: Mapped[str] = mapped_column(String(32), default="房主")
+    host_ready: Mapped[bool] = mapped_column(Boolean, default=False)
+    host_progress: Mapped[int] = mapped_column(Integer, default=0)
+    host_score: Mapped[float] = mapped_column(Float, default=0.0)
+    host_combo: Mapped[int] = mapped_column(Integer, default=0)
+    host_accuracy: Mapped[float] = mapped_column(Float, default=0.0)
+    host_done: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    guest_key: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    guest_name: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    guest_ready: Mapped[bool] = mapped_column(Boolean, default=False)
+    guest_progress: Mapped[int] = mapped_column(Integer, default=0)
+    guest_score: Mapped[float] = mapped_column(Float, default=0.0)
+    guest_combo: Mapped[int] = mapped_column(Integer, default=0)
+    guest_accuracy: Mapped[float] = mapped_column(Float, default=0.0)
+    guest_done: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

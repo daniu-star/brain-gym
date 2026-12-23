@@ -2,6 +2,7 @@
 
 import { editorialShell, h } from './shell.js';
 import { playKeyClick } from '../fx/audio.js';
+import { api } from '../api.js';
 import { gameMiniSvg, dimGlyphSvg } from './visuals.js';
 
 const GAMES = [
@@ -83,7 +84,104 @@ function defaultSpotlightId() {
 
 export default function trainView() {
   let mood = 'all';
+  let pkGame = 'flanker';
   const stage = h('div', { class: 'tr-stage' });
+
+  const pkMsg = h('span', { class: 'pk-lobby-banner__msg' }, '');
+  const pkGameBtns = [
+    ['flanker', '看箭头'],
+    ['switch', '切规则'],
+    ['stroop', '认颜色'],
+  ].map(([gid, label]) => h(
+    'button',
+    {
+      type: 'button',
+      class: `pk-pill${gid === pkGame ? ' is-on' : ''}`,
+      'aria-pressed': gid === pkGame ? 'true' : 'false',
+      onClick: (e) => {
+        playKeyClick();
+        pkGame = gid;
+        pkGameBtns.forEach((b) => {
+          b.classList.remove('is-on');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        e.currentTarget.classList.add('is-on');
+        e.currentTarget.setAttribute('aria-pressed', 'true');
+      },
+    },
+    label,
+  ));
+
+  const createBtn = h(
+    'button',
+    {
+      type: 'button',
+      class: 'rs-btn rs-btn--primary pk-lobby-create',
+      onClick: async () => {
+        playKeyClick();
+        pkMsg.textContent = '';
+        createBtn.disabled = true;
+        createBtn.textContent = '创建房间中…';
+        try {
+          const res = await api.createPkRoom({ game_id: pkGame, total_trials: 12 });
+          location.hash = `#/pk/${res.code}`;
+        } catch {
+          pkMsg.textContent = '创建失败，请稍后重试。';
+          createBtn.disabled = false;
+          createBtn.textContent = '创建擂台二维码 →';
+        }
+      },
+    },
+    '创建擂台二维码 →',
+  );
+
+  const codeInput = h('input', {
+    type: 'text',
+    class: 'pk-room-input',
+    maxlength: '6',
+    placeholder: '6 位房间码',
+    'aria-label': '输入 6 位 1v1 房间码',
+    autocomplete: 'off',
+  });
+  const joinForm = h(
+    'form',
+    {
+      class: 'pk-room-join',
+      onSubmit: (e) => {
+        e.preventDefault();
+        const code = String(codeInput.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (code.length < 4) {
+          pkMsg.textContent = '请输入 6 位房间码';
+          codeInput.focus();
+          return;
+        }
+        playKeyClick();
+        location.hash = `#/pk/${code}`;
+      },
+    },
+    codeInput,
+    h('button', { type: 'submit', class: 'rs-btn rs-btn--ghost pk-join-btn' }, '加入'),
+  );
+
+  const pkBanner = h(
+    'section',
+    { class: 'pk-lobby-banner', 'data-reveal': 'up', 'aria-label': '1v1 实时分屏擂台' },
+    h(
+      'div',
+      { class: 'pk-lobby-banner__copy' },
+      h('div', { class: 'pk-lobby-banner__kicker' }, '实时分屏 · 同题扫码对决'),
+      h('h2', { class: 'pk-lobby-banner__title' }, '1v1 实时分屏擂台'),
+      h('p', { class: 'pk-lobby-banner__desc' }, '一键生成二维码，好友扫码进房即开启同题竞速，分屏互看对方实时进度与得分。'),
+      h('div', { class: 'pk-lobby-banner__games', role: 'group', 'aria-label': '选择对决玩法' }, ...pkGameBtns),
+    ),
+    h(
+      'div',
+      { class: 'pk-lobby-banner__acts' },
+      createBtn,
+      joinForm,
+      pkMsg,
+    ),
+  );
 
   const renderStage = () => {
     stage.innerHTML = '';
@@ -216,5 +314,5 @@ export default function trainView() {
   );
 
   renderStage();
-  return editorialShell('/train', [head, stage]);
+  return editorialShell('/train', [head, pkBanner, stage]);
 }

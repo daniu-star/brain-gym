@@ -245,6 +245,19 @@ export const api = {
   acceptPkChallenge: (slug, body) =>
     request('POST', `/pk/challenges/${encodeURIComponent(slug)}/accept`, { ...body, anon_key: anonKey() }, { retry: false }),
 
+  createPkRoom: (body) =>
+    request('POST', '/pk/rooms', { ...body, anon_key: anonKey() }, { retry: false }),
+  joinPkRoom: (code) =>
+    request('POST', `/pk/rooms/${encodeURIComponent(code)}/join`, { anon_key: anonKey() }, { retry: false }),
+  getPkRoom: (code) =>
+    request('GET', `/pk/rooms/${encodeURIComponent(code)}`, undefined, { retry: false }),
+  readyPkRoom: (code) =>
+    request('POST', `/pk/rooms/${encodeURIComponent(code)}/ready`, { anon_key: anonKey() }, { retry: false }),
+  progressPkRoom: (code, body) =>
+    request('POST', `/pk/rooms/${encodeURIComponent(code)}/progress`, { ...body, anon_key: anonKey() }, { retry: false }),
+  rematchPkRoom: (code) =>
+    request('POST', `/pk/rooms/${encodeURIComponent(code)}/rematch`, { anon_key: anonKey() }, { retry: false }),
+
   share: (slug) => request('GET', `/share/${encodeURIComponent(slug)}`),
   createShare: (body) => request('POST', '/share/cards', { ...body, anon_key: anonKey() }),
   consent: () => request('POST', '/me/consent', { anon_key: anonKey() }),

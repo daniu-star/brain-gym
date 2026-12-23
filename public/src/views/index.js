@@ -4,9 +4,10 @@ import todayView from './today.js?v=35';
 import evidenceView from './evidence.js';
 import trendView from './trend.js?v=35';
 import aiView from './ai.js';
-import trainView from './train.js';
+import trainView from './train.js?v=37';
 import rankView from './rank.js';
-import challengeView from './challenge.js?v=36';
+import challengeView from './challenge.js?v=37';
+import pkRoomView from './pk-room.js?v=37';
 import settleView from './settle.js';
 import {
   createNbackChamberView,
@@ -28,6 +29,7 @@ const ai = aiView;
 const train = trainView;
 const rank = rankView;
 const challenge = challengeView;
+const pkRoom = pkRoomView;
 const switchScreen = () => createSwitchChamberView();
 const flanker = () => createFlankerChamberView();
 const nback = () => createNbackChamberView({ mode: 'assess' });
@@ -38,6 +40,6 @@ const trail = () => createTrailView();
 const settle = settleView;
 
 export {
-  cover, landing, trend, evidence, ai, train, rank, challenge,
+  cover, landing, trend, evidence, ai, train, rank, challenge, pkRoom,
   switchScreen, flanker, nback, nbackTrain, breath, stroop, trail, settle, mobile, todayView,
 };

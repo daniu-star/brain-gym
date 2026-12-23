@@ -25,6 +25,7 @@ const ROUTE_TITLES = {
   '/evidence': '策略复盘 · 健脑房',
   '/ai': '事实核验室 · 健脑房',
   '/train': '训练场 · 健脑房',
+  '/pk': '1v1 实时分屏擂台 · 健脑房',
   '/challenge': '每日三关连闯 · 健脑房',
   '/assess': '每日三关连闯 · 健脑房',
   '/consent': '使用指南 · 健脑房',
@@ -74,7 +75,7 @@ export function go(path, { replace = false } = {}) {
 }
 
 export function isTrainingRoute(path = get().ui.route) {
-  return path === '/assess' || path === '/challenge' || path.startsWith('/train/');
+  return path === '/assess' || path === '/challenge' || path.startsWith('/train/') || path.startsWith('/pk/');
 }
 
 export function render() {
@@ -100,7 +101,7 @@ export function render() {
   const training = isTrainingRoute(path);
   const prev = current;
   current = path;
-  document.title = ROUTE_TITLES[path] || '健脑房';
+  document.title = ROUTE_TITLES[path] || (path.startsWith('/pk/') ? '1v1 实时分屏擂台 · 健脑房' : '健脑房');
   setUi({ route: path }, { type: 'route', path, training });
 
   const node = view({ params, state: get(), training });

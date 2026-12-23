@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import io
+import random
 import secrets
 import urllib.parse
+from datetime import datetime, timedelta, timezone
 
 import segno
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
@@ -15,7 +17,7 @@ from sqlalchemy.orm import Session as OrmSession
 
 from .. import services as svc
 from ..db import get_db
-from ..models import PkChallenge, User
+from ..models import PkChallenge, PkRoom, User, utcnow
 from .games import DIFFICULTY_CAPS, _display_name, calc_brain_tier
 
 router = APIRouter(tags=["pk"])
@@ -200,6 +202,287 @@ def pk_qr_svg(
     base = req_origin if allowed else "https://brain-gym-nine.vercel.app"
     target_url = f"{base}/#/challenge?pk={row.slug}"
 
+    qr = segno.make(target_url, error="m")
+    buf = io.BytesIO()
+    qr.save(buf, kind="svg", scale=6, border=3, dark="#132830", light="#fffdf8", xmldecl=False)
+    return Response(
+        content=buf.getvalue(),
+        media_type="image/svg+xml",
+        headers={"cache-control": "public, max-age=86400"},
+    )
+
+
+# ------------------------------------------------ Live Split-Screen 1v1 Rooms
+_PK_GAMES = {"flanker": "看箭头", "switch": "切规则", "stroop": "认颜色"}
+_ROOM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+
+class PkRoomCreateIn(BaseModel):
+    anon_key: str | None = Field(default=None, max_length=64)
+    game_id: str = Field(default="flanker", pattern=r"^(flanker|switch|stroop)$")
+    total_trials: int = Field(default=12, ge=6, le=24)
+
+
+class PkRoomJoinIn(BaseModel):
+    anon_key: str | None = Field(default=None, max_length=64)
+
+
+class PkRoomProgressIn(BaseModel):
+    anon_key: str | None = Field(default=None, max_length=64)
+    progress: int = Field(ge=0, le=30)
+    score: float = Field(ge=0.0, le=100.0)
+    combo: int = Field(default=0, ge=0, le=100)
+    accuracy: float = Field(default=0.0, ge=0.0, le=1.0)
+    done: bool = False
+
+
+def _gen_room_code() -> str:
+    return "".join(secrets.choice(_ROOM_CHARS) for _ in range(6))
+
+
+def _serialize_room(row: PkRoom, caller_key: str = "") -> dict:
+    now = utcnow()
+    status = row.status
+    countdown_ms = 0
+    if status == "countdown" and row.countdown_at is not None:
+        diff_ms = int((row.countdown_at - now).total_seconds() * 1000)
+        if diff_ms <= 0:
+            status = "playing"
+            countdown_ms = 0
+        else:
+            countdown_ms = diff_ms
+
+    my_role = None
+    if caller_key:
+        if caller_key == row.host_key:
+            my_role = "host"
+        elif row.guest_key and caller_key == row.guest_key:
+            my_role = "guest"
+
+    return {
+        "code": row.code,
+        "game_id": row.game_id,
+        "game_name": _PK_GAMES.get(row.game_id, row.game_id),
+        "total_trials": int(row.total_trials),
+        "seed": int(row.seed),
+        "status": status,
+        "countdown_ms": countdown_ms,
+        "my_role": my_role,
+        "host": {
+            "joined": True,
+            "name": row.host_name,
+            "ready": bool(row.host_ready),
+            "progress": int(row.host_progress),
+            "score": round(float(row.host_score), 1),
+            "combo": int(row.host_combo),
+            "accuracy": round(float(row.host_accuracy), 3),
+            "done": bool(row.host_done),
+        },
+        "guest": {
+            "joined": bool(row.guest_key),
+            "name": row.guest_name or "等待扫码加入…",
+            "ready": bool(row.guest_ready),
+            "progress": int(row.guest_progress),
+            "score": round(float(row.guest_score), 1),
+            "combo": int(row.guest_combo),
+            "accuracy": round(float(row.guest_accuracy), 3),
+            "done": bool(row.guest_done),
+        },
+    }
+
+
+def _safe_origin(request: Request) -> str:
+    req_origin = _origin_from_request(request)
+    host = (urllib.parse.urlparse(req_origin).hostname or "").lower()
+    allowed = host in ("brain-gym-nine.vercel.app", "www.jiannaofang.top", "jiannaofang.top", "localhost", "127.0.0.1") or host.endswith(".vercel.app")
+    return req_origin if allowed else "https://brain-gym-nine.vercel.app"
+
+
+@router.post("/pk/rooms", status_code=201)
+def create_pk_room(
+    body: PkRoomCreateIn,
+    request: Request,
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    key = _resolve_key(body.anon_key, x_anon_key)
+    user = svc.ensure_user(db, key)
+    code = _gen_room_code()
+    for _ in range(5):
+        if db.scalar(select(PkRoom.id).where(PkRoom.code == code)) is None:
+            break
+        code = _gen_room_code()
+    row = PkRoom(
+        code=code,
+        game_id=body.game_id,
+        total_trials=body.total_trials,
+        seed=random.randint(10000, 999999999),
+        status="waiting",
+        host_key=key,
+        host_name=_display_name(user),
+    )
+    db.add(row)
+    db.commit()
+    db.refresh(row)
+    origin = _safe_origin(request)
+    return {
+        **_serialize_room(row, key),
+        "share_url": f"{origin}/#/pk/{code}",
+        "qr_svg_url": f"/api/pk/rooms/{code}/qr.svg",
+    }
+
+
+@router.post("/pk/rooms/{code}/join")
+def join_pk_room(
+    code: str,
+    body: PkRoomJoinIn,
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    norm = code.strip().upper()
+    row = db.scalar(select(PkRoom).where(PkRoom.code == norm))
+    if row is None:
+        raise HTTPException(status_code=404, detail="room_not_found")
+    key = _resolve_key(body.anon_key, x_anon_key)
+    user = svc.ensure_user(db, key)
+    if key == row.host_key:
+        return _serialize_room(row, key)
+    if row.guest_key is None or row.guest_key == key:
+        row.guest_key = key
+        row.guest_name = _display_name(user)
+        row.updated_at = utcnow()
+        db.commit()
+        db.refresh(row)
+        return _serialize_room(row, key)
+    raise HTTPException(status_code=409, detail="room_full")
+
+
+@router.get("/pk/rooms/{code}")
+def get_pk_room(
+    code: str,
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    norm = code.strip().upper()
+    row = db.scalar(select(PkRoom).where(PkRoom.code == norm))
+    if row is None:
+        raise HTTPException(status_code=404, detail="room_not_found")
+    caller = (x_anon_key or "").strip()
+    if row.status == "countdown" and row.countdown_at is not None and utcnow() >= row.countdown_at:
+        row.status = "playing"
+        db.commit()
+    return _serialize_room(row, caller)
+
+
+@router.post("/pk/rooms/{code}/ready")
+def ready_pk_room(
+    code: str,
+    body: PkRoomJoinIn,
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    norm = code.strip().upper()
+    row = db.scalar(select(PkRoom).where(PkRoom.code == norm))
+    if row is None:
+        raise HTTPException(status_code=404, detail="room_not_found")
+    key = _resolve_key(body.anon_key, x_anon_key)
+    if key == row.host_key:
+        row.host_ready = True
+    elif key == row.guest_key:
+        row.guest_ready = True
+    else:
+        raise HTTPException(status_code=403, detail="not_in_room")
+    if row.host_ready and row.guest_ready and row.status == "waiting":
+        row.status = "countdown"
+        row.countdown_at = utcnow() + timedelta(seconds=3)
+    row.updated_at = utcnow()
+    db.commit()
+    db.refresh(row)
+    return _serialize_room(row, key)
+
+
+@router.post("/pk/rooms/{code}/progress")
+def progress_pk_room(
+    code: str,
+    body: PkRoomProgressIn,
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    norm = code.strip().upper()
+    row = db.scalar(select(PkRoom).where(PkRoom.code == norm))
+    if row is None:
+        raise HTTPException(status_code=404, detail="room_not_found")
+    key = _resolve_key(body.anon_key, x_anon_key)
+    prog = min(int(row.total_trials), int(body.progress))
+    sc = round(max(0.0, min(100.0, float(body.score))), 1)
+    acc = round(max(0.0, min(1.0, float(body.accuracy))), 3)
+    if key == row.host_key:
+        row.host_progress = prog
+        row.host_score = sc
+        row.host_combo = int(body.combo)
+        row.host_accuracy = acc
+        row.host_done = bool(body.done) or prog >= row.total_trials
+    elif key == row.guest_key:
+        row.guest_progress = prog
+        row.guest_score = sc
+        row.guest_combo = int(body.combo)
+        row.guest_accuracy = acc
+        row.guest_done = bool(body.done) or prog >= row.total_trials
+    else:
+        raise HTTPException(status_code=403, detail="not_in_room")
+
+    if row.host_done and row.guest_done:
+        row.status = "finished"
+    elif row.status in ("waiting", "countdown"):
+        row.status = "playing"
+    row.updated_at = utcnow()
+    db.commit()
+    db.refresh(row)
+    return _serialize_room(row, key)
+
+
+@router.post("/pk/rooms/{code}/rematch")
+def rematch_pk_room(
+    code: str,
+    body: PkRoomJoinIn,
+    x_anon_key: str | None = Header(default=None, alias="X-Anon-Key"),
+    db: OrmSession = Depends(get_db),
+) -> dict:
+    norm = code.strip().upper()
+    row = db.scalar(select(PkRoom).where(PkRoom.code == norm))
+    if row is None:
+        raise HTTPException(status_code=404, detail="room_not_found")
+    key = _resolve_key(body.anon_key, x_anon_key)
+    if key not in (row.host_key, row.guest_key):
+        raise HTTPException(status_code=403, detail="not_in_room")
+    row.seed = random.randint(10000, 999999999)
+    row.host_progress = 0; row.host_score = 0.0; row.host_combo = 0; row.host_accuracy = 0.0; row.host_done = False
+    row.guest_progress = 0; row.guest_score = 0.0; row.guest_combo = 0; row.guest_accuracy = 0.0; row.guest_done = False
+    if row.host_key and row.guest_key:
+        row.host_ready = True; row.guest_ready = True
+        row.status = "countdown"
+        row.countdown_at = utcnow() + timedelta(seconds=3)
+    else:
+        row.status = "waiting"
+        row.countdown_at = None
+    row.updated_at = utcnow()
+    db.commit()
+    db.refresh(row)
+    return _serialize_room(row, key)
+
+
+@router.get("/pk/rooms/{code}/qr.svg")
+def pk_room_qr_svg(
+    code: str,
+    request: Request,
+    db: OrmSession = Depends(get_db),
+) -> Response:
+    norm = code.strip().upper()
+    row = db.scalar(select(PkRoom).where(PkRoom.code == norm))
+    if row is None:
+        raise HTTPException(status_code=404, detail="room_not_found")
+    base = _safe_origin(request)
+    target_url = f"{base}/#/pk/{row.code}"
     qr = segno.make(target_url, error="m")
     buf = io.BytesIO()
     qr.save(buf, kind="svg", scale=6, border=3, dark="#132830", light="#fffdf8", xmldecl=False)
