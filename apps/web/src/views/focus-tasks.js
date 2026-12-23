@@ -540,6 +540,7 @@ export function createSwitchChamberView() {
       let switched = false;
       let expected = -1;
       let trialStart = 0;
+      let locked = false;
 
       const finishRun = () => {
         if (finished || stopped) return;
@@ -564,6 +565,7 @@ export function createSwitchChamberView() {
       const next = () => {
         if (finished || stopped) return;
         if (step >= cfg.total) { finishRun(); return; }
+        locked = false;
         const prevRule = rule;
         if (cfg.blockLen > 1) rule = Math.floor(step / cfg.blockLen) % 2 === 0 ? 'color' : 'shape';
         else if (step > 0 && Math.random() < cfg.switchProb) rule = rule === 'color' ? 'shape' : 'color';
