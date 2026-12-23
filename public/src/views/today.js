@@ -5,6 +5,7 @@ import { api, localIsoDate } from '../api.js';
 import { editorialShell, h, buildWaveSvg, timeGreeting } from './shell.js';
 import { playKeyClick } from '../fx/audio.js';
 import { iconSvg, tierBadgeSvg, orbProgressSvg, dimGlyphSvg } from './visuals.js';
+import { buildTodayInsightsTeaser } from './insights-ui.js?v=35';
 
 const CTX_TAGS = ['睡够了', '喝了咖啡', '刚散会', '犯困中', '开工前'];
 const SLEEP_CONFLICT = { 睡够了: '犯困中', 犯困中: '睡够了' };
@@ -28,7 +29,7 @@ function headlineCopy(score, pct, doneCount, totalCount) {
   return `综合 ${Math.round(score)} 分 · 超 ${pct}%`;
 }
 
-function renderTodayInner(profile) {
+function renderTodayInner(profile, insights = null) {
   const comp = profile?.composite_score ?? selectors.index();
   const pct = profile?.composite_percentile ?? null;
   const tier = profile?.tier || { name: '未定段', color: '#49626e', progress_pct: 16 };
@@ -273,22 +274,24 @@ function renderTodayInner(profile) {
     { class: 'rs-open-today' },
     h('section', { class: 'rs-open-today__top' }, freeOrb, openRight),
     profileSection,
+    buildTodayInsightsTeaser(insights),
     trendStrip,
   );
 }
 
 export default function todayView() {
   let disposed = false;
-  const host = h('div', {}, renderTodayInner(null));
+  const host = h('div', {}, renderTodayInner(null, null));
   const shell = editorialShell('/', [host]);
   shell.__cleanup = () => { disposed = true; shell.__abort?.abort(); };
 
   Promise.all([
     api.gamesProfile().catch(() => null),
     api.today().catch(() => null),
-  ]).then(([profile, todayData]) => {
+    api.insights().catch(() => null),
+  ]).then(([profile, todayData, insights]) => {
     if (todayData) set({ today: todayData });
-    if (!disposed) host.replaceChildren(renderTodayInner(profile));
+    if (!disposed) host.replaceChildren(renderTodayInner(profile, insights));
   });
 
   return shell;

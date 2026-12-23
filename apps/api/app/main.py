@@ -27,6 +27,7 @@ from .routers import ab as ab_router
 from .routers import auth as auth_router
 from .routers import me as me_router
 from .routers import games as games_router
+from .routers import insights as insights_router
 from . import auth_core as ac
 from .db import SessionLocal
 from .models import AiEvent, GameScore, IdempotencyRecord, MeasureSession, ProductEvent, ScoreSnapshot, User
@@ -93,6 +94,7 @@ app.include_router(ai_router.router)
 app.include_router(ab_router.router)
 app.include_router(me_router.router)
 app.include_router(games_router.router)
+app.include_router(insights_router.router)
 app.add_middleware(_SessionIdentityMiddleware)
 app.add_middleware(
     CORSMiddleware,

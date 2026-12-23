@@ -1,8 +1,8 @@
 // 健脑房 v26 —— 精简屏视图注册表（已清零 110 KB+ v1–v22 废弃静态导入）
 
-import todayView from './today.js';
+import todayView from './today.js?v=35';
 import evidenceView from './evidence.js';
-import trendView from './trend.js';
+import trendView from './trend.js?v=35';
 import aiView from './ai.js';
 import trainView from './train.js';
 import rankView from './rank.js';

@@ -192,6 +192,7 @@ export const api = {
   result: (id) => request('GET', `/sessions/${id}/result`),
   session: (id) => request('GET', `/sessions/${id}`),
   trend: (range = 30) => request('GET', `/me/trend?range=${range}`),
+  insights: () => request('GET', '/me/insights'),
 
   claims: () => request('GET', '/evidence/claims'),
   claimDetail: (id) => request('GET', `/evidence/claims/${encodeURIComponent(id)}`),

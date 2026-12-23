@@ -2,6 +2,12 @@
 
 import { api } from '../api.js';
 import { editorialShell, h } from './shell.js';
+import {
+  buildRadarSection,
+  buildCircadianSection,
+  buildNOf1Section,
+  buildRx7dSection,
+} from './insights-ui.js?v=35';
 
 const MDC = 4.4;
 
@@ -267,13 +273,45 @@ function buildTrendEl(trendData = null) {
 
 export default function trendView() {
   let disposed = false;
+  let lastTrend = null;
+  let lastInsights = null;
   const host = h('div', {}, ...buildTrendEl(null));
-  const shell = editorialShell('/trend', [host]);
+  const insHost = h('div', { class: 'ins-stack' });
+  const shell = editorialShell('/trend', [host, insHost]);
   shell.__cleanup = () => { disposed = true; };
 
-  api.trend(30).then((data) => {
-    if (!disposed) host.replaceChildren(...buildTrendEl(data));
-  }).catch(() => {});
+  const renderInsights = () => {
+    if (disposed || !lastInsights) return;
+    insHost.replaceChildren(
+      buildRadarSection(lastInsights.radar || [], lastInsights.weakest_game),
+      buildCircadianSection(lastInsights.circadian),
+      buildNOf1Section(lastInsights.n_of_1 || [], lastInsights.today, reloadInsights),
+      buildRx7dSection(lastInsights.rx_7d || []),
+    );
+  };
+
+  const reloadInsights = () => {
+    api.insights().then((ins) => {
+      if (disposed || !ins) return;
+      lastInsights = ins;
+      renderInsights();
+    }).catch(() => {});
+  };
+
+  Promise.all([
+    api.trend(30).catch(() => null),
+    api.insights().catch(() => null),
+  ]).then(([data, ins]) => {
+    if (disposed) return;
+    if (data) {
+      lastTrend = data;
+      host.replaceChildren(...buildTrendEl(lastTrend));
+    }
+    if (ins) {
+      lastInsights = ins;
+      renderInsights();
+    }
+  });
 
   return shell;
 }
