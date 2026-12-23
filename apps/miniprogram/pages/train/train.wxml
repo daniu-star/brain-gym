@@ -1,0 +1,76 @@
+<view class="page-wrap {{elderMode ? 'elder-mode' : ''}}">
+  <!-- 1. 1v1 实时分屏擂台 + AI 修仙挑战 -->
+  <view class="card card-teal">
+    <text class="kicker">实时分屏 · 好友微信直邀 / AI 修仙擂台</text>
+    <text class="h1">1v1 实时分屏擂台</text>
+    <text class="body-txt mt-8">一键开房并转发给微信好友同题竞速，或随时迎战炼气、筑基、金丹三阶 AI，上下分屏互看实时进度。</text>
+
+    <!-- 选玩法 -->
+    <view class="row-wrap mt-16">
+      <view
+        wx:for="{{pkGames}}"
+        wx:key="id"
+        class="pill {{pkGame === item.id ? 'pill--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="pickPkGame"
+      >{{item.name}}</view>
+    </view>
+
+    <!-- 建房 / 输码进房 -->
+    <button class="btn-primary mt-18" bindtap="createRoom" loading="{{creating}}">创建实时对战房（可微信直邀）→</button>
+    <view class="join-row mt-14">
+      <input
+        class="code-input mono"
+        maxlength="6"
+        placeholder="输入 6 位房间码"
+        value="{{roomCode}}"
+        bindinput="onCodeInput"
+      />
+      <button class="btn-ghost btn-sm" bindtap="joinRoom">加入</button>
+    </view>
+
+    <!-- AI 修仙三档直达 -->
+    <view class="ai-sec mt-20">
+      <text class="cap-txt">无人在线？随时单挑 AI 修仙三境：</text>
+      <view class="ai-grid mt-10">
+        <view class="ai-card ai-lianqi" data-tier="lianqi" bindtap="startAiPk">
+          <text class="ai-name">炼气 AI</text>
+          <text class="ai-sub mono">热身·约55分</text>
+        </view>
+        <view class="ai-card ai-zhuji" data-tier="zhuji" bindtap="startAiPk">
+          <text class="ai-name">筑基 AI</text>
+          <text class="ai-sub mono">均衡·约75分</text>
+        </view>
+        <view class="ai-card ai-jindan" data-tier="jindan" bindtap="startAiPk">
+          <text class="ai-name">金丹 AI</text>
+          <text class="ai-sub mono">极速·约92分</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. 六大脑区单练目录 -->
+  <view class="card">
+    <text class="kicker">六大脑区单项训练</text>
+    <text class="h2">挑一局，随时换换脑子</text>
+    <view class="game-list mt-16">
+      <view
+        wx:for="{{games}}"
+        wx:key="id"
+        class="game-row"
+        data-id="{{item.id}}"
+        bindtap="goGame"
+      >
+        <view class="game-main">
+          <view class="row-between">
+            <text class="game-title">{{item.name}}</text>
+            <text class="tag mono">{{item.time}}</text>
+          </view>
+          <text class="game-brain">{{item.brain}} · {{item.role}}</text>
+          <text class="cap-txt mt-6">{{item.desc}}</text>
+        </view>
+        <text class="game-arrow">→</text>
+      </view>
+    </view>
+  </view>
+</view>

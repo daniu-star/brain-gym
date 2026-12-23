@@ -1,0 +1,77 @@
+.mt-6 { margin-top: 6rpx; }
+.mt-8 { margin-top: 8rpx; }
+.mt-10 { margin-top: 10rpx; }
+.mt-14 { margin-top: 14rpx; }
+.mt-16 { margin-top: 16rpx; }
+.mt-18 { margin-top: 18rpx; }
+.mt-20 { margin-top: 20rpx; }
+
+.pill {
+  padding: 12rpx 28rpx;
+  border-radius: 999rpx;
+  background: #fffdf8;
+  border: 2rpx solid rgba(19, 40, 48, 0.22);
+  color: #2c4752;
+  font-size: 26rpx;
+}
+.pill--on {
+  background: #13666e;
+  border-color: #13666e;
+  color: #fdfaf3;
+  font-weight: 600;
+}
+
+.join-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.code-input {
+  flex: 1;
+  height: 76rpx;
+  padding: 0 22rpx;
+  border-radius: 16rpx;
+  background: #fffdf8;
+  border: 2rpx solid rgba(19, 40, 48, 0.22);
+  font-size: 28rpx;
+  letter-spacing: 4rpx;
+}
+
+.ai-sec {
+  padding-top: 18rpx;
+  border-top: 2rpx dashed rgba(19, 40, 48, 0.18);
+}
+.ai-grid {
+  display: flex;
+  gap: 10rpx;
+}
+.ai-card {
+  flex: 1;
+  padding: 16rpx 8rpx;
+  border-radius: 18rpx;
+  text-align: center;
+  border: 2rpx solid transparent;
+}
+.ai-lianqi { background: #edf5ef; border-color: rgba(27, 111, 86, 0.42); }
+.ai-zhuji { background: #dff0ef; border-color: rgba(19, 102, 110, 0.42); }
+.ai-jindan { background: #fae9d2; border-color: rgba(148, 75, 16, 0.45); }
+.ai-name { display: block; font-size: 28rpx; font-weight: 700; color: #132830; }
+.ai-lianqi .ai-name { color: #1b6f56; }
+.ai-zhuji .ai-name { color: #13666e; }
+.ai-jindan .ai-name { color: #944b10; }
+.ai-sub { display: block; margin-top: 4rpx; font-size: 20rpx; color: #49626e; }
+
+.game-list { display: flex; flex-direction: column; gap: 16rpx; }
+.game-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 22rpx;
+  border-radius: 22rpx;
+  background: #f6efe2;
+}
+.game-row:active { background: #dff0ef; }
+.game-main { flex: 1; }
+.game-title { font-size: 32rpx; font-weight: 700; color: #132830; }
+.game-brain { display: block; margin-top: 4rpx; font-size: 24rpx; color: #13666e; font-weight: 500; }
+.game-arrow { font-size: 34rpx; color: #49626e; }

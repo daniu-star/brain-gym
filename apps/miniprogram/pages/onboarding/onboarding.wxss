@@ -1,0 +1,81 @@
+.mt-6 { margin-top: 6rpx; }
+.mt-10 { margin-top: 10rpx; }
+.mt-14 { margin-top: 14rpx; }
+.mt-16 { margin-top: 16rpx; }
+.mt-18 { margin-top: 18rpx; }
+.mt-20 { margin-top: 20rpx; }
+
+.sec-lbl { display: block; font-size: 26rpx; font-weight: 700; color: #2c4752; }
+
+.opt-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+.opt-card {
+  width: 48%;
+  padding: 18rpx 16rpx;
+  border-radius: 18rpx;
+  background: #f6efe2;
+  border: 2rpx solid transparent;
+}
+.opt-third { width: 31%; text-align: center; }
+.opt-col { display: flex; flex-direction: column; gap: 12rpx; }
+.opt-row {
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: #f6efe2;
+  border: 2rpx solid transparent;
+}
+.opt-card--on {
+  background: #dff0ef;
+  border-color: #13666e;
+}
+.opt-t { display: block; font-size: 28rpx; font-weight: 700; color: #132830; }
+.opt-card--on .opt-t { color: #0f4e56; }
+
+.pill-row { display: flex; justify-content: space-between; gap: 12rpx; }
+.g-pill {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 16rpx;
+  background: #f6efe2;
+  color: #132830;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+.g-pill--on { background: #13666e; color: #fdfaf3; font-weight: 600; }
+
+.care-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 16rpx;
+  background: #fae9d2;
+}
+
+.pain-chip {
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background: #fffdf8;
+  border: 2rpx solid rgba(19, 40, 48, 0.22);
+  color: #2c4752;
+  font-size: 26rpx;
+}
+.pain-chip--on { background: #c97324; border-color: #c97324; color: #fdfaf3; font-weight: 600; }
+
+.kpi-row { display: flex; gap: 10rpx; }
+.kpi-cell { flex: 1; background: #f6efe2; border-radius: 16rpx; padding: 14rpx 10rpx; }
+.kpi-val { display: block; margin-top: 4rpx; font-size: 24rpx; font-weight: 700; color: #13666e; }
+
+.chart-wrap { background: #f6efe2; border-radius: 18rpx; padding: 14rpx 8rpx; }
+.proj-canvas { width: 100%; height: 320rpx; }
+.day1-box { background: #f6efe2; border-radius: 18rpx; padding: 18rpx; }
+
+.nav-row { display: flex; gap: 16rpx; }
+.btn-nav-prev { width: 200rpx; }
+.btn-nav-next { flex: 1; }

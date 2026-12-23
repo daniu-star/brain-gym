@@ -1,0 +1,63 @@
+<view class="page-wrap {{elderMode ? 'elder-mode' : ''}}">
+  <!-- 个人画像联动条 -->
+  <view class="prof-bar" wx:if="{{profText}}">
+    <text class="cap-txt">{{profText}}</text>
+    <text class="cap-txt link-teal" bindtap="goPlanOrOnboard">{{profCta}}</text>
+  </view>
+
+  <!-- 诊断标题卡 -->
+  <view class="card card-teal">
+    <view class="row-between">
+      <view style="flex:1;">
+        <text class="kicker">今日策略复盘</text>
+        <text class="h1">{{headline}}</text>
+      </view>
+      <view class="stamp">
+        <text class="mono stamp-num">{{indexDisplay}}</text>
+        <text class="cap-txt">综合分</text>
+      </view>
+    </view>
+    <text class="body-txt mt-12" wx:if="{{diagnosis}}">{{diagnosis}}</text>
+  </view>
+
+  <!-- 对症行动建议 -->
+  <view class="card" wx:if="{{cases.length}}">
+    <text class="kicker">对症行动建议</text>
+    <view class="case-list mt-12">
+      <view wx:for="{{cases}}" wx:key="title" class="case-item">
+        <text class="tag tag-teal">{{item.label}}</text>
+        <text class="h2 mt-8">{{item.title}}</text>
+        <text class="body-txt mt-6">{{item.action}}</text>
+        <text class="cap-txt mt-6">{{item.scenario}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 食单与避坑 -->
+  <view class="card" wx:if="{{eatMore.length}}">
+    <text class="kicker">今日补给与避坑</text>
+    <view class="food-list mt-12">
+      <view wx:for="{{eatMore}}" wx:key="name" class="food-row">
+        <text class="food-name">{{item.name}}（{{item.when}}）</text>
+        <text class="cap-txt">{{item.benefit}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI 健脑问答（直连 /me/ai/chat 感知个人画像与长期方案） -->
+  <view class="card">
+    <text class="kicker">AI 健脑小助手（已接入你的画像与长期方案）</text>
+    <view class="row-wrap mt-10">
+      <view class="q-chip" data-q="我的健脑方案今天练什么？" bindtap="quickAsk">今天方案练什么？</view>
+      <view class="q-chip" data-q="今天适合做什么任务？" bindtap="quickAsk">今天状态适合干啥？</view>
+      <view class="q-chip" data-q="下午犯困怎么快速提神？" bindtap="quickAsk">午后犯困怎么办？</view>
+    </view>
+    <view class="ask-row mt-14">
+      <input class="ask-in" placeholder="输入问题，如：今天怎么安排专注？" value="{{question}}" bindinput="onAskInput" confirm-type="send" bindconfirm="sendAsk" />
+      <button class="btn-primary btn-sm" bindtap="sendAsk" loading="{{asking}}">问</button>
+    </view>
+    <view class="reply-box mt-16" wx:if="{{aiReply}}">
+      <text class="body-txt">{{aiReply}}</text>
+    </view>
+  </view>
+</view>

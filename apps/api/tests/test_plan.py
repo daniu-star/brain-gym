@@ -200,3 +200,34 @@ def test_v40_smart_adapt_shift_missed_and_ai_strategy_awareness():
     assert "工作记忆" in chat["reply"]
     assert any(a["href"] == "#/plan" for a in chat["suggested_actions"])
 
+
+def test_miniprogram_bearer_auth_isolation():
+    client = TestClient(app)
+    mp_hdr = {"X-Anon-Key": "anon-mp-auth-test-0001", "X-Client-Platform": "miniprogram"}
+    web_hdr = {"X-Anon-Key": "anon-web-auth-test-001"}
+
+    # 小程序注册返回 access_token，可脱离 Cookie 仅凭 Bearer 访问 /auth/me
+    r_mp = client.post("/auth/register", headers=mp_hdr, json={
+        "username": "mpbearer01",
+        "password": "Password123!",
+    })
+    assert r_mp.status_code == 201
+    tok = r_mp.json().get("access_token")
+    assert tok and len(tok) >= 20
+
+    # 用全新无 Cookie 的客户端携带 Authorization: Bearer 验证身份
+    fresh = TestClient(app)
+    r_me = fresh.get("/auth/me", headers={"Authorization": f"Bearer {tok}"})
+    assert r_me.status_code == 200
+    assert r_me.json()["authenticated"] is True
+    assert r_me.json()["username"] == "mpbearer01"
+
+    # Web 浏览器注册绝不向 JS 暴露 access_token（保持 HttpOnly Cookie 隔离）
+    r_web = fresh.post("/auth/register", headers=web_hdr, json={
+        "username": "webcookie01",
+        "password": "Password123!",
+    })
+    assert r_web.status_code == 201
+    assert "access_token" not in r_web.json()
+
+

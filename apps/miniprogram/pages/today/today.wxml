@@ -1,0 +1,98 @@
+<view class="page-wrap {{elderMode ? 'elder-mode' : ''}}">
+  <!-- 1. Keep 式今日专属方案条 -->
+  <view class="card card-teal" wx:if="{{!hasPlan}}">
+    <text class="kicker">KEEP 式个人定制</text>
+    <text class="h2">45 秒按年龄、性别与目标定制专属健脑方案</text>
+    <text class="body-txt mt-12">自动排定 14/28/56 天周期课表、现实可实操健脑动作与 4 周预期提升曲线。</text>
+    <button class="btn-primary mt-20" bindtap="goOnboarding">开始 45 秒定制 →</button>
+  </view>
+
+  <view class="card card-teal" wx:else>
+    <view class="row-between">
+      <text class="kicker">我的方案 · 第 {{planTodayIdx}}/{{planTotalDays}} 天</text>
+      <text class="tag tag-teal mono">{{planPct}}%</text>
+    </view>
+    <text class="h2">{{planHeadline}}</text>
+    <text class="body-txt mt-8" wx:if="{{planHabitTitle}}">现实实操：{{planHabitTitle}}（{{planHabitWhen}}）</text>
+    <view class="act-row mt-20">
+      <button class="btn-primary btn-flex" bindtap="startTodayGame">{{planCta}}</button>
+      <button class="btn-ghost btn-sm" bindtap="toggleHabit">{{habitDone ? '实操已打卡 ✓' : '打卡现实动作'}}</button>
+    </view>
+    <view class="link-row mt-14" bindtap="goPlanTab">
+      <text class="cap-txt link-teal">查看完整周期课表与预期提升曲线 →</text>
+    </view>
+  </view>
+
+  <!-- 2. 今日状态段位卡 -->
+  <view class="card">
+    <view class="row-between">
+      <view>
+        <text class="kicker">今日脑力档案</text>
+        <text class="h1 mono">{{scoreDisplay}}</text>
+      </view>
+      <view class="tier-pill">
+        <text class="tier-pill__name">{{tierName}}</text>
+        <text class="cap-txt">{{pctDisplay}}</text>
+      </view>
+    </view>
+
+    <!-- 1-tap 情境状态打卡 -->
+    <view class="ctx-box mt-20">
+      <text class="cap-txt">此刻状态（点一下记录，自动联动智能调课与 N-of-1 对照）：</text>
+      <view class="row-wrap mt-12">
+        <view
+          wx:for="{{ctxTags}}"
+          wx:key="id"
+          class="ctx-chip {{item.on ? 'ctx-chip--on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="tapCtx"
+        >{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. 深度洞察速览 -->
+  <view class="card">
+    <view class="row-between">
+      <text class="kicker">个人洞察速览</text>
+      <text class="cap-txt link-teal" bindtap="goStrategy">看策略与 AI 问答 →</text>
+    </view>
+    <view class="ins-grid mt-12">
+      <view class="ins-cell">
+        <text class="cap-txt">黄金窗口</text>
+        <text class="ins-val">{{bestWindowText}}</text>
+      </view>
+      <view class="ins-cell">
+        <text class="cap-txt">生活对照</text>
+        <text class="ins-val">{{nof1Text}}</text>
+      </view>
+      <view class="ins-cell">
+        <text class="cap-txt">优先短板</text>
+        <text class="ins-val">{{weakestText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 六大脑区快练矩阵 -->
+  <view class="card">
+    <view class="row-between">
+      <text class="kicker">六维脑区单练</text>
+      <text class="cap-txt link-teal" bindtap="goTrainTab">进入 1v1 擂台 →</text>
+    </view>
+    <view class="dim-grid mt-14">
+      <view
+        wx:for="{{dims}}"
+        wx:key="game_id"
+        class="dim-tile"
+        data-id="{{item.game_id}}"
+        bindtap="goGame"
+      >
+        <view class="row-between">
+          <text class="dim-name">{{item.name}}</text>
+          <text class="dim-score mono">{{item.scoreText}}</text>
+        </view>
+        <text class="cap-txt dim-sub">{{item.subText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

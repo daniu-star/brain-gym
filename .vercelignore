@@ -2,6 +2,7 @@
 docs/
 apps/docs/
 apps/web/
+apps/miniprogram/
 apps/api/tests/
 apps/api/data/
 kb/objects/

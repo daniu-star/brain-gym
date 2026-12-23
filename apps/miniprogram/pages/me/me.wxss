@@ -1,0 +1,70 @@
+.mt-6 { margin-top: 6rpx; }
+.mt-10 { margin-top: 10rpx; }
+.mt-12 { margin-top: 12rpx; }
+.mt-14 { margin-top: 14rpx; }
+.mt-16 { margin-top: 16rpx; }
+.mt-18 { margin-top: 18rpx; }
+
+.bold { font-weight: 600; color: #132830; }
+.link-teal { color: #13666e; font-weight: 600; }
+
+.login-box {
+  padding-top: 16rpx;
+  border-top: 2rpx dashed rgba(19, 40, 48, 0.16);
+}
+.mp-input {
+  height: 78rpx;
+  padding: 0 22rpx;
+  border-radius: 16rpx;
+  background: #fffdf8;
+  border: 2rpx solid rgba(19, 40, 48, 0.22);
+  font-size: 28rpx;
+}
+.btn-half { flex: 1; }
+
+.elder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: #f6efe2;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  border-radius: 18rpx;
+  background: #f6efe2;
+}
+.menu-row:active { background: #dff0ef; }
+.menu-title { display: block; font-size: 30rpx; font-weight: 600; color: #132830; }
+.menu-arrow { font-size: 32rpx; color: #49626e; }
+
+.env-pill {
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  background: #f6efe2;
+  color: #2c4752;
+  font-size: 24rpx;
+}
+.env-pill--on { background: #13666e; color: #fdfaf3; font-weight: 600; }
+
+.log-box {
+  background: #132830;
+  color: #fdfaf3;
+  border-radius: 16rpx;
+  padding: 16rpx;
+  max-height: 360rpx;
+  overflow-y: auto;
+}
+.log-item {
+  font-size: 20rpx;
+  padding: 6rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.12);
+}
+.log-item--err { color: #ffb4a2; }
+.log-err { display: block; font-size: 20rpx; margin-top: 2rpx; }

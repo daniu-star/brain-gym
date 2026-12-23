@@ -1,0 +1,49 @@
+<view class="page-wrap {{elderMode ? 'elder-mode' : ''}}">
+  <!-- 玩法筛选条 -->
+  <scroll-view scroll-x class="tab-scroll">
+    <view class="tab-row">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="id"
+        class="tab-pill {{activeGame === item.id ? 'tab-pill--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="pickTab"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 我的排位卡 -->
+  <view class="card card-teal mt-16" wx:if="{{myRow}}">
+    <view class="row-between">
+      <view>
+        <text class="kicker">我的当前排位</text>
+        <text class="h2">{{myRow.nickname}} · 第 #{{myRow.rank}} 名</text>
+      </view>
+      <view class="score-box">
+        <text class="mono score-big">{{myRow.score}}</text>
+        <text class="cap-txt">{{myRow.tierName}} · 超 {{myRow.percentile}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 榜单主体 -->
+  <view class="card mt-16">
+    <view class="row-between">
+      <text class="kicker">全站排行榜</text>
+      <text class="cap-txt">{{loading ? '刷新中…' : countText}}</text>
+    </view>
+    <view class="rk-list mt-14" wx:if="{{rows.length}}">
+      <view wx:for="{{rows}}" wx:key="user_id" class="rk-row {{item.isMe ? 'rk-row--me' : ''}}">
+        <text class="rk-pos mono {{item.rank <= 3 ? 'rk-pos--top' : ''}}">#{{item.rank}}</text>
+        <view class="rk-info">
+          <text class="rk-name">{{item.nickname}}</text>
+          <text class="cap-txt">{{item.tierName}} · 超过 {{item.percentile}}%</text>
+        </view>
+        <text class="rk-score mono">{{item.score}}</text>
+      </view>
+    </view>
+    <view class="empty-box" wx:if="{{!loading && !rows.length}}">
+      <text>暂无上榜记录，去训练场打一局即可上榜！</text>
+    </view>
+  </view>
+</view>

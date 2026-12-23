@@ -188,12 +188,15 @@ def register(
         raise HTTPException(status_code=409, detail="username_taken") from exc
     db.refresh(user)
 
-    ac.issue_session(db, response, user, request.headers.get("user-agent", ""), request=request)
-    return {
+    raw_token = ac.issue_session(db, response, user, request.headers.get("user-agent", ""), request=request)
+    out = {
         "ok": True,
         "upgraded_guest": upgraded_guest,
         "user": ac.serialize_auth_user(user),
     }
+    if (request.headers.get("x-client-platform") or "").strip().lower() == "miniprogram":
+        out["access_token"] = raw_token
+    return out
 
 
 @router.post("/auth/login")
@@ -236,7 +239,7 @@ def login(
             raise HTTPException(status_code=401, detail="invalid_credentials")
 
     ac.record_auth_attempt(db, scope_key, ok=True)
-    ac.issue_session(db, response, user, request.headers.get("user-agent", ""), request=request)
+    raw_token = ac.issue_session(db, response, user, request.headers.get("user-agent", ""), request=request)
 
     # 检查本机是否有独立的游客历史记录待合并
     guest_key = (body.guest_anon_key or x_guest_anon_key or "").strip()
@@ -259,12 +262,15 @@ def login(
                 db.delete(guest)
                 db.commit()
 
-    return {
+    out = {
         "ok": True,
         "user": ac.serialize_auth_user(user),
         "pending_guest_merge": pending_merge,
         "merge_result": merge_result,
     }
+    if (request.headers.get("x-client-platform") or "").strip().lower() == "miniprogram":
+        out["access_token"] = raw_token
+    return out
 
 
 @router.post("/auth/merge-guest")

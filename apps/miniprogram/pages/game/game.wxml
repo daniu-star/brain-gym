@@ -1,0 +1,129 @@
+<view class="game-page {{elderMode ? 'elder-mode' : ''}}">
+  <!-- 顶部状态条 -->
+  <view class="hud">
+    <text class="hud-title">{{gameMeta.name}} · {{gameMeta.brain}}</text>
+    <text class="mono hud-stat" wx:if="{{phase === 'playing'}}">{{progressText}} · 连击×{{combo}}</text>
+  </view>
+
+  <!-- 1. 开局前准备页 -->
+  <view class="card intro-card" wx:if="{{phase === 'ready'}}">
+    <text class="kicker">{{gameMeta.role}} · {{gameMeta.time}}</text>
+    <text class="h1">{{gameMeta.name}}</text>
+    <text class="body-txt mt-10">{{ruleDesc}}</text>
+
+    <view wx:if="{{gameId !== 'breath'}}" class="mt-20">
+      <text class="cap-txt">选择难度（困难档可冲宗师段位）</text>
+      <view class="diff-row mt-10">
+        <view class="diff-btn {{difficulty === 'easy' ? 'diff-btn--on' : ''}}" data-d="easy" bindtap="pickDiff">简单</view>
+        <view class="diff-btn {{difficulty === 'normal' ? 'diff-btn--on' : ''}}" data-d="normal" bindtap="pickDiff">普通</view>
+        <view class="diff-btn {{difficulty === 'hard' ? 'diff-btn--on' : ''}}" data-d="hard" bindtap="pickDiff">困难</view>
+      </view>
+    </view>
+
+    <button class="btn-primary mt-28" bindtap="startRun">立即开始 →</button>
+  </view>
+
+  <!-- 2. 游戏中主舞台（拇指区大按钮） -->
+  <block wx:if="{{phase === 'playing'}}">
+    <view class="prog-track">
+      <view class="prog-fill" style="width:{{progPct}}%"></view>
+    </view>
+
+    <!-- Flanker 看箭头 -->
+    <block wx:if="{{gameId === 'flanker'}}">
+      <view class="stim-box {{feedbackCls}}">
+        <text class="flanker-txt mono">{{curTrial.row}}</text>
+      </view>
+      <view class="ctrl-2">
+        <button class="tactile-btn" data-val="left" bindtap="answerBinary">← 向左</button>
+        <button class="tactile-btn" data-val="right" bindtap="answerBinary">向右 →</button>
+      </view>
+    </block>
+
+    <!-- Switch 切规则 -->
+    <block wx:if="{{gameId === 'switch'}}">
+      <view class="stim-box {{feedbackCls}}">
+        <text class="rule-pill {{curTrial.rule === 'parity' ? 'rule-teal' : 'rule-amber'}}">{{curTrial.ruleText}}</text>
+        <text class="switch-tok mono mt-20">{{curTrial.token}}</text>
+      </view>
+      <view class="ctrl-2">
+        <button class="tactile-btn" data-val="left" bindtap="answerBinary">{{curTrial.leftLabel}}</button>
+        <button class="tactile-btn" data-val="right" bindtap="answerBinary">{{curTrial.rightLabel}}</button>
+      </view>
+    </block>
+
+    <!-- Stroop 认颜色 -->
+    <block wx:if="{{gameId === 'stroop'}}">
+      <view class="stim-box {{feedbackCls}}">
+        <text class="stroop-word" style="color:{{curTrial.inkHex}}">{{curTrial.word}}</text>
+      </view>
+      <view class="ctrl-4">
+        <button
+          wx:for="{{stroopColors}}"
+          wx:key="idx"
+          class="tactile-btn tactile-color"
+          data-idx="{{item.idx}}"
+          bindtap="answerStroop"
+        >
+          <view class="color-dot" style="background:{{item.hex}}"></view>
+          <text>{{item.name}}</text>
+        </button>
+      </view>
+    </block>
+
+    <!-- N-Back 记图形 -->
+    <block wx:if="{{gameId === 'nback'}}">
+      <view class="stim-box {{feedbackCls}}">
+        <text class="cap-txt">{{nbackHint}}</text>
+        <text class="nback-glyph">{{curTrial.glyph}}</text>
+        <text class="cap-txt">{{curTrial.label}}</text>
+      </view>
+      <view class="ctrl-2">
+        <button class="tactile-btn" data-match="0" bindtap="answerNback">不同</button>
+        <button class="tactile-btn tactile-teal" data-match="1" bindtap="answerNback">和上个相同 ✓</button>
+      </view>
+    </block>
+
+    <!-- Breath 深呼吸（4 秒吸 · 6 秒呼） -->
+    <block wx:if="{{gameId === 'breath'}}">
+      <view class="stim-box breath-box">
+        <view class="breath-ring {{breathPhase === 'inhale' ? 'breath-ring--in' : 'breath-ring--out'}}">
+          <text class="breath-lbl">{{breathPhase === 'inhale' ? '慢吸 4 秒' : '慢呼 6 秒'}}</text>
+          <text class="mono breath-sec">{{breathSec}}s</text>
+        </view>
+        <text class="cap-txt mt-20">第 {{breathCycle}} / 4 轮 · 放松双肩，跟着圆环节奏呼吸</text>
+      </view>
+    </block>
+
+    <!-- Trail 交替连连看（1-A-2-B...） -->
+    <block wx:if="{{gameId === 'trail'}}">
+      <view class="trail-head">
+        <text class="body-txt">请按顺序点击：<text class="teal-bold mono">{{trailNextLabel}}</text></text>
+        <text class="cap-txt mono">{{trailDoneCount}}/{{trailTotal}}</text>
+      </view>
+      <view class="trail-grid">
+        <view
+          wx:for="{{trailNodes}}"
+          wx:key="label"
+          class="trail-node {{item.done ? 'trail-node--done' : ''}}"
+          data-label="{{item.label}}"
+          bindtap="tapTrailNode"
+        >{{item.label}}</view>
+      </view>
+    </block>
+  </block>
+
+  <!-- 3. 完赛结算卡（含服务端验算分 + 同龄参考分位 + 自动核销方案提示） -->
+  <view class="card card-teal result-card" wx:if="{{phase === 'done'}}">
+    <text class="kicker">{{saving ? '正在同步服务端验算…' : '本局训练完成'}}</text>
+    <text class="res-score mono">{{resultScore}}</text>
+    <text class="body-txt">{{resultSub}}</text>
+    <view class="plan-hit mt-14" wx:if="{{planNotice}}">
+      <text class="cap-txt">{{planNotice}}</text>
+    </view>
+    <view class="ctrl-2 mt-24">
+      <button class="btn-primary" bindtap="startRun">再来一局</button>
+      <button class="btn-ghost" bindtap="goBack">返回</button>
+    </view>
+  </view>
+</view>

@@ -3,7 +3,7 @@
   "functions": {
     "api/index.py": {
       "includeFiles": "{apps/api/app/**,packages/**,kb/db/kb_meta.sqlite3}",
-      "excludeFiles": "{docs/**,kb/objects/**,tools/**,skills/**,apps/web/**,apps/api/tests/**,public/**}"
+      "excludeFiles": "{docs/**,kb/objects/**,tools/**,skills/**,apps/web/**,apps/miniprogram/**,apps/api/tests/**,public/**}"
     }
   },
   "rewrites": [

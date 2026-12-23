@@ -1,0 +1,7 @@
+{
+  "description": "项目私有配置：本地调试阶段默认关闭合法域名校验，方便直连 vercel.app 或本机 127.0.0.1:8000",
+  "setting": {
+    "urlCheck": false,
+    "compileHotReLoad": true
+  }
+}

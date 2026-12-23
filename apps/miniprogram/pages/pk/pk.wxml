@@ -1,0 +1,133 @@
+<view class="pk-page {{elderMode ? 'elder-mode' : ''}}">
+  <!-- 顶部对手实时分屏面板（移动端置顶紧贴） -->
+  <view class="opp-card {{oppFlashing ? 'opp-card--pulse' : ''}}">
+    <view class="row-between">
+      <view class="row-inline">
+        <text wx:if="{{isAi}}" class="realm-tag realm-{{aiTierId}}">{{aiRealm}}</text>
+        <text class="opp-name">{{oppName}}</text>
+      </view>
+      <text class="opp-badge">{{oppBadge}}</text>
+    </view>
+
+    <!-- 真人等待好友加入：原生微信直邀 + 房间码 -->
+    <view wx:if="{{waitingGuest}}" class="wait-box mt-14">
+      <text class="room-code mono">{{roomCode}}</text>
+      <text class="cap-txt">点击下方按钮直接发给微信好友，对方点开即进同题分屏房间</text>
+      <view class="row-between mt-14">
+        <button open-type="share" class="btn-primary btn-sm btn-flex">转发给微信好友 →</button>
+        <button class="btn-ghost btn-sm" bindtap="copyRoomCode">复制码</button>
+      </view>
+    </view>
+
+    <!-- 实时进度与得分 -->
+    <view wx:else class="mt-12">
+      <view class="row-between">
+        <text class="opp-score mono">{{oppScore}}</text>
+        <view class="opp-mini">
+          <text class="cap-txt mono">连击 ×{{oppCombo}}</text>
+          <text class="cap-txt mono">正确率 {{oppAccPct}}%</text>
+        </view>
+      </view>
+      <view class="row-between mt-8">
+        <text class="cap-txt">{{oppFootNote}}</text>
+        <text class="mono cap-txt">{{oppProgress}}/{{totalTrials}}</text>
+      </view>
+      <view class="prog-track mt-8">
+        <view class="prog-fill prog-fill-amber" style="width:{{oppPct}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 下方我方赛道 -->
+  <view class="me-card">
+    <view class="row-between">
+      <text class="me-title">我方 · {{gameName}}</text>
+      <text class="mono cap-txt">{{myProgress}}/{{totalTrials}} · {{myScore}}分</text>
+    </view>
+    <view class="prog-track mt-8">
+      <view class="prog-fill" style="width:{{myPct}}%"></view>
+    </view>
+
+    <!-- 等待准备态 -->
+    <view wx:if="{{phase === 'waiting'}}" class="center-pane">
+      <text class="h1">{{gameName}} · {{totalTrials}} 题同题竞速</text>
+      <text class="body-txt mt-10">{{ruleDesc}}</text>
+      <view wx:if="{{isAi}}" class="tier-row mt-16">
+        <view class="t-pill {{aiTierId === 'lianqi' ? 't-pill--on' : ''}}" data-tier="lianqi" bindtap="switchAiTier">炼气</view>
+        <view class="t-pill {{aiTierId === 'zhuji' ? 't-pill--on' : ''}}" data-tier="zhuji" bindtap="switchAiTier">筑基</view>
+        <view class="t-pill {{aiTierId === 'jindan' ? 't-pill--on' : ''}}" data-tier="jindan" bindtap="switchAiTier">金丹</view>
+      </view>
+      <button class="btn-primary mt-24" bindtap="onReady" disabled="{{myReady}}">
+        {{isAi ? '立即开战 · 迎战 ' + oppName : (myReady ? '已准备，等待对手…' : '我已准备，开始同题 PK')}}
+      </button>
+    </view>
+
+    <!-- 同步 3-2-1 倒计时 -->
+    <view wx:if="{{phase === 'countdown'}}" class="center-pane cd-box">
+      <text class="kicker">双方已就绪，同步倒计时</text>
+      <text class="cd-num mono">{{countdownSec}}</text>
+      <text class="cap-txt">{{ruleDesc}}</text>
+    </view>
+
+    <!-- 实时答题区 -->
+    <block wx:if="{{phase === 'playing'}}">
+      <view class="stim-pane {{feedbackCls}}">
+        <text wx:if="{{gameId === 'flanker'}}" class="flanker-txt mono">{{curTrial.row}}</text>
+        <block wx:if="{{gameId === 'switch'}}">
+          <text class="rule-pill {{curTrial.rule === 'parity' ? 'rule-teal' : 'rule-amber'}}">{{curTrial.ruleText}}</text>
+          <text class="switch-tok mono mt-14">{{curTrial.token}}</text>
+        </block>
+        <text wx:if="{{gameId === 'stroop'}}" class="stroop-word" style="color:{{curTrial.inkHex}}">{{curTrial.word}}</text>
+      </view>
+
+      <view wx:if="{{gameId === 'flanker' || gameId === 'switch'}}" class="ctrl-2">
+        <button class="tactile-btn" data-val="left" bindtap="answerBinary">
+          {{gameId === 'switch' ? curTrial.leftLabel : '← 左'}}
+        </button>
+        <button class="tactile-btn" data-val="right" bindtap="answerBinary">
+          {{gameId === 'switch' ? curTrial.rightLabel : '右 →'}}
+        </button>
+      </view>
+      <view wx:if="{{gameId === 'stroop'}}" class="ctrl-4">
+        <button
+          wx:for="{{stroopColors}}"
+          wx:key="idx"
+          class="tactile-btn tactile-color"
+          data-idx="{{item.idx}}"
+          bindtap="answerStroop"
+        >
+          <view class="color-dot" style="background:{{item.hex}}"></view>
+          <text>{{item.name}}</text>
+        </button>
+      </view>
+    </block>
+
+    <!-- 我已冲线等待对手 -->
+    <view wx:if="{{phase === 'done_wait'}}" class="center-pane">
+      <text class="kicker">你已率先完赛！</text>
+      <text class="res-big mono">{{myScore}}</text>
+      <text class="body-txt">正在等待对手冲线揭晓最终胜负…</text>
+    </view>
+
+    <!-- 双方结算对照 -->
+    <view wx:if="{{phase === 'finished'}}" class="center-pane">
+      <text class="kicker">{{winKicker}}</text>
+      <text class="h1">{{winTitle}}</text>
+      <view class="vs-row mt-18">
+        <view class="vs-side">
+          <text class="cap-txt">我方</text>
+          <text class="vs-num mono">{{myScore}}</text>
+        </view>
+        <text class="vs-sep mono">VS</text>
+        <view class="vs-side">
+          <text class="cap-txt">{{oppName}}</text>
+          <text class="vs-num mono">{{oppScore}}</text>
+        </view>
+      </view>
+      <view class="ctrl-2 mt-24" style="width:100%;">
+        <button class="btn-primary" bindtap="onRematch">再来一局</button>
+        <button class="btn-ghost" bindtap="goTrain">回训练场</button>
+      </view>
+    </view>
+  </view>
+</view>

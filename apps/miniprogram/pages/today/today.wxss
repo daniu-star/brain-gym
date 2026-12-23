@@ -1,0 +1,75 @@
+.mt-8 { margin-top: 8rpx; }
+.mt-12 { margin-top: 12rpx; }
+.mt-14 { margin-top: 14rpx; }
+.mt-20 { margin-top: 20rpx; }
+
+.act-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+.btn-flex { flex: 1; }
+.link-row { padding: 4rpx 0; }
+.link-teal { color: #13666e; font-weight: 600; }
+
+.tier-pill {
+  text-align: right;
+  padding: 12rpx 22rpx;
+  border-radius: 20rpx;
+  background: #f6efe2;
+}
+.tier-pill__name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #13666e;
+}
+
+.ctx-chip {
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background: #f6efe2;
+  color: #2c4752;
+  font-size: 26rpx;
+  border: 2rpx solid rgba(19, 40, 48, 0.12);
+}
+.ctx-chip--on {
+  background: #13666e;
+  color: #fdfaf3;
+  border-color: #13666e;
+}
+
+.ins-grid {
+  display: flex;
+  gap: 12rpx;
+}
+.ins-cell {
+  flex: 1;
+  background: #f6efe2;
+  border-radius: 18rpx;
+  padding: 16rpx 14rpx;
+}
+.ins-val {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #132830;
+}
+
+.dim-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+.dim-tile {
+  width: 48%;
+  background: #f6efe2;
+  border-radius: 20rpx;
+  padding: 20rpx 18rpx;
+}
+.dim-tile:active { background: #dff0ef; }
+.dim-name { font-size: 30rpx; font-weight: 700; color: #132830; }
+.dim-score { font-size: 32rpx; font-weight: 700; color: #13666e; }
+.dim-sub { margin-top: 6rpx; }

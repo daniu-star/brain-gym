@@ -1,0 +1,42 @@
+.mt-14 { margin-top: 14rpx; }
+.mt-16 { margin-top: 16rpx; }
+
+.tab-scroll { width: 100%; white-space: nowrap; }
+.tab-row { display: inline-flex; gap: 12rpx; padding: 4rpx 0; }
+.tab-pill {
+  display: inline-block;
+  padding: 14rpx 28rpx;
+  border-radius: 999rpx;
+  background: #fffdf8;
+  border: 2rpx solid rgba(19, 40, 48, 0.16);
+  color: #2c4752;
+  font-size: 26rpx;
+}
+.tab-pill--on {
+  background: #13666e;
+  border-color: #13666e;
+  color: #fdfaf3;
+  font-weight: 600;
+}
+
+.score-box { text-align: right; }
+.score-big { display: block; font-size: 46rpx; font-weight: 700; color: #13666e; line-height: 1.1; }
+
+.rk-list { display: flex; flex-direction: column; gap: 12rpx; }
+.rk-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: #f6efe2;
+}
+.rk-row--me {
+  background: #dff0ef;
+  border: 2rpx solid #13666e;
+}
+.rk-pos { width: 72rpx; font-size: 30rpx; font-weight: 700; color: #49626e; }
+.rk-pos--top { color: #944b10; }
+.rk-info { flex: 1; min-width: 0; }
+.rk-name { display: block; font-size: 30rpx; font-weight: 600; color: #132830; }
+.rk-score { font-size: 34rpx; font-weight: 700; color: #132830; }

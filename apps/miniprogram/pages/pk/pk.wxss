@@ -1,0 +1,135 @@
+.pk-page {
+  min-height: 100vh;
+  padding: 18rpx 24rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+.mt-8 { margin-top: 8rpx; }
+.mt-10 { margin-top: 10rpx; }
+.mt-12 { margin-top: 12rpx; }
+.mt-14 { margin-top: 14rpx; }
+.mt-16 { margin-top: 16rpx; }
+.mt-18 { margin-top: 18rpx; }
+.mt-24 { margin-top: 24rpx; }
+
+.row-inline { display: flex; align-items: center; gap: 10rpx; }
+.btn-flex { flex: 1; }
+
+.opp-card {
+  background: linear-gradient(180deg, #dff0ef 0%, #fffdf8 100%);
+  border: 2rpx solid rgba(19, 102, 110, 0.35);
+  border-radius: 26rpx;
+  padding: 22rpx 24rpx;
+  transition: border-color 0.2s ease;
+}
+.opp-card--pulse { border-color: #c97324; box-shadow: 0 0 0 6rpx rgba(201, 115, 36, 0.18); }
+.opp-name { font-size: 30rpx; font-weight: 700; color: #132830; }
+.opp-badge {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: #13666e;
+  color: #fdfaf3;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+.realm-tag {
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #fdfaf3;
+}
+.realm-lianqi { background: #1b6f56; }
+.realm-zhuji { background: #13666e; }
+.realm-jindan { background: #944b10; }
+
+.wait-box { text-align: center; }
+.room-code { display: block; font-size: 56rpx; font-weight: 700; letter-spacing: 12rpx; color: #132830; margin-bottom: 6rpx; }
+.opp-score { font-size: 60rpx; font-weight: 700; color: #132830; line-height: 1; }
+.opp-mini { display: flex; gap: 20rpx; }
+
+.me-card {
+  flex: 1;
+  background: #fffdf8;
+  border-radius: 26rpx;
+  padding: 24rpx;
+  border: 2rpx solid rgba(19, 40, 48, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.me-title { font-size: 30rpx; font-weight: 700; color: #132830; }
+
+.center-pane {
+  flex: 1;
+  min-height: 440rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20rpx 10rpx;
+}
+.cd-box { background: #dff0ef; border-radius: 22rpx; }
+.cd-num { font-size: 136rpx; font-weight: 700; color: #132830; line-height: 1.1; }
+.res-big { font-size: 96rpx; font-weight: 700; color: #13666e; }
+
+.tier-row { display: flex; gap: 14rpx; width: 100%; }
+.t-pill {
+  flex: 1;
+  padding: 16rpx 0;
+  border-radius: 999rpx;
+  background: #f6efe2;
+  color: #2c4752;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.t-pill--on { background: #13666e; color: #fdfaf3; }
+
+.stim-pane {
+  flex: 1;
+  min-height: 300rpx;
+  border-radius: 22rpx;
+  background: #f6efe2;
+  border: 4rpx solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.stim-hit { border-color: #13666e; background: #dff0ef; }
+.stim-miss { border-color: #b0381e; background: rgba(176, 56, 30, 0.08); }
+.flanker-txt { font-size: 64rpx; font-weight: 700; letter-spacing: 10rpx; }
+.rule-pill { padding: 10rpx 24rpx; border-radius: 999rpx; font-size: 26rpx; font-weight: 600; }
+.rule-teal { background: #dff0ef; color: #13666e; }
+.rule-amber { background: #fae9d2; color: #944b10; }
+.switch-tok { font-size: 96rpx; font-weight: 700; }
+.stroop-word { font-size: 120rpx; font-weight: 700; line-height: 1; }
+
+.ctrl-2 { display: flex; gap: 16rpx; }
+.ctrl-4 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14rpx; }
+.tactile-btn {
+  flex: 1;
+  min-height: 112rpx;
+  border-radius: 22rpx;
+  background: #fffdf8;
+  border: 2rpx solid rgba(19, 40, 48, 0.22);
+  color: #132830;
+  font-size: 32rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  margin: 0;
+}
+.tactile-btn::after { border: none; }
+.tactile-btn:active { background: #dff0ef; border-color: #13666e; }
+.tactile-color { flex: none; width: 48%; }
+.color-dot { width: 22rpx; height: 22rpx; border-radius: 999rpx; }
+
+.vs-row { display: flex; align-items: center; justify-content: center; gap: 40rpx; width: 100%; }
+.vs-side { text-align: center; }
+.vs-num { display: block; font-size: 68rpx; font-weight: 700; color: #132830; line-height: 1.1; }
+.vs-sep { font-size: 34rpx; color: #49626e; font-weight: 700; }

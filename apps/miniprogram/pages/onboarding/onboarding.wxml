@@ -1,0 +1,184 @@
+<view class="page-wrap {{elderMode ? 'elder-mode' : ''}}">
+  <!-- 顶部步骤条 -->
+  <view class="prog-track">
+    <view class="prog-fill" style="width:{{stepPct}}%"></view>
+  </view>
+
+  <!-- Step 1: 年龄 + 性别 + 生活场景 -->
+  <view class="card mt-18" wx:if="{{step === 1}}">
+    <text class="kicker">STEP 1 / 4 · 基础画像</text>
+    <text class="h1">先认识一下你</text>
+    <text class="cap-txt mt-6">年龄用于同龄常模与节奏匹配；性别仅用于作息恢复关怀，计分绝对公平。</text>
+
+    <text class="sec-lbl mt-20">年龄段</text>
+    <view class="opt-grid mt-10">
+      <view
+        wx:for="{{ageOpts}}"
+        wx:key="id"
+        class="opt-card {{form.age_group === item.id ? 'opt-card--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="pickAge"
+      >
+        <text class="opt-t">{{item.label}}</text>
+        <text class="cap-txt">{{item.sub}}</text>
+      </view>
+    </view>
+
+    <text class="sec-lbl mt-20">性别</text>
+    <view class="pill-row mt-10">
+      <view
+        wx:for="{{genderOpts}}"
+        wx:key="id"
+        class="g-pill {{form.gender === item.id ? 'g-pill--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="pickGender"
+      >{{item.label}}</view>
+    </view>
+    <view class="care-row mt-14" wx:if="{{form.gender === 'female'}}">
+      <text class="cap-txt">开启生理节律柔和关怀（疲惫期一键切恢复课不断卡）</text>
+      <switch checked="{{form.cycle_care}}" color="#13666e" bindchange="onCycleCare" />
+    </view>
+
+    <text class="sec-lbl mt-20">生活场景</text>
+    <view class="opt-col mt-10">
+      <view
+        wx:for="{{roleOpts}}"
+        wx:key="id"
+        class="opt-row {{form.role_scene === item.id ? 'opt-card--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="pickRole"
+      >
+        <text class="opt-t">{{item.label}}</text>
+        <text class="cap-txt">{{item.sub}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 2: 核心目标 + 痛点 -->
+  <view class="card mt-18" wx:if="{{step === 2}}">
+    <text class="kicker">STEP 2 / 4 · 健脑目标</text>
+    <text class="h1">最想提升哪方面？</text>
+
+    <text class="sec-lbl mt-18">核心目标（单选）</text>
+    <view class="opt-col mt-10">
+      <view
+        wx:for="{{goalOpts}}"
+        wx:key="id"
+        class="opt-row {{form.primary_goal === item.id ? 'opt-card--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="pickGoal"
+      >
+        <text class="opt-t">{{item.label}}</text>
+        <text class="cap-txt">{{item.sub}}</text>
+      </view>
+    </view>
+
+    <text class="sec-lbl mt-20">近期困扰场景（可多选）</text>
+    <view class="row-wrap mt-10">
+      <view
+        wx:for="{{painOpts}}"
+        wx:key="id"
+        class="pain-chip {{item.on ? 'pain-chip--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="togglePain"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- Step 3: 时长 + 频次 + 周期 -->
+  <view class="card mt-18" wx:if="{{step === 3}}">
+    <text class="kicker">STEP 3 / 4 · 训练节奏</text>
+    <text class="h1">定制你能坚持的节奏</text>
+
+    <text class="sec-lbl mt-18">每天可投入时长</text>
+    <view class="pill-row mt-10">
+      <view
+        wx:for="{{minOpts}}"
+        wx:key="val"
+        class="opt-card opt-third {{form.daily_minutes === item.val ? 'opt-card--on' : ''}}"
+        data-val="{{item.val}}"
+        bindtap="pickMin"
+      >
+        <text class="opt-t">{{item.label}}</text>
+        <text class="cap-txt">{{item.sub}}</text>
+      </view>
+    </view>
+
+    <text class="sec-lbl mt-20">每周训练天数</text>
+    <view class="pill-row mt-10">
+      <view
+        wx:for="{{weekOpts}}"
+        wx:key="val"
+        class="opt-card opt-third {{form.weekly_days === item.val ? 'opt-card--on' : ''}}"
+        data-val="{{item.val}}"
+        bindtap="pickWeekDays"
+      >
+        <text class="opt-t">{{item.label}}</text>
+        <text class="cap-txt">{{item.sub}}</text>
+      </view>
+    </view>
+
+    <text class="sec-lbl mt-20">方案周期</text>
+    <view class="opt-col mt-10">
+      <view
+        wx:for="{{durOpts}}"
+        wx:key="days"
+        class="opt-row {{form.duration_days === item.days ? 'opt-card--on' : ''}}"
+        data-days="{{item.days}}"
+        bindtap="pickDur"
+      >
+        <text class="opt-t">{{item.label}}</text>
+        <text class="cap-txt">{{item.sub}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 4: 方案与预期曲线预览 -->
+  <view class="card mt-18" wx:if="{{step === 4}}">
+    <text class="kicker">STEP 4 / 4 · 专属方案与预期提升</text>
+    <view wx:if="{{previewLoading}}" class="empty-box">
+      <text>正在测算你的周期方案与预期提升曲线…</text>
+    </view>
+    <block wx:if="{{!previewLoading && preview}}">
+      <text class="h1">{{preview.title}}</text>
+      <text class="body-txt mt-6">{{preview.tagline}}</text>
+
+      <view class="kpi-row mt-16">
+        <view class="kpi-cell">
+          <text class="cap-txt">综合预期</text>
+          <text class="kpi-val mono">{{preview.score_gain_range}}</text>
+        </view>
+        <view class="kpi-cell">
+          <text class="cap-txt">反应时收窄</text>
+          <text class="kpi-val mono">{{preview.rt_improve_range}}</text>
+        </view>
+        <view class="kpi-cell">
+          <text class="cap-txt">正确率稳态</text>
+          <text class="kpi-val mono">{{preview.acc_improve_range}}</text>
+        </view>
+      </view>
+
+      <view class="chart-wrap mt-16">
+        <canvas type="2d" id="obChart" class="proj-canvas"></canvas>
+      </view>
+      <text class="cap-txt mt-10">{{preview.honesty_note}}</text>
+
+      <view class="day1-box mt-16">
+        <text class="kicker">第 1 天课表抢先看</text>
+        <text class="body-txt">站内微训练：{{preview.day1Games}}</text>
+        <text class="body-txt mt-6">现实实操：{{preview.day1Habit}}</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部导航按钮 -->
+  <view class="nav-row mt-18">
+    <button wx:if="{{step > 1}}" class="btn-ghost btn-nav-prev" bindtap="prevStep">上一步</button>
+    <button wx:if="{{step < 4}}" class="btn-primary btn-nav-next" bindtap="nextStep">
+      {{step === 3 ? '生成方案预览 →' : '下一步 →'}}
+    </button>
+    <button wx:else class="btn-primary btn-nav-next" bindtap="activatePlan" loading="{{submitting}}">
+      启用我的 {{form.duration_days}} 天方案 →
+    </button>
+  </view>
+</view>

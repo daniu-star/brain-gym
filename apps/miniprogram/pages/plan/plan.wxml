@@ -1,0 +1,159 @@
+<view class="page-wrap {{elderMode ? 'elder-mode' : ''}}">
+  <!-- 空态引导 -->
+  <view class="card card-teal" wx:if="{{loaded && !hasPlan}}">
+    <text class="kicker">KEEP 式个人认知健身方案</text>
+    <text class="h1">45 秒定制你的长期健脑方案</text>
+    <text class="body-txt mt-12">结合年龄段、性别作息、生活场景与核心目标，自动生成 14/28/56 天 4 阶段渐进课表、现实可实操健脑微习惯与预期提升曲线。</text>
+    <button class="btn-primary mt-24" bindtap="goOnboarding">立即定制专属方案 →</button>
+  </view>
+
+  <block wx:if="{{hasPlan}}">
+    <!-- 1. 顶部周期进度卡 -->
+    <view class="card">
+      <text class="kicker">第 {{todayIndex}}/{{durationDays}} 天 · {{phaseName}}</text>
+      <text class="h1">{{planTitle}}</text>
+      <view class="row-wrap mt-12">
+        <text class="tag" wx:if="{{ageLabel}}">{{ageLabel}}</text>
+        <text class="tag" wx:if="{{roleLabel}}">{{roleLabel}}</text>
+        <text class="tag">每日约 {{dailyMinutes}} 分钟</text>
+        <text class="tag">每周 {{weeklyDays}} 天</text>
+      </view>
+      <view class="row-between mt-20">
+        <text class="cap-txt">周期完成度 · 已达标 {{completedDays}} 天 · 实操 {{habitsDone}} 次</text>
+        <text class="mono teal-bold">{{completionPct}}%</text>
+      </view>
+      <view class="prog-track mt-10">
+        <view class="prog-fill" style="width:{{completionPct}}%"></view>
+      </view>
+      <view class="row-wrap mt-20">
+        <button class="btn-ghost btn-sm" bindtap="savePoster">保存打卡海报</button>
+        <button class="btn-ghost btn-sm" bindtap="goOnboarding">调整特征 / 换方案</button>
+      </view>
+    </view>
+
+    <!-- 2. 今日课表行动卡 -->
+    <view class="card card-teal">
+      <view class="row-between">
+        <view>
+          <text class="kicker">今日课表 · DAY {{todayIndex}} · {{todayFocus}}</text>
+          <text class="h2">{{isDayDone ? '今日训练已达标 ✓' : todaySummary}}</text>
+        </view>
+        <button wx:if="{{!isDayDone}}" class="btn-ghost btn-sm" bindtap="applyManualRecovery">太累切恢复</button>
+      </view>
+
+      <!-- 智能调课琥珀条 -->
+      <view class="smart-box mt-16" wx:if="{{smartRecommended && !isDayDone}}">
+        <text class="smart-title">智能调课建议</text>
+        <text class="body-txt mt-6">{{smartReason}}</text>
+        <button class="btn-primary btn-sm mt-14" bindtap="applySmartRecovery">一键应用轻量恢复课</button>
+      </view>
+
+      <!-- 缺课无痛顺延条 -->
+      <view class="missed-box mt-16" wx:if="{{missedDaysCount > 0}}">
+        <text class="cap-txt">过去有 {{missedDaysCount}} 天未完成，不想断档可一键无痛顺延到今天接着练。</text>
+        <button class="btn-ghost btn-sm mt-10" bindtap="shiftMissed">一键顺延课表</button>
+      </view>
+
+      <view class="adapt-note mt-14" wx:if="{{adaptReason}}">
+        <text class="cap-txt">{{adaptReason}}</text>
+      </view>
+
+      <!-- 站内微训练清单 -->
+      <view class="task-list mt-16">
+        <view
+          wx:for="{{todayGames}}"
+          wx:key="game_id"
+          class="task-row {{item.done ? 'task-row--done' : ''}}"
+          data-id="{{item.game_id}}"
+          bindtap="startGame"
+        >
+          <view class="task-badge">{{item.done ? '✓' : '练'}}</view>
+          <view class="task-main">
+            <text class="task-name">{{item.name}}</text>
+            <text class="cap-txt">{{item.brain}} · {{item.diffCn}}档 · {{item.minutes}}分钟</text>
+          </view>
+          <text class="task-go">{{item.done ? '再练 →' : '开始 →'}}</text>
+        </view>
+
+        <view wx:if="{{todayMilestone}}" class="task-row task-row--mile" bindtap="startMilestone">
+          <view class="task-badge task-badge--amber">战</view>
+          <view class="task-main">
+            <text class="task-name">{{todayMilestone.label}}</text>
+            <text class="cap-txt">阶段检验节点 · 检验近期进步</text>
+          </view>
+          <text class="task-go">迎战 →</text>
+        </view>
+      </view>
+
+      <!-- 现实可实操健脑微习惯 -->
+      <view class="habit-box mt-18 {{habitDone ? 'habit-box--done' : ''}}" wx:if="{{habitTitle}}">
+        <view class="row-between">
+          <text class="habit-tag">现实可实操健脑动作 · {{habitWhen}}</text>
+          <button class="habit-btn {{habitDone ? 'habit-btn--on' : ''}}" bindtap="toggleHabit">
+            {{habitDone ? '已打卡 ✓' : '标记做到'}}
+          </button>
+        </view>
+        <text class="h2 mt-8">{{habitTitle}}</text>
+        <text class="body-txt mt-6">{{habitAction}}</text>
+      </view>
+    </view>
+
+    <!-- 3. 预期提升曲线与实际对照（Canvas 2D） -->
+    <view class="card">
+      <text class="kicker">预期提升区间与真实轨迹对照</text>
+      <text class="h2">目标 {{targetRange}}（{{scoreGainRange}}）</text>
+      <view class="chart-wrap mt-14">
+        <canvas type="2d" id="projCanvas" class="proj-canvas"></canvas>
+      </view>
+      <view class="kpi-row mt-14">
+        <view class="kpi-cell">
+          <text class="cap-txt">综合预期</text>
+          <text class="kpi-val mono">{{scoreGainRange}}</text>
+        </view>
+        <view class="kpi-cell">
+          <text class="cap-txt">反应时收窄</text>
+          <text class="kpi-val mono">{{rtImproveRange}}</text>
+        </view>
+        <view class="kpi-cell">
+          <text class="cap-txt">正确率预期</text>
+          <text class="kpi-val mono">{{accImproveRange}}</text>
+        </view>
+      </view>
+      <text class="cap-txt mt-12">{{honestyNote}}</text>
+    </view>
+
+    <!-- 4. 分周课表浏览器 -->
+    <view class="card">
+      <text class="kicker">完整周期课表</text>
+      <view class="row-wrap mt-10">
+        <view
+          wx:for="{{weekList}}"
+          wx:key="*this"
+          class="week-tab {{activeWeek === item ? 'week-tab--on' : ''}}"
+          data-week="{{item}}"
+          bindtap="pickWeek"
+        >第 {{item}} 周</view>
+      </view>
+      <view class="day-list mt-16">
+        <view
+          wx:for="{{weekDays}}"
+          wx:key="day_index"
+          class="day-row {{item.is_today ? 'day-row--today' : ''}}"
+        >
+          <view class="day-idx">
+            <text class="mono day-num">D{{item.day_index}}</text>
+            <text class="cap-txt">{{item.dayTag}}</text>
+          </view>
+          <view class="day-body">
+            <text class="day-games">{{item.gamesText}}</text>
+            <text class="cap-txt">实操：{{item.habitTitle}}</text>
+          </view>
+          <text class="cap-txt mono">{{item.rightText}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 离屏打卡海报画布 -->
+  <canvas type="2d" id="posterCanvas" class="poster-offscreen"></canvas>
+</view>

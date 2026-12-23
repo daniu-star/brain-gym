@@ -1,0 +1,54 @@
+.mt-6 { margin-top: 6rpx; }
+.mt-8 { margin-top: 8rpx; }
+.mt-10 { margin-top: 10rpx; }
+.mt-12 { margin-top: 12rpx; }
+.mt-14 { margin-top: 14rpx; }
+.mt-16 { margin-top: 16rpx; }
+
+.link-teal { color: #13666e; font-weight: 600; white-space: nowrap; }
+
+.prof-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 18rpx;
+  border-radius: 18rpx;
+  background: #dff0ef;
+}
+.stamp {
+  text-align: center;
+  padding: 14rpx 22rpx;
+  border-radius: 18rpx;
+  background: #fffdf8;
+  margin-left: 14rpx;
+}
+.stamp-num { display: block; font-size: 44rpx; font-weight: 700; color: #13666e; line-height: 1.1; }
+
+.case-list, .food-list { display: flex; flex-direction: column; gap: 16rpx; }
+.case-item, .food-row { padding: 18rpx; border-radius: 18rpx; background: #f6efe2; }
+.food-name { display: block; font-size: 28rpx; font-weight: 700; color: #132830; }
+
+.q-chip {
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  background: #f6efe2;
+  color: #13666e;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+.ask-row { display: flex; gap: 12rpx; align-items: center; }
+.ask-in {
+  flex: 1;
+  height: 76rpx;
+  padding: 0 20rpx;
+  border-radius: 16rpx;
+  background: #f6efe2;
+  font-size: 28rpx;
+}
+.reply-box {
+  padding: 20rpx;
+  border-radius: 18rpx;
+  background: #dff0ef;
+}

@@ -1,0 +1,111 @@
+<view class="page-wrap {{elderMode ? 'elder-mode' : ''}}">
+  <!-- 1. 账号与跨端同步卡 -->
+  <view class="card card-teal">
+    <view class="row-between">
+      <view>
+        <text class="kicker">{{authenticated ? '已登录正式账号' : '本机游客态'}}</text>
+        <text class="h1">{{displayName}}</text>
+        <text class="cap-txt mt-6">{{authSub}}</text>
+      </view>
+      <button wx:if="{{authenticated}}" class="btn-ghost btn-sm" bindtap="doLogout">退出</button>
+      <button wx:else class="btn-primary btn-sm" bindtap="toggleLoginForm">{{showLogin ? '收起' : '登录/注册'}}</button>
+    </view>
+
+    <view class="login-box mt-18" wx:if="{{showLogin && !authenticated}}">
+      <input class="mp-input" placeholder="用户名（3-20 位字母数字）" value="{{username}}" bindinput="onUserIn" />
+      <input class="mp-input mt-10" password="true" placeholder="密码（至少 6 位）" value="{{password}}" bindinput="onPassIn" />
+      <view class="row-between mt-14">
+        <button class="btn-primary btn-sm btn-half" bindtap="doLogin" loading="{{authBusy}}">密码登录</button>
+        <button class="btn-ghost btn-sm btn-half" bindtap="doRegister" loading="{{authBusy}}">快速注册</button>
+      </view>
+    </view>
+
+    <view class="row-between mt-16" wx:if="{{!authenticated}}">
+      <text class="cap-txt mono">恢复码：{{anonShort}}</text>
+      <text class="cap-txt link-teal" bindtap="copyAnon">复制恢复码</text>
+    </view>
+  </view>
+
+  <!-- 2. 个人特征画像与适老开关 -->
+  <view class="card">
+    <view class="row-between">
+      <view>
+        <text class="kicker">个人特征画像</text>
+        <text class="h2">{{profileTitle}}</text>
+      </view>
+      <button class="btn-ghost btn-sm" bindtap="goOnboarding">{{profileConfigured ? '修改' : '去建档'}}</button>
+    </view>
+    <view class="row-wrap mt-12" wx:if="{{profileConfigured}}">
+      <text class="tag">年龄：{{ageLabel}}</text>
+      <text class="tag">性别：{{genderLabel}}</text>
+      <text class="tag">目标：{{goalLabel}}</text>
+      <text class="tag">节奏：{{dailyMinutes}}分/天 · {{weeklyDays}}天/周</text>
+    </view>
+    <view class="elder-row mt-16">
+      <view>
+        <text class="body-txt bold">适老化舒适大字模式</text>
+        <text class="cap-txt">放大全局字号与按钮高度，护眼易点</text>
+      </view>
+      <switch checked="{{elderMode}}" color="#13666e" bindchange="onElderSwitch" />
+    </view>
+  </view>
+
+  <!-- 3. 核心入口 -->
+  <view class="card">
+    <text class="kicker">洞察与策略</text>
+    <view class="menu-row mt-12" bindtap="goStrategy">
+      <view>
+        <text class="menu-title">画像定制策略复盘 & AI 问答</text>
+        <text class="cap-txt">按你的年龄与目标输出对症行动与实时问答</text>
+      </view>
+      <text class="menu-arrow">→</text>
+    </view>
+    <view class="menu-row mt-12" bindtap="goPlanTab">
+      <view>
+        <text class="menu-title">专属长期方案与预期提升曲线</text>
+        <text class="cap-txt">查看每日微训练、现实实操动作与智能调课</text>
+      </view>
+      <text class="menu-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 4. 内置开发者调试与多环境切换面板 -->
+  <view class="card">
+    <view class="row-between" bindtap="toggleDebug">
+      <view>
+        <text class="kicker">终端调试与联调工具</text>
+        <text class="h2">环境：{{envLabel}}</text>
+      </view>
+      <text class="cap-txt link-teal">{{showDebug ? '收起 ▲' : '展开调试 ▼'}}</text>
+    </view>
+
+    <view wx:if="{{showDebug}}" class="mt-16">
+      <text class="cap-txt">当前 API：{{apiBase}}</text>
+      <view class="row-wrap mt-12">
+        <view class="env-pill {{envMode === 'prod' ? 'env-pill--on' : ''}}" data-env="prod" bindtap="switchEnv">生产 Vercel</view>
+        <view class="env-pill {{envMode === 'local' ? 'env-pill--on' : ''}}" data-env="local" bindtap="switchEnv">本机 127.0.0.1</view>
+        <view class="env-pill {{envMode === 'custom' ? 'env-pill--on' : ''}}" data-env="custom" bindtap="switchEnv">局域网自定义</view>
+      </view>
+
+      <view wx:if="{{envMode === 'custom'}}" class="mt-12">
+        <input class="mp-input" placeholder="如 http://192.168.1.8:8000" value="{{customBase}}" bindinput="onCustomIn" />
+        <button class="btn-ghost btn-sm mt-10" bindtap="saveCustomBase">保存自定义地址</button>
+      </view>
+
+      <view class="row-wrap mt-14">
+        <button class="btn-primary btn-sm" bindtap="pingHealth">测速 /health</button>
+        <button class="btn-ghost btn-sm" bindtap="refreshLogs">刷新日志</button>
+        <button class="btn-ghost btn-sm" bindtap="resetGuest">重置游客身份</button>
+      </view>
+
+      <text class="cap-txt mt-12" wx:if="{{pingResult}}">{{pingResult}}</text>
+
+      <view class="log-box mt-14" wx:if="{{debugLogs.length}}">
+        <view wx:for="{{debugLogs}}" wx:key="index" class="log-item {{item.ok ? '' : 'log-item--err'}}">
+          <text class="mono">{{item.at}} {{item.method}} {{item.path}} -> {{item.status}} ({{item.ms}}ms)</text>
+          <text wx:if="{{item.err}}" class="log-err">{{item.err}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,192 @@
+/* 健脑房小程序统一设计令牌：日光暖纸 × 湖青 × 暖琥珀（WCAG AA 对比度对齐 Web 端） */
+
+page {
+  background-color: #f6efe2;
+  color: #132830;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei UI", sans-serif;
+  font-size: 30rpx;
+  line-height: 1.55;
+  box-sizing: border-box;
+}
+
+view, text, button, input, scroll-view {
+  box-sizing: border-box;
+}
+
+.page-wrap {
+  padding: 24rpx 28rpx 60rpx;
+}
+
+/* 适老化大字模式（根容器挂 elder-mode） */
+.elder-mode {
+  font-size: 34rpx;
+}
+.elder-mode .h1 { font-size: 48rpx; }
+.elder-mode .h2 { font-size: 40rpx; }
+.elder-mode .body-txt { font-size: 34rpx; }
+.elder-mode .cap-txt { font-size: 28rpx; }
+.elder-mode .btn-primary,
+.elder-mode .btn-ghost { min-height: 96rpx; font-size: 34rpx; }
+
+.kicker {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #13666e;
+  letter-spacing: 2rpx;
+  margin-bottom: 8rpx;
+}
+
+.h1 {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #132830;
+  line-height: 1.28;
+}
+
+.h2 {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #132830;
+  line-height: 1.32;
+}
+
+.body-txt {
+  display: block;
+  font-size: 28rpx;
+  color: #2c4752;
+  line-height: 1.6;
+}
+
+.cap-txt {
+  display: block;
+  font-size: 24rpx;
+  color: #49626e;
+  line-height: 1.5;
+}
+
+.card {
+  background: #fffdf8;
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid rgba(19, 40, 48, 0.08);
+  box-shadow: 0 8rpx 24rpx rgba(19, 40, 48, 0.05);
+}
+
+.card-teal {
+  background: linear-gradient(145deg, #dff0ef 0%, #fffdf8 68%, #fae9d2 100%);
+  border: 2rpx solid #13666e;
+}
+
+.card-amber {
+  background: #fae9d2;
+  border: 2rpx solid #c97324;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: #f6efe2;
+  color: #2c4752;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.tag-teal {
+  background: #dff0ef;
+  color: #0f4e56;
+}
+
+.tag-amber {
+  background: #fae9d2;
+  color: #944b10;
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+  padding: 0 32rpx;
+  border-radius: 999rpx;
+  background: #13666e;
+  color: #fdfaf3;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+  margin: 0;
+  line-height: 1.2;
+}
+.btn-primary::after { border: none; }
+.btn-primary:active { opacity: 0.88; }
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 84rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  background: #fffdf8;
+  color: #132830;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: 2rpx solid rgba(19, 40, 48, 0.22);
+  margin: 0;
+  line-height: 1.2;
+}
+.btn-ghost::after { border: none; }
+.btn-ghost:active { background: #ede6d8; }
+
+.btn-sm {
+  min-height: 68rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+}
+
+.prog-track {
+  width: 100%;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: #ede6d8;
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: #13666e;
+  transition: width 0.25s ease;
+}
+
+.prog-fill-amber {
+  background: #c97324;
+}
+
+.mono {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 64rpx 24rpx;
+  color: #49626e;
+}

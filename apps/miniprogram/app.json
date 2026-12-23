@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/today/today",
+    "pages/plan/plan",
+    "pages/train/train",
+    "pages/rank/rank",
+    "pages/me/me",
+    "pages/onboarding/onboarding",
+    "pages/game/game",
+    "pages/pk/pk",
+    "pages/strategy/strategy"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f6efe2",
+    "navigationBarTitleText": "健脑房",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6efe2",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#49626e",
+    "selectedColor": "#13666e",
+    "backgroundColor": "#fffdf8",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/today/today",
+        "text": "今日",
+        "iconPath": "assets/tab-today.png",
+        "selectedIconPath": "assets/tab-today-on.png"
+      },
+      {
+        "pagePath": "pages/plan/plan",
+        "text": "计划",
+        "iconPath": "assets/tab-plan.png",
+        "selectedIconPath": "assets/tab-plan-on.png"
+      },
+      {
+        "pagePath": "pages/train/train",
+        "text": "训练",
+        "iconPath": "assets/tab-train.png",
+        "selectedIconPath": "assets/tab-train-on.png"
+      },
+      {
+        "pagePath": "pages/rank/rank",
+        "text": "榜单",
+        "iconPath": "assets/tab-rank.png",
+        "selectedIconPath": "assets/tab-rank-on.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "assets/tab-me.png",
+        "selectedIconPath": "assets/tab-me-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
