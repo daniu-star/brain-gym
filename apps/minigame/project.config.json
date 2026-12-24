@@ -1,0 +1,13 @@
+{
+  "description": "健脑房原生微信小游戏工程（纯 Canvas 2D，适配 gameApp / appType=4）",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "minified": true
+  },
+  "compileType": "game",
+  "libVersion": "3.4.0",
+  "appid": "wxec63e7f1841982b1",
+  "projectname": "brain-gym-minigame"
+}
