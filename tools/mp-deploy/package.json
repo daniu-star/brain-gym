@@ -1,0 +1,14 @@
+{
+  "name": "brain-gym-mp-deploy",
+  "private": true,
+  "type": "module",
+  "description": "Official miniprogram-ci upload & preview runner for Brain Gym WeChat Mini Program",
+  "scripts": {
+    "check": "node ../../apps/miniprogram/tools/verify_mp.mjs",
+    "upload": "node deploy_mp.mjs --mode upload",
+    "preview": "node deploy_mp.mjs --mode preview"
+  },
+  "dependencies": {
+    "miniprogram-ci": "^2.1.31"
+  }
+}

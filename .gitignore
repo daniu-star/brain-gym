@@ -13,6 +13,9 @@ nohup.out
 .env
 .env.*
 .mcp.json
+.secrets/
+private.*.key
+tools/mp-deploy/node_modules/
 apps/api/data/*.db*
 apps/api/data/*.sqlite*
 kb/kb_meta.sqlite3
